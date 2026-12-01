@@ -1,0 +1,16 @@
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-02","title":"Claude Code 更新到 2.1.333","detail":"2.1.332 → 2.1.333"}
+{"slug":"copilot-cli","name":"Copilot CLI","kind":"version","date":"2026-12-02","title":"Copilot CLI 更新到 1.0.118","detail":"1.0.117 → 1.0.118"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-02","title":"Amp 更新到 0.0.1796140857-g919975","detail":"0.0.1796054441-g594c87 → 0.0.1796140857-g919975"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-02","title":"Factory Droid 更新到 1.24.0","detail":"1.23.0 → 1.24.0"}
+{"slug":"mistral-vibe","name":"Mistral Vibe","kind":"version","date":"2026-12-02","title":"Mistral Vibe 更新到 v3.2.0","detail":"v3.1.5 → v3.2.0"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-02","title":"Qoder 更新到 1.1.103","detail":"1.1.102 → 1.1.103"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-02","title":"Orca 更新到 v1.4.285","detail":"v1.4.284 → v1.4.285"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-02","title":"Vercel AI SDK 更新到 7.0.186","detail":"7.0.185 → 7.0.186"}
+{"slug":"langgraph","name":"LangGraph","kind":"version","date":"2026-12-02","title":"LangGraph 更新到 1.2.25","detail":"1.2.24 → 1.2.25"}
+{"slug":"openai-agents","name":"OpenAI Agents SDK","kind":"version","date":"2026-12-02","title":"OpenAI Agents SDK 更新到 0.26.1","detail":"0.26.0 → 0.26.1"}
+{"slug":"astrbot","name":"AstrBot","kind":"version","date":"2026-12-02","title":"AstrBot 更新到 4.30.0","detail":"4.29.4 → 4.30.0"}
+{"slug":"strands-agents","name":"Strands Agents","kind":"release","date":"2026-12-02","title":"Strands Agents 发布新版本","detail":"2026-12-01"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-02","title":"OpenHarness 更新到 v0.7.7_cli","detail":"v0.7.5_cli → v0.7.7_cli"}
+{"slug":"ms-agent","name":"MS-Agent","kind":"version","date":"2026-12-02","title":"MS-Agent 更新到 1.7.0","detail":"v1.6.0 → 1.7.0"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-02","title":"Claude Agent SDK 更新到 0.3.333","detail":"0.3.332 → 0.3.333"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-02","title":"Feynman 更新到 v0.5.76","detail":"v0.5.75 → v0.5.76"}
