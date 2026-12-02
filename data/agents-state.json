@@ -3,579 +3,579 @@
   "agents": {
     "agent-framework": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "agent-zero": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "agentscope": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "agno": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "aider": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "amazon-q": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "amp": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "antigravity": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "astrbot": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "atlas": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "atomic-agents": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "auggie": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "augment": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "autocua": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "autogen": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "autoglm": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "autogpt": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "babyagi": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "baixiaoying": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "beeai-framework": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "blackbox": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "blueheart": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "browser-use": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "camel": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "celia": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "chatdev": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "chatglm": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "cherry-studio": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "claude-agent-sdk": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "claude-code": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "cline": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "cloudflare-agents": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "codearts-agent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "codebuddy": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "codegeex": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "codex-cli": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "cody": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "comate": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "comet": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "continue": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "copilot-cli": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "coze-space": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "coze-studio": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "crewai": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "crush": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "cursor": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "cursor-cli": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "db-gpt": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "deerflow": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "devin": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "dia": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "dify": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "dingtalk-ai": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "doubao": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "droid": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "eino": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "ernie-bot": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "fastgpt": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "feishu-ai": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "feynman": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "firebase-studio": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "forgecode": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "freebuff": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "gemini-cli": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "gemini-code-assist": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "genspark": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "github-copilot": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "google-adk": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "goose": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "gpt-engineer": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "grok-build": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "haystack": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "hermes-agent": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "iflow-cli": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "ima": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "jules": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "junie": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "kilo-code": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "kimi": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "kimi-cli": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "kimi-researcher": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "kiro": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "langbot": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "langchain": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "langflow": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "langgraph": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "letta": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "lingma": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "llamaindex": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "manus": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "mastra": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "maxkb": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "metaso": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "minimax-agent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "mistral-vibe": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "mobileagent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "ms-agent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "nami-ai": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "nanobrowser": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "omnigent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "open-interpreter": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "openai-agents": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "opencode": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "openhands": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "openharness": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "openmanus": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "orca": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "pi": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "plandex": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "pydantic-ai": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "qoder": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "qodo": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "quark": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "qwen-code": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "qwenpaw": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "raccoon": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "ragflow": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "roo-code": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "self-operating-computer": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "semantic-kernel": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "skyvern": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "skywork": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "smolagents": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "spark": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "spring-ai-alibaba": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "stagehand": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "strands-agents": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "swe-agent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "tabnine": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "theia": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "tongyi": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "trae": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "vercel-ai-sdk": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "void-editor": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "voltagent": {
       "first_listed": "2026-11-14",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "warp-agent": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "wecom-ai": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "windsurf": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "xagent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "xiaoai": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "youtu-agent": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "yuanbao": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "yuxi": {
       "first_listed": "2026-11-15",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     },
     "zed": {
       "first_listed": "2026-11-09",
-      "last_seen": "2026-12-02"
+      "last_seen": "2026-12-03"
     }
   }
 }
