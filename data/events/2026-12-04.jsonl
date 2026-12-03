@@ -1,0 +1,22 @@
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-04","title":"Claude Code 更新到 2.1.335","detail":"2.1.334 → 2.1.335"}
+{"slug":"pi","name":"Pi","kind":"version","date":"2026-12-04","title":"Pi 更新到 1.8.0","detail":"1.7.0 → 1.8.0"}
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-04","title":"OpenHands 更新到 v1.48.0","detail":"v1.47.0 → v1.48.0"}
+{"slug":"kimi-cli","name":"Kimi CLI","kind":"version","date":"2026-12-04","title":"Kimi CLI 更新到 2.9.0","detail":"2.8.1 → 2.9.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-04","title":"Qwen Code 更新到 0.29.3","detail":"0.29.2 → 0.29.3"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-04","title":"Amp 更新到 0.0.1796313654-g9c1bc9","detail":"0.0.1796227245-g2b8106 → 0.0.1796313654-g9c1bc9"}
+{"slug":"crush","name":"Crush","kind":"version","date":"2026-12-04","title":"Crush 更新到 0.105.0","detail":"0.104.0 → 0.105.0"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-04","title":"Factory Droid 更新到 1.26.0","detail":"1.25.0 → 1.26.0"}
+{"slug":"mistral-vibe","name":"Mistral Vibe","kind":"version","date":"2026-12-04","title":"Mistral Vibe 更新到 v3.2.1","detail":"v3.2.0 → v3.2.1"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-04","title":"Qoder 更新到 1.1.105","detail":"1.1.104 → 1.1.105"}
+{"slug":"langchain","name":"LangChain","kind":"release","date":"2026-12-04","title":"LangChain 发布新版本","detail":"2026-12-03"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-04","title":"Vercel AI SDK 更新到 7.0.188","detail":"7.0.187 → 7.0.188"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-04","title":"CrewAI 更新到 1.15.48","detail":"1.15.47 → 1.15.48"}
+{"slug":"mastra","name":"Mastra","kind":"release","date":"2026-12-04","title":"Mastra 发布新版本","detail":"2026-12-03"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"version","date":"2026-12-04","title":"Pydantic AI 更新到 2.78.0","detail":"2.77.0 → 2.78.0"}
+{"slug":"strands-agents","name":"Strands Agents","kind":"version","date":"2026-12-04","title":"Strands Agents 更新到 1.69.0","detail":"1.68.0 → 1.69.0"}
+{"slug":"astrbot","name":"AstrBot","kind":"version","date":"2026-12-04","title":"AstrBot 更新到 4.30.3","detail":"4.30.2 → 4.30.3"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-04","title":"OpenHarness 更新到 v0.7.16_cli","detail":"v1.4.56_desktop → v0.7.16_cli"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-04","title":"Claude Agent SDK 更新到 0.3.335","detail":"0.3.334 → 0.3.335"}
+{"slug":"langbot","name":"LangBot","kind":"version","date":"2026-12-04","title":"LangBot 更新到 4.11.9","detail":"v4.11.9 → 4.11.9"}
+{"slug":"swe-agent","name":"SWE-agent","kind":"version","date":"2026-12-04","title":"SWE-agent 更新到 0.0.1","detail":"v1.1.0 → 0.0.1"}
+{"slug":"openmanus","name":"OpenManus","kind":"version","date":"2026-12-04","title":"OpenManus 更新到 0.1.0","detail":"v0.3.0 → 0.1.0"}
