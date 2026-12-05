@@ -1,0 +1,19 @@
+{"slug":"opencode","name":"OpenCode","kind":"release","date":"2026-12-06","title":"OpenCode 发布新版本","detail":"2026-12-04"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-06","title":"Claude Code 更新到 2.1.337","detail":"2.1.336 → 2.1.337"}
+{"slug":"copilot-cli","name":"Copilot CLI","kind":"version","date":"2026-12-06","title":"Copilot CLI 更新到 1.0.121","detail":"1.0.120 → 1.0.121"}
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-06","title":"OpenHands 更新到 v1.49.0","detail":"v1.48.0 → v1.49.0"}
+{"slug":"goose","name":"Goose","kind":"version","date":"2026-12-06","title":"Goose 更新到 v1.62.0","detail":"v1.61.1 → v1.62.0"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-06","title":"Amp 更新到 0.0.1796486443-g983160","detail":"0.0.1796400035-g428e2c → 0.0.1796486443-g983160"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-06","title":"Factory Droid 更新到 1.28.0","detail":"1.27.0 → 1.28.0"}
+{"slug":"codebuddy","name":"CodeBuddy","kind":"version","date":"2026-12-06","title":"CodeBuddy 更新到 4.12.44272834","detail":"4.12.39997873 → 4.12.44272834"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-06","title":"Orca 更新到 v1.4.291","detail":"v1.4.290 → v1.4.291"}
+{"slug":"langchain","name":"LangChain","kind":"release","date":"2026-12-06","title":"LangChain 发布新版本","detail":"2026-12-04"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-06","title":"Vercel AI SDK 更新到 7.1.1","detail":"7.1.0 → 7.1.1"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-06","title":"CrewAI 更新到 1.15.50","detail":"1.15.49 → 1.15.50"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"version","date":"2026-12-06","title":"Pydantic AI 更新到 2.79.0","detail":"2.78.0 → 2.79.0"}
+{"slug":"strands-agents","name":"Strands Agents","kind":"release","date":"2026-12-06","title":"Strands Agents 发布新版本","detail":"2026-12-04"}
+{"slug":"semantic-kernel","name":"Semantic Kernel","kind":"release","date":"2026-12-06","title":"Semantic Kernel 发布新版本","detail":"2026-12-04"}
+{"slug":"beeai-framework","name":"BeeAI Framework","kind":"version","date":"2026-12-06","title":"BeeAI Framework 更新到 0.1.87","detail":"0.1.86 → 0.1.87"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-06","title":"Claude Agent SDK 更新到 0.3.337","detail":"0.3.336 → 0.3.337"}
+{"slug":"fastgpt","name":"FastGPT","kind":"version","date":"2026-12-06","title":"FastGPT 更新到 v4.18.0","detail":"v4.17.7 → v4.18.0"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-06","title":"Feynman 更新到 v0.5.79","detail":"v0.5.77 → v0.5.79"}
