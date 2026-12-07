@@ -26,6 +26,10 @@ export type PublicRow = {
   installs_delta_30d: number | null;
   growth_7d_pct: number | null;
   growth_30d_pct: number | null;
+  growth_pct?: number | null;
+  growth_window?: string | null;
+  score_basis?: string[];
+  score_version?: string | null;
   data_level: string;
   flags: string[];
   license: string | null;
@@ -65,6 +69,10 @@ export function buildScoresExport(date?: string) {
     installs_delta_30d: r.installs_delta_30d ?? null,
     growth_7d_pct: r.growth_7d_pct ?? null,
     growth_30d_pct: r.growth_30d_pct ?? null,
+    growth_pct: r.growth_pct ?? null,
+    growth_window: r.growth_window ?? null,
+    score_basis: r.score_basis ?? [],
+    score_version: r.score_version ?? null,
     data_level: r.data_level,
     flags: r.flags ?? [],
     license: meta[r.slug]?.license ?? null,
@@ -174,6 +182,10 @@ export function buildScoresCsv(): string {
     'installs_delta_30d',
     'growth_7d_pct',
     'growth_30d_pct',
+    'growth_pct',
+    'growth_window',
+    'score_basis',
+    'score_version',
     'data_level',
     'license',
     'last_release',
@@ -200,6 +212,10 @@ export function buildScoresCsv(): string {
       r.installs_delta_30d,
       r.growth_7d_pct,
       r.growth_30d_pct,
+      r.growth_pct,
+      r.growth_window,
+      r.score_basis?.join('|'),
+      r.score_version,
       r.data_level,
       r.license,
       r.metrics.last_release,
