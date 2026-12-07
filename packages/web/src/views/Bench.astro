@@ -397,6 +397,8 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 
       <p class="muted" style="font-size:11.5px">
         {en ? 'Raw data: ' : '原始数据：'}<a href={H('/data/bench.json')}>/data/bench.json</a>
+        {' · '}
+        <a href={H('/data/external.json')}>{en ? 'external benchmarks' : '外部评测'}</a>
         {bench ? ` · generated ${bench.generated_at}` : ''}
       </p>
     </>
