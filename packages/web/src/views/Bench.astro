@@ -49,6 +49,32 @@ const fmtMin = (s: number | null | undefined): string => {
   return s < 90 ? `${Math.round(s)}s` : `${(s / 60).toFixed(1)}m`;
 };
 
+/** 图表 tooltip：完整名称 + 该图对应的全部数值 */
+const scatterTip = (a: BenchAgentStat): string =>
+  [
+    a.label ?? a.agent,
+    `${en ? 'Pass rate' : '通过率'}: ${fmtPct(a.passRate)} (95% CI ${fmtPct(a.ciLow)}–${fmtPct(a.ciHigh)})`,
+    `${en ? 'Cost per pass' : '单次通过成本'}: ${fmtUsd(a.costPerPass)}`,
+    `${en ? 'Time per pass' : '单次通过耗时'}: ${fmtMin(a.timePerPass)}`,
+    `${en ? 'Rank' : '名次'}: ${a.rank ?? '—'}${a.tied ? (en ? ' (tied)' : '（并列）') : ''} · ${fmt(a.scored)} ${en ? 'trials' : '次试验'}`,
+  ].join(String.fromCharCode(10));
+
+/** 敏感性图 tooltip：该 agent 在每个模型上的通过率与成本 */
+const sensTip = (ln: { label: string; points: Array<{ model: string; pass: number; cost: number }> }): string =>
+  [ln.label, ...ln.points.map((p) => `${p.model}: ${fmtPct(p.pass)} · ${fmtUsd(p.cost)}`)].join(String.fromCharCode(10));
+
+/** 热力图单元格 tooltip：该 agent 在该任务上的明细 */
+const cellTip = (a: BenchAgentStat, task: string): string => {
+  const st = a.tasks.find((t) => t.task === task);
+  return [
+    `${a.label ?? a.agent} · ${task}`,
+    `${en ? 'Pass rate' : '通过率'}: ${fmtPct(st?.passRate ?? null)} (${st?.passes ?? 0}/${st?.trials ?? 0})`,
+    `${en ? 'Cost' : '成本'}: ${fmtUsd(st?.costUsd ?? null)}`,
+    `${en ? 'Time' : '耗时'}: ${fmtMin(st?.seconds ?? null)}`,
+  ].join(String.fromCharCode(10));
+};
+
+
 /* ── 散点：x = cost per pass（log），y = pass rate，CI 竖线 ── */
 const PALETTE = ['#9385ff', '#f0a57f', '#75b8ed', '#83d7c5', '#f2a777', '#a978e7', '#d3d3d3', '#e57373', '#ffd54f', '#81c784'];
 const pts = (board?.agents ?? []).filter(
@@ -170,7 +196,7 @@ const spw = SW - SPAD.l - SPAD.r;
 const sph = SH - SPAD.t - SPAD.b;
 let sensLines: Array<{
   agent: string;
-  points: Array<{ x: number; y: number }>;
+  points: Array<{ x: number; y: number; model: string; pass: number; cost: number }>;
   color: string;
   label: string;
   icon: string | null;
@@ -190,7 +216,13 @@ if (sensPts.length && lineAgents.length) {
     const ordered = [...pts].sort((a, b) => a.cost - b.cost);
     return {
       agent: pts[0]!.agent,
-      points: ordered.map((p) => ({ x: sx(p.cost), y: sy(p.pass) })),
+      points: ordered.map((p) => ({
+        x: sx(p.cost),
+        y: sy(p.pass),
+        model: bench?.models.find((m) => m.id === p.model)?.label ?? p.model,
+        pass: p.pass,
+        cost: p.cost,
+      })),
       color: PALETTE[i % PALETTE.length]!,
       label: pts[0]!.label,
       icon: iconFor(pts[0]!.agent),
@@ -288,7 +320,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             </text>
             {
               scatters.map((s) => (
-                <g>
+                <g class="bench-hit" data-tip={scatterTip(s.a)}>
                   <line x1={s.x} x2={s.x} y1={s.yHi} y2={s.yLo} stroke={s.color} stroke-width="1.5" opacity="0.55" />
                   <line x1={s.x - 3} x2={s.x + 3} y1={s.yLo} y2={s.yLo} stroke={s.color} stroke-width="1.5" opacity="0.55" />
                   <line x1={s.x - 3} x2={s.x + 3} y1={s.yHi} y2={s.yHi} stroke={s.color} stroke-width="1.5" opacity="0.55" />
@@ -410,7 +442,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                 {en ? 'Cost per pass (log scale)' : '单次通过成本（对数轴）'}
               </text>
               {sensLines.map((ln) => (
-                <g>
+                <g class="bench-hit" data-tip={sensTip(ln)}>
                   <polyline
                     points={ln.points.map((p) => `${p.x},${p.y}`).join(' ')}
                     fill="none"
@@ -464,7 +496,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                 {heatAgents.map((a) => (
                   <tr>
                     <td style="font-size:11px;white-space:nowrap;position:sticky;left:0;background:var(--paper);padding-right:6px">
-                      <span class="agent-cell" style="gap:6px">
+                      <span class="agent-cell bench-hit" style="gap:6px" data-tip={scatterTip(a)}>
                         <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={16} />
                         {a.label ?? a.agent}
                       </span>
@@ -473,7 +505,8 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                       const v = heatOf(a, tk);
                       return (
                         <td
-                          title={`${a.label ?? a.agent} · ${tk}: ${v == null ? '—' : fmtPct(v)}`}
+                          class="bench-hit"
+                          data-tip={cellTip(a, tk)}
                           style={`width:20px;height:18px;background:${heatColor(v)};border-radius:2px`}
                         />
                       );
@@ -499,4 +532,76 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
       </p>
     </>
   )}
+  <div id="bench-tip" class="bench-tip" role="tooltip" hidden></div>
+
+  <style is:inline>
+    .bench-tip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 300px;
+      padding: 9px 11px;
+      background: var(--paper, #fff);
+      color: var(--ink, #111);
+      border: 1px solid var(--line, #ddd);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      font-size: 11.5px;
+      line-height: 1.55;
+      white-space: pre-line;
+      pointer-events: none;
+    }
+    .bench-tip[hidden] { display: none; }
+    .bench-hit { cursor: pointer; }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const tip = document.getElementById('bench-tip');
+      if (!tip) return;
+      let active = null;
+      const place = (x, y) => {
+        const pad = 12;
+        const r = tip.getBoundingClientRect();
+        let left = x + 14;
+        let top = y + 14;
+        if (left + r.width > window.innerWidth - pad) left = x - r.width - 14;
+        if (top + r.height > window.innerHeight - pad) top = y - r.height - 14;
+        tip.style.left = Math.max(pad, left) + 'px';
+        tip.style.top = Math.max(pad, top) + 'px';
+      };
+      const show = (el, x, y) => {
+        const text = el.getAttribute('data-tip') || '';
+        if (!text) return;
+        tip.textContent = text;
+        tip.hidden = false;
+        active = el;
+        place(x, y);
+      };
+      const hide = () => {
+        tip.hidden = true;
+        active = null;
+      };
+      document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const el = e.target.closest && e.target.closest('[data-tip]');
+        if (el) show(el, e.clientX, e.clientY);
+      });
+      document.addEventListener('pointermove', (e) => {
+        if (active && e.pointerType !== 'touch') place(e.clientX, e.clientY);
+      });
+      document.addEventListener('pointerout', (e) => {
+        if (!active) return;
+        const to = e.relatedTarget;
+        if (!to || !to.closest || !to.closest('[data-tip]')) hide();
+      });
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest && e.target.closest('[data-tip]');
+        if (!el) { hide(); return; }
+        // 点击一律显示（移动端 tap 不依赖 hover；关闭靠点空白/滚动）
+        show(el, e.clientX, e.clientY);
+      });
+      window.addEventListener('scroll', hide, { passive: true });
+    })();
+  </script>
+
 </Base>
