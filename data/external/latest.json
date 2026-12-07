@@ -12,9 +12,27 @@
       "name": "SWE-bench Verified",
       "url": "https://www.swebench.com/",
       "metric": "% resolved"
+    },
+    {
+      "id": "aider-polyglot",
+      "name": "Aider polyglot (225 exercises)",
+      "url": "https://aider.chat/docs/leaderboards/",
+      "metric": "% correct"
     }
   ],
   "agents": {
+    "github-copilot": [
+      {
+        "source": "terminal-bench",
+        "label": "GitHub Copilot",
+        "model": "Copilot Fusion ( max )",
+        "value": 0.7120000000000001,
+        "ci": 0.028999999999999998,
+        "date": "2026-11-17",
+        "entries": 1,
+        "url": "https://www.tbench.ai/leaderboard"
+      }
+    ],
     "claude-code": [
       {
         "source": "terminal-bench",
@@ -182,10 +200,21 @@
         "entries": 4,
         "url": "https://www.swebench.com/"
       }
+    ],
+    "aider": [
+      {
+        "source": "aider-polyglot",
+        "label": "aider",
+        "model": "gpt-5 (high)",
+        "value": 0.88,
+        "ci": null,
+        "date": null,
+        "entries": 69,
+        "url": "https://aider.chat/docs/leaderboards/"
+      }
     ]
   },
   "unmatched": {
-    "terminal-bench:GitHub Copilot": 1,
     "terminal-bench:Muse Code": 3,
     "terminal-bench:mini-swe-agent": 14,
     "swe-bench:Sonar Foundation Agent": 2,

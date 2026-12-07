@@ -20,10 +20,13 @@ const OUT = join(OUT_DIR, 'latest.json');
 
 /** 外部 agent 名称 → 我们的 slug。只放有把握的映射；未命中的写进 unmatched 供人工复核。 */
 const ALIASES = {
+  'aider': 'aider',
   'claude code': 'claude-code',
   'codex': 'codex-cli',
   'grok build': 'grok-build',
   'antigravity cli': 'antigravity',
+  // Terminal-Bench 的 GitHub Copilot 是 Copilot 编码 agent（与我们的 IDE 插件同产品族）
+  'github copilot': 'github-copilot',
   'openhands': 'openhands',
   'swe-agent': 'swe-agent',
   'amazon q developer agent': 'amazon-q',
@@ -50,23 +53,35 @@ const SOURCES = {
     url: 'https://www.swebench.com/',
     metric: '% resolved',
   },
+  'aider-polyglot': {
+    id: 'aider-polyglot',
+    name: 'Aider polyglot (225 exercises)',
+    url: 'https://aider.chat/docs/leaderboards/',
+    metric: '% correct',
+  },
 };
 
 const UA = 'AgentRankBot/0.1 (+https://agentnews.dev; contact: maintainers@agentnews.dev)';
 
-async function get(url) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 45_000);
-  try {
-    const res = await fetch(url, {
-      headers: { 'user-agent': UA, accept: 'text/html,application/json' },
-      signal: ctrl.signal,
-    });
-    if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
-    return await res.text();
-  } finally {
-    clearTimeout(t);
+async function get(url, attempts = 2) {
+  let lastErr;
+  for (let i = 0; i < attempts; i++) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 75_000);
+    try {
+      const res = await fetch(url, {
+        headers: { 'user-agent': UA, accept: 'text/html,application/json' },
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+      return await res.text();
+    } catch (e) {
+      lastErr = e;
+    } finally {
+      clearTimeout(t);
+    }
   }
+  throw lastErr instanceof Error ? lastErr : new Error(String(lastErr));
 }
 
 const decode = (s) =>
@@ -157,6 +172,26 @@ function parseSweBench(html) {
   return rows;
 }
 
+/** Aider polyglot：tds = [展开, model, % correct, cost, command, ...] */
+function parseAider(html) {
+  const rows = [];
+  for (const chunk of html.split(/<tr\b/i).slice(1)) {
+    const tds = cells(chunk);
+    if (tds.length < 3) continue;
+    const hit = /^(\d+(?:\.\d+)?)%$/.exec(tds[2] ?? '');
+    if (!hit) continue;
+    rows.push({
+      source: 'aider-polyglot',
+      label: 'aider',
+      model: tds[1],
+      value: Number(hit[1]) / 100,
+      ci: null,
+      date: null,
+    });
+  }
+  return rows;
+}
+
 const norm = (s) => s.toLowerCase().replace(/\s+/g, ' ').trim();
 
 function bestPerAgent(rows) {
@@ -179,12 +214,17 @@ async function main() {
   const started = new Date().toISOString();
   console.log('[external] 采集公开评测…');
 
-  const [tbHtml, sbHtml] = await Promise.all([get(SOURCES['terminal-bench'].url), get(SOURCES['swe-bench'].url)]);
+  const [tbHtml, sbHtml, aiderHtml] = await Promise.all([
+    get(SOURCES['terminal-bench'].url),
+    get(SOURCES['swe-bench'].url),
+    get(SOURCES['aider-polyglot'].url),
+  ]);
   const tb = parseTerminalBench(tbHtml);
   const sb = parseSweBench(sbHtml);
-  console.log(`[external] terminal-bench ${tb.length} 行 · swe-bench ${sb.length} 行`);
+  const ai = parseAider(aiderHtml);
+  console.log(`[external] terminal-bench ${tb.length} 行 · swe-bench ${sb.length} 行 · aider ${ai.length} 行`);
 
-  const groups = bestPerAgent([...tb, ...sb]);
+  const groups = bestPerAgent([...tb, ...sb, ...ai]);
   const agents = {};
   const unmatched = {};
   for (const g of groups) {

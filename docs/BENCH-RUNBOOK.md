@@ -181,6 +181,7 @@ pnpm --filter @agentnews/web build && pnpm --filter @agentnews/web preview
 |---|---|---|
 | Terminal-Bench 4.1 | agent × 模型的 resolution rate（含 ±95% CI）、token、成本、日期 | https://www.tbench.ai/leaderboard |
 | SWE-bench Verified | agent × 模型的 % resolved、日期 | https://www.swebench.com/ |
+| Aider polyglot | aider 在 225 道多语言题上的 % correct（模型维度） | https://aider.chat/docs/leaderboards/ |
 
 ```bash
 pnpm collect:external     # → data/external/latest.json
@@ -192,5 +193,8 @@ pnpm collect:external     # → data/external/latest.json
 - 失败不清空旧数据（写临时文件后原子替换）；
 - 已接入 `daily.yml`，每日采集后随快照一起提交并部署。
 
-名称映射在 `ops/collect-external.mjs` 的 `ALIASES`，未命中的写进 `unmatched`（当前 69 个），
-按需补别名即可扩大覆盖。当前覆盖 14 个我们已收录的 agent。
+名称映射在 `ops/collect-external.mjs` 的 `ALIASES`，未命中的写进 `unmatched`（当前 68 个），
+按需补别名即可扩大覆盖。当前覆盖 16 个我们已收录的 agent。
+
+> 试过但暂不采用：GAIA（HF Space，100 条提交里没有我们收录的产品名）、WebArena（已改为 WebArena-x 落地页，无榜）、
+> OSWorld（榜上多是模型/研究原型，非同口径 agent）。这三者对「产品目录」覆盖率提升很小。
