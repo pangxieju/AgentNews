@@ -4,7 +4,7 @@ import AgentIcon from '../components/AgentIcon';
 import GroupPos from '../components/GroupPos.astro';
 import LineChart from '../components/charts/LineChart.astro';
 import { elapsedHours, medianReleaseGapDays } from '@agentnews/core';
-import { loadLatestScores, loadSecurity, loadAgentsMeta, loadHistory, loadVersionHistory, loadBenchAgent, loadExternal, fmt, fmtPct, fmtSigned } from '../lib/data';
+import { loadLatestScores, loadSecurity, loadAgentsMeta, loadHistory, loadVersionHistory, loadBenchAgent, loadExternal, loadPrompts, fmt, fmtPct, fmtSigned } from '../lib/data';
 import { buildGroupBoard, type HealthKey } from '../lib/group';
 import { installInfo, isListed } from '../lib/shared';
 import { buildPairs, pairSlug } from '../lib/pairs';
@@ -47,6 +47,12 @@ const bDur = (s: number | null | undefined): string =>
   s == null ? '—' : s < 90 ? `${Math.round(s)}s` : `${(s / 60).toFixed(1)}m`;
 const bPct = (v: number | null | undefined): string => (v == null ? '—' : `${(v * 100).toFixed(1)}%`);
 const versions = loadVersionHistory(slug);
+/** Phistory 系统提示词档案（只展示元数据，正文留在原站） */
+const promptMeta = loadPrompts()?.agents?.[slug] ?? null;
+/** OpenRouter 用量趋势（来自每日评分快照，旧归档缺字段则跳过） */
+const usagePts = history
+  .filter((h) => h.tokens_month != null)
+  .map((h) => ({ x: h.date, y: h.tokens_month! }));
 const info = installInfo(meta?.sources ?? [], meta?.homepage ?? null);
 const siblings = rows
   .filter((r) => isListed(r) && r.form === row?.form && r.slug !== slug && r.score != null)
@@ -775,6 +781,14 @@ const jsonLd = row
           <div class="box">
             <div class="stat-rail" style="border-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
               <div>
+                <span data-k>{lang === 'en' ? 'Today · tokens' : '今日 token'}</span>
+                <b>{fmt(row.metrics.openrouter_tokens_day)}</b>
+              </div>
+              <div>
+                <span data-k>{lang === 'en' ? 'This week · tokens' : '本周 token'}</span>
+                <b>{fmt(row.metrics.openrouter_tokens_week)}</b>
+              </div>
+              <div>
                 <span data-k>{t(lang, 'agent.usageTokens')}</span>
                 <b>{fmt(row.metrics.openrouter_tokens_month)}</b>
               </div>
@@ -786,8 +800,72 @@ const jsonLd = row
                 <span data-k>{t(lang, 'agent.usageRank')}</span>
                 <b>{row.metrics.openrouter_rank_month != null ? `#${row.metrics.openrouter_rank_month}` : '—'}</b>
               </div>
+              {row.metrics.openrouter_category && (
+                <div>
+                  <span data-k>{lang === 'en' ? 'Category' : '分类'}</span>
+                  <b style="font-size:13px">{row.metrics.openrouter_category}</b>
+                </div>
+              )}
+            </div>
+            {usagePts.length >= 7 && (
+              <div style="padding:8px 16px 16px">
+                <LineChart series={[{ name: 'OpenRouter tokens / mo', points: usagePts }]} unit="tokens" height={160} />
+              </div>
+            )}
+          </div>
+          <p class="muted" style="margin-top:8px;font-size:11.5px">
+            {lang === 'en'
+              ? 'Only traffic routed through OpenRouter is counted; BYOK and direct provider calls are not included. Rank is the OpenRouter app-wide rank.'
+              : '仅统计经 OpenRouter 转发的流量；BYOK 与直连厂商调用不计入。名次为 OpenRouter 全站应用榜。'}
+          </p>
+        </section>
+      )}
+
+      {promptMeta && (
+        <section class="section">
+          <div class="section-title">
+            <h2>
+              <a href={promptMeta.diffUrl ?? promptMeta.promptUrl ?? 'https://phistory.cc'} target="_blank" rel="noopener" style="color:inherit">
+                {lang === 'en' ? 'System prompt archive' : '系统提示词档案'}
+              </a>
+            </h2>
+            <span class="muted">Phistory · {lang === 'en' ? 'metadata only' : '仅索引元数据'}</span>
+          </div>
+          <div class="box">
+            <div class="stat-rail" style="border-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+              <div>
+                <span data-k>{lang === 'en' ? 'Latest prompt version' : '最新提示词版本'}</span>
+                <b>{promptMeta.latestVersion}</b>
+              </div>
+              <div>
+                <span data-k>{lang === 'en' ? 'Captured' : '抓取时间'}</span>
+                <b style="font-size:12px">{(promptMeta.capturedAt ?? promptMeta.publishedAt ?? '—').slice(0, 10)}</b>
+              </div>
+              <div>
+                <span data-k>{lang === 'en' ? 'Versions archived' : '已归档版本'}</span>
+                <b>{fmt(promptMeta.versions)}</b>
+              </div>
+              <div>
+                <span data-k>{lang === 'en' ? 'Snapshots' : '抓取快照'}</span>
+                <b>{fmt(promptMeta.snapshots)}</b>
+              </div>
+            </div>
+            <div style="padding:10px 16px 16px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px">
+              {promptMeta.diffUrl && (
+                <a href={promptMeta.diffUrl} target="_blank" rel="noopener">
+                  {lang === 'en' ? 'Diff latest two prompts' : '对比最近两个版本'}
+                  {promptMeta.previousVersion ? ` (${promptMeta.previousVersion} → ${promptMeta.latestVersion})` : ''}
+                </a>
+              )}
+              {promptMeta.promptUrl && <a href={promptMeta.promptUrl} target="_blank" rel="noopener">{lang === 'en' ? 'Read prompt' : '阅读提示词'}</a>}
+              {promptMeta.traceUrl && <a href={promptMeta.traceUrl} target="_blank" rel="noopener">{lang === 'en' ? 'Request trace' : '请求 trace'}</a>}
             </div>
           </div>
+          <p class="muted" style="margin-top:8px;font-size:11.5px">
+            {lang === 'en'
+              ? 'Prompt text stays on phistory.cc; this page only indexes version metadata. Prompt changes are not a capability or security rating.'
+              : '提示词正文保留在 phistory.cc，这里只索引版本元数据。提示词变化不代表能力或安全评级。'}
+          </p>
         </section>
       )}
 

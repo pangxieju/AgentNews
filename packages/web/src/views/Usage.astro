@@ -1,0 +1,435 @@
+---
+/**
+ * 用量榜（OpenRouter）：日 / 周 / 月三个窗口 + Top Apps + 分类份额。
+ *
+ * 口径纪律：
+ * - 只统计经 OpenRouter 转发的请求，BYOK / 直连不计入；
+ * - share 是「Top 榜内份额」，不是全站份额；
+ * - 变化率优先用「同窗口、N 天前的快照」计算，历史不足显示「—」。
+ */
+import Base from '../layouts/Base.astro';
+import AgentIcon from '../components/AgentIcon';
+import LineChart from '../components/charts/LineChart.astro';
+import {
+  loadUsage,
+  loadUsageHistory,
+  loadAgentsMeta,
+  type UsageApp,
+  type UsageAgent,
+  type UsageWindow,
+} from '../lib/data';
+import { type Lang, formLabel, pathFor } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+const en = lang === 'en';
+
+const usage = loadUsage();
+const history = loadUsageHistory(40);
+const metaAll = loadAgentsMeta();
+
+const WINDOWS: Array<{ key: UsageWindow; label: string; days: number; blurb: string }> = [
+  {
+    key: 'day',
+    label: en ? 'Today' : '今日',
+    days: 1,
+    blurb: en
+      ? 'Last 24 complete hours, compared with the 24 hours before.'
+      : '最近 24 小时，对比前一个 24 小时。',
+  },
+  {
+    key: 'week',
+    label: en ? 'This week' : '本周',
+    days: 7,
+    blurb: en
+      ? 'Trailing 7 days, compared with the 7 days before.'
+      : '滚动 7 天，对比前 7 天。',
+  },
+  {
+    key: 'month',
+    label: en ? 'This month' : '本月',
+    days: 30,
+    blurb: en
+      ? 'Trailing 30 days, compared with the 30 days before.'
+      : '滚动 30 天，对比前 30 天。',
+  },
+];
+
+const date = usage?.generated_at ?? '—';
+const agents = usage ? Object.values(usage.agents) : [];
+
+const fmtTokens = (n: number | null | undefined): string => {
+  if (n == null) return '—';
+  if (n >= 1e12) return `${(n / 1e12).toFixed(n >= 1e13 ? 0 : 1)}T`;
+  if (n >= 1e9) return `${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)}B`;
+  if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M`;
+  if (n >= 1e3) return `${(n / 1e3).toFixed(0)}K`;
+  return String(Math.round(n));
+};
+const fmtShare = (v: number | null | undefined): string =>
+  v == null ? '—' : `${(v * 100).toFixed(v < 0.01 ? 2 : 1)}%`;
+
+/** 找到「不晚于 date - N 天」的最近一份用量快照 */
+function baselineSnapshot(days: number) {
+  if (!history.length) return null;
+  const latest = history[history.length - 1]!;
+  const target = new Date(`${latest.generated_at}T00:00:00Z`);
+  target.setUTCDate(target.getUTCDate() - days);
+  const iso = target.toISOString().slice(0, 10);
+  let hit: (typeof history)[number] | null = null;
+  for (const s of history) if (s.generated_at <= iso) hit = s;
+  return hit;
+}
+
+const appIdFor = (a: UsageAgent) => a.appId;
+
+function changeFor(window: UsageWindow, appId: number): number | null {
+  const days = WINDOWS.find((w) => w.key === window)?.days ?? 1;
+  const base = baselineSnapshot(days);
+  if (!base || !usage) return null;
+  const prevFromTop = base.windows[window].top.find((a) => a.appId === appId)?.tokens ?? null;
+  const prevFromAgent =
+    Object.values(base.agents).find((a) => a.appId === appId)?.tokens?.[window] ?? null;
+  const prev = prevFromTop ?? prevFromAgent;
+  if (prev == null || prev <= 0) return null;
+  const curFromTop = usage.windows[window].top.find((a) => a.appId === appId)?.tokens ?? null;
+  const curFromAgent =
+    Object.values(usage.agents).find((a) => a.appId === appId)?.tokens?.[window] ?? null;
+  const cur = curFromTop ?? curFromAgent;
+  return cur == null ? null : (cur - prev) / prev;
+}
+
+const topApps = (window: UsageWindow): UsageApp[] => usage?.windows[window].top.slice(0, 20) ?? [];
+
+const sortedAgents = (window: UsageWindow): UsageAgent[] =>
+  [...agents].sort((a, b) => b.tokens[window] - a.tokens[window]);
+
+/** 分类份额：按 Top 榜的第一个分类聚合（多分类不重复计数，避免分母膨胀） */
+function categoryShares(window: UsageWindow): Array<{ name: string; tokens: number; share: number }> {
+  const list = usage?.windows[window].top ?? [];
+  const total = list.reduce((s, a) => s + a.tokens, 0);
+  const map = new Map<string, number>();
+  for (const a of list) {
+    const c = a.categories[0] ?? 'other';
+    map.set(c, (map.get(c) ?? 0) + a.tokens);
+  }
+  return [...map.entries()]
+    .map(([name, tokens]) => ({ name, tokens, share: total > 0 ? tokens / total : 0 }))
+    .sort((a, b) => b.tokens - a.tokens)
+    .slice(0, 7);
+}
+
+const bucketShare = (window: UsageWindow) => {
+  const open = agents
+    .filter((a) => a.oss_bucket !== 'closed')
+    .reduce((s, a) => s + a.tokens[window], 0);
+  const closed = agents
+    .filter((a) => a.oss_bucket === 'closed')
+    .reduce((s, a) => s + a.tokens[window], 0);
+  const total = open + closed;
+  return {
+    open,
+    closed,
+    openShare: total ? open / total : null,
+    closedShare: total ? closed / total : null,
+  };
+};
+
+/** 收录 agent 的月度趋势（取 Top 8，最多 40 个点） */
+const trendSlugs = sortedAgents('month').slice(0, 8).map((a) => a.slug);
+const trendSeries = trendSlugs
+  .map((slug, i) => {
+    const a = usage?.agents[slug];
+    if (!a) return null;
+    const points = history
+      .map((s) => {
+        const hit = s.agents[slug];
+        return hit ? { x: s.generated_at, y: hit.tokens.month } : null;
+      })
+      .filter((p): p is { x: string; y: number } => p != null);
+    return points.length >= 2
+      ? {
+          name: a.name,
+          points,
+          tone: (['accent', 'success', 'attention', 'danger'] as const)[i % 4],
+        }
+      : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => x != null);
+
+const totalOurShare = (window: UsageWindow): number | null => {
+  if (!usage) return null;
+  const total = usage.windows[window].total_tokens;
+  if (!total) return null;
+  return agents.reduce((s, a) => s + a.tokens[window], 0) / total;
+};
+
+const movers = (window: UsageWindow) =>
+  sortedAgents(window)
+    .map((a) => ({ a, change: changeFor(window, appIdFor(a)) }))
+    .filter((x): x is { a: UsageAgent; change: number } => x.change != null)
+    .sort((a, b) => b.change - a.change)
+    .slice(0, 5);
+
+const topMover = movers('week')[0] ?? null;
+const openShareMonth = bucketShare('month');
+
+const title = en ? 'AI agent usage rankings' : 'AI Agent 用量榜';
+const description = en
+  ? `Real-world agent usage via OpenRouter. Day, week and month windows, top apps, category share, and week-over-week change. Data through ${date}.`
+  : `基于 OpenRouter 真实调用量的 Agent 用量榜：日/周/月窗口、Top Apps、分类份额与环比变化。数据截至 ${date}。`;
+---
+
+<Base lang={lang} pageTitle={title} description={description}>
+  <div class="page-head">
+    <div class="crumbs">
+      <a href={H('/')}>AgentNews</a><span>/</span><span>{en ? 'Usage' : '用量'}</span>
+    </div>
+    <span class="eyebrow">{en ? 'Real usage · OpenRouter' : '真实用量 · OpenRouter'} · {date}</span>
+    <h1>{title}</h1>
+    <p class="lede">
+      {en
+        ? 'Heat tells you how many installed it. Usage tells you how many actually run it. This board reads token volume and requests routed through OpenRouter.'
+        : '热度告诉你有多少人装了它，用量告诉你有多少人在真正跑它。本榜读取经 OpenRouter 转发的 token 量与请求数。'}
+      <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">{en ? 'Source' : '数据来源'}</a>
+    </p>
+  </div>
+
+  {!usage && (
+    <div class="warn">
+      {en ? 'No usage snapshot yet. Run ' : '暂无用量快照，请先运行 '}<code>pnpm collect</code>.
+    </div>
+  )}
+
+  {usage && (
+    <>
+      <section class="section">
+        <div class="stat-rail usage-summary">
+          <div>
+            <span data-k>{en ? 'Agents tracked' : '收录并匹配'}</span>
+            <b>{agents.length}</b>
+          </div>
+          <div>
+            <span data-k>{en ? 'Share of top-list tokens' : 'Top 榜内份额'}</span>
+            <b>{fmtShare(totalOurShare('month'))}</b>
+          </div>
+          <div>
+            <span data-k>{en ? 'Open / closed' : '开源 / 闭源'}</span>
+            <b>{fmtShare(openShareMonth.openShare)} / {fmtShare(openShareMonth.closedShare)}</b>
+          </div>
+          <div>
+            <span data-k>{en ? 'Top weekly mover' : '本周增速第一'}</span>
+            <b>{topMover ? `${topMover.a.name} ${topMover.change > 0 ? '+' : ''}${(topMover.change * 100).toFixed(1)}%` : '—'}</b>
+          </div>
+        </div>
+      </section>
+
+      <div class="tabs">
+        {WINDOWS.map((w, i) => (
+          <input type="radio" name="usage-window" id={`win-${w.key}`} checked={i === 2} />
+        ))}
+        <div class="tabbar" role="tablist" aria-label={en ? 'Time window' : '时间窗口'}>
+          {WINDOWS.map((w) => (
+            <label for={`win-${w.key}`} role="tab">{w.label}</label>
+          ))}
+        </div>
+
+        <div class="panes">
+          {WINDOWS.map((w) => (
+            <div class={`pane pane-${w.key}`}>
+              <p class="muted window-note">{w.blurb}</p>
+
+              <section class="section">
+                <div class="section-title">
+                  <h2>{en ? 'Tracked agents' : '已收录 Agent'}</h2>
+                  <span class="muted">
+                    {en ? 'Matched to OpenRouter apps · share within top list' : '与 OpenRouter 应用匹配 · 份额为 Top 榜内占比'}
+                  </span>
+                </div>
+                <div class="box">
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th class="pos">#</th>
+                          <th>Agent</th>
+                          <th>{en ? 'Form' : '形态'}</th>
+                          <th class="num">Tokens</th>
+                          <th class="num hide-sm">{en ? 'Requests' : '请求'}</th>
+                          <th class="num">{en ? 'Share' : '份额'}</th>
+                          <th class="num">{en ? 'Change' : '变化'}</th>
+                          <th class="num hide-sm">OR rank</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sortedAgents(w.key).map((a, i) => {
+                          const ch = changeFor(w.key, appIdFor(a));
+                          return (
+                            <tr>
+                              <td class="pos">{i + 1}</td>
+                              <td>
+                                <div class="agent-cell">
+                                  <AgentIcon
+                                    slug={a.slug}
+                                    name={a.name}
+                                    icon={metaAll[a.slug]?.icon}
+                                    iconFallback={metaAll[a.slug]?.iconFallback}
+                                    size={22}
+                                  />
+                                  <a class="name" href={H(`/agent/${a.slug}/`)}>{a.name}</a>
+                                  {a.categories[0] && <span class="tag">{a.categories[0]}</span>}
+                                </div>
+                              </td>
+                              <td class="muted">{formLabel(lang, a.form)}</td>
+                              <td class="num"><strong>{fmtTokens(a.tokens[w.key])}</strong></td>
+                              <td class="num hide-sm">{fmtTokens(a.requests[w.key])}</td>
+                              <td class="num">{fmtShare(a.share[w.key])}</td>
+                              <td class={`num ${ch == null ? '' : ch >= 0 ? 'up' : 'down'}`}>
+                                {ch == null ? '—' : `${ch >= 0 ? '+' : ''}${(ch * 100).toFixed(1)}%`}
+                              </td>
+                              <td class="num hide-sm">{a.rank[w.key] != null ? `#${a.rank[w.key]}` : '—'}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <section class="section two-col">
+                <div>
+                  <div class="section-title">
+                    <h2>{en ? 'Top apps' : 'Top Apps'}</h2>
+                    <span class="muted">{en ? 'All OpenRouter apps, not only our catalog' : 'OpenRouter 全站应用，不限于我们收录的条目'}</span>
+                  </div>
+                  <div class="box">
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th class="pos">#</th>
+                            <th>App</th>
+                            <th class="num">Tokens</th>
+                            <th class="num">{en ? 'Share' : '份额'}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {topApps(w.key).map((a) => (
+                            <tr>
+                              <td class="pos">{a.rank ?? '—'}</td>
+                              <td>
+                                <div class="app-title">
+                                  <a href={`https://openrouter.ai/apps/${a.slug ?? a.appId}`} target="_blank" rel="noopener">{a.title}</a>
+                                  {a.categories[0] && <span class="tag">{a.categories[0]}</span>}
+                                </div>
+                              </td>
+                              <td class="num">{fmtTokens(a.tokens)}</td>
+                              <td class="num">{fmtShare(a.share)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="section-title">
+                    <h2>{en ? 'Category share' : '分类份额'}</h2>
+                    <span class="muted">{en ? 'First category of each app' : '按每个应用的首个分类聚合'}</span>
+                  </div>
+                  <div class="box cat-box">
+                    {categoryShares(w.key).map((c) => (
+                      <div class="cat-row">
+                        <div class="cat-label"><span>{c.name}</span><b>{fmtShare(c.share)}</b></div>
+                        <div class="cat-track"><i style={`width:${Math.max(1, c.share * 100).toFixed(1)}%`} /></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {trendSeries.length > 1 && (
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'Tracked agents · monthly tokens' : '收录 Agent · 月度 token 趋势'}</h2>
+            <span class="muted">{en ? 'Last 40 daily snapshots' : '最近 40 份日快照'}</span>
+          </div>
+          <div class="box chart-box">
+            <LineChart series={trendSeries} unit="tokens" height={240} />
+          </div>
+        </section>
+      )}
+
+      <section class="section">
+        <div class="section-title">
+          <h2>{en ? 'How to read this' : '口径说明'}</h2>
+        </div>
+        <div class="box prose-box">
+          <p>
+            {en
+              ? 'Only requests routed through OpenRouter are counted. BYOK traffic and direct provider API calls are invisible. This is relative usage within OpenRouter, not global market share.'
+              : '只统计经 OpenRouter 转发的请求；BYOK 与直连厂商 API 的流量不可见。这是 OpenRouter 站内的相对用量，不是全网市场份额。'}
+          </p>
+          <p>
+            {en
+              ? 'Shares use the top-list token total as denominator, not the whole OpenRouter market. Change is measured against the same window N days earlier; if history is short, it shows “—”.'
+              : '份额分母是 OpenRouter 返回的 Top 榜 token 总量，不是全站总量。变化率对比 N 天前的同窗口快照；历史不足时显示「—」。'}
+          </p>
+          <p>
+            <a href={H('/data/')}>{en ? 'Download this dataset' : '下载这份数据'}</a>
+            {' · '}
+            <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">{en ? 'OpenRouter methodology' : 'OpenRouter 口径'}</a>
+          </p>
+        </div>
+      </section>
+    </>
+  )}
+</Base>
+
+<style>
+  .usage-summary { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .tabs { position: relative; }
+  .tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+  .tabbar { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 8px 0 16px; }
+  .tabbar label {
+    padding: 8px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+    color: var(--ink-3); border-bottom: 2px solid transparent; cursor: pointer;
+  }
+  .tabbar label:hover { color: var(--ink); background: var(--paper-3); }
+  .pane { display: none; }
+  #win-day:checked ~ .tabbar label[for='win-day'],
+  #win-week:checked ~ .tabbar label[for='win-week'],
+  #win-month:checked ~ .tabbar label[for='win-month'] {
+    color: var(--ink); border-bottom-color: var(--accent);
+  }
+  #win-day:checked ~ .panes .pane-day,
+  #win-week:checked ~ .panes .pane-week,
+  #win-month:checked ~ .panes .pane-month { display: block; }
+  .window-note { margin: 0 0 12px; font-size: 12px; }
+  .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; }
+  .app-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; padding: 1px 5px;
+    border: 1px solid var(--rule); color: var(--ink-3); text-transform: uppercase;
+  }
+  .cat-box { padding: 14px 16px; display: grid; gap: 11px; }
+  .cat-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+  .cat-label b { font-family: var(--mono); font-weight: 500; }
+  .cat-track { height: 5px; background: var(--paper-3); margin-top: 4px; overflow: hidden; }
+  .cat-track i { display: block; height: 100%; background: var(--accent); }
+  .chart-box { padding: 16px; }
+  .up { color: var(--success, #2e7d32); }
+  .down { color: var(--danger, #c62828); }
+  .prose-box { padding: 16px 18px; }
+  .prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+</style>

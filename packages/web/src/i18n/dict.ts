@@ -46,7 +46,9 @@ const zh: Dict = {
   'nav.indexEn': 'Index',
   'nav.boardEn': 'Board',
   'nav.bench': '实测',
+  'nav.usage': '用量',
   'nav.benchEn': 'Bench',
+  'nav.usageEn': 'Usage',
   'nav.compareEn': 'Diff',
   'nav.methodEn': 'Method',
 
@@ -399,6 +401,7 @@ const en: Dict = {
   'nav.index': 'Index',
   'nav.board': 'Board',
   'nav.bench': 'Bench',
+  'nav.usage': 'Usage',
   'nav.compare': 'Compare',
   'nav.method': 'Method',
   'nav.indexEn': 'Index',

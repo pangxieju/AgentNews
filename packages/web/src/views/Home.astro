@@ -108,6 +108,7 @@ const eventText = (e: AgentEvent): string => {
   switch (e.kind) {
     case 'version': return lang === 'en' ? `${e.name} updated to ${tail ?? ''}` : `${e.name} 更新到 ${tail ?? ''}`;
     case 'release': return lang === 'en' ? `${e.name} released ${tail ?? ''}` : `${e.name} 发布 ${tail ?? ''}`;
+    case 'prompt': return lang === 'en' ? `${e.name} system prompt → ${tail ?? ''}` : `${e.name} 系统提示词更新到 ${tail ?? ''}`;
     case 'rank_jump': {
       const d = Math.abs((e.from ?? 0) - (e.to ?? 0));
       // 名次数字变大 = 排名下降（from 8 → to 3 是上升）

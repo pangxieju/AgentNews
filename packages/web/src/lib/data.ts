@@ -17,6 +17,9 @@ const EVENTS_DIR = join(DATA_DIR, 'events');
 const SECURITY_DIR = join(DATA_DIR, 'security');
 const BENCH_FILE = join(DATA_DIR, 'bench', 'latest.json');
 const EXTERNAL_FILE = join(DATA_DIR, 'external', 'latest.json');
+const USAGE_FILE = join(DATA_DIR, 'usage', 'latest.json');
+const USAGE_DIR = join(DATA_DIR, 'usage');
+const PROMPTS_FILE = join(DATA_DIR, 'prompts', 'latest.json');
 
 /** 读 JSON 文件；不存在 / 解析失败 → null */
 function readJson<T>(path: string): T | null {
@@ -136,6 +139,9 @@ type HistoryPoint = {
   score: number | null;
   stars: number | null;
   rank_in_form: number | null;
+  /** OpenRouter 周 token（趋势线用；历史归档没有则为 null） */
+  tokens_week: number | null;
+  tokens_month: number | null;
 };
 
 /** 单个 agent 的历史序列（按日期升序）—— 详情页趋势图用 */
@@ -150,6 +156,14 @@ export function loadHistory(slug: string): HistoryPoint[] {
         score: r?.score ?? null,
         stars: r?.metrics?.stars ?? null,
         rank_in_form: r?.rank_in_form ?? null,
+        tokens_week:
+          typeof r?.metrics?.openrouter_tokens_week === 'number'
+            ? r.metrics.openrouter_tokens_week
+            : null,
+        tokens_month:
+          typeof r?.metrics?.openrouter_tokens_month === 'number'
+            ? r.metrics.openrouter_tokens_month
+            : null,
       };
     });
 }
@@ -189,6 +203,85 @@ export function rankBaselines(daysAgo: 7 | 30): {
     }
   }
   return { date: base?.date ?? null, ranks };
+}
+
+/* ───────────────── OpenRouter 用量 / Phistory 提示词 ───────────────── */
+
+export type UsageWindow = 'day' | 'week' | 'month';
+export type UsageApp = {
+  rank: number | null;
+  appId: number;
+  slug: string | null;
+  title: string;
+  categories: string[];
+  tokens: number;
+  requests: number;
+  share: number | null;
+  change: number | null;
+};
+export type UsageAgent = {
+  slug: string;
+  name: string;
+  form: string;
+  oss_bucket: string;
+  appId: number;
+  appSlug: string | null;
+  title: string;
+  categories: string[];
+  tokens: Record<UsageWindow, number>;
+  requests: Record<UsageWindow, number>;
+  rank: Record<UsageWindow, number | null>;
+  share: Record<UsageWindow, number | null>;
+};
+export type UsageSnapshot = {
+  generated_at: string;
+  source: { name: string; url: string; note: string };
+  windows: Record<
+    UsageWindow,
+    { total_tokens: number; count: number; top: UsageApp[] }
+  >;
+  agents: Record<string, UsageAgent>;
+};
+
+export function loadUsage(): UsageSnapshot | null {
+  return readJson<UsageSnapshot>(USAGE_FILE);
+}
+
+/** 最近 N 天的用量快照（按日期升序），用于趋势与环比 */
+export function loadUsageHistory(limit = 30): UsageSnapshot[] {
+  if (!existsSync(USAGE_DIR)) return [];
+  const files = readdirSync(USAGE_DIR)
+    .filter((f) => f.endsWith('.json') && f !== 'latest.json')
+    .sort()
+    .slice(-limit);
+  return files
+    .map((f) => readJson<UsageSnapshot>(join(USAGE_DIR, f)))
+    .filter((x): x is UsageSnapshot => x != null);
+}
+
+export type PromptEntry = {
+  phistoryId: string;
+  name: string;
+  latestVersion: string;
+  previousVersion: string | null;
+  publishedAt: string | null;
+  capturedAt: string | null;
+  versions: number;
+  snapshots: number;
+  variants: string[];
+  promptUrl: string | null;
+  traceUrl: string | null;
+  diffUrl: string | null;
+};
+export type PromptCatalog = {
+  generated_at: string;
+  source: { name: string; url: string; licenseNote: string };
+  updated_at: string | null;
+  agents: Record<string, PromptEntry>;
+};
+
+export function loadPrompts(): PromptCatalog | null {
+  return readJson<PromptCatalog>(PROMPTS_FILE);
 }
 
 /* ───────────────── 版本历史 ───────────────── */

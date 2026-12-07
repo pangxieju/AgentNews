@@ -99,6 +99,11 @@ let scatters: Array<{
 }> = [];
 let xTicks: Array<{ x: number; label: string }> = [];
 let yTicks: Array<{ y: number; label: string }> = [];
+const frontier: Array<{
+  x: number;
+  y: number;
+  a: BenchAgentStat;
+}> = [];
 
 if (pts.length) {
   const xs = pts.map((a) => a.costPerPass);
@@ -121,6 +126,15 @@ if (pts.length) {
     icon: iconFor(a.agent),
     letter: initialOf(a.agent, a.label),
   }));
+
+  // Pareto 前沿：成本从低到高，只有通过率创新高才留在前沿上
+  let bestPass = -1;
+  for (const s of [...scatters].sort((x, y) => x.a.costPerPass - y.a.costPerPass)) {
+    if (s.a.passRate > bestPass + 1e-9) {
+      frontier.push(s);
+      bestPass = s.a.passRate;
+    }
+  }
 
   const nice = [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5];
   xTicks = nice.filter((v) => v >= xmin && v <= xmax).map((v) => ({ x: sx(v), label: `$${v}` }));
@@ -299,6 +313,28 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                 </clipPath>
               ))}
             </defs>
+            {/* AA 风格：左上角「最值得关注的象限」 + Pareto 前沿 */}
+            <rect
+              x={PAD.l}
+              y={PAD.t}
+              width={plotW / 2}
+              height={plotH / 2}
+              fill="var(--accent, #9385ff)"
+              opacity="0.05"
+            />
+            <text x={PAD.l + 8} y={PAD.t + 16} font-size="10" fill="currentColor" opacity="0.55">
+              {en ? 'Most attractive quadrant' : '最值得关注的象限'}
+            </text>
+            {frontier.length >= 2 && (
+              <polyline
+                points={frontier.map((s) => `${s.x},${s.y}`).join(' ')}
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-dasharray="5 4"
+                opacity="0.45"
+              />
+            )}
             {
               yTicks.map((tk) => (
                 <g>
@@ -352,6 +388,13 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
               ))
             }
           </svg>
+            {frontier.length >= 2 && (
+              <p class="muted" style="font-size:11.5px;margin:6px 0 0">
+                <strong>{en ? 'Pareto frontier' : 'Pareto 前沿'}</strong>
+                {' · '}
+                {frontier.map((s) => s.a.label ?? s.a.agent).join(' → ')}
+              </p>
+            )}
             <div style="display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:10px;font-size:11px">
               {board.agents.map((a) => (
                 <span class="agent-cell" style="gap:6px">

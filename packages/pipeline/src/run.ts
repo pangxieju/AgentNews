@@ -24,11 +24,13 @@ import {
 } from '@agentnews/core';
 import { parse } from 'yaml';
 import { collectAgent, type GitHubMode, githubHasQuota } from './collectors/index.js';
+import { writePromptCatalog } from './collectors/phistory.js';
 import { diffEvents, readSnapshotMetrics, writeEvents } from './events.js';
 import { collectInstallHistory, type InstallHistory, writeInstallHistory } from './history.js';
 import { syncIcons } from './icons.js';
 import { collectSecurity, pickSecurityTargets, writeSecurity } from './security.js';
 import { loadState, mergeState, newcomerAgeDays, saveState } from './state.js';
+import { writeUsageSnapshot } from './usage.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const YAML_PATH = join(ROOT, 'agents.yaml');
@@ -282,6 +284,21 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
   await writeFile(snapshotPath, `${lines.join('\n')}\n`);
   console.log(`[snapshot] ${lines.length} rows → ${snapshotPath}`);
 
+  // 2.2 情报层快照：OpenRouter 全量用量 + Phistory 提示词档案
+  //     单独落盘，失败不阻断主快照（主榜永远优先）
+  try {
+    const usage = await writeUsageSnapshot(join(DATA_DIR, 'usage'), today, agents);
+    console.log(`[usage] ${Object.keys(usage.snapshot.agents).length} agents · top ${usage.snapshot.windows.month.top.length} → ${usage.path}`);
+  } catch (e) {
+    console.warn(`[usage] 跳过：${e instanceof Error ? e.message : e}`);
+  }
+  try {
+    const prompts = await writePromptCatalog(join(DATA_DIR, 'prompts'), today, agents);
+    console.log(`[prompts] ${Object.keys(prompts.catalog.agents).length} agents → ${prompts.path}`);
+  } catch (e) {
+    console.warn(`[prompts] 跳过：${e instanceof Error ? e.message : e}`);
+  }
+
   // 2.5 安装量历史（npm / PyPI 公开 API）—— 周榜用安装增量（star 历史无法合法回填）
   let installHistory: InstallHistory | null = null;
   try {
@@ -465,12 +482,31 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
           release_tag: typeof m.release_tag === 'string' ? m.release_tag : null,
           release_notes: typeof m.release_notes === 'string' ? m.release_notes : null,
           release_url: typeof m.release_url === 'string' ? m.release_url : null,
+          openrouter_tokens_day:
+            typeof m.openrouter_tokens_day === 'number' ? m.openrouter_tokens_day : null,
+          openrouter_tokens_week:
+            typeof m.openrouter_tokens_week === 'number' ? m.openrouter_tokens_week : null,
           openrouter_tokens_month:
             typeof m.openrouter_tokens_month === 'number' ? m.openrouter_tokens_month : null,
+          openrouter_requests_day:
+            typeof m.openrouter_requests_day === 'number' ? m.openrouter_requests_day : null,
+          openrouter_requests_week:
+            typeof m.openrouter_requests_week === 'number' ? m.openrouter_requests_week : null,
           openrouter_requests_month:
             typeof m.openrouter_requests_month === 'number' ? m.openrouter_requests_month : null,
+          openrouter_rank_day:
+            typeof m.openrouter_rank_day === 'number' ? m.openrouter_rank_day : null,
+          openrouter_rank_week:
+            typeof m.openrouter_rank_week === 'number' ? m.openrouter_rank_week : null,
           openrouter_rank_month:
             typeof m.openrouter_rank_month === 'number' ? m.openrouter_rank_month : null,
+          openrouter_category:
+            typeof m.openrouter_category === 'string' ? m.openrouter_category : null,
+          prompt_version: typeof m.prompt_version === 'string' ? m.prompt_version : null,
+          prompt_version_at:
+            typeof m.prompt_version_at === 'string' ? m.prompt_version_at : null,
+          prompt_versions: typeof m.prompt_versions === 'number' ? m.prompt_versions : null,
+          prompt_snapshots: typeof m.prompt_snapshots === 'number' ? m.prompt_snapshots : null,
         },
         data_level: level,
         flags,

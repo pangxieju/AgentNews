@@ -32,6 +32,8 @@ export const SourceKind = z.enum([
   'releases',
   /** OpenRouter 应用榜单上的条目（identifier = app slug，无 slug 时用数字 app_id） */
   'openrouter',
+  /** Phistory 系统提示词档案（identifier = phistory agent_id，如 claude-code） */
+  'phistory',
   'manual',
 ]);
 
@@ -113,11 +115,23 @@ type MetricKey =
   | 'release_name'
   | 'release_notes'
   | 'release_url'
-  /** OpenRouter 应用榜单：月/周 token 用量、请求数、名次（来源 openrouter.ai/apps） */
-  | 'openrouter_tokens_month'
+  /** OpenRouter 应用榜单：日/周/月 token 用量、请求数、名次（来源 openrouter.ai/apps） */
+  | 'openrouter_tokens_day'
   | 'openrouter_tokens_week'
+  | 'openrouter_tokens_month'
+  | 'openrouter_requests_day'
+  | 'openrouter_requests_week'
   | 'openrouter_requests_month'
-  | 'openrouter_rank_month';
+  | 'openrouter_rank_day'
+  | 'openrouter_rank_week'
+  | 'openrouter_rank_month'
+  /** OpenRouter 应用分类（cli-agent / ide-extension / personal-agent …） */
+  | 'openrouter_category'
+  /** Phistory：最新系统提示词版本、抓取时间、累计版本数 / 抓取快照数 */
+  | 'prompt_version'
+  | 'prompt_version_at'
+  | 'prompt_versions'
+  | 'prompt_snapshots';
 
 export type Metrics = Partial<Record<MetricKey, number | string | null>>;
 
@@ -178,11 +192,24 @@ export type ScoreRow = {
     release_tag: string | null;
     release_notes: string | null;
     release_url: string | null;
-    /** OpenRouter 应用榜单（月）token 用量 / 请求数 / 名次；未收录为 null。
-     *  可选：历史快照（归档）里没有这三个字段 */
+    /** OpenRouter 应用榜单：日/周/月 token 用量、请求数、名次；未收录为 null。
+     *  可选：历史快照（归档）里没有这些字段 */
+    openrouter_tokens_day?: number | null;
+    openrouter_tokens_week?: number | null;
     openrouter_tokens_month?: number | null;
+    openrouter_requests_day?: number | null;
+    openrouter_requests_week?: number | null;
     openrouter_requests_month?: number | null;
+    openrouter_rank_day?: number | null;
+    openrouter_rank_week?: number | null;
     openrouter_rank_month?: number | null;
+    /** 应用分类（OpenRouter 官方分类，原样保留） */
+    openrouter_category?: string | null;
+    /** Phistory 系统提示词档案（可选）：最新版本 / 时间 / 历史版本数 / 抓取快照数 */
+    prompt_version?: string | null;
+    prompt_version_at?: string | null;
+    prompt_versions?: number | null;
+    prompt_snapshots?: number | null;
   };
   /** 出道天数（min(repo 创建至今, 首次收录至今)）；无信息则为 null */
   age_days: number | null;

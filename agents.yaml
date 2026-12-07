@@ -29,6 +29,7 @@
   sources:
     - { kind: github, identifier: sst/opencode, is_primary: true }
     - { kind: npm, identifier: opencode-ai }
+    - { kind: phistory, identifier: opencode }
 
 - slug: pi
   name: Pi
@@ -43,6 +44,7 @@
     - { kind: github, identifier: earendil-works/pi, is_primary: true }
     - { kind: npm, identifier: "@earendil-works/pi-coding-agent" }
     - { kind: openrouter, identifier: pi }
+    - { kind: phistory, identifier: pi }
 
 - slug: goose
   name: Goose
@@ -77,6 +79,7 @@
     - { kind: github, identifier: openai/codex, is_primary: true }
     - { kind: npm, identifier: "@openai/codex" }
     - { kind: openrouter, identifier: codex }
+    - { kind: phistory, identifier: codex }
 
 - slug: gemini-cli
   name: Gemini CLI
@@ -111,6 +114,7 @@
   sources:
     - { kind: npm, identifier: "@anthropic-ai/claude-code", is_primary: true }
     - { kind: openrouter, identifier: claude-code }
+    - { kind: phistory, identifier: claude-code }
 
 # 与 cursor 共用官网 / 图标（同一厂商的终端形态，不是两条独立产品）
 - slug: cursor-cli
@@ -134,6 +138,7 @@
   homepage: https://platform.moonshot.cn
   sources:
     - { kind: npm, identifier: "@moonshot-ai/kimi-code", is_primary: true }
+    - { kind: phistory, identifier: kimi }
 
 - slug: warp-agent
   name: Warp Agent Mode
@@ -809,6 +814,7 @@
   note: 无官方 npm/PyPI 包，目前仅 GitHub 渠道
   sources:
     - { kind: github, identifier: NousResearch/hermes-agent, is_primary: true }
+    - { kind: phistory, identifier: hermes }
 
 # ---------- 桌面 ----------
 - slug: orca
@@ -1047,6 +1053,7 @@
   note: xAI 官方编码 agent harness（TUI）；无 npm/PyPI 包
   sources:
     - { kind: github, identifier: xai-org/grok-build, is_primary: true }
+    - { kind: phistory, identifier: grok }
 
 # ---------- 闭源 IDE 插件 ----------
 - slug: augment
