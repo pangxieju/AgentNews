@@ -29,6 +29,31 @@ export function growthPct(
 }
 
 /**
+ * 按可信度优先级选增速窗口：30d > 14d > 7d。
+ * 历史不足 30 天时，与其在页面上留一个「—」，不如后退到 14d / 7d 并明确标出窗口。
+ * 返回的窗口即展示文案（如「14d 增速」），保证页面上的数字永远有口径。
+ */
+export type GrowthWindow = '30d' | '14d' | '7d';
+
+export function growthWithWindow(opts: {
+  now: number | null | undefined;
+  d30: number | null | undefined;
+  d14: number | null | undefined;
+  d7: number | null | undefined;
+  floors?: { month: number; week: number };
+}): { pct: number | null; window: GrowthWindow | null } {
+  const f = opts.floors ?? { month: FLOOR.month, week: FLOOR.week };
+  if (opts.now == null) return { pct: null, window: null };
+  const g30 = growthPct(opts.now, opts.d30, f.month);
+  if (g30 != null) return { pct: g30, window: '30d' };
+  const g14 = growthPct(opts.now, opts.d14, f.week);
+  if (g14 != null) return { pct: g14, window: '14d' };
+  const g7 = growthPct(opts.now, opts.d7, f.week);
+  if (g7 != null) return { pct: g7, window: '7d' };
+  return { pct: null, window: null };
+}
+
+/**
  * 活跃度分 ∈ [0,1]（PRD §5.2）
  * 近 90 天有提交的周数权重 60% + 近 90 天发版次数权重 40%
  * last_commit / last_release 由 pipeline 以 ISO 日期字符串传入

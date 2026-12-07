@@ -13,10 +13,15 @@
     "icons": "pnpm --filter @agentnews/pipeline icons",
     "icons:audit": "pnpm --filter @agentnews/pipeline icons:audit",
     "backfill": "pnpm --filter @agentnews/pipeline backfill",
+    "rescore": "pnpm --filter @agentnews/pipeline rescore",
     "stats": "node ops/stats.mjs",
     "check": "pnpm --filter @agentnews/web check",
     "lint": "biome check",
-    "lint:fix": "biome check --write"
+    "lint:fix": "biome check --write",
+    "bench": "pnpm --filter @agentnews/pipeline bench",
+    "collect:external": "node ops/collect-external.mjs",
+    "candidates:external": "node ops/candidates-from-external.mjs",
+    "merge:yaml": "pnpm --filter @agentnews/pipeline merge:yaml"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",

@@ -1,0 +1,650 @@
+---
+/**
+ * 实测能力榜（Phase 1 · beta）：质量 × 成本散点 + 带置信区间的排名。
+ * 数据来自 data/bench/latest.json（由 pnpm bench 生成）。
+ */
+import Base from '../layouts/Base.astro';
+import AgentIcon from '../components/AgentIcon';
+import { loadAgentsMeta, loadBench, type BenchModel } from '../lib/data';
+import { type Lang, pathFor, t } from '../i18n/dict';
+import { fmt } from '../lib/shared';
+import type { BenchAgentStat, BenchBoard } from '@agentnews/core';
+
+interface Props {
+  lang: Lang;
+  model?: string;
+}
+const { lang, model } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+
+const bench = loadBench();
+const metaAll = loadAgentsMeta();
+/** 评测 id → 我们目录里的 slug（只用于取图标；不影响数据口径） */
+const ICON_ALIAS: Record<string, string> = {
+  codex: 'codex-cli',
+  'cline-cli': 'cline',
+  'opencode-2.2.7': 'opencode',
+  'kimi-code': 'kimi-cli',
+  'antigravity-cli': 'antigravity',
+  hermes: 'hermes-agent',
+};
+const iconFor = (id: string): string | null => {
+  const m = metaAll[ICON_ALIAS[id] ?? id] ?? metaAll[id];
+  return m?.icon ?? null;
+};
+const initialOf = (id: string, label?: string): string => {
+  const s = (label ?? id).trim();
+  return [...s][0]?.toUpperCase() ?? '?';
+};
+const board: BenchBoard | null =
+  bench ? (bench.boards.find((b) => b.model === (model ?? 'all')) ?? bench.boards[0] ?? null) : null;
+
+const en = lang === 'en';
+const fmtPct = (v: number | null | undefined, d = 1): string =>
+  v == null ? '—' : `${(v * 100).toFixed(d)}%`;
+const fmtUsd = (v: number | null | undefined): string =>
+  v == null ? '—' : `$${v < 0.01 ? v.toFixed(4) : v < 1 ? v.toFixed(3) : v.toFixed(2)}`;
+const fmtMin = (s: number | null | undefined): string => {
+  if (s == null) return '—';
+  return s < 90 ? `${Math.round(s)}s` : `${(s / 60).toFixed(1)}m`;
+};
+
+/** 图表 tooltip：完整名称 + 该图对应的全部数值 */
+const scatterTip = (a: BenchAgentStat): string =>
+  [
+    a.label ?? a.agent,
+    `${en ? 'Pass rate' : '通过率'}: ${fmtPct(a.passRate)} (95% CI ${fmtPct(a.ciLow)}–${fmtPct(a.ciHigh)})`,
+    `${en ? 'Cost per pass' : '单次通过成本'}: ${fmtUsd(a.costPerPass)}`,
+    `${en ? 'Time per pass' : '单次通过耗时'}: ${fmtMin(a.timePerPass)}`,
+    `${en ? 'Rank' : '名次'}: ${a.rank ?? '—'}${a.tied ? (en ? ' (tied)' : '（并列）') : ''} · ${fmt(a.scored)} ${en ? 'trials' : '次试验'}`,
+  ].join(String.fromCharCode(10));
+
+/** 敏感性图 tooltip：该 agent 在每个模型上的通过率与成本 */
+const sensTip = (ln: { label: string; points: Array<{ model: string; pass: number; cost: number }> }): string =>
+  [ln.label, ...ln.points.map((p) => `${p.model}: ${fmtPct(p.pass)} · ${fmtUsd(p.cost)}`)].join(String.fromCharCode(10));
+
+/** 热力图单元格 tooltip：该 agent 在该任务上的明细 */
+const cellTip = (a: BenchAgentStat, task: string): string => {
+  const st = a.tasks.find((t) => t.task === task);
+  return [
+    `${a.label ?? a.agent} · ${task}`,
+    `${en ? 'Pass rate' : '通过率'}: ${fmtPct(st?.passRate ?? null)} (${st?.passes ?? 0}/${st?.trials ?? 0})`,
+    `${en ? 'Cost' : '成本'}: ${fmtUsd(st?.costUsd ?? null)}`,
+    `${en ? 'Time' : '耗时'}: ${fmtMin(st?.seconds ?? null)}`,
+  ].join(String.fromCharCode(10));
+};
+
+
+/* ── 散点：x = cost per pass（log），y = pass rate，CI 竖线 ── */
+const PALETTE = ['#9385ff', '#f0a57f', '#75b8ed', '#83d7c5', '#f2a777', '#a978e7', '#d3d3d3', '#e57373', '#ffd54f', '#81c784'];
+const pts = (board?.agents ?? []).filter(
+  (a): a is BenchAgentStat & { costPerPass: number } => typeof a.costPerPass === 'number' && a.costPerPass > 0,
+);
+const W = 900;
+const HT = 500;
+const PAD = { l: 58, r: 18, t: 26, b: 48 };
+const plotW = W - PAD.l - PAD.r;
+const plotH = HT - PAD.t - PAD.b;
+
+let scatters: Array<{
+  i: number;
+  x: number;
+  y: number;
+  yLo: number;
+  yHi: number;
+  a: BenchAgentStat;
+  color: string;
+  icon: string | null;
+  letter: string;
+}> = [];
+let xTicks: Array<{ x: number; label: string }> = [];
+let yTicks: Array<{ y: number; label: string }> = [];
+const frontier: Array<{
+  x: number;
+  y: number;
+  a: BenchAgentStat;
+}> = [];
+
+if (pts.length) {
+  const xs = pts.map((a) => a.costPerPass);
+  const xmin = Math.min(...xs) * 0.9;
+  const xmax = Math.max(...xs) * 1.1;
+  const ys = pts.map((a) => a.passRate);
+  const ymin = Math.max(0, Math.min(...ys) - 0.03);
+  const ymax = Math.min(1, Math.max(...ys) + 0.03);
+  const sx = (v: number) => PAD.l + ((Math.log(v) - Math.log(xmin)) / (Math.log(xmax) - Math.log(xmin))) * plotW;
+  const sy = (v: number) => PAD.t + (1 - (v - ymin) / (ymax - ymin)) * plotH;
+
+  scatters = pts.map((a, i) => ({
+    i,
+    x: sx(a.costPerPass),
+    y: sy(a.passRate),
+    yLo: sy(a.ciLow),
+    yHi: sy(a.ciHigh),
+    a,
+    color: PALETTE[i % PALETTE.length]!,
+    icon: iconFor(a.agent),
+    letter: initialOf(a.agent, a.label),
+  }));
+
+  // Pareto 前沿：成本从低到高，只有通过率创新高才留在前沿上
+  let bestPass = -1;
+  for (const s of [...scatters].sort((x, y) => x.a.costPerPass - y.a.costPerPass)) {
+    if (s.a.passRate > bestPass + 1e-9) {
+      frontier.push(s);
+      bestPass = s.a.passRate;
+    }
+  }
+
+  const nice = [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5];
+  xTicks = nice.filter((v) => v >= xmin && v <= xmax).map((v) => ({ x: sx(v), label: `$${v}` }));
+  const steps = 4;
+  yTicks = Array.from({ length: steps + 1 }, (_, i) => {
+    const v = ymin + ((ymax - ymin) * i) / steps;
+    return { y: sy(v), label: `${(v * 100).toFixed(1)}%` };
+  });
+}
+/* 只标注前 6 名，并做简单纵向避让（密集区标签不重叠） */
+const labelTargets = [...scatters].sort((a, b) => b.a.passRate - a.a.passRate).slice(0, 6);
+const labelPos = new Map<string, { x: number; y: number }>();
+{
+  let prevX = -999;
+  let prevY = -999;
+  for (const s of [...labelTargets].sort((a, b) => a.y - b.y)) {
+    const lx = s.x + 11;
+    let ly = s.y + 3.5;
+    if (Math.abs(lx - prevX) < 95 && Math.abs(ly - prevY) < 14) ly = prevY + 14;
+    labelPos.set(s.a.agent, { x: lx, y: ly });
+    prevX = lx;
+    prevY = ly;
+  }
+}
+const topLabels = new Set(labelTargets.map((s) => s.a.agent));
+
+/* ── 任务热力图：agent × task，颜色=通过率 ── */
+const heatAgents = (board?.agents ?? []).slice(0, 18);
+const heatTasks = board?.tasks ?? [];
+const heatColor = (v: number | null): string => {
+  if (v == null) return 'var(--paper-3, #eee)';
+  const r = Math.round(229 + (129 - 229) * v);
+  const g = Math.round(115 + (199 - 115) * v);
+  const b = Math.round(115 + (132 - 115) * v);
+  return `rgb(${r},${g},${b})`;
+};
+const heatOf = (a: BenchAgentStat, task: string): number | null =>
+  a.tasks.find((t) => t.task === task)?.passRate ?? null;
+
+/* ── 模型敏感性：同一 agent 跨模型的 (cost/pass, pass rate) 连线 ── */
+type SensPoint = { agent: string; label: string; model: string; cost: number; pass: number };
+const sensPts: SensPoint[] = [];
+if (bench) {
+  for (const b of bench.boards) {
+    if (b.model === 'all') continue;
+    for (const a of b.agents) {
+      if (typeof a.costPerPass === 'number' && a.costPerPass > 0) {
+        sensPts.push({ agent: a.agent, label: a.label ?? a.agent, model: b.model, cost: a.costPerPass, pass: a.passRate });
+      }
+    }
+  }
+}
+const byAgent = new Map<string, SensPoint[]>();
+for (const p of sensPts) {
+  if (!byAgent.has(p.agent)) byAgent.set(p.agent, []);
+  byAgent.get(p.agent)!.push(p);
+}
+const lineAgents = [...byAgent.entries()].filter(([, v]) => v.length >= 2);
+const sensLabeled = new Set(
+  lineAgents
+    .map(([agent, pts]) => ({
+      agent,
+      spread: Math.max(...pts.map((p) => p.pass)) - Math.min(...pts.map((p) => p.pass)),
+    }))
+    .sort((a, b) => b.spread - a.spread)
+    .slice(0, 6)
+    .map((x) => x.agent),
+);
+const SW = 900;
+const SH = 500;
+const SPAD = { l: 58, r: 18, t: 26, b: 48 };
+const spw = SW - SPAD.l - SPAD.r;
+const sph = SH - SPAD.t - SPAD.b;
+let sensLines: Array<{
+  agent: string;
+  points: Array<{ x: number; y: number; model: string; pass: number; cost: number }>;
+  color: string;
+  label: string;
+  icon: string | null;
+}> = [];
+let sxTicks: Array<{ x: number; label: string }> = [];
+let syTicks: Array<{ y: number; label: string }> = [];
+if (sensPts.length && lineAgents.length) {
+  const cs = sensPts.map((p) => p.cost);
+  const ps = sensPts.map((p) => p.pass);
+  const cmin = Math.min(...cs) * 0.9;
+  const cmax = Math.max(...cs) * 1.1;
+  const pmin = Math.max(0, Math.min(...ps) - 0.03);
+  const pmax = Math.min(1, Math.max(...ps) + 0.03);
+  const sx = (v: number) => SPAD.l + ((Math.log(v) - Math.log(cmin)) / (Math.log(cmax) - Math.log(cmin))) * spw;
+  const sy = (v: number) => SPAD.t + (1 - (v - pmin) / (pmax - pmin)) * sph;
+  sensLines = lineAgents.map(([, pts], i) => {
+    const ordered = [...pts].sort((a, b) => a.cost - b.cost);
+    return {
+      agent: pts[0]!.agent,
+      points: ordered.map((p) => ({
+        x: sx(p.cost),
+        y: sy(p.pass),
+        model: bench?.models.find((m) => m.id === p.model)?.label ?? p.model,
+        pass: p.pass,
+        cost: p.cost,
+      })),
+      color: PALETTE[i % PALETTE.length]!,
+      label: pts[0]!.label,
+      icon: iconFor(pts[0]!.agent),
+    };
+  });
+  const nice = [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1, 1.5, 2];
+  sxTicks = nice.filter((v) => v >= cmin && v <= cmax).map((v) => ({ x: sx(v), label: `$${v}` }));
+  syTicks = Array.from({ length: 5 }, (_, i) => {
+    const v = pmin + ((pmax - pmin) * i) / 4;
+    return { y: sy(v), label: `${(v * 100).toFixed(1)}%` };
+  });
+}
+
+const title = en ? 'Bench · measured' : '实测榜';
+const desc = en
+  ? 'Measured pass rate vs cost per pass for AI agent harnesses: same tasks, same models, with 95% confidence intervals.'
+  : 'AI agent harness 的实测通过率 × 单次通过成本：同任务、同模型，带 95% 置信区间。';
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+---
+
+<Base lang={lang} pageTitle={`${title} · AgentNews`} description={desc}>
+  <div class="page-head">
+    <div class="crumbs"><a href={H('/')}>AgentNews</a><span>/</span><span>{title}</span></div>
+    <span class="eyebrow">{en ? 'Bench · beta' : '实测 · beta'}</span>
+    <h1>{title}</h1>
+    <p class="lede">
+      {en
+        ? 'Capability, measured — not popularity. Same task set, same models, 4 attempts per task. Left-up is better: high pass rate, low cost per pass.'
+        : '这里测能力，不测热度。同任务集、同模型、每题多次尝试。左上角最优：通过率高、单次通过成本低。'}
+    </p>
+  </div>
+
+  {!bench || !board || board.agents.length === 0 ? (
+    <div class="warn" style="margin-top:16px">
+      {en ? 'No benchmark data yet. Run ' : '暂无实测数据。运行 '}<code>pnpm bench &lt;trials.jsonl&gt;</code>{' '}
+      {en ? '(or ' : '（或 '}<code>pnpm bench --from-arena-lite &lt;lite.json&gt;</code>{en ? ') to populate.' : '）导入。'}
+    </div>
+  ) : (
+    <>
+      {bench.source.kind !== 'own' && (
+        <div class="notice" style="margin:10px 0">
+          {en ? 'Demo/imported data: ' : '示例/导入数据：'}
+          <a href={bench.source.url} target="_blank" rel="noopener">{bench.source.name}</a>
+          {' — '}
+          {en
+            ? 'shown to validate the charts. Run your own trials to replace it.'
+            : '仅用于验证图表；上线前用自有评测替换。'}
+        </div>
+      )}
+
+      {/* 模型选择 */}
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin:14px 0">
+        {bench.models.map((m: BenchModel) => (
+          <a
+            class="btn btn-sm"
+            aria-current={board.model === m.id ? 'page' : undefined}
+            href={H(m.id === 'all' ? '/bench/' : `/bench/${m.id}/`)}
+            style={board.model === m.id ? 'background:var(--ink);color:var(--paper)' : ''}
+          >
+            {m.label}
+          </a>
+        ))}
+      </div>
+
+      {/* 英雄散点 */}
+      <div class="box" style="overflow-x:auto">
+        <div class="box-header">{en ? 'Pass rate vs cost per pass' : '通过率 × 单次通过成本'}</div>
+        <div class="box-body">
+          <svg viewBox={`0 0 ${W} ${HT}`} width="100%" style="max-width:900px;height:auto" role="img" aria-label={en ? 'scatter of pass rate vs cost per pass' : '通过率与单次通过成本散点图'}>
+            <defs>
+              {scatters.map((s) => (
+                <clipPath id={`bench-clip-${s.i}`}>
+                  <circle cx={s.x} cy={s.y} r={8} />
+                </clipPath>
+              ))}
+            </defs>
+            {/* AA 风格：左上角「最值得关注的象限」 + Pareto 前沿 */}
+            <rect
+              x={PAD.l}
+              y={PAD.t}
+              width={plotW / 2}
+              height={plotH / 2}
+              fill="var(--accent, #9385ff)"
+              opacity="0.05"
+            />
+            <text x={PAD.l + 8} y={PAD.t + 16} font-size="10" fill="currentColor" opacity="0.55">
+              {en ? 'Most attractive quadrant' : '最值得关注的象限'}
+            </text>
+            {frontier.length >= 2 && (
+              <polyline
+                points={frontier.map((s) => `${s.x},${s.y}`).join(' ')}
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-dasharray="5 4"
+                opacity="0.45"
+              />
+            )}
+            {
+              yTicks.map((tk) => (
+                <g>
+                  <line x1={PAD.l} x2={W - PAD.r} y1={tk.y} y2={tk.y} stroke="var(--line, #ddd)" stroke-dasharray="2 3" />
+                  <text x={PAD.l - 8} y={tk.y + 3} text-anchor="end" font-size="10" fill="currentColor" opacity="0.6">{tk.label}</text>
+                </g>
+              ))
+            }
+            {
+              xTicks.map((tk) => (
+                <g>
+                  <line x1={tk.x} x2={tk.x} y1={PAD.t} y2={HT - PAD.b} stroke="var(--line, #ddd)" stroke-dasharray="2 3" />
+                  <text x={tk.x} y={HT - PAD.b + 16} text-anchor="middle" font-size="10" fill="currentColor" opacity="0.6">{tk.label}</text>
+                </g>
+              ))
+            }
+            <text x={PAD.l + plotW / 2} y={HT - 6} text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">
+              {en ? 'Cost per pass (log scale)' : '单次通过成本（对数轴）'}
+            </text>
+            {
+              scatters.map((s) => (
+                <g class="bench-hit" data-tip={scatterTip(s.a)}>
+                  <line x1={s.x} x2={s.x} y1={s.yHi} y2={s.yLo} stroke={s.color} stroke-width="1.5" opacity="0.55" />
+                  <line x1={s.x - 3} x2={s.x + 3} y1={s.yLo} y2={s.yLo} stroke={s.color} stroke-width="1.5" opacity="0.55" />
+                  <line x1={s.x - 3} x2={s.x + 3} y1={s.yHi} y2={s.yHi} stroke={s.color} stroke-width="1.5" opacity="0.55" />
+                  {s.icon ? (
+                    <g>
+                      <circle cx={s.x} cy={s.y} r={10} fill="var(--paper, #fff)" stroke={s.color} stroke-width="1.6" />
+                      <image
+                        href={s.icon}
+                        x={s.x - 8}
+                        y={s.y - 8}
+                        width="16"
+                        height="16"
+                        preserveAspectRatio="xMidYMid slice"
+                        clip-path={`url(#bench-clip-${s.i})`}
+                      />
+                    </g>
+                  ) : (
+                    <g>
+                      <circle cx={s.x} cy={s.y} r={topLabels.has(s.a.agent) ? 8.5 : 6} fill={s.color} />
+                      <text x={s.x} y={s.y + 3} text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700">{s.letter}</text>
+                    </g>
+                  )}
+                  {labelPos.has(s.a.agent) && (
+                    <text x={labelPos.get(s.a.agent)!.x} y={labelPos.get(s.a.agent)!.y} font-size="10.5" fill="currentColor" opacity="0.9">
+                      {s.a.label ?? s.a.agent}
+                    </text>
+                  )}
+                </g>
+              ))
+            }
+          </svg>
+            {frontier.length >= 2 && (
+              <p class="muted" style="font-size:11.5px;margin:6px 0 0">
+                <strong>{en ? 'Pareto frontier' : 'Pareto 前沿'}</strong>
+                {' · '}
+                {frontier.map((s) => s.a.label ?? s.a.agent).join(' → ')}
+              </p>
+            )}
+            <div style="display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:10px;font-size:11px">
+              {board.agents.map((a) => (
+                <span class="agent-cell" style="gap:6px">
+                  <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={16} />
+                  <span>{a.label ?? a.agent}</span>
+                  <span class="muted">{fmtPct(a.passRate)}</span>
+                </span>
+              ))}
+            </div>
+        </div>
+      </div>
+
+      {/* 排名表 */}
+      <section class="section">
+        <div class="section-title">
+          <h2>{en ? 'Ranking' : '排名'}</h2>
+          <span class="muted">
+            {board.agents.length} agents · {fmt(board.trials)} trials · {board.tasks.length} tasks
+          </span>
+        </div>
+        <div class="box">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="pos">#</th>
+                  <th>{en ? 'Agent' : 'Agent'}</th>
+                  <th class="num">{en ? 'Pass rate (95% CI)' : '通过率（95% CI）'}</th>
+                  <th class="num">{en ? '$ / pass' : '$/通过'}</th>
+                  <th class="num hide-sm">{en ? 'min / pass' : '分钟/通过'}</th>
+                  <th class="num hide-sm">{en ? 'Trials' : '试验数'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {board.agents.map((a) => (
+                  <tr>
+                    <td class="pos">{a.rank ?? '—'}{a.tied ? '=' : ''}</td>
+                    <td>
+                      <div class="agent-cell">
+                        <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={22} />
+                        <a class="name" href={H(`/agent/${a.agent}/`)}>{a.label ?? a.agent}</a>
+                      </div>
+                    </td>
+                    <td class="num">
+                      <strong>{fmtPct(a.passRate)}</strong>
+                      <span class="muted" style="font-size:11px"> ({fmtPct(a.ciLow)}–{fmtPct(a.ciHigh)})</span>
+                    </td>
+                    <td class="num">{fmtUsd(a.costPerPass)}</td>
+                    <td class="num hide-sm">{fmtMin(a.timePerPass)}</td>
+                    <td class="num hide-sm">{fmt(a.scored)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="muted" style="font-size:11.5px;margin-top:10px">
+          {en
+            ? 'Scoring: passes ÷ scored attempts; infra errors excluded; timeouts graded; reward hacking counts as fail. Cost = list price × reported tokens. Equal pass rates share a rank (shown “=”). Overlapping CIs mean the difference is not statistically decisive.'
+            : '口径：通过数 ÷ 计分尝试数；infra 错误不计分；timeout 仍按判分结果；reward hacking 记为失败。成本 = 标价 × 上报 token。同分并列（显示「=」）。CI 重叠表示差异在统计上不显著。'}
+        </p>
+      </section>
+
+      {sensLines.length > 0 && (
+      <section class="section">
+        <div class="section-title">
+          <h2>{en ? 'Model sensitivity' : '模型敏感性'}</h2>
+          <span class="muted">
+            {en ? 'one line per harness across models — does switching the model change the ranking?' : '每条线是一个 harness 跨模型移动：换模型会不会换赢家？'}
+          </span>
+        </div>
+        <div class="box" style="overflow-x:auto">
+          <div class="box-body">
+            <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style="max-width:900px;height:auto" role="img" aria-label="model sensitivity">
+              {syTicks.map((tk) => (
+                <g>
+                  <line x1={SPAD.l} x2={SW - SPAD.r} y1={tk.y} y2={tk.y} stroke="var(--line, #ddd)" stroke-dasharray="2 3" />
+                  <text x={SPAD.l - 8} y={tk.y + 3} text-anchor="end" font-size="10" fill="currentColor" opacity="0.6">{tk.label}</text>
+                </g>
+              ))}
+              {sxTicks.map((tk) => (
+                <g>
+                  <line x1={tk.x} x2={tk.x} y1={SPAD.t} y2={SH - SPAD.b} stroke="var(--line, #ddd)" stroke-dasharray="2 3" />
+                  <text x={tk.x} y={SH - SPAD.b + 16} text-anchor="middle" font-size="10" fill="currentColor" opacity="0.6">{tk.label}</text>
+                </g>
+              ))}
+              <text x={SPAD.l + spw / 2} y={SH - 6} text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">
+                {en ? 'Cost per pass (log scale)' : '单次通过成本（对数轴）'}
+              </text>
+              {sensLines.map((ln) => (
+                <g class="bench-hit" data-tip={sensTip(ln)}>
+                  <polyline
+                    points={ln.points.map((p) => `${p.x},${p.y}`).join(' ')}
+                    fill="none"
+                    stroke={ln.color}
+                    stroke-width="1.6"
+                    opacity={sensLabeled.has(ln.agent) ? 0.9 : 0.35}
+                  />
+                  {ln.points.map((p) =>
+                    sensLabeled.has(ln.agent) && ln.icon ? (
+                      <g>
+                        <circle cx={p.x} cy={p.y} r={8} fill="var(--paper, #fff)" stroke={ln.color} stroke-width="1.2" />
+                        <image href={ln.icon} x={p.x - 6.5} y={p.y - 6.5} width="13" height="13" preserveAspectRatio="xMidYMid slice" />
+                      </g>
+                    ) : (
+                      <circle cx={p.x} cy={p.y} r="3.2" fill={ln.color} stroke="var(--paper,#fff)" stroke-width="1" />
+                    ),
+                  )}
+                  {sensLabeled.has(ln.agent) && (
+                    <text x={ln.points[0]!.x + 6} y={ln.points[0]!.y - 4} font-size="9.5" fill={ln.color}>{ln.label}</text>
+                  )}
+                </g>
+              ))}
+            </svg>
+            <p class="muted" style="font-size:11px;margin-top:6px">
+              {en
+                ? 'Each line joins the same harness evaluated on different models (cost and pass rate are per-model). A steep line means the harness is very model-sensitive.'
+                : '每条线连接同一 harness 在不同模型上的实测（成本与通过率均为该模型口径）。线越陡，说明该 harness 越依赖特定模型。'}
+            </p>
+          </div>
+        </div>
+      </section>
+      )}
+
+      <section class="section">
+        <div class="section-title">
+          <h2>{en ? 'Task heatmap' : '任务热力图'}</h2>
+          <span class="muted">{en ? 'pass rate per task · darker green = better' : '每个任务的通过率 · 越绿越好'}</span>
+        </div>
+        <div class="box" style="overflow-x:auto">
+          <div class="box-body" style="min-width:max-content">
+            <table style="border-collapse:separate;border-spacing:2px">
+              <thead>
+                <tr>
+                  <th style="text-align:left;font-size:10px;position:sticky;left:0;background:var(--paper)">{en ? 'Agent' : 'Agent'}</th>
+                  {heatTasks.map((tk) => (
+                    <th style="font-size:8.5px;font-weight:400;writing-mode:vertical-rl;transform:rotate(180deg);height:90px;vertical-align:bottom;opacity:.6">{tk}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {heatAgents.map((a) => (
+                  <tr>
+                    <td style="font-size:11px;white-space:nowrap;position:sticky;left:0;background:var(--paper);padding-right:6px">
+                      <span class="agent-cell bench-hit" style="gap:6px" data-tip={scatterTip(a)}>
+                        <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={16} />
+                        {a.label ?? a.agent}
+                      </span>
+                    </td>
+                    {heatTasks.map((tk) => {
+                      const v = heatOf(a, tk);
+                      return (
+                        <td
+                          class="bench-hit"
+                          data-tip={cellTip(a, tk)}
+                          style={`width:20px;height:18px;background:${heatColor(v)};border-radius:2px`}
+                        />
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:10px;opacity:.7">
+              <span>0%</span>
+              <span style="display:inline-block;width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg, rgb(229,115,115), rgb(129,199,132))" />
+              <span>100%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="muted" style="font-size:11.5px">
+        {en ? 'Raw data: ' : '原始数据：'}<a href={H('/data/bench.json')}>/data/bench.json</a>
+        {' · '}
+        <a href={H('/data/external.json')}>{en ? 'external benchmarks' : '外部评测'}</a>
+        {bench ? ` · generated ${bench.generated_at}` : ''}
+      </p>
+    </>
+  )}
+  <div id="bench-tip" class="bench-tip" role="tooltip" hidden></div>
+
+  <style is:inline>
+    .bench-tip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 300px;
+      padding: 9px 11px;
+      background: var(--paper, #fff);
+      color: var(--ink, #111);
+      border: 1px solid var(--line, #ddd);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      font-size: 11.5px;
+      line-height: 1.55;
+      white-space: pre-line;
+      pointer-events: none;
+    }
+    .bench-tip[hidden] { display: none; }
+    .bench-hit { cursor: pointer; }
+  </style>
+
+  <script is:inline>
+    (() => {
+      const tip = document.getElementById('bench-tip');
+      if (!tip) return;
+      let active = null;
+      const place = (x, y) => {
+        const pad = 12;
+        const r = tip.getBoundingClientRect();
+        let left = x + 14;
+        let top = y + 14;
+        if (left + r.width > window.innerWidth - pad) left = x - r.width - 14;
+        if (top + r.height > window.innerHeight - pad) top = y - r.height - 14;
+        tip.style.left = Math.max(pad, left) + 'px';
+        tip.style.top = Math.max(pad, top) + 'px';
+      };
+      const show = (el, x, y) => {
+        const text = el.getAttribute('data-tip') || '';
+        if (!text) return;
+        tip.textContent = text;
+        tip.hidden = false;
+        active = el;
+        place(x, y);
+      };
+      const hide = () => {
+        tip.hidden = true;
+        active = null;
+      };
+      document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const el = e.target.closest && e.target.closest('[data-tip]');
+        if (el) show(el, e.clientX, e.clientY);
+      });
+      document.addEventListener('pointermove', (e) => {
+        if (active && e.pointerType !== 'touch') place(e.clientX, e.clientY);
+      });
+      document.addEventListener('pointerout', (e) => {
+        if (!active) return;
+        const to = e.relatedTarget;
+        if (!to || !to.closest || !to.closest('[data-tip]')) hide();
+      });
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest && e.target.closest('[data-tip]');
+        if (!el) { hide(); return; }
+        // 点击一律显示（移动端 tap 不依赖 hover；关闭靠点空白/滚动）
+        show(el, e.clientX, e.clientY);
+      });
+      window.addEventListener('scroll', hide, { passive: true });
+    })();
+  </script>
+
+</Base>

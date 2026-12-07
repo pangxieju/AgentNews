@@ -1,5 +1,6 @@
 import type { Agent, Metrics, Source } from '@agentnews/core';
 import { collectOpenRouter } from './openrouter.js';
+import { collectPhistory } from './phistory.js';
 
 export type CollectorResult = {
   agent: Agent;
@@ -444,6 +445,17 @@ export async function collectAgent(
     try {
       const or = await collectOpenRouter(orSrc.identifier);
       if (or) Object.assign(metrics, or);
+    } catch (e) {
+      errors.push(String(e instanceof Error ? e.message : e));
+    }
+  }
+
+  // Phistory 系统提示词档案（只取元数据，正文留在原站）
+  const phSrc = agent.sources.find((s) => s.kind === 'phistory');
+  if (phSrc) {
+    try {
+      const ph = await collectPhistory(phSrc.identifier);
+      if (ph) Object.assign(metrics, ph);
     } catch (e) {
       errors.push(String(e instanceof Error ? e.message : e));
     }

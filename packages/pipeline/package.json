@@ -11,7 +11,10 @@
     "icons": "tsx src/icons-cli.ts",
     "discover": "tsx src/discover.ts",
     "icons:audit": "tsx src/icons-audit.ts",
-    "backfill": "tsx src/backfill.ts"
+    "backfill": "tsx src/backfill.ts",
+    "rescore": "tsx src/rescore.ts",
+    "bench": "tsx src/bench.ts",
+    "merge:yaml": "tsx src/merge-yaml.ts"
   },
   "dependencies": {
     "@agentnews/core": "workspace:*",

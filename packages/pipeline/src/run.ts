@@ -5,25 +5,32 @@ import {
   type Agent,
   AgentsFileSchema,
   activityScore,
+  buildReference,
   dataLevel,
+  EXCLUDED_SLUG_SET,
   effectiveInstalls,
   FLOOR,
   FORMS,
   growthPct,
+  growthWithWindow,
   installsBasis,
   isDormant,
   type Metrics,
+  rankWithTies,
   SCORE_VERSION,
+  type ScoreReference,
   type ScoreRow,
-  scoreGroup,
+  scoreGroupAgainst,
 } from '@agentnews/core';
 import { parse } from 'yaml';
 import { collectAgent, type GitHubMode, githubHasQuota } from './collectors/index.js';
+import { writePromptCatalog } from './collectors/phistory.js';
 import { diffEvents, readSnapshotMetrics, writeEvents } from './events.js';
 import { collectInstallHistory, type InstallHistory, writeInstallHistory } from './history.js';
 import { syncIcons } from './icons.js';
 import { collectSecurity, pickSecurityTargets, writeSecurity } from './security.js';
 import { loadState, mergeState, newcomerAgeDays, saveState } from './state.js';
+import { writeUsageSnapshot } from './usage.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const YAML_PATH = join(ROOT, 'agents.yaml');
@@ -65,7 +72,8 @@ export async function loadAgents(): Promise<Agent[]> {
   return result.data;
 }
 
-/** 读取指定路径的评分快照（不存在 → null） */
+/** 分数命名空间：开源（open+semi）与闭源分开做组内分位（PRD §5.7）。 */
+const bucketOf = (s: { oss_bucket: string }) => (s.oss_bucket === 'closed' ? 'closed' : 'open');
 async function readScoreFile(path: string): Promise<ScoreRow[] | null> {
   try {
     const raw = await readFile(path, 'utf8');
@@ -76,14 +84,68 @@ async function readScoreFile(path: string): Promise<ScoreRow[] | null> {
   }
 }
 
+type ReferenceFile = {
+  version: string;
+  generated_at: string;
+  /** key = `${form}:${bucket}`，value = metric → 升序（已压缩）值数组 */
+  groups: Record<string, Record<string, number[]>>;
+};
+
+const REFERENCE_DIR = join(DATA_DIR, 'reference');
+
+const toReference = (group: Record<string, number[]>): ScoreReference => {
+  const m: ScoreReference = new Map();
+  for (const [k, v] of Object.entries(group)) m.set(k as never, v);
+  return m;
+};
+
+const fromReference = (ref: ScoreReference): Record<string, number[]> => {
+  const o: Record<string, number[]> = {};
+  for (const [k, v] of ref) o[k] = v;
+  return o;
+};
+
+/**
+ * 冻结的参考分布（分母）：首次运行时用「当日非休眠 cohort」建立并落盘，
+ * 之后每天复用同一份。这样新收录 / 下榜 / 采集抖动都不会让所有人的分数一起漂移。
+ */
+async function loadReference(
+  scorables: Parameters<typeof scoreGroupAgainst>[0],
+  dormancy: Map<string, boolean>,
+): Promise<ReferenceFile> {
+  const path = join(REFERENCE_DIR, `${SCORE_VERSION}.json`);
+  try {
+    const raw = JSON.parse(await readFile(path, 'utf8')) as ReferenceFile;
+    if (raw?.version === SCORE_VERSION && raw.groups) return raw;
+  } catch {
+    // 无参考文件 → 首次建立
+  }
+  const groups: Record<string, Record<string, number[]>> = {};
+  for (const form of FORMS) {
+    for (const bucket of ['open', 'closed'] as const) {
+      const items = scorables.filter(
+        (s) => s.form === form && bucketOf(s) === bucket && !dormancy.get(s.slug),
+      );
+      if (!items.length) continue;
+      groups[`${form}:${bucket}`] = fromReference(buildReference(items));
+    }
+  }
+  const file: ReferenceFile = { version: SCORE_VERSION, generated_at: isoDate(), groups };
+  await mkdir(REFERENCE_DIR, { recursive: true });
+  await writeFile(path, JSON.stringify(file, null, 2));
+  console.log(`[reference] 建立冻结参考分布 → ${path}`);
+  return file;
+}
+
 /** 聚合为评分输入：合并当日 + 参考历史 */
 async function buildScorables(
   agents: Agent[],
   metricsMap: Map<string, Metrics>,
-): Promise<Parameters<typeof scoreGroup>[0]> {
+): Promise<Parameters<typeof scoreGroupAgainst>[0]> {
   const today = isoDate();
   const prev = await readSnapshotMetrics(join(DATA_DIR, 'snapshots'), prevDate(today));
   const weekAgo = await readSnapshotMetrics(join(DATA_DIR, 'snapshots'), daysAgo(today, 7));
+  const fourteenAgo = await readSnapshotMetrics(join(DATA_DIR, 'snapshots'), daysAgo(today, 14));
   const monthAgo = await readSnapshotMetrics(join(DATA_DIR, 'snapshots'), daysAgo(today, 30));
 
   return agents.map((agent) => {
@@ -96,6 +158,7 @@ async function buildScorables(
       ref: {
         prev: prev?.[agent.slug] ?? {},
         weekAgo: weekAgo?.[agent.slug] ?? {},
+        fourteenAgo: fourteenAgo?.[agent.slug] ?? {},
         monthAgo: monthAgo?.[agent.slug] ?? {},
       },
     };
@@ -177,6 +240,34 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
     }
   }
 
+  // 1.2 采集兵底：本日缺失、上一日有值的指标（安装量 / Star）沿用上一日，并标记 stale_data。
+  //     目的：单渠道采集抖动（如 VS Code 批次失败）不应让分时涨时跌。
+  const staleSlugs = new Set<string>();
+  const prevSnapForFallback = await readSnapshotMetrics(join(DATA_DIR, 'snapshots'), prevDate(today));
+  if (prevSnapForFallback) {
+    const carry = [
+      'npm_weekly_dl',
+      'npm_monthly_dl',
+      'pypi_monthly_dl',
+      'vscode_installs',
+      'jetbrains_downloads',
+      'stars',
+      'forks',
+      'contributors',
+    ] as const;
+    for (const [slug, cur] of metricsMap) {
+      const prev = prevSnapForFallback[slug];
+      if (!prev) continue;
+      for (const k of carry) {
+        if (cur[k] == null && prev[k] != null) {
+          (cur as Record<string, unknown>)[k] = prev[k];
+          staleSlugs.add(slug);
+        }
+      }
+    }
+    if (staleSlugs.size) console.log(`[fallback] ${staleSlugs.size} 个 agent 沿用上一日指标（stale_data）`);
+  }
+
   // 1.5 若无任何 star 数据（全 GitHub 失败），拒绝覆盖旧快照 —— 保留上次成功数据
   const anyStars = [...metricsMap.values()].some((m) => typeof m.stars === 'number');
   if (!anyStars) {
@@ -192,6 +283,21 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
   );
   await writeFile(snapshotPath, `${lines.join('\n')}\n`);
   console.log(`[snapshot] ${lines.length} rows → ${snapshotPath}`);
+
+  // 2.2 情报层快照：OpenRouter 全量用量 + Phistory 提示词档案
+  //     单独落盘，失败不阻断主快照（主榜永远优先）
+  try {
+    const usage = await writeUsageSnapshot(join(DATA_DIR, 'usage'), today, agents);
+    console.log(`[usage] ${Object.keys(usage.snapshot.agents).length} agents · top ${usage.snapshot.windows.month.top.length} → ${usage.path}`);
+  } catch (e) {
+    console.warn(`[usage] 跳过：${e instanceof Error ? e.message : e}`);
+  }
+  try {
+    const prompts = await writePromptCatalog(join(DATA_DIR, 'prompts'), today, agents);
+    console.log(`[prompts] ${Object.keys(prompts.catalog.agents).length} agents → ${prompts.path}`);
+  } catch (e) {
+    console.warn(`[prompts] 跳过：${e instanceof Error ? e.message : e}`);
+  }
 
   // 2.5 安装量历史（npm / PyPI 公开 API）—— 周榜用安装增量（star 历史无法合法回填）
   let installHistory: InstallHistory | null = null;
@@ -223,6 +329,9 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
   // 开源套件有 star/contributors，闭源只有安装/用量，混在一个分位里会让闭源系统性吃亏。
   const bucketOf = (s: { oss_bucket: string }) => (s.oss_bucket === 'closed' ? 'closed' : 'open');
 
+  // 冻结的参考分布（分母）：首次运行建立并落盘，之后每日复用
+  const reference = await loadReference(scorables, dormancy);
+
   for (const form of FORMS) {
     const group = scorables.filter((s) => s.form === form);
     if (group.length === 0) continue;
@@ -233,7 +342,10 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
         (s) => bucketOf(s) === bucket && !dormancy.get(s.slug),
       );
       bucketActiveSize.set(bucket, activeBucketGroup.length);
-      const scores = activeBucketGroup.length >= 2 ? scoreGroup(activeBucketGroup, undefined, now) : [];
+      const refGroup = reference.groups[`${form}:${bucket}`];
+      const ref = refGroup ? toReference(refGroup) : buildReference(activeBucketGroup);
+      const scores =
+        activeBucketGroup.length >= 2 ? scoreGroupAgainst(activeBucketGroup, ref, undefined, now) : [];
       for (const s of scores) scoreMap.set(s.slug, s.score);
     }
 
@@ -255,15 +367,17 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
       };
     });
 
-    // 仅 L1/L2 且组内 ≥2 项才有资格排名；名次按「形态 × 开源/闭源命名空间」计算
+    // 仅 L1/L2 且组内 ≥2 项才有资格排名；名次按「形态 × 开源/闭源命名空间」计算，同分并列
     const rankMap = new Map<string, number>();
     for (const bucket of ['open', 'closed'] as const) {
-      const bucketRankable = enriched
-        .filter((e) => bucketOf(e.item) === bucket && e.score != null)
-        .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
-      bucketRankable.forEach((e, i) => {
-        rankMap.set(e.item.slug, i + 1);
-      });
+      const bucketRankable = enriched.filter(
+        (e): e is typeof e & { score: number } =>
+          bucketOf(e.item) === bucket && e.score != null && !EXCLUDED_SLUG_SET.has(e.item.slug),
+      );
+      const ranks = rankWithTies(
+        bucketRankable.map((e) => ({ slug: e.item.slug, score: e.score })),
+      );
+      for (const [slug, rank] of ranks) rankMap.set(slug, rank);
     }
     const ordered = [
       ...enriched
@@ -278,6 +392,10 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
       const weekAgo = typeof item.ref?.weekAgo?.stars === 'number' ? item.ref.weekAgo.stars : null;
       const monthAgo = typeof item.ref?.monthAgo?.stars === 'number' ? item.ref.monthAgo.stars : null;
       const prevStars = typeof item.ref?.prev?.stars === 'number' ? item.ref.prev.stars : null;
+      const fourteenAgoStars = typeof item.ref?.fourteenAgo?.stars === 'number' ? item.ref.fourteenAgo.stars : null;
+      // 统一增速：优先 30d，历史不足则回退 14d / 7d（不再留空）
+      const gw = growthWithWindow({ now: stars, d30: monthAgo, d14: fourteenAgoStars, d7: weekAgo });
+      const growthPctOut = gw.pct == null ? null : Math.round(gw.pct * 10000) / 10000;
       // 下载量参考值：口径与 effectiveInstalls 一致（渠道降级规则不变）
       const installsPrev = item.ref?.prev ? effectiveInstalls(item.ref.prev) : null;
       const installsWeekAgo = item.ref?.weekAgo ? effectiveInstalls(item.ref.weekAgo) : null;
@@ -304,6 +422,7 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
       if (basis === 'store_total') flags.push('store_installs');
       if (basis === 'weekly_dl' && installs != null && installs >= 1_000_000) flags.push('installs_may_include_ci');
       if (backfilled) flags.push('backfilled_installs');
+      if (staleSlugs.has(item.slug)) flags.push('stale_data');
       if ((bucketActiveSize.get(bucketOf(item)) ?? 0) <= 2 && level !== 'L3') flags.push('small_group');
 
       // 出道天数（PRD §5.6）：min(repo 创建至今, 首次收录至今)
@@ -312,12 +431,20 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
       const ageDays = newcomerAgeDays(createdAt, firstListed, state.started_at, today);
       if (ageDays != null && ageDays <= 180) flags.push('newcomer');
 
+      // 参与打分的指标（可得的），前端据此展示「证据 n/6 项」
+      const scoreBasis: string[] = [];
+      if (stars != null) scoreBasis.push('stars');
+      if (typeof m.forks === 'number') scoreBasis.push('forks');
+      if (typeof m.contributors === 'number') scoreBasis.push('contributors');
+      if (installs != null) scoreBasis.push('installs');
+      if (typeof m.last_commit === 'string' || typeof m.last_release === 'string') scoreBasis.push('activity');
+
       rows.push({
         slug: item.slug,
         name: agentName.get(item.slug) ?? item.slug,
         form: item.form,
         oss_bucket: item.oss_bucket,
-        score: score == null ? null : Math.round(score * 10) / 10,
+        score: score == null ? null : Math.round(score),
         rank_in_form: rankMap.get(item.slug) ?? null,
         delta_1d: stars != null && prevStars != null ? stars - prevStars : null,
         delta_7d: stars != null && weekAgo != null ? stars - weekAgo : null,
@@ -328,6 +455,9 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
         delta_30d: stars != null && monthAgo != null ? stars - monthAgo : null,
         growth_7d_pct: growthPctSafe(stars, weekAgo, FLOOR.week),
         growth_30d_pct: growthPctSafe(stars, monthAgo, FLOOR.month),
+        growth_pct: growthPctOut,
+        growth_window: gw.window,
+        score_basis: scoreBasis,
         metrics: {
           stars,
           forks: typeof m.forks === 'number' ? m.forks : null,
@@ -352,12 +482,31 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
           release_tag: typeof m.release_tag === 'string' ? m.release_tag : null,
           release_notes: typeof m.release_notes === 'string' ? m.release_notes : null,
           release_url: typeof m.release_url === 'string' ? m.release_url : null,
+          openrouter_tokens_day:
+            typeof m.openrouter_tokens_day === 'number' ? m.openrouter_tokens_day : null,
+          openrouter_tokens_week:
+            typeof m.openrouter_tokens_week === 'number' ? m.openrouter_tokens_week : null,
           openrouter_tokens_month:
             typeof m.openrouter_tokens_month === 'number' ? m.openrouter_tokens_month : null,
+          openrouter_requests_day:
+            typeof m.openrouter_requests_day === 'number' ? m.openrouter_requests_day : null,
+          openrouter_requests_week:
+            typeof m.openrouter_requests_week === 'number' ? m.openrouter_requests_week : null,
           openrouter_requests_month:
             typeof m.openrouter_requests_month === 'number' ? m.openrouter_requests_month : null,
+          openrouter_rank_day:
+            typeof m.openrouter_rank_day === 'number' ? m.openrouter_rank_day : null,
+          openrouter_rank_week:
+            typeof m.openrouter_rank_week === 'number' ? m.openrouter_rank_week : null,
           openrouter_rank_month:
             typeof m.openrouter_rank_month === 'number' ? m.openrouter_rank_month : null,
+          openrouter_category:
+            typeof m.openrouter_category === 'string' ? m.openrouter_category : null,
+          prompt_version: typeof m.prompt_version === 'string' ? m.prompt_version : null,
+          prompt_version_at:
+            typeof m.prompt_version_at === 'string' ? m.prompt_version_at : null,
+          prompt_versions: typeof m.prompt_versions === 'number' ? m.prompt_versions : null,
+          prompt_snapshots: typeof m.prompt_snapshots === 'number' ? m.prompt_snapshots : null,
         },
         data_level: level,
         flags,

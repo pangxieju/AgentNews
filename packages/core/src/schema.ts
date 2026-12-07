@@ -32,6 +32,8 @@ export const SourceKind = z.enum([
   'releases',
   /** OpenRouter 应用榜单上的条目（identifier = app slug，无 slug 时用数字 app_id） */
   'openrouter',
+  /** Phistory 系统提示词档案（identifier = phistory agent_id，如 claude-code） */
+  'phistory',
   'manual',
 ]);
 
@@ -113,15 +115,28 @@ type MetricKey =
   | 'release_name'
   | 'release_notes'
   | 'release_url'
-  /** OpenRouter 应用榜单：月/周 token 用量、请求数、名次（来源 openrouter.ai/apps） */
-  | 'openrouter_tokens_month'
+  /** OpenRouter 应用榜单：日/周/月 token 用量、请求数、名次（来源 openrouter.ai/apps） */
+  | 'openrouter_tokens_day'
   | 'openrouter_tokens_week'
+  | 'openrouter_tokens_month'
+  | 'openrouter_requests_day'
+  | 'openrouter_requests_week'
   | 'openrouter_requests_month'
-  | 'openrouter_rank_month';
+  | 'openrouter_rank_day'
+  | 'openrouter_rank_week'
+  | 'openrouter_rank_month'
+  /** OpenRouter 应用分类（cli-agent / ide-extension / personal-agent …） */
+  | 'openrouter_category'
+  /** Phistory：最新系统提示词版本、抓取时间、累计版本数 / 抓取快照数 */
+  | 'prompt_version'
+  | 'prompt_version_at'
+  | 'prompt_versions'
+  | 'prompt_snapshots';
 
 export type Metrics = Partial<Record<MetricKey, number | string | null>>;
 
-export const SCORE_VERSION = 'v2';
+/** 打分算法版本：v3 = 固定参考分布（冻结分母）+ 整数分 + 并列名次 + 增速窗口回退 */
+export const SCORE_VERSION = 'v3';
 
 /** 打分输出（score_daily / score_periodic 的 TS 形态） */
 export type ScoreRow = {
@@ -144,6 +159,12 @@ export type ScoreRow = {
   delta_30d: number | null;
   growth_7d_pct: number | null;
   growth_30d_pct: number | null;
+  /** 统一增速：优先 30d，不足则回退 14d / 7d（见 growth_with_window） */
+  growth_pct?: number | null;
+  /** 统一增速对应的窗口，前端据此标注（如「14d 增速」） */
+  growth_window?: '30d' | '14d' | '7d' | null;
+  /** 参与打分的指标（可得的），用于展示「证据 n/6 项」 */
+  score_basis?: string[];
   /** 关键原始指标（前端展示与排序用） */
   metrics: {
     stars: number | null;
@@ -171,11 +192,24 @@ export type ScoreRow = {
     release_tag: string | null;
     release_notes: string | null;
     release_url: string | null;
-    /** OpenRouter 应用榜单（月）token 用量 / 请求数 / 名次；未收录为 null。
-     *  可选：历史快照（归档）里没有这三个字段 */
+    /** OpenRouter 应用榜单：日/周/月 token 用量、请求数、名次；未收录为 null。
+     *  可选：历史快照（归档）里没有这些字段 */
+    openrouter_tokens_day?: number | null;
+    openrouter_tokens_week?: number | null;
     openrouter_tokens_month?: number | null;
+    openrouter_requests_day?: number | null;
+    openrouter_requests_week?: number | null;
     openrouter_requests_month?: number | null;
+    openrouter_rank_day?: number | null;
+    openrouter_rank_week?: number | null;
     openrouter_rank_month?: number | null;
+    /** 应用分类（OpenRouter 官方分类，原样保留） */
+    openrouter_category?: string | null;
+    /** Phistory 系统提示词档案（可选）：最新版本 / 时间 / 历史版本数 / 抓取快照数 */
+    prompt_version?: string | null;
+    prompt_version_at?: string | null;
+    prompt_versions?: number | null;
+    prompt_snapshots?: number | null;
   };
   /** 出道天数（min(repo 创建至今, 首次收录至今)）；无信息则为 null */
   age_days: number | null;

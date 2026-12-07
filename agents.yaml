@@ -29,6 +29,7 @@
   sources:
     - { kind: github, identifier: sst/opencode, is_primary: true }
     - { kind: npm, identifier: opencode-ai }
+    - { kind: phistory, identifier: opencode }
 
 - slug: pi
   name: Pi
@@ -43,6 +44,7 @@
     - { kind: github, identifier: earendil-works/pi, is_primary: true }
     - { kind: npm, identifier: "@earendil-works/pi-coding-agent" }
     - { kind: openrouter, identifier: pi }
+    - { kind: phistory, identifier: pi }
 
 - slug: goose
   name: Goose
@@ -77,6 +79,7 @@
     - { kind: github, identifier: openai/codex, is_primary: true }
     - { kind: npm, identifier: "@openai/codex" }
     - { kind: openrouter, identifier: codex }
+    - { kind: phistory, identifier: codex }
 
 - slug: gemini-cli
   name: Gemini CLI
@@ -111,6 +114,7 @@
   sources:
     - { kind: npm, identifier: "@anthropic-ai/claude-code", is_primary: true }
     - { kind: openrouter, identifier: claude-code }
+    - { kind: phistory, identifier: claude-code }
 
 # 与 cursor 共用官网 / 图标（同一厂商的终端形态，不是两条独立产品）
 - slug: cursor-cli
@@ -134,6 +138,7 @@
   homepage: https://platform.moonshot.cn
   sources:
     - { kind: npm, identifier: "@moonshot-ai/kimi-code", is_primary: true }
+    - { kind: phistory, identifier: kimi }
 
 - slug: warp-agent
   name: Warp Agent Mode
@@ -809,6 +814,7 @@
   note: 无官方 npm/PyPI 包，目前仅 GitHub 渠道
   sources:
     - { kind: github, identifier: NousResearch/hermes-agent, is_primary: true }
+    - { kind: phistory, identifier: hermes }
 
 # ---------- 桌面 ----------
 - slug: orca
@@ -1047,6 +1053,7 @@
   note: xAI 官方编码 agent harness（TUI）；无 npm/PyPI 包
   sources:
     - { kind: github, identifier: xai-org/grok-build, is_primary: true }
+    - { kind: phistory, identifier: grok }
 
 # ---------- 闭源 IDE 插件 ----------
 - slug: augment
@@ -1729,3 +1736,144 @@
   note: vivo 系统级助手（蓝心大模型）；无公开安装数据（L3）
   sources:
     - { kind: manual, identifier: blueheart, is_primary: true }
+
+# ─────────────────────────────────────────────
+# 由外部公开评测反推收录（2026-12-07）
+# 来源：SWE-bench Verified 未映射条目；仓库与 License 已人工核验
+# 形态为初判，后续按实际使用方式复核
+# ─────────────────────────────────────────────
+- slug: mini-swe-agent
+  name: mini-SWE-agent
+  vendor: SWE-agent
+  form: cli
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/SWE-agent/mini-swe-agent
+  note: 单文件、百行级 SWE agent；SWE-bench 公开榜成绩可查
+  sources:
+    - { kind: github, identifier: SWE-agent/mini-swe-agent, is_primary: true }
+
+- slug: live-swe-agent
+  name: live-SWE-agent
+  vendor: OpenAutoCoder
+  form: cli
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/OpenAutoCoder/live-swe-agent
+  note: 持续学习的 SWE agent；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: OpenAutoCoder/live-swe-agent, is_primary: true }
+
+- slug: agentless
+  name: Agentless
+  vendor: OpenAutoCoder
+  form: autonomous
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/OpenAutoCoder/Agentless
+  note: 无 agent 框架的定位-修复流水线；研究向，非交互式
+  sources:
+    - { kind: github, identifier: OpenAutoCoder/Agentless, is_primary: true }
+
+- slug: moatless-tools
+  name: Moatless Tools
+  vendor: aorwall
+  form: framework
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/aorwall/moatless-tools
+  note: 代码搜索 / 编辑工具集，供 agent 调用
+  sources:
+    - { kind: github, identifier: aorwall/moatless-tools, is_primary: true }
+
+- slug: lingxi
+  name: Lingxi
+  vendor: Lingxi Agent
+  form: autonomous
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/lingxi-agent/Lingxi
+  note: 灵犀 agent；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: lingxi-agent/Lingxi, is_primary: true }
+
+- slug: joycode
+  name: JoyCode
+  vendor: JD Open Source
+  form: autonomous
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/jd-opensource/joycode-agent
+  note: 京东开源编码 agent；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: jd-opensource/joycode-agent, is_primary: true }
+
+# ─────────────────────────────────────────────
+# 由外部公开评测反推收录（第二批，2026-12-07）
+# 逐个核验 repo 与 License；形态为初判
+# ─────────────────────────────────────────────
+- slug: rovo-dev
+  name: Rovo Dev
+  vendor: Atlassian
+  form: cli
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://www.atlassian.com/software/rovo-dev
+  note: Atlassian 开发者 AI agent；开源部分为 GitHub Action 封装，产品主体闭源
+  sources:
+    - { kind: github, identifier: atlassian-labs/rovo-dev-action, is_primary: true }
+
+- slug: acoder
+  name: ACoder
+  vendor: ACoder AI
+  form: autonomous
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://github.com/ACoder-AI/ACoder
+  note: 公开仓库但未声明 License；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: ACoder-AI/ACoder, is_primary: true }
+
+- slug: swe-fixer
+  name: SWE-Fixer
+  vendor: InternLM
+  form: autonomous
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://github.com/InternLM/SWE-Fixer
+  note: 研究向检索-修复 agent；未声明 License
+  sources:
+    - { kind: github, identifier: InternLM/SWE-Fixer, is_primary: true }
+
+- slug: sonar-foundation-agent
+  name: Sonar Foundation Agent
+  vendor: Sonar
+  form: autonomous
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://github.com/AutoCodeRoverSG/sonar-foundation-agent
+  note: SWE-bench Verified 79.2%；未声明 License
+  sources:
+    - { kind: github, identifier: AutoCodeRoverSG/sonar-foundation-agent, is_primary: true }
+
+- slug: refact
+  name: Refact.ai
+  vendor: Refact AI
+  form: ide-plugin
+  oss_bucket: open
+  license_id: BSD-3-Clause
+  homepage: https://refact.ai
+  note: 自托管 AI 编码助手；上游仓库已归档（2026-05），产品可能继续
+  sources:
+    - { kind: github, identifier: smallcloudai/refact, is_primary: true }
+
+- slug: muse-code
+  name: Muse Code
+  vendor: Meta Models
+  form: cli
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://meta-models.github.io/muse-code-sdk/
+  note: Muse Code 官方 SDK / 文档仓库；Terminal-Bench 有提交（Muse Wonder）
+  sources:
+    - { kind: github, identifier: meta-models/muse-code-sdk, is_primary: true }

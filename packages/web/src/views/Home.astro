@@ -37,7 +37,7 @@ const topOpen = byScore(open).slice(0, 5);
 const topClosed = byScore(closed).slice(0, 5);
 /** 闭源条目里暂无综合分（数据未接入）的数量 */
 const closedPending = closed.filter((r) => r.score == null).length;
-const hasGrowth = listedRows.some((r) => r.growth_30d_pct != null);
+const hasGrowth = listedRows.some((r) => (r.growth_pct ?? r.growth_30d_pct) != null);
 
 const rankedCount = listedRows.filter((r) => r.rank_in_form != null).length;
 
@@ -108,6 +108,7 @@ const eventText = (e: AgentEvent): string => {
   switch (e.kind) {
     case 'version': return lang === 'en' ? `${e.name} updated to ${tail ?? ''}` : `${e.name} 更新到 ${tail ?? ''}`;
     case 'release': return lang === 'en' ? `${e.name} released ${tail ?? ''}` : `${e.name} 发布 ${tail ?? ''}`;
+    case 'prompt': return lang === 'en' ? `${e.name} system prompt → ${tail ?? ''}` : `${e.name} 系统提示词更新到 ${tail ?? ''}`;
     case 'rank_jump': {
       const d = Math.abs((e.from ?? 0) - (e.to ?? 0));
       // 名次数字变大 = 排名下降（from 8 → to 3 是上升）
@@ -226,7 +227,7 @@ const jsonLd = [
               <a href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
             </span>
             <span class="board-val">
-              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_30d_pct)}</span>}
+              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</span>}
               <b>{r.score ?? '—'}</b>
             </span>
           </div>
@@ -255,7 +256,7 @@ const jsonLd = [
               <a href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
             </span>
             <span class="board-val">
-              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_30d_pct)}</span>}
+              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</span>}
               <b>{r.score ?? '—'}</b>
             </span>
           </div>

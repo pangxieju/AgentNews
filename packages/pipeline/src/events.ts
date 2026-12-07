@@ -12,6 +12,7 @@ import type { Metrics, ScoreRow } from '@agentnews/core';
 export type EventKind =
   | 'release'        // 发版（无版本号时按 release 时间判断）
   | 'version'        // 版本号变化
+  | 'prompt'         // 系统提示词版本变化（Phistory）
   | 'listed'         // 首次收录
   | 'rank_jump'      // 排名跃迁 ≥5 位
   | 'newcomer';      // 出道 ≤180 天
@@ -121,6 +122,26 @@ export function diffEvents(
           detail: currRel.slice(0, 10),
         });
       }
+    }
+
+    // 3. 提示词版本变化（Phistory）：与 CLI 版本解耦，单独成事件
+    const prevPrompt = prevMetrics?.[row.slug]?.prompt_version;
+    const currPrompt = row.metrics.prompt_version;
+    if (
+      typeof prevPrompt === 'string' &&
+      prevPrompt.length > 0 &&
+      typeof currPrompt === 'string' &&
+      currPrompt.length > 0 &&
+      currPrompt !== prevPrompt
+    ) {
+      events.push({
+        slug: row.slug,
+        name: row.name,
+        kind: 'prompt',
+        date: today,
+        title: `${row.name} 系统提示词更新到 ${currPrompt}`,
+        detail: `${prevPrompt} → ${currPrompt}`,
+      });
     }
 
     // 3. 排名跃迁

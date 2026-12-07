@@ -210,6 +210,20 @@ export default function RankBoard(props: Props) {
   const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
   const [pins, setPins] = useState<string[]>([]);
 
+  // 并列名次：同 form × 同开闭源、同 rank_in_form 的条目 > 1 → 显示「=」，不制造假名次
+  const tieKeys = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const r of allRows) {
+      if (r.rank_in_form == null) continue;
+      const k = `${r.form}|${r.oss_bucket === 'closed' ? 'closed' : 'open'}|${r.rank_in_form}`;
+      m.set(k, (m.get(k) ?? 0) + 1);
+    }
+    return m;
+  }, [allRows]);
+  const isTie = (r: RankRow) =>
+    r.rank_in_form != null &&
+    (tieKeys.get(`${r.form}|${r.oss_bucket === 'closed' ? 'closed' : 'open'}|${r.rank_in_form}`) ?? 0) > 1;
+
   // 列随 bucket 变化（开源/闭源指标不同）
   const BASE_COLS = useMemo(() => columns(lang, bucket), [lang, bucket]);
   // 排名变动列：跟随周/月口径，基线日期来自构建期快照（历史不足时不展示）
@@ -430,7 +444,7 @@ export default function RankBoard(props: Props) {
                 <tbody>
                   {grp.rows.map((r) => (
                     <tr key={r.slug} class="rank-row">
-                      <td class="pos">{r.rank_in_form ?? '—'}{moveBadge(r)}</td>
+                      <td class="pos">{r.rank_in_form ?? '—'}{isTie(r) ? '=' : ''}{moveBadge(r)}</td>
                       <td>
                         <div class="agent-cell">
                           <AgentIcon
@@ -500,7 +514,7 @@ export default function RankBoard(props: Props) {
               {grp.rows.map((r) => (
                 <li key={r.slug} class="rank-card">
                   <a class="rank-card-main" href={H(`/agent/${r.slug}/`)}>
-                    <span class="pos">{r.rank_in_form ?? '—'}{moveBadge(r)}</span>
+                    <span class="pos">{r.rank_in_form ?? '—'}{isTie(r) ? '=' : ''}{moveBadge(r)}</span>
                     <AgentIcon
                       slug={r.slug}
                       name={r.name}

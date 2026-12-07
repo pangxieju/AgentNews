@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-12-08",
+  "source": {
+    "name": "Phistory",
+    "url": "https://phistory.cc",
+    "licenseNote": "Metadata and archive links only. Prompt text remains on phistory.cc and is not mirrored here."
+  },
+  "updated_at": "2026-12-07T08:52:28.083748Z",
+  "agents": {
+    "opencode": {
+      "phistoryId": "opencode",
+      "name": "opencode",
+      "latestVersion": "1.19.6",
+      "previousVersion": "1.19.5",
+      "publishedAt": "2026-11-17T07:22:20.263Z",
+      "capturedAt": "2026-11-17T13:47:00.945703+00:00",
+      "versions": 126,
+      "snapshots": 126,
+      "variants": [
+        "default"
+      ],
+      "promptUrl": "https://phistory.cc/captures/opencode/1.19.6/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/opencode/1.19.6/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=opencode&from=1.19.5&to=1.19.6"
+    },
+    "pi": {
+      "phistoryId": "pi",
+      "name": "Pi",
+      "latestVersion": "1.8.0",
+      "previousVersion": "1.7.0",
+      "publishedAt": "2026-12-03T12:40:45.354Z",
+      "capturedAt": "2026-12-03T21:47:06.317413+00:00",
+      "versions": 65,
+      "snapshots": 65,
+      "variants": [
+        "default"
+      ],
+      "promptUrl": "https://phistory.cc/captures/pi/1.8.0/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/pi/1.8.0/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=pi&from=1.7.0&to=1.8.0"
+    },
+    "codex-cli": {
+      "phistoryId": "codex",
+      "name": "Codex CLI",
+      "latestVersion": "0.174.0",
+      "previousVersion": "0.173.0",
+      "publishedAt": "2026-12-04T02:12:08.941Z",
+      "capturedAt": "2026-12-05T04:17:04.165162+00:00",
+      "versions": 117,
+      "snapshots": 209,
+      "variants": [
+        "default",
+        "gpt-5.6",
+        "gpt-5.5"
+      ],
+      "promptUrl": "https://phistory.cc/captures/codex/0.174.0/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/codex/0.174.0/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=codex&from=0.173.0&to=0.174.0"
+    },
+    "claude-code": {
+      "phistoryId": "claude-code",
+      "name": "Claude Code",
+      "latestVersion": "2.1.337",
+      "previousVersion": "2.1.336",
+      "publishedAt": "2026-12-04T17:10:04.750Z",
+      "capturedAt": "2026-12-04T19:52:04.901718+00:00",
+      "versions": 466,
+      "snapshots": 821,
+      "variants": [
+        "default",
+        "sdk",
+        "code-mode"
+      ],
+      "promptUrl": "https://phistory.cc/captures/claude-code/2.1.337/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/claude-code/2.1.337/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=claude-code&from=2.1.336&to=2.1.337"
+    },
+    "kimi-cli": {
+      "phistoryId": "kimi",
+      "name": "Kimi CLI",
+      "latestVersion": "1.51.0",
+      "previousVersion": "1.50.0",
+      "publishedAt": "2026-09-21T16:02:35Z",
+      "capturedAt": "2026-09-21T17:12:32.530144+00:00",
+      "versions": 23,
+      "snapshots": 23,
+      "variants": [
+        "default"
+      ],
+      "promptUrl": "https://phistory.cc/captures/kimi/1.51.0/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/kimi/1.51.0/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=kimi&from=1.50.0&to=1.51.0"
+    },
+    "hermes-agent": {
+      "phistoryId": "hermes",
+      "name": "Hermes Agent",
+      "latestVersion": "v0.22.4",
+      "previousVersion": "v0.22.3",
+      "publishedAt": "2026-10-21T18:49:24Z",
+      "capturedAt": "2026-10-21T19:31:54.330969+00:00",
+      "versions": 37,
+      "snapshots": 37,
+      "variants": [
+        "default"
+      ],
+      "promptUrl": "https://phistory.cc/captures/hermes/v0.22.4/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/hermes/v0.22.4/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=hermes&from=v0.22.3&to=v0.22.4"
+    },
+    "grok-build": {
+      "phistoryId": "grok",
+      "name": "Grok Build",
+      "latestVersion": "2.0.13",
+      "previousVersion": "2.0.9",
+      "publishedAt": "2026-12-05T01:47:12+00:00",
+      "capturedAt": "2026-12-05T02:37:28.210888+00:00",
+      "versions": 154,
+      "snapshots": 154,
+      "variants": [
+        "default"
+      ],
+      "promptUrl": "https://phistory.cc/captures/grok/2.0.13/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/grok/2.0.13/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=grok&from=2.0.9&to=2.0.13"
+    }
+  }
+}

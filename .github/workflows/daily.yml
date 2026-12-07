@@ -75,6 +75,12 @@ jobs:
           # Actions 自动注入：5000 次/小时，足够覆盖当前 144 个 agent 的请求量（每个 repo 3 次）
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # 外部公开评测（Terminal-Bench / SWE-bench）：失败不阻断，保留上次数据
+      - name: Collect external benchmarks
+        if: steps.pre.outputs.deployed != 'true'
+        continue-on-error: true
+        run: pnpm collect:external
+
       # 图标体检：只出报告，不阻断（缺图/低清时在 Summary 里提醒人工加 icon: 覆盖）
       - name: Icon audit
         if: steps.pre.outputs.deployed != 'true'
@@ -89,6 +95,15 @@ jobs:
         run: pnpm submissions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 统一历史分数到当前算法（复用已冻结参考；幂等，不改原始指标）
+      - name: Rescore history to current version
+        if: steps.pre.outputs.deployed != 'true'
+        run: pnpm rescore
+
+      - name: Merge yaml-only agents (L3)
+        if: steps.pre.outputs.deployed != 'true'
+        run: pnpm merge:yaml
 
       - name: Commit snapshots
         if: steps.pre.outputs.deployed != 'true'

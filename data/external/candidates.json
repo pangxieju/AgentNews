@@ -1,0 +1,1239 @@
+{
+  "generated_at": "2026-12-07",
+  "count": 40,
+  "candidates": [
+    {
+      "key": "epam ai run developer agent",
+      "name": "EPAM AI/Run Developer Agent",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 6,
+      "best": {
+        "source": "swe-bench",
+        "label": "EPAM AI/Run Developer Agent",
+        "model": "EPAM AI/Run Developer Agent v20250719 + Claude 4 Sonnet",
+        "value": 0.768,
+        "ci": null,
+        "date": "2025-08-04",
+        "entries": 6
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "epam-ai-run-developer-agent",
+      "form_guess": "autonomous",
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "rag baseline",
+      "name": "RAG baseline",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 6,
+      "best": {
+        "source": "swe-bench",
+        "label": "RAG baseline",
+        "model": "RAG + Claude 3 Opus",
+        "value": 0.07,
+        "ci": null,
+        "date": "2024-04-02",
+        "entries": 6
+      },
+      "repo": {
+        "full_name": "Ronnie-Leon76/Baseline-RAG-vs-Optimized-RAG-vs-Knowledge-Graph-RAG-evaluation-using-TruLens",
+        "url": "https://github.com/Ronnie-Leon76/Baseline-RAG-vs-Optimized-RAG-vs-Knowledge-Graph-RAG-evaluation-using-TruLens",
+        "stars": 6,
+        "forks": 0,
+        "license": "MIT",
+        "homepage": null,
+        "language": "Jupyter Notebook",
+        "created_at": "2024-06-19",
+        "pushed_at": "2024-06-19",
+        "description": "This repository contains a series of Jupyter notebooks that compare the performance of three different Retrieval Augmented Generation (RAG) systems: baseline RA"
+      },
+      "npm": null,
+      "slug": "rag-baseline",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "tools",
+      "name": "Tools",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 5,
+      "best": {
+        "source": "swe-bench",
+        "label": "Tools",
+        "model": "Tools + Claude 4 Opus (2025-05-22)",
+        "value": 0.732,
+        "ci": null,
+        "date": "2025-05-22",
+        "entries": 5
+      },
+      "repo": {
+        "full_name": "x1xhlol/system-prompts-and-models-of-ai-tools",
+        "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
+        "stars": 145070,
+        "forks": 34587,
+        "license": "GPL-3.0",
+        "homepage": null,
+        "language": null,
+        "created_at": "2025-03-05",
+        "pushed_at": "2026-10-12",
+        "description": "FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qode"
+      },
+      "npm": {
+        "name": "tools",
+        "version": "0.0.0",
+        "weekly": 424,
+        "link": "https://www.npmjs.com/package/tools"
+      },
+      "slug": "tools",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "low"
+    },
+    {
+      "key": "nfactorial",
+      "name": "nFactorial",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 4,
+      "best": {
+        "source": "swe-bench",
+        "label": "nFactorial",
+        "model": "nFactorial (2024-11-05)",
+        "value": 0.49200000000000005,
+        "ci": null,
+        "date": "2024-11-05",
+        "entries": 4
+      },
+      "repo": {
+        "full_name": "ricardo-agz/nfactorial",
+        "url": "https://github.com/ricardo-agz/nfactorial",
+        "stars": 11,
+        "forks": 0,
+        "license": null,
+        "homepage": "https://factorial.sh",
+        "language": "Python",
+        "created_at": "2025-05-24",
+        "pushed_at": "2026-05-04",
+        "description": "Build distributed agents that spawn other agents"
+      },
+      "npm": {
+        "name": "nfactorial",
+        "version": "1.0.0",
+        "weekly": 5,
+        "link": "https://www.npmjs.com/package/nfactorial"
+      },
+      "slug": "nfactorial",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "medium"
+    },
+    {
+      "key": "devlo",
+      "name": "devlo",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 3,
+      "best": {
+        "source": "swe-bench",
+        "label": "devlo",
+        "model": "devlo",
+        "value": 0.7020000000000001,
+        "ci": null,
+        "date": "2025-05-19",
+        "entries": 3
+      },
+      "repo": {
+        "full_name": "sujaykundu777/devlopr-jekyll",
+        "url": "https://github.com/sujaykundu777/devlopr-jekyll",
+        "stars": 742,
+        "forks": 1009,
+        "license": "MIT",
+        "homepage": "https://xplor4r.github.io",
+        "language": "SCSS",
+        "created_at": "2018-07-03",
+        "pushed_at": "2025-12-16",
+        "description": "(FREE SITE GENERATOR) - A Customizable/Hackable portfolio jekyll theme where you can blog using Markdown or CMS :rocket: in minutes built for developers. (with "
+      },
+      "npm": null,
+      "slug": "devlo",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "low"
+    },
+    {
+      "key": "autocoderover",
+      "name": "AutoCodeRover-v2.1",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 3,
+      "best": {
+        "source": "swe-bench",
+        "label": "AutoCodeRover-v2.1",
+        "model": "AutoCodeRover-v2.1 (Claude-3.5-Sonnet-20241022)",
+        "value": 0.516,
+        "ci": null,
+        "date": "2025-01-22",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "suryansb/Autocoderover",
+        "url": "https://github.com/suryansb/Autocoderover",
+        "stars": 0,
+        "forks": 0,
+        "license": null,
+        "homepage": null,
+        "language": "Jupyter Notebook",
+        "created_at": "2024-11-16",
+        "pushed_at": "2024-11-20",
+        "description": ""
+      },
+      "npm": null,
+      "slug": "autocoderover",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "medium"
+    },
+    {
+      "key": "solver",
+      "name": "Solver",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 3,
+      "best": {
+        "source": "swe-bench",
+        "label": "Solver",
+        "model": "Solver (2024-10-28)",
+        "value": 0.5,
+        "ci": null,
+        "date": "2024-10-28",
+        "entries": 3
+      },
+      "repo": {
+        "full_name": "QuipNetwork/quip-solver",
+        "url": "https://github.com/QuipNetwork/quip-solver",
+        "stars": 11582,
+        "forks": 163,
+        "license": "AGPL-3.0",
+        "homepage": "https://quip.network/",
+        "language": "Rust",
+        "created_at": "2026-01-16",
+        "pushed_at": "2026-12-03",
+        "description": "The quip network mining stack. This includes a coordinator and links all of the official quip network miners."
+      },
+      "npm": {
+        "name": "@tscircuit/solver-utils",
+        "version": "0.0.25",
+        "weekly": 146043,
+        "link": "https://www.npmjs.com/package/@tscircuit/solver-utils"
+      },
+      "slug": "solver",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "high"
+    },
+    {
+      "key": "prometheus",
+      "name": "Prometheus-v1.2.1",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Prometheus-v1.2.1",
+        "model": "Prometheus-v1.2.1 + GPT-5",
+        "value": 0.7440000000000001,
+        "ci": null,
+        "date": "2025-10-15",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "prometheus/prometheus",
+        "url": "https://github.com/prometheus/prometheus",
+        "stars": 68267,
+        "forks": 11105,
+        "license": "Apache-2.0",
+        "homepage": "https://prometheus.io/",
+        "language": "Go",
+        "created_at": "2012-11-24",
+        "pushed_at": "2026-12-07",
+        "description": "The Prometheus monitoring system and time series database."
+      },
+      "npm": {
+        "name": "@opentelemetry/exporter-prometheus",
+        "version": "0.302.0",
+        "weekly": 31165636,
+        "link": "https://www.npmjs.com/package/@opentelemetry/exporter-prometheus"
+      },
+      "slug": "prometheus",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "salesforce ai research sage",
+      "name": "Salesforce AI Research SAGE",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Salesforce AI Research SAGE",
+        "model": "Salesforce AI Research SAGE (OpenHands)",
+        "value": 0.738,
+        "ci": null,
+        "date": "2025-11-03",
+        "entries": 2
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "salesforce-ai-research-sage",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "nemotron cortexa",
+      "name": "Nemotron-CORTEXA",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Nemotron-CORTEXA",
+        "model": "Nemotron-CORTEXA",
+        "value": 0.682,
+        "ci": null,
+        "date": "2025-05-16",
+        "entries": 2
+      },
+      "repo": {
+        "full_name": "NVIDIA/Nemotron-CORTEXA",
+        "url": "https://github.com/NVIDIA/Nemotron-CORTEXA",
+        "stars": 29,
+        "forks": 12,
+        "license": "Apache-2.0",
+        "homepage": null,
+        "language": "Python",
+        "created_at": "2025-07-23",
+        "pushed_at": "2025-08-07",
+        "description": "Nemotron-CORTEXA is an open-source software engineering agent that fixes GitHub issues."
+      },
+      "npm": null,
+      "slug": "nemotron-cortexa",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "undisclosed",
+      "name": "Undisclosed",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Undisclosed",
+        "model": "GLM-4.6",
+        "value": 0.682,
+        "ci": null,
+        "date": "2025-09-30",
+        "entries": 2
+      },
+      "repo": {
+        "full_name": "ul0gic/lovable-undisclosed-analytics",
+        "url": "https://github.com/ul0gic/lovable-undisclosed-analytics",
+        "stars": 13,
+        "forks": 0,
+        "license": null,
+        "homepage": null,
+        "language": "JavaScript",
+        "created_at": "2025-11-27",
+        "pushed_at": "2026-03-18",
+        "description": ""
+      },
+      "npm": {
+        "name": "undisclosed",
+        "version": "2.3.3",
+        "weekly": 26,
+        "link": "https://www.npmjs.com/package/undisclosed"
+      },
+      "slug": "undisclosed",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "medium"
+    },
+    {
+      "key": "patchpilot",
+      "name": "PatchPilot-v1.1",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "PatchPilot-v1.1",
+        "model": "PatchPilot-v1.1",
+        "value": 0.6459999999999999,
+        "ci": null,
+        "date": "2025-05-03",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "ucsb-mlsec/PatchPilot",
+        "url": "https://github.com/ucsb-mlsec/PatchPilot",
+        "stars": 27,
+        "forks": 5,
+        "license": "MIT",
+        "homepage": null,
+        "language": "Python",
+        "created_at": "2025-05-29",
+        "pushed_at": "2025-06-05",
+        "description": "PatchPilot: A Stable and Cost-Efficient Agentic Patching Framework"
+      },
+      "npm": {
+        "name": "patchpilot",
+        "version": "0.5.0",
+        "weekly": 10,
+        "link": "https://www.npmjs.com/package/patchpilot"
+      },
+      "slug": "patchpilot",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "entropo r2e",
+      "name": "EntroPO + R2E",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "EntroPO + R2E",
+        "model": "EntroPO + R2E + Qwen3-Coder-30B-A3B-Instruct",
+        "value": 0.604,
+        "ci": null,
+        "date": "2025-09-01",
+        "entries": 2
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "entropo-r2e",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "emergent e1",
+      "name": "Emergent E1",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Emergent E1",
+        "model": "Emergent E1 (v2024-12-23)",
+        "value": 0.5720000000000001,
+        "ci": null,
+        "date": "2024-12-23",
+        "entries": 2
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "emergent-e1",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "gru",
+      "name": "Gru",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Gru",
+        "model": "Gru(2024-12-08)",
+        "value": 0.57,
+        "ci": null,
+        "date": "2024-12-08",
+        "entries": 2
+      },
+      "repo": {
+        "full_name": "morhetz/gruvbox",
+        "url": "https://github.com/morhetz/gruvbox",
+        "stars": 15857,
+        "forks": 1121,
+        "license": null,
+        "homepage": null,
+        "language": "Vim Script",
+        "created_at": "2012-11-28",
+        "pushed_at": "2026-09-18",
+        "description": "Retro groove color scheme for Vim"
+      },
+      "npm": {
+        "name": "gru",
+        "version": "0.0.2",
+        "weekly": 11,
+        "link": "https://www.npmjs.com/package/gru"
+      },
+      "slug": "gru",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "artemis agent",
+      "name": "Artemis Agent v2",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Artemis Agent v2",
+        "model": "Artemis Agent v2 (2025-09-24)",
+        "value": 0.57,
+        "ci": null,
+        "date": "2025-09-24",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "bassrehab/artemis-agents",
+        "url": "https://github.com/bassrehab/artemis-agents",
+        "stars": 3,
+        "forks": 2,
+        "license": "Apache-2.0",
+        "homepage": "https://artemis.subhadipmitra.com",
+        "language": "HTML",
+        "created_at": "2025-12-26",
+        "pushed_at": "2025-12-29",
+        "description": "A production-ready framework for structured multi-agent debates with adaptive evaluation, causal reasoning, and built-in safety monitoring."
+      },
+      "npm": null,
+      "slug": "artemis-agent",
+      "form_guess": "autonomous",
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "appmap navie",
+      "name": "AppMap Navie v2",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "AppMap Navie v2",
+        "model": "AppMap Navie v2",
+        "value": 0.47200000000000003,
+        "ci": null,
+        "date": "2024-11-06",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "appmap-navie",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "skywork swe 32b",
+      "name": "Skywork-SWE-32B",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 2,
+      "best": {
+        "source": "swe-bench",
+        "label": "Skywork-SWE-32B",
+        "model": "Skywork-SWE-32B + TTS(Bo8)",
+        "value": 0.47,
+        "ci": null,
+        "date": "2025-06-16",
+        "entries": 2
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "skywork-swe-32b",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "harness ai",
+      "name": "Harness AI",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Harness AI",
+        "model": "Harness AI",
+        "value": 0.748,
+        "ci": null,
+        "date": "2025-07-31",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "deepseek-ai/deepseek-harness",
+        "url": "https://github.com/deepseek-ai/deepseek-harness",
+        "stars": 291850,
+        "forks": 36659,
+        "license": "MIT",
+        "homepage": "https://deepseek.com/harness",
+        "language": "TypeScript",
+        "created_at": "2026-08-13",
+        "pushed_at": "2026-12-05",
+        "description": "DeepSeek Harness: Everything is a Plugin."
+      },
+      "npm": {
+        "name": "harness-ai",
+        "version": "0.2.1",
+        "weekly": 18,
+        "link": "https://www.npmjs.com/package/harness-ai"
+      },
+      "slug": "harness-ai",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "bloop",
+      "name": "Bloop",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Bloop",
+        "model": "Bloop",
+        "value": 0.7120000000000001,
+        "ci": null,
+        "date": "2025-07-10",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "BloopAI/bloop",
+        "url": "https://github.com/BloopAI/bloop",
+        "stars": 9471,
+        "forks": 597,
+        "license": "Apache-2.0",
+        "homepage": "https://bloop.ai",
+        "language": "Rust",
+        "created_at": "2022-12-10",
+        "pushed_at": "2024-12-04",
+        "description": "bloop is a fast code search engine written in Rust."
+      },
+      "npm": {
+        "name": "bloop",
+        "version": "0.1.3",
+        "weekly": 43,
+        "link": "https://www.npmjs.com/package/bloop"
+      },
+      "slug": "bloop",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "high"
+    },
+    {
+      "key": "zencoder",
+      "name": "Zencoder",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Zencoder",
+        "model": "Zencoder (2025-04-30)",
+        "value": 0.7,
+        "ci": null,
+        "date": "2025-04-30",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "ChadBurggraf/zencoder-cs",
+        "url": "https://github.com/ChadBurggraf/zencoder-cs",
+        "stars": 31,
+        "forks": 30,
+        "license": "NOASSERTION",
+        "homepage": null,
+        "language": "C#",
+        "created_at": "2010-10-04",
+        "pushed_at": "2022-08-30",
+        "description": "A .NET C# client library for zencoder.com."
+      },
+      "npm": {
+        "name": "zencoder",
+        "version": "2.0.1",
+        "weekly": 898,
+        "link": "https://www.npmjs.com/package/zencoder"
+      },
+      "slug": "zencoder",
+      "form_guess": null,
+      "oss_guess": "closed",
+      "confidence": "high"
+    },
+    {
+      "key": "aime coder",
+      "name": "Aime-coder v1",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Aime-coder v1",
+        "model": "Aime-coder v1 + Anthopic Claude 3.7 Sonnet",
+        "value": 0.664,
+        "ci": null,
+        "date": "2025-05-14",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "lugeng/swe-bench-aime-coder",
+        "url": "https://github.com/lugeng/swe-bench-aime-coder",
+        "stars": 0,
+        "forks": 0,
+        "license": null,
+        "homepage": null,
+        "language": null,
+        "created_at": "2025-05-12",
+        "pushed_at": "2025-05-12",
+        "description": ""
+      },
+      "npm": null,
+      "slug": "aime-coder",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "medium"
+    },
+    {
+      "key": "w b programmer o1 crosscheck5",
+      "name": "W&B Programmer O1 crosscheck5",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "W&B Programmer O1 crosscheck5",
+        "model": "W&B Programmer O1 crosscheck5",
+        "value": 0.6459999999999999,
+        "ci": null,
+        "date": "2025-01-17",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "w-b-programmer-o1-crosscheck5",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "codestory midwit agent",
+      "name": "CodeStory Midwit Agent",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "CodeStory Midwit Agent",
+        "model": "CodeStory Midwit Agent + swe-search",
+        "value": 0.622,
+        "ci": null,
+        "date": "2024-12-21",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "codestory-midwit-agent",
+      "form_guess": "autonomous",
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "learn by interact",
+      "name": "Learn-by-interact",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Learn-by-interact",
+        "model": "Learn-by-interact",
+        "value": 0.602,
+        "ci": null,
+        "date": "2025-01-10",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "MohammadYAmmar/Learn-OOP-interactively-by-C-sharp",
+        "url": "https://github.com/MohammadYAmmar/Learn-OOP-interactively-by-C-sharp",
+        "stars": 3,
+        "forks": 1,
+        "license": null,
+        "homepage": null,
+        "language": "C#",
+        "created_at": "2021-05-16",
+        "pushed_at": "2021-05-23",
+        "description": "The idea of the program is to learn Object-oriented programming interactively and at the same time you can see the files and link between them and relationships"
+      },
+      "npm": null,
+      "slug": "learn-by-interact",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "medium"
+    },
+    {
+      "key": "deepswe preview",
+      "name": "DeepSWE-Preview",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "DeepSWE-Preview",
+        "model": "DeepSWE-Preview + TTS(Bo16)",
+        "value": 0.588,
+        "ci": null,
+        "date": "2025-06-29",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "deepswe-preview",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "swe rizzo",
+      "name": "SWE-Rizzo",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "SWE-Rizzo",
+        "model": "SWE-Rizzo",
+        "value": 0.5660000000000001,
+        "ci": null,
+        "date": "2025-04-05",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "swe-rizzo",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "frogboss 32b",
+      "name": "FrogBoss-32B-2510",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "FrogBoss-32B-2510",
+        "model": "FrogBoss-32B-2510",
+        "value": 0.536,
+        "ci": null,
+        "date": "2025-11-10",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "frogboss-32b",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "codesweep swe agent",
+      "name": "CodeSweep - SWE-agent",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "CodeSweep - SWE-agent",
+        "model": "CodeSweep - SWE-agent - Kimi K2 Instruct",
+        "value": 0.534,
+        "ci": null,
+        "date": "2025-08-04",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "codesweep-swe-agent",
+      "form_guess": "autonomous",
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "bracket sh",
+      "name": "Bracket.sh",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Bracket.sh",
+        "model": "Bracket.sh",
+        "value": 0.532,
+        "ci": null,
+        "date": "2025-01-20",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "adobe/brackets-shell",
+        "url": "https://github.com/adobe/brackets-shell",
+        "stars": 1167,
+        "forks": 598,
+        "license": "MIT",
+        "homepage": "http://brackets.io",
+        "language": "Python",
+        "created_at": "2012-06-07",
+        "pushed_at": "2021-03-18",
+        "description": "CEF3-based application shell for Brackets."
+      },
+      "npm": null,
+      "slug": "bracket-sh",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "low"
+    },
+    {
+      "key": "google jules",
+      "name": "Google Jules",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Google Jules",
+        "model": "Google Jules + Gemini 2.0 Flash (v20241212-experimental)",
+        "value": 0.522,
+        "ci": null,
+        "date": "2024-12-12",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "administrakt0r/Jules-Google-AI-autonomous-agents",
+        "url": "https://github.com/administrakt0r/Jules-Google-AI-autonomous-agents",
+        "stars": 21,
+        "forks": 4,
+        "license": "MIT",
+        "homepage": "https://julesai.pages.dev/",
+        "language": "Shell",
+        "created_at": "2026-02-22",
+        "pushed_at": "2026-11-11",
+        "description": "📕Copy-Paste PROMPTS for deploying 🤖Autonomous AI Agents for Codebase Optimization➡️ Deploy specialized AI agents that work 24/7 to optimize, secure, and enhan"
+      },
+      "npm": {
+        "name": "@amitdeshmukh/google-jules-mcp",
+        "version": "0.1.6",
+        "weekly": 22,
+        "link": "https://www.npmjs.com/package/@amitdeshmukh/google-jules-mcp"
+      },
+      "slug": "google-jules",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "engine labs",
+      "name": "Engine Labs",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Engine Labs",
+        "model": "Engine Labs (2024-11-25)",
+        "value": 0.518,
+        "ci": null,
+        "date": "2024-11-25",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "Atri-Labs/atrilabs-engine",
+        "url": "https://github.com/Atri-Labs/atrilabs-engine",
+        "stars": 4057,
+        "forks": 184,
+        "license": "GPL-3.0",
+        "homepage": "https://atrilabs.com",
+        "language": "JavaScript",
+        "created_at": "2022-04-10",
+        "pushed_at": "2023-08-11",
+        "description": "🧘‍♂️ Open-source no-code & code web app builder"
+      },
+      "npm": {
+        "name": "@engine-labs/eval",
+        "version": "0.1.2",
+        "weekly": 15,
+        "link": "https://www.npmjs.com/package/@engine-labs/eval"
+      },
+      "slug": "engine-labs",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "medium"
+    },
+    {
+      "key": "bytedance marscode agent",
+      "name": "Bytedance MarsCode Agent",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Bytedance MarsCode Agent",
+        "model": "Bytedance MarsCode Agent",
+        "value": 0.5,
+        "ci": null,
+        "date": "2024-11-25",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "bytedance-marscode-agent",
+      "form_guess": "autonomous",
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "composio swe kit",
+      "name": "Composio SWE-Kit",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Composio SWE-Kit",
+        "model": "Composio SWE-Kit (2024-10-25)",
+        "value": 0.486,
+        "ci": null,
+        "date": "2024-10-25",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "composio-swe-kit",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "frogmini 14b",
+      "name": "FrogMini-14B-2510",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "FrogMini-14B-2510",
+        "model": "FrogMini-14B-2510",
+        "value": 0.45,
+        "ci": null,
+        "date": "2025-11-10",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "frogmini-14b",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "codeshellagent",
+      "name": "CodeShellAgent",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "CodeShellAgent",
+        "model": "CodeShellAgent + Gemini 2.0 Flash (Experimental)",
+        "value": 0.442,
+        "ci": null,
+        "date": "2025-01-18",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "codeshellagent",
+      "form_guess": "cli",
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "agentless lite",
+      "name": "Agentless Lite",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Agentless Lite",
+        "model": "Agentless Lite + O3 Mini (20250214)",
+        "value": 0.424,
+        "ci": null,
+        "date": "2025-02-14",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "sorendunn/Agentless-Lite",
+        "url": "https://github.com/sorendunn/Agentless-Lite",
+        "stars": 48,
+        "forks": 5,
+        "license": "MIT",
+        "homepage": null,
+        "language": "Python",
+        "created_at": "2025-02-11",
+        "pushed_at": "2025-04-15",
+        "description": "Agentless Lite: RAG-based SWE-Bench software engineering scaffold"
+      },
+      "npm": null,
+      "slug": "agentless-lite",
+      "form_guess": "autonomous",
+      "oss_guess": "open",
+      "confidence": "high"
+    },
+    {
+      "key": "amazon nova premier",
+      "name": "Amazon Nova Premier 1.0",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Amazon Nova Premier 1.0",
+        "model": "Amazon Nova Premier 1.0 (2025-04-30)",
+        "value": 0.424,
+        "ci": null,
+        "date": "2025-05-27",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "amazon-nova-premier",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "r2e gym",
+      "name": "R2E-Gym",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "R2E-Gym",
+        "model": "DeepSWE-Preview",
+        "value": 0.42200000000000004,
+        "ci": null,
+        "date": "2025-06-29",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "R2E-Gym/R2E-Gym",
+        "url": "https://github.com/R2E-Gym/R2E-Gym",
+        "stars": 355,
+        "forks": 71,
+        "license": "Apache-2.0",
+        "homepage": "https://r2e-gym.github.io/",
+        "language": "Python",
+        "created_at": "2025-04-06",
+        "pushed_at": "2025-07-13",
+        "description": "[COLM 2025] Official repository for R2E-Gym: Procedural Environment Generation and Hybrid Verifiers for Scaling Open-Weights SWE Agents"
+      },
+      "npm": null,
+      "slug": "r2e-gym",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "high"
+    },
+    {
+      "key": "swe exp",
+      "name": "SWE-Exp",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "SWE-Exp",
+        "model": "SWE-Exp",
+        "value": 0.42,
+        "ci": null,
+        "date": "2025-08-06",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "cslsolow/SWE-Exp",
+        "url": "https://github.com/cslsolow/SWE-Exp",
+        "stars": 49,
+        "forks": 2,
+        "license": "Apache-2.0",
+        "homepage": null,
+        "language": "Python",
+        "created_at": "2025-07-19",
+        "pushed_at": "2025-10-17",
+        "description": "SWE-Exp: Experience-Driven Software Issue Resolution"
+      },
+      "npm": null,
+      "slug": "swe-exp",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "high"
+    }
+  ]
+}
