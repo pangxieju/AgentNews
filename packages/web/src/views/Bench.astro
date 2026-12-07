@@ -4,7 +4,8 @@
  * 数据来自 data/bench/latest.json（由 pnpm bench 生成）。
  */
 import Base from '../layouts/Base.astro';
-import { loadBench, type BenchModel } from '../lib/data';
+import AgentIcon from '../components/AgentIcon';
+import { loadAgentsMeta, loadBench, type BenchModel } from '../lib/data';
 import { type Lang, pathFor, t } from '../i18n/dict';
 import { fmt } from '../lib/shared';
 import type { BenchAgentStat, BenchBoard } from '@agentnews/core';
@@ -17,6 +18,24 @@ const { lang, model } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
 
 const bench = loadBench();
+const metaAll = loadAgentsMeta();
+/** 评测 id → 我们目录里的 slug（只用于取图标；不影响数据口径） */
+const ICON_ALIAS: Record<string, string> = {
+  codex: 'codex-cli',
+  'cline-cli': 'cline',
+  'opencode-2.2.7': 'opencode',
+  'kimi-code': 'kimi-cli',
+  'antigravity-cli': 'antigravity',
+  hermes: 'hermes-agent',
+};
+const iconFor = (id: string): string | null => {
+  const m = metaAll[ICON_ALIAS[id] ?? id] ?? metaAll[id];
+  return m?.icon ?? null;
+};
+const initialOf = (id: string, label?: string): string => {
+  const s = (label ?? id).trim();
+  return [...s][0]?.toUpperCase() ?? '?';
+};
 const board: BenchBoard | null =
   bench ? (bench.boards.find((b) => b.model === (model ?? 'all')) ?? bench.boards[0] ?? null) : null;
 
@@ -42,12 +61,15 @@ const plotW = W - PAD.l - PAD.r;
 const plotH = HT - PAD.t - PAD.b;
 
 let scatters: Array<{
+  i: number;
   x: number;
   y: number;
   yLo: number;
   yHi: number;
   a: BenchAgentStat;
   color: string;
+  icon: string | null;
+  letter: string;
 }> = [];
 let xTicks: Array<{ x: number; label: string }> = [];
 let yTicks: Array<{ y: number; label: string }> = [];
@@ -63,12 +85,15 @@ if (pts.length) {
   const sy = (v: number) => PAD.t + (1 - (v - ymin) / (ymax - ymin)) * plotH;
 
   scatters = pts.map((a, i) => ({
+    i,
     x: sx(a.costPerPass),
     y: sy(a.passRate),
     yLo: sy(a.ciLow),
     yHi: sy(a.ciHigh),
     a,
     color: PALETTE[i % PALETTE.length]!,
+    icon: iconFor(a.agent),
+    letter: initialOf(a.agent, a.label),
   }));
 
   const nice = [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5];
@@ -130,7 +155,13 @@ const SH = 420;
 const SPAD = { l: 58, r: 18, t: 26, b: 48 };
 const spw = SW - SPAD.l - SPAD.r;
 const sph = SH - SPAD.t - SPAD.b;
-let sensLines: Array<{ agent: string; points: Array<{ x: number; y: number }>; color: string; label: string }> = [];
+let sensLines: Array<{
+  agent: string;
+  points: Array<{ x: number; y: number }>;
+  color: string;
+  label: string;
+  icon: string | null;
+}> = [];
 let sxTicks: Array<{ x: number; label: string }> = [];
 let syTicks: Array<{ y: number; label: string }> = [];
 if (sensPts.length && lineAgents.length) {
@@ -149,6 +180,7 @@ if (sensPts.length && lineAgents.length) {
       points: ordered.map((p) => ({ x: sx(p.cost), y: sy(p.pass) })),
       color: PALETTE[i % PALETTE.length]!,
       label: pts[0]!.label,
+      icon: iconFor(pts[0]!.agent),
     };
   });
   const nice = [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1, 1.5, 2];
@@ -215,6 +247,13 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         <div class="box-header">{en ? 'Pass rate vs cost per pass' : '通过率 × 单次通过成本'}</div>
         <div class="box-body">
           <svg viewBox={`0 0 ${W} ${HT}`} width="100%" style="max-width:760px;height:auto" role="img" aria-label={en ? 'scatter of pass rate vs cost per pass' : '通过率与单次通过成本散点图'}>
+            <defs>
+              {scatters.map((s) => (
+                <clipPath id={`bench-clip-${s.i}`}>
+                  <circle cx={s.x} cy={s.y} r={6} />
+                </clipPath>
+              ))}
+            </defs>
             {
               yTicks.map((tk) => (
                 <g>
@@ -240,7 +279,25 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                   <line x1={s.x} x2={s.x} y1={s.yHi} y2={s.yLo} stroke={s.color} stroke-width="1.5" opacity="0.55" />
                   <line x1={s.x - 3} x2={s.x + 3} y1={s.yLo} y2={s.yLo} stroke={s.color} stroke-width="1.5" opacity="0.55" />
                   <line x1={s.x - 3} x2={s.x + 3} y1={s.yHi} y2={s.yHi} stroke={s.color} stroke-width="1.5" opacity="0.55" />
-                  <circle cx={s.x} cy={s.y} r={topLabels.has(s.a.agent) ? 5 : 3.5} fill={s.color} stroke="var(--paper, #fff)" stroke-width="1" />
+                  {s.icon ? (
+                    <g>
+                      <circle cx={s.x} cy={s.y} r={7.5} fill="var(--paper, #fff)" stroke={s.color} stroke-width="1.4" />
+                      <image
+                        href={s.icon}
+                        x={s.x - 6}
+                        y={s.y - 6}
+                        width="12"
+                        height="12"
+                        preserveAspectRatio="xMidYMid slice"
+                        clip-path={`url(#bench-clip-${s.i})`}
+                      />
+                    </g>
+                  ) : (
+                    <g>
+                      <circle cx={s.x} cy={s.y} r={topLabels.has(s.a.agent) ? 6 : 4} fill={s.color} />
+                      <text x={s.x} y={s.y + 2.4} text-anchor="middle" font-size="6.5" fill="#fff" font-weight="600">{s.letter}</text>
+                    </g>
+                  )}
                   {topLabels.has(s.a.agent) && (
                     <text x={s.x + 7} y={s.y + 3} font-size="10" fill="currentColor" opacity="0.85">{s.a.label ?? s.a.agent}</text>
                   )}
@@ -277,7 +334,10 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                   <tr>
                     <td class="pos">{a.rank ?? '—'}{a.tied ? '=' : ''}</td>
                     <td>
-                      <a class="name" href={H(`/agent/${a.agent}/`)}>{a.label ?? a.agent}</a>
+                      <div class="agent-cell">
+                        <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={20} />
+                        <a class="name" href={H(`/agent/${a.agent}/`)}>{a.label ?? a.agent}</a>
+                      </div>
                     </td>
                     <td class="num">
                       <strong>{fmtPct(a.passRate)}</strong>
@@ -334,9 +394,13 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                     stroke-width="1.6"
                     opacity={sensLabeled.has(ln.agent) ? 0.9 : 0.35}
                   />
-                  {ln.points.map((p) => (
-                    <circle cx={p.x} cy={p.y} r="3.2" fill={ln.color} stroke="var(--paper,#fff)" stroke-width="1" />
-                  ))}
+                  {ln.points.map((p) =>
+                    sensLabeled.has(ln.agent) && ln.icon ? (
+                      <image href={ln.icon} x={p.x - 4.5} y={p.y - 4.5} width="9" height="9" preserveAspectRatio="xMidYMid slice" />
+                    ) : (
+                      <circle cx={p.x} cy={p.y} r="3.2" fill={ln.color} stroke="var(--paper,#fff)" stroke-width="1" />
+                    ),
+                  )}
                   {sensLabeled.has(ln.agent) && (
                     <text x={ln.points[0]!.x + 6} y={ln.points[0]!.y - 4} font-size="9.5" fill={ln.color}>{ln.label}</text>
                   )}
@@ -372,7 +436,12 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
               <tbody>
                 {heatAgents.map((a) => (
                   <tr>
-                    <td style="font-size:11px;white-space:nowrap;position:sticky;left:0;background:var(--paper);padding-right:6px">{a.label ?? a.agent}</td>
+                    <td style="font-size:11px;white-space:nowrap;position:sticky;left:0;background:var(--paper);padding-right:6px">
+                      <span class="agent-cell" style="gap:6px">
+                        <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={14} />
+                        {a.label ?? a.agent}
+                      </span>
+                    </td>
                     {heatTasks.map((tk) => {
                       const v = heatOf(a, tk);
                       return (
