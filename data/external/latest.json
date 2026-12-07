@@ -69,6 +69,18 @@
         "url": "https://www.tbench.ai/leaderboard"
       }
     ],
+    "muse-code": [
+      {
+        "source": "terminal-bench",
+        "label": "Muse Code",
+        "model": "Muse Wonder ( xhigh )",
+        "value": 0.47,
+        "ci": 0.038,
+        "date": "2026-10-12",
+        "entries": 3,
+        "url": "https://www.tbench.ai/leaderboard"
+      }
+    ],
     "mini-swe-agent": [
       {
         "source": "swe-bench",
@@ -357,7 +369,6 @@
     ]
   },
   "unmatched": {
-    "terminal-bench:Muse Code": 3,
     "swe-bench:EPAM AI/Run Developer Agent": 6,
     "swe-bench:Harness AI": 1,
     "swe-bench:Prometheus-v1.2.1": 1,
@@ -414,15 +425,6 @@
     "swe-bench:RAG baseline": 6
   },
   "candidates": [
-    {
-      "source": "terminal-bench",
-      "label": "Muse Code",
-      "model": "Muse Wonder ( xhigh )",
-      "value": 0.47,
-      "ci": 0.038,
-      "date": "2026-10-12",
-      "entries": 3
-    },
     {
       "source": "swe-bench",
       "label": "EPAM AI/Run Developer Agent",

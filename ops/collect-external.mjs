@@ -21,6 +21,7 @@ const OUT = join(OUT_DIR, 'latest.json');
 /** 外部 agent 名称 → 我们的 slug。只放有把握的映射；未命中的写进 unmatched 供人工复核。 */
 const ALIASES = {
   'aider': 'aider',
+  'muse code': 'muse-code',
   'atlassian rovo dev': 'rovo-dev',
   'acoder': 'acoder',
   'swe-fixer': 'swe-fixer',

@@ -245,45 +245,6 @@
       "confidence": "high"
     },
     {
-      "key": "muse code",
-      "name": "Muse Code",
-      "sources": [
-        "terminal-bench"
-      ],
-      "entries": 3,
-      "best": {
-        "source": "terminal-bench",
-        "label": "Muse Code",
-        "model": "Muse Wonder ( xhigh )",
-        "value": 0.47,
-        "ci": 0.038,
-        "date": "2026-10-12",
-        "entries": 3
-      },
-      "repo": {
-        "full_name": "celiarceron-byte/meta-muse-wonder-code-subscription",
-        "url": "https://github.com/celiarceron-byte/meta-muse-wonder-code-subscription",
-        "stars": 128,
-        "forks": 0,
-        "license": null,
-        "homepage": "https://app.coregold.io/signup?invite_code=ADvlj9b",
-        "language": null,
-        "created_at": "2026-11-09",
-        "pushed_at": "2026-11-09",
-        "description": "Meta Muse Wonder 与 Muse Code 编程模型订阅避坑：解决海外商户代码拒付与团队多席位开通。"
-      },
-      "npm": {
-        "name": "@muse-code/sdk",
-        "version": "1.4.25",
-        "weekly": 492494,
-        "link": "https://www.npmjs.com/package/@muse-code/sdk"
-      },
-      "slug": "muse-code",
-      "form_guess": null,
-      "oss_guess": null,
-      "confidence": "high"
-    },
-    {
       "key": "prometheus",
       "name": "Prometheus-v1.2.1",
       "sources": [
@@ -641,7 +602,7 @@
       "repo": {
         "full_name": "deepseek-ai/deepseek-harness",
         "url": "https://github.com/deepseek-ai/deepseek-harness",
-        "stars": 291848,
+        "stars": 291850,
         "forks": 36659,
         "license": "MIT",
         "homepage": "https://deepseek.com/harness",
@@ -1236,6 +1197,40 @@
       },
       "npm": null,
       "slug": "r2e-gym",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "high"
+    },
+    {
+      "key": "swe exp",
+      "name": "SWE-Exp",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "SWE-Exp",
+        "model": "SWE-Exp",
+        "value": 0.42,
+        "ci": null,
+        "date": "2025-08-06",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "cslsolow/SWE-Exp",
+        "url": "https://github.com/cslsolow/SWE-Exp",
+        "stars": 49,
+        "forks": 2,
+        "license": "Apache-2.0",
+        "homepage": null,
+        "language": "Python",
+        "created_at": "2025-07-19",
+        "pushed_at": "2025-10-17",
+        "description": "SWE-Exp: Experience-Driven Software Issue Resolution"
+      },
+      "npm": null,
+      "slug": "swe-exp",
       "form_guess": null,
       "oss_guess": "open",
       "confidence": "high"

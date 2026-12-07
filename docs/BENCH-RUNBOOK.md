@@ -194,8 +194,9 @@ pnpm collect:external     # → data/external/latest.json
 - 已接入 `daily.yml`，每日采集后随快照一起提交并部署。
 
 名称映射在 `ops/collect-external.mjs` 的 `ALIASES`，未命中的写进 `unmatched`（当前 68 个），
-按需补别名即可扩大覆盖。当前覆盖 27 个我们已收录的 agent。
+按需补别名即可扩大覆盖。当前覆盖 28 个我们已收录的 agent。
 
 > 由外部榜反推的待收录清单见 `docs/CANDIDATES.md`（`pnpm candidates:external` 生成，渠道需人工核验）。
+> **候选阶段已完成**：已验证并入库 12 个产品向企业/项目；剩余 54 个为研究向提交或无官方 repo，暂不收录。
 > 试过但暂不采用：GAIA（HF Space，100 条提交里没有我们收录的产品名）、WebArena（已改为 WebArena-x 落地页，无榜）、
 > OSWorld（榜上多是模型/研究原型，非同口径 agent）。这三者对「产品目录」覆盖率提升很小。

@@ -1859,3 +1859,14 @@
   note: 自托管 AI 编码助手；上游仓库已归档（2026-05），产品可能继续
   sources:
     - { kind: github, identifier: smallcloudai/refact, is_primary: true }
+
+- slug: muse-code
+  name: Muse Code
+  vendor: Meta Models
+  form: cli
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://meta-models.github.io/muse-code-sdk/
+  note: Muse Code 官方 SDK / 文档仓库；Terminal-Bench 有提交（Muse Wonder）
+  sources:
+    - { kind: github, identifier: meta-models/muse-code-sdk, is_primary: true }
