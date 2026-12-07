@@ -1,4 +1,11 @@
 {
+  "acoder": {
+    "file": "acoder.acb137d9.png",
+    "source": "github",
+    "w": 192,
+    "h": 192,
+    "url": "https://github.com/ACoder-AI.png?size=192"
+  },
   "agent-framework": {
     "file": "agent-framework.6bb00c38.png",
     "source": "github",
@@ -12,6 +19,13 @@
     "w": 0,
     "h": 0,
     "url": "https://raw.githubusercontent.com/frdel/agent-zero/HEAD/docs/res/a0-vector-graphics/horizontal_banner.svg"
+  },
+  "agentless": {
+    "file": "agentless.296a6c02.svg",
+    "source": "readme",
+    "w": 0,
+    "h": 0,
+    "url": "https://forthebadge.com/images/badges/license-mit.svg"
   },
   "agentscope": {
     "file": "agentscope.0c080187.svg",
@@ -524,6 +538,13 @@
     "h": 0,
     "url": "https://fe-static.ima.myqcloud.com/ima/assets/chat/favicon.svg"
   },
+  "joycode": {
+    "file": "joycode.13f755aa.png",
+    "source": "github",
+    "w": 192,
+    "h": 192,
+    "url": "https://github.com/jd-opensource.png?size=192"
+  },
   "jules": {
     "file": "jules.771ff79e.svg",
     "source": "html",
@@ -615,6 +636,20 @@
     "h": 133,
     "url": "https://img.alicdn.com/imgextra/i1/O1CN01BN6Jtc1lCfJNviV7H_!!6000000004783-2-tps-134-133.png"
   },
+  "lingxi": {
+    "file": "lingxi.2a7c7b7f.png",
+    "source": "github",
+    "w": 192,
+    "h": 192,
+    "url": "https://github.com/lingxi-agent.png?size=192"
+  },
+  "live-swe-agent": {
+    "file": "live-swe-agent.dd86be0d.png",
+    "source": "github",
+    "w": 420,
+    "h": 420,
+    "url": "https://github.com/OpenAutoCoder.png?size=192"
+  },
   "llamaindex": {
     "file": "llamaindex.a2609ce2.png",
     "source": "logo",
@@ -650,6 +685,13 @@
     "h": 256,
     "url": "https://icon.horse/icon/www.metaso.cn"
   },
+  "mini-swe-agent": {
+    "file": "mini-swe-agent.9d95a3be.svg",
+    "source": "readme",
+    "w": 0,
+    "h": 0,
+    "url": "https://raw.githubusercontent.com/SWE-agent/swe-agent-media/refs/heads/main/media/logos_banners/sweagent_logo_text_below.svg"
+  },
   "minimax-agent": {
     "file": "minimax-agent.f951b028.png",
     "source": "html",
@@ -664,6 +706,13 @@
     "h": 0,
     "url": "https://github.com/mistralai/mistral-vibe/actions/workflows/ci.yml/badge.svg"
   },
+  "moatless-tools": {
+    "file": "moatless-tools.f6b0dd54.png",
+    "source": "github",
+    "w": 192,
+    "h": 192,
+    "url": "https://github.com/aorwall.png?size=192"
+  },
   "mobileagent": {
     "file": "mobileagent.c61e8f19.png",
     "source": "github",
@@ -677,6 +726,13 @@
     "w": 192,
     "h": 192,
     "url": "https://github.com/modelscope.png?size=192"
+  },
+  "muse-code": {
+    "file": "muse-code.0ca5129c.png",
+    "source": "github",
+    "w": 192,
+    "h": 192,
+    "url": "https://github.com/meta-models.png?size=192"
   },
   "nami-ai": {
     "file": "nami-ai.00f1330b.png",
@@ -818,12 +874,26 @@
     "h": 0,
     "url": "https://ragflow.io/img/logo.svg"
   },
+  "refact": {
+    "file": "refact.62bf171d.png",
+    "source": "html",
+    "w": 255,
+    "h": 255,
+    "url": "https://refact.ai/favicon.png"
+  },
   "roo-code": {
     "file": "roo-code.5546840d.png",
     "source": "logo",
     "w": 256,
     "h": 256,
     "url": "https://icon.horse/icon/roocode.com"
+  },
+  "rovo-dev": {
+    "file": "rovo-dev.6ec88d74.png",
+    "source": "well-known",
+    "w": 180,
+    "h": 180,
+    "url": "https://www.atlassian.com/apple-touch-icon.png"
   },
   "self-operating-computer": {
     "file": "self-operating-computer.151be572.png",
@@ -860,6 +930,13 @@
     "h": 1848,
     "url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/smolagents/benchmark_code_agents.jpeg"
   },
+  "sonar-foundation-agent": {
+    "file": "sonar-foundation-agent.658f60e9.png",
+    "source": "github",
+    "w": 192,
+    "h": 192,
+    "url": "https://github.com/AutoCodeRoverSG.png?size=192"
+  },
   "spark": {
     "file": "spark.d5f4c14d.ico",
     "source": "logo",
@@ -894,6 +971,13 @@
     "w": 0,
     "h": 0,
     "url": "https://github.com/SWE-agent/SWE-agent/actions/workflows/check-links-periodic.yaml/badge.svg"
+  },
+  "swe-fixer": {
+    "file": "swe-fixer.936087bd.png",
+    "source": "github",
+    "w": 192,
+    "h": 192,
+    "url": "https://github.com/InternLM.png?size=192"
   },
   "tabnine": {
     "file": "tabnine.efd50868.png",
