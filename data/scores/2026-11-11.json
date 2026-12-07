@@ -1,13 +1,13 @@
 {
   "date": "2026-11-11",
-  "version": "v1",
+  "version": "v3",
   "rows": [
     {
       "slug": "codex-cli",
       "name": "Codex CLI",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 88.4,
+      "score": 92,
       "rank_in_form": 1,
       "delta_1d": 136,
       "delta_7d": null,
@@ -43,14 +43,23 @@
       ],
       "age_days": 576,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "opencode",
       "name": "OpenCode",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 86.1,
+      "score": 89,
       "rank_in_form": 2,
       "delta_1d": 144,
       "delta_7d": null,
@@ -86,14 +95,23 @@
       ],
       "age_days": 559,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "pi",
       "name": "Pi",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 76.1,
+      "score": 80,
       "rank_in_form": 3,
       "delta_1d": 98,
       "delta_7d": null,
@@ -129,14 +147,23 @@
       ],
       "age_days": 458,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "gemini-cli",
       "name": "Gemini CLI",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 71.6,
+      "score": 75,
       "rank_in_form": 4,
       "delta_1d": 15,
       "delta_7d": null,
@@ -170,14 +197,23 @@
       "flags": [],
       "age_days": 572,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "openhands",
       "name": "OpenHands",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 67.5,
+      "score": 74,
       "rank_in_form": 5,
       "delta_1d": 61,
       "delta_7d": null,
@@ -211,14 +247,22 @@
       "flags": [],
       "age_days": 972,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "goose",
       "name": "Goose",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 66.7,
+      "score": 73,
       "rank_in_form": 6,
       "delta_1d": 19,
       "delta_7d": null,
@@ -252,15 +296,23 @@
       "flags": [],
       "age_days": 809,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "claude-code",
       "name": "Claude Code",
       "form": "cli",
       "oss_bucket": "closed",
-      "score": 61.7,
-      "rank_in_form": 7,
+      "score": 52,
+      "rank_in_form": 1,
       "delta_1d": null,
       "delta_7d": null,
       "delta_30d": null,
@@ -295,15 +347,21 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "qwen-code",
       "name": "Qwen Code",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 56.4,
-      "rank_in_form": 8,
+      "score": 56,
+      "rank_in_form": 7,
       "delta_1d": 20,
       "delta_7d": null,
       "delta_30d": null,
@@ -336,15 +394,24 @@
       "flags": [],
       "age_days": 502,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "copilot-cli",
       "name": "Copilot CLI",
       "form": "cli",
       "oss_bucket": "closed",
-      "score": 49.5,
-      "rank_in_form": 9,
+      "score": 43,
+      "rank_in_form": 2,
       "delta_1d": null,
       "delta_7d": null,
       "delta_30d": null,
@@ -379,15 +446,21 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "forgecode",
       "name": "Forge",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 39,
-      "rank_in_form": 10,
+      "score": 41,
+      "rank_in_form": 9,
       "delta_1d": 1,
       "delta_7d": null,
       "delta_30d": null,
@@ -420,14 +493,22 @@
       "flags": [],
       "age_days": 702,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "aider",
       "name": "Aider",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 38.4,
+      "score": 31,
       "rank_in_form": 11,
       "delta_1d": 11,
       "delta_7d": null,
@@ -461,15 +542,24 @@
       "flags": [],
       "age_days": 1281,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "kimi-cli",
       "name": "Kimi CLI",
       "form": "cli",
       "oss_bucket": "closed",
-      "score": 37.2,
-      "rank_in_form": 12,
+      "score": 20,
+      "rank_in_form": 3,
       "delta_1d": null,
       "delta_7d": null,
       "delta_30d": null,
@@ -502,15 +592,21 @@
       "flags": [],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "crush",
       "name": "Crush",
       "form": "cli",
       "oss_bucket": "semi",
-      "score": 37,
-      "rank_in_form": 13,
+      "score": 42,
+      "rank_in_form": 8,
       "delta_1d": 7,
       "delta_7d": null,
       "delta_30d": null,
@@ -543,15 +639,24 @@
       "flags": [],
       "age_days": 538,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "amp",
       "name": "Amp",
       "form": "cli",
       "oss_bucket": "closed",
-      "score": 33.2,
-      "rank_in_form": 14,
+      "score": 20,
+      "rank_in_form": 3,
       "delta_1d": null,
       "delta_7d": null,
       "delta_30d": null,
@@ -584,15 +689,21 @@
       "flags": [],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "auggie",
       "name": "Auggie CLI",
       "form": "cli",
       "oss_bucket": "closed",
-      "score": 25,
-      "rank_in_form": 15,
+      "score": 9,
+      "rank_in_form": 5,
       "delta_1d": null,
       "delta_7d": null,
       "delta_30d": null,
@@ -625,15 +736,21 @@
       "flags": [],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "plandex",
       "name": "Plandex",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 24,
-      "rank_in_form": 16,
+      "score": 12,
+      "rank_in_form": 12,
       "delta_1d": 1,
       "delta_7d": null,
       "delta_30d": null,
@@ -666,15 +783,23 @@
       "flags": [],
       "age_days": 1113,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "mistral-vibe",
       "name": "Mistral Vibe",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 23.8,
-      "rank_in_form": 17,
+      "score": 34,
+      "rank_in_form": 10,
       "delta_1d": 6,
       "delta_7d": null,
       "delta_30d": null,
@@ -707,15 +832,23 @@
       "flags": [],
       "age_days": 337,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "droid",
       "name": "Factory Droid",
       "form": "cli",
       "oss_bucket": "closed",
-      "score": 20.9,
-      "rank_in_form": 18,
+      "score": 5,
+      "rank_in_form": 6,
       "delta_1d": null,
       "delta_7d": null,
       "delta_30d": null,
@@ -748,15 +881,21 @@
       "flags": [],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "iflow-cli",
       "name": "iFlow CLI",
       "form": "cli",
       "oss_bucket": "open",
-      "score": 8.3,
-      "rank_in_form": 19,
+      "score": 5,
+      "rank_in_form": 13,
       "delta_1d": -1,
       "delta_7d": null,
       "delta_30d": null,
@@ -789,7 +928,16 @@
       "flags": [],
       "age_days": 471,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "cursor-cli",
@@ -832,14 +980,19 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "cline",
       "name": "Cline",
       "form": "ide-plugin",
       "oss_bucket": "open",
-      "score": 84.9,
+      "score": 77,
       "rank_in_form": 1,
       "delta_1d": 30,
       "delta_7d": null,
@@ -875,14 +1028,23 @@
       ],
       "age_days": 857,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "continue",
       "name": "Continue",
       "form": "ide-plugin",
       "oss_bucket": "open",
-      "score": 70.5,
+      "score": 57,
       "rank_in_form": 2,
       "delta_1d": 10,
       "delta_7d": null,
@@ -918,14 +1080,23 @@
       ],
       "age_days": 1266,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "kilo-code",
       "name": "Kilo Code",
       "form": "ide-plugin",
       "oss_bucket": "open",
-      "score": 52,
+      "score": 44,
       "rank_in_form": 3,
       "delta_1d": 8,
       "delta_7d": null,
@@ -959,14 +1130,23 @@
       "flags": [],
       "age_days": 610,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "roo-code",
       "name": "Roo Code",
       "form": "ide-plugin",
       "oss_bucket": "open",
-      "score": 43.2,
+      "score": 25,
       "rank_in_form": 4,
       "delta_1d": 2,
       "delta_7d": null,
@@ -1002,14 +1182,23 @@
       ],
       "age_days": 740,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "cody",
       "name": "Cody",
       "form": "ide-plugin",
       "oss_bucket": "open",
-      "score": 17.7,
+      "score": 12,
       "rank_in_form": 5,
       "delta_1d": 0,
       "delta_7d": null,
@@ -1043,7 +1232,15 @@
       "flags": [],
       "age_days": 1219,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "amazon-q",
@@ -1086,7 +1283,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "codegeex",
@@ -1129,7 +1331,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "comate",
@@ -1172,7 +1379,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "gemini-code-assist",
@@ -1215,7 +1427,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "github-copilot",
@@ -1258,7 +1475,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "junie",
@@ -1301,7 +1523,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "lingma",
@@ -1344,7 +1571,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "qodo",
@@ -1387,7 +1619,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "tabnine",
@@ -1430,14 +1667,19 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "zed",
       "name": "Zed",
       "form": "ide-app",
       "oss_bucket": "open",
-      "score": 84.2,
+      "score": 88,
       "rank_in_form": 1,
       "delta_1d": 55,
       "delta_7d": null,
@@ -1471,15 +1713,23 @@
       "flags": [],
       "age_days": 2089,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "theia",
       "name": "Eclipse Theia",
       "form": "ide-app",
       "oss_bucket": "open",
-      "score": 50.3,
-      "rank_in_form": 2,
+      "score": 52,
+      "rank_in_form": null,
       "delta_1d": 4,
       "delta_7d": null,
       "delta_30d": null,
@@ -1512,15 +1762,23 @@
       "flags": [],
       "age_days": 3546,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "qoder",
       "name": "Qoder",
       "form": "ide-app",
       "oss_bucket": "closed",
-      "score": 46.1,
-      "rank_in_form": 3,
+      "score": 14,
+      "rank_in_form": 1,
       "delta_1d": null,
       "delta_7d": null,
       "delta_30d": null,
@@ -1553,15 +1811,21 @@
       "flags": [],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "void-editor",
       "name": "Void",
       "form": "ide-app",
       "oss_bucket": "open",
-      "score": 37.3,
-      "rank_in_form": 4,
+      "score": 25,
+      "rank_in_form": 2,
       "delta_1d": 0,
       "delta_7d": null,
       "delta_30d": null,
@@ -1594,7 +1858,15 @@
       "flags": [],
       "age_days": 790,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "antigravity",
@@ -1637,7 +1909,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "codebuddy",
@@ -1680,7 +1957,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "cursor",
@@ -1723,7 +2005,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "firebase-studio",
@@ -1766,7 +2053,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "kiro",
@@ -1809,7 +2101,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "trae",
@@ -1852,7 +2149,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "windsurf",
@@ -1895,7 +2197,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "warp-agent",
@@ -1938,14 +2245,19 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "browser-use",
       "name": "Browser-use",
       "form": "browser",
       "oss_bucket": "open",
-      "score": 82.8,
+      "score": 87,
       "rank_in_form": 1,
       "delta_1d": 107,
       "delta_7d": null,
@@ -1981,15 +2293,24 @@
       ],
       "age_days": 740,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "open-interpreter",
       "name": "Open Interpreter",
       "form": "browser",
       "oss_bucket": "open",
-      "score": 62.9,
-      "rank_in_form": 2,
+      "score": 72,
+      "rank_in_form": null,
       "delta_1d": 2,
       "delta_7d": null,
       "delta_30d": null,
@@ -2022,15 +2343,24 @@
       "flags": [],
       "age_days": 1215,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "stagehand",
       "name": "Stagehand",
       "form": "browser",
       "oss_bucket": "open",
-      "score": 52.6,
-      "rank_in_form": 3,
+      "score": 59,
+      "rank_in_form": 2,
       "delta_1d": 0,
       "delta_7d": null,
       "delta_30d": null,
@@ -2063,15 +2393,23 @@
       "flags": [],
       "age_days": 961,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "skyvern",
       "name": "Skyvern",
       "form": "browser",
       "oss_bucket": "open",
-      "score": 40.9,
-      "rank_in_form": 4,
+      "score": 45,
+      "rank_in_form": 3,
       "delta_1d": 1,
       "delta_7d": null,
       "delta_30d": null,
@@ -2104,15 +2442,24 @@
       "flags": [],
       "age_days": 986,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "nanobrowser",
       "name": "Nanobrowser",
       "form": "browser",
       "oss_bucket": "open",
-      "score": 17.7,
-      "rank_in_form": 5,
+      "score": 37,
+      "rank_in_form": 4,
       "delta_1d": 10,
       "delta_7d": null,
       "delta_30d": null,
@@ -2145,7 +2492,15 @@
       "flags": [],
       "age_days": 679,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "atlas",
@@ -2188,7 +2543,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "comet",
@@ -2231,14 +2591,19 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "langchain",
       "name": "LangChain",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 84,
+      "score": 98,
       "rank_in_form": 1,
       "delta_1d": 31,
       "delta_7d": null,
@@ -2274,15 +2639,24 @@
       ],
       "age_days": 1485,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "vercel-ai-sdk",
       "name": "Vercel AI SDK",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 71.6,
-      "rank_in_form": 2,
+      "score": 85,
+      "rank_in_form": null,
       "delta_1d": 7,
       "delta_7d": null,
       "delta_30d": null,
@@ -2317,14 +2691,23 @@
       ],
       "age_days": 1267,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "langgraph",
       "name": "LangGraph",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 69.1,
+      "score": 83,
       "rank_in_form": 3,
       "delta_1d": 27,
       "delta_7d": null,
@@ -2360,15 +2743,24 @@
       ],
       "age_days": 1189,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "openai-agents",
       "name": "OpenAI Agents SDK",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 64.5,
-      "rank_in_form": 4,
+      "score": 78,
+      "rank_in_form": 5,
       "delta_1d": 6,
       "delta_7d": null,
       "delta_30d": null,
@@ -2403,14 +2795,23 @@
       ],
       "age_days": 609,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "agno",
       "name": "Agno",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 60.3,
+      "score": 78,
       "rank_in_form": 5,
       "delta_1d": 11,
       "delta_7d": null,
@@ -2444,15 +2845,24 @@
       "flags": [],
       "age_days": 1651,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "llamaindex",
       "name": "LlamaIndex",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 60.1,
-      "rank_in_form": 6,
+      "score": 85,
+      "rank_in_form": 2,
       "delta_1d": 2,
       "delta_7d": null,
       "delta_30d": null,
@@ -2485,14 +2895,23 @@
       "flags": [],
       "age_days": 1469,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "mastra",
       "name": "Mastra",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 59.5,
+      "score": 75,
       "rank_in_form": 7,
       "delta_1d": 11,
       "delta_7d": null,
@@ -2528,15 +2947,24 @@
       ],
       "age_days": 826,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "crewai",
       "name": "CrewAI",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 57.1,
-      "rank_in_form": 8,
+      "score": 81,
+      "rank_in_form": 4,
       "delta_1d": 27,
       "delta_7d": null,
       "delta_30d": null,
@@ -2569,15 +2997,24 @@
       "flags": [],
       "age_days": 1110,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "google-adk",
       "name": "Google ADK",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 56.9,
-      "rank_in_form": 9,
+      "score": 73,
+      "rank_in_form": 8,
       "delta_1d": 6,
       "delta_7d": null,
       "delta_30d": null,
@@ -2612,15 +3049,24 @@
       ],
       "age_days": 588,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "pydantic-ai",
       "name": "Pydantic AI",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 51.5,
-      "rank_in_form": 10,
+      "score": 69,
+      "rank_in_form": 9,
       "delta_1d": 12,
       "delta_7d": null,
       "delta_30d": null,
@@ -2655,15 +3101,24 @@
       ],
       "age_days": 872,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "autogen",
       "name": "AutoGen",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 46.2,
-      "rank_in_form": 11,
+      "score": 67,
+      "rank_in_form": 10,
       "delta_1d": 9,
       "delta_7d": null,
       "delta_30d": null,
@@ -2696,15 +3151,24 @@
       "flags": [],
       "age_days": 1180,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "strands-agents",
       "name": "Strands Agents",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 46,
-      "rank_in_form": 12,
+      "score": 62,
+      "rank_in_form": 13,
       "delta_1d": 47,
       "delta_7d": null,
       "delta_30d": null,
@@ -2739,15 +3203,24 @@
       ],
       "age_days": 545,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "haystack",
       "name": "Haystack",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 35.5,
-      "rank_in_form": 13,
+      "score": 66,
+      "rank_in_form": 11,
       "delta_1d": 10,
       "delta_7d": null,
       "delta_30d": null,
@@ -2780,15 +3253,24 @@
       "flags": [],
       "age_days": 2553,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "semantic-kernel",
       "name": "Semantic Kernel",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 33,
-      "rank_in_form": 14,
+      "score": 65,
+      "rank_in_form": 12,
       "delta_1d": 3,
       "delta_7d": null,
       "delta_30d": null,
@@ -2821,15 +3303,24 @@
       "flags": [],
       "age_days": 1352,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "smolagents",
       "name": "smolagents",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 29,
-      "rank_in_form": 15,
+      "score": 59,
+      "rank_in_form": 14,
       "delta_1d": 10,
       "delta_7d": null,
       "delta_30d": null,
@@ -2862,15 +3353,24 @@
       "flags": [],
       "age_days": 705,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "agent-framework",
       "name": "Agent Framework",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 20.2,
-      "rank_in_form": 16,
+      "score": 52,
+      "rank_in_form": 15,
       "delta_1d": 7,
       "delta_7d": null,
       "delta_30d": null,
@@ -2903,15 +3403,24 @@
       "flags": [],
       "age_days": 561,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "atomic-agents",
       "name": "Atomic Agents",
       "form": "framework",
       "oss_bucket": "open",
-      "score": 5.5,
-      "rank_in_form": 17,
+      "score": 32,
+      "rank_in_form": 16,
       "delta_1d": 4,
       "delta_7d": null,
       "delta_30d": null,
@@ -2944,14 +3453,23 @@
       "flags": [],
       "age_days": 890,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "autogpt",
       "name": "AutoGPT",
       "form": "autonomous",
       "oss_bucket": "semi",
-      "score": 89.1,
+      "score": 88,
       "rank_in_form": 1,
       "delta_1d": 9,
       "delta_7d": null,
@@ -2985,15 +3503,23 @@
       "flags": [],
       "age_days": 1335,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "gpt-engineer",
       "name": "gpt-engineer",
       "form": "autonomous",
       "oss_bucket": "open",
-      "score": 53.2,
-      "rank_in_form": 2,
+      "score": 45,
+      "rank_in_form": 3,
       "delta_1d": 0,
       "delta_7d": null,
       "delta_30d": null,
@@ -3026,15 +3552,24 @@
       "flags": [],
       "age_days": 1291,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "installs",
+        "activity"
+      ]
     },
     {
       "slug": "agent-zero",
       "name": "Agent Zero",
       "form": "autonomous",
       "oss_bucket": "open",
-      "score": 39.8,
-      "rank_in_form": 3,
+      "score": 54,
+      "rank_in_form": 2,
       "delta_1d": 7,
       "delta_7d": null,
       "delta_30d": null,
@@ -3067,14 +3602,22 @@
       "flags": [],
       "age_days": 883,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "babyagi",
       "name": "BabyAGI",
       "form": "autonomous",
       "oss_bucket": "open",
-      "score": 29.5,
+      "score": 21,
       "rank_in_form": 4,
       "delta_1d": -1,
       "delta_7d": null,
@@ -3108,7 +3651,15 @@
       "flags": [],
       "age_days": 1317,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "stars",
+        "forks",
+        "contributors",
+        "activity"
+      ]
     },
     {
       "slug": "devin",
@@ -3151,7 +3702,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "jules",
@@ -3194,7 +3750,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     },
     {
       "slug": "manus",
@@ -3237,7 +3798,12 @@
       ],
       "age_days": null,
       "first_listed": "2026-11-09",
-      "score_version": "v1"
+      "score_version": "v3",
+      "growth_pct": null,
+      "growth_window": null,
+      "score_basis": [
+        "activity"
+      ]
     }
   ]
 }

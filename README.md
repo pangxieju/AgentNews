@@ -40,6 +40,30 @@ AgentNews 的做法：
 
 ---
 
+## 实测能力（Bench，beta）
+
+除了「热度 / 采用度」综合分，另有一层**可复现的能力测量**：同任务集、同模型、多次尝试，给出
+通过率（含 95% 置信区间）、单次通过成本、单次通过耗时，并标明并列。
+
+| 页面 | 说明 |
+|---|---|
+| `/bench/` | 质量 × 成本散点、带 CI 的排名、任务热力图（可按模型切换） |
+| `/bench/{model}/` | 单个模型下的实测榜 |
+| `/agent/{slug}/` | 详情页「实测能力 BETA」面板：通过率/CI、$/pass、最弱任务 |
+| `/data/bench.json` | 原始聚合数据下载 |
+
+```bash
+pnpm bench <trials.jsonl>                 # 接入自有评测（trial 级 JSONL）
+pnpm bench --from-arena-lite <lite.json>  # 导入公开 lite 数据集（交叉校验）
+```
+
+口径、产物格式、预算与运行步骤见 **[docs/BENCH-RUNBOOK.md](docs/BENCH-RUNBOOK.md)**；
+竞品与产品策略见 **[docs/COMPETITIVE-frontierharness.md](docs/COMPETITIVE-frontierharness.md)**。
+
+> 注意：仓库内 `data/bench/latest.json` 目前是公开数据集 demo（页面有横幅），跑自有评测后覆盖即可。
+
+---
+
 ## 多语言（中文 / English）
 
 - **路由**：英文在根路径（默认，`/top/open/all/month/`），中文在 `/zh/` 前缀（`/zh/top/open/all/month/`）

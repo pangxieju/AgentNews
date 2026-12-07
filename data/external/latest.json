@@ -1,0 +1,258 @@
+{
+  "fetched_at": "2026-12-07",
+  "sources": [
+    {
+      "id": "terminal-bench",
+      "name": "Terminal-Bench 4.1",
+      "url": "https://www.tbench.ai/leaderboard",
+      "metric": "resolution rate"
+    },
+    {
+      "id": "swe-bench",
+      "name": "SWE-bench Verified",
+      "url": "https://www.swebench.com/",
+      "metric": "% resolved"
+    }
+  ],
+  "agents": {
+    "claude-code": [
+      {
+        "source": "terminal-bench",
+        "label": "Claude Code",
+        "model": "Opus 5.5 ( max )",
+        "value": 0.6579999999999999,
+        "ci": 0.031,
+        "date": "2026-09-22",
+        "entries": 20,
+        "url": "https://www.tbench.ai/leaderboard"
+      }
+    ],
+    "antigravity": [
+      {
+        "source": "terminal-bench",
+        "label": "Antigravity CLI",
+        "model": "Gemini 4 Carbon ( high )",
+        "value": 0.645,
+        "ci": 0.032,
+        "date": "2026-10-28",
+        "entries": 5,
+        "url": "https://www.tbench.ai/leaderboard"
+      }
+    ],
+    "codex-cli": [
+      {
+        "source": "terminal-bench",
+        "label": "Codex",
+        "model": "GPT-6.2 Astra ( max )",
+        "value": 0.621,
+        "ci": 0.023,
+        "date": "2026-11-17",
+        "entries": 11,
+        "url": "https://www.tbench.ai/leaderboard"
+      }
+    ],
+    "grok-build": [
+      {
+        "source": "terminal-bench",
+        "label": "Grok Build",
+        "model": "Grok 4.7 ( xhigh )",
+        "value": 0.38799999999999996,
+        "ci": 0.036000000000000004,
+        "date": "2026-09-21",
+        "entries": 3,
+        "url": "https://www.tbench.ai/leaderboard"
+      }
+    ],
+    "trae": [
+      {
+        "source": "swe-bench",
+        "label": "TRAE",
+        "model": "TRAE + Doubao-Seed-Code",
+        "value": 0.7879999999999999,
+        "ci": null,
+        "date": "2025-09-28",
+        "entries": 3,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "warp-agent": [
+      {
+        "source": "swe-bench",
+        "label": "Warp",
+        "model": "Warp",
+        "value": 0.7559999999999999,
+        "ci": null,
+        "date": "2025-09-01",
+        "entries": 2,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "openhands": [
+      {
+        "source": "swe-bench",
+        "label": "OpenHands",
+        "model": "OpenHands + GPT-5",
+        "value": 0.718,
+        "ci": null,
+        "date": "2025-08-07",
+        "entries": 9,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "qodo": [
+      {
+        "source": "swe-bench",
+        "label": "Qodo Command",
+        "model": "Qodo Command",
+        "value": 0.7120000000000001,
+        "ci": null,
+        "date": "2025-07-15",
+        "entries": 1,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "augment": [
+      {
+        "source": "swe-bench",
+        "label": "Augment Agent v1",
+        "model": "Augment Agent v1",
+        "value": 0.7040000000000001,
+        "ci": null,
+        "date": "2025-06-10",
+        "entries": 2,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "swe-agent": [
+      {
+        "source": "swe-bench",
+        "label": "SWE-agent",
+        "model": "SWE-agent + Claude 4 Sonnet",
+        "value": 0.6659999999999999,
+        "ci": null,
+        "date": "2025-05-22",
+        "entries": 8,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "amazon-q": [
+      {
+        "source": "swe-bench",
+        "label": "Amazon Q Developer Agent",
+        "model": "Amazon Q Developer Agent (v20250405-dev)",
+        "value": 0.654,
+        "ci": null,
+        "date": "2025-04-05",
+        "entries": 4,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "agentscope": [
+      {
+        "source": "swe-bench",
+        "label": "AgentScope",
+        "model": "AgentScope",
+        "value": 0.634,
+        "ci": null,
+        "date": "2025-02-06",
+        "entries": 1,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "blackbox": [
+      {
+        "source": "swe-bench",
+        "label": "Blackbox AI Agent",
+        "model": "Blackbox AI Agent",
+        "value": 0.628,
+        "ci": null,
+        "date": "2025-01-10",
+        "entries": 1,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "lingma": [
+      {
+        "source": "swe-bench",
+        "label": "Lingma Agent",
+        "model": "Lingma Agent + Lingma SWE-GPT 72b (v0925)",
+        "value": 0.28800000000000003,
+        "ci": null,
+        "date": "2024-10-02",
+        "entries": 4,
+        "url": "https://www.swebench.com/"
+      }
+    ]
+  },
+  "unmatched": {
+    "terminal-bench:GitHub Copilot": 1,
+    "terminal-bench:Muse Code": 3,
+    "terminal-bench:mini-swe-agent": 14,
+    "swe-bench:Sonar Foundation Agent": 2,
+    "swe-bench:live-SWE-agent": 2,
+    "swe-bench:EPAM AI/Run Developer Agent": 6,
+    "swe-bench:Atlassian Rovo Dev": 1,
+    "swe-bench:mini-SWE-agent": 47,
+    "swe-bench:ACoder": 1,
+    "swe-bench:Harness AI": 1,
+    "swe-bench:Lingxi-v1.5": 1,
+    "swe-bench:JoyCode": 1,
+    "swe-bench:Refact.ai Agent": 2,
+    "swe-bench:Prometheus-v1.2.1": 1,
+    "swe-bench:Salesforce AI Research SAGE": 2,
+    "swe-bench:Tools": 5,
+    "swe-bench:Bloop": 1,
+    "swe-bench:Prometheus-v1.2": 1,
+    "swe-bench:Lingxi v1.5": 1,
+    "swe-bench:Moatless Tools": 1,
+    "swe-bench:devlo": 3,
+    "swe-bench:Zencoder": 1,
+    "swe-bench:Nemotron-CORTEXA": 2,
+    "swe-bench:Undisclosed": 2,
+    "swe-bench:Aime-coder v1": 1,
+    "swe-bench:W&B Programmer O1 crosscheck5": 1,
+    "swe-bench:PatchPilot-v1.1": 1,
+    "swe-bench:CodeStory Midwit Agent": 1,
+    "swe-bench:EntroPO + R2E": 2,
+    "swe-bench:Learn-by-interact": 1,
+    "swe-bench:DeepSWE-Preview": 1,
+    "swe-bench:Emergent E1": 2,
+    "swe-bench:Gru": 2,
+    "swe-bench:Artemis Agent v2": 1,
+    "swe-bench:SWE-Rizzo": 1,
+    "swe-bench:FrogBoss-32B-2510": 1,
+    "swe-bench:CodeSweep - SWE-agent": 1,
+    "swe-bench:Bracket.sh": 1,
+    "swe-bench:Google Jules": 1,
+    "swe-bench:Engine Labs": 1,
+    "swe-bench:AutoCodeRover-v2.1": 1,
+    "swe-bench:Agentless-1.5": 2,
+    "swe-bench:Solver": 3,
+    "swe-bench:Bytedance MarsCode Agent": 1,
+    "swe-bench:nFactorial": 4,
+    "swe-bench:Composio SWE-Kit": 1,
+    "swe-bench:AppMap Navie v2": 1,
+    "swe-bench:Skywork-SWE-32B": 2,
+    "swe-bench:AutoCodeRover-v2.0": 1,
+    "swe-bench:PatchPilot": 1,
+    "swe-bench:FrogMini-14B-2510": 1,
+    "swe-bench:CodeShellAgent": 1,
+    "swe-bench:Agentless Lite": 1,
+    "swe-bench:Amazon Nova Premier 1.0": 1,
+    "swe-bench:R2E-Gym": 1,
+    "swe-bench:SWE-Exp": 1,
+    "swe-bench:ugaiforge": 1,
+    "swe-bench:Agentless Mini": 1,
+    "swe-bench:Honeycomb": 1,
+    "swe-bench:Composio SWEkit": 1,
+    "swe-bench:Nebius AI": 1,
+    "swe-bench:AutoCodeRover": 1,
+    "swe-bench:Factory Code Droid": 1,
+    "swe-bench:SWE-Fixer": 2,
+    "swe-bench:MASAI": 1,
+    "swe-bench:Artemis Agent v1": 1,
+    "swe-bench:AppMap Navie": 1,
+    "swe-bench:MCTS-Refine-7B": 1,
+    "swe-bench:RAG baseline": 6
+  }
+}

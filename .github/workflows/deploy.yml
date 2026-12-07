@@ -47,6 +47,9 @@ jobs:
       - run: pnpm validate
       - run: pnpm test
 
+      # 统一历史分数到当前算法（复用已冻结参考；幂等，不改原始指标）
+      - run: pnpm rescore
+
       - run: pnpm build
 
       # 手动发布必须有凭据：缺了直接失败，避免"绿着但没上线"

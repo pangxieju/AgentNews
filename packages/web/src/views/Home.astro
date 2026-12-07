@@ -37,7 +37,7 @@ const topOpen = byScore(open).slice(0, 5);
 const topClosed = byScore(closed).slice(0, 5);
 /** 闭源条目里暂无综合分（数据未接入）的数量 */
 const closedPending = closed.filter((r) => r.score == null).length;
-const hasGrowth = listedRows.some((r) => r.growth_30d_pct != null);
+const hasGrowth = listedRows.some((r) => (r.growth_pct ?? r.growth_30d_pct) != null);
 
 const rankedCount = listedRows.filter((r) => r.rank_in_form != null).length;
 
@@ -226,7 +226,7 @@ const jsonLd = [
               <a href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
             </span>
             <span class="board-val">
-              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_30d_pct)}</span>}
+              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</span>}
               <b>{r.score ?? '—'}</b>
             </span>
           </div>
@@ -255,7 +255,7 @@ const jsonLd = [
               <a href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
             </span>
             <span class="board-val">
-              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_30d_pct)}</span>}
+              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</span>}
               <b>{r.score ?? '—'}</b>
             </span>
           </div>

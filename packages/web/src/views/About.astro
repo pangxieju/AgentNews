@@ -92,10 +92,10 @@ const jsonLd = {
   <section class="section">
     <div class="section-title">
       <h2>{t(lang, 'changelog.algo')}</h2>
-      <span class="muted">score_version v2 · {t(lang, 'changelog.current')}</span>
+      <span class="muted">score_version v3 · {t(lang, 'changelog.current')}</span>
     </div>
     <div class="box">
-      <div class="box-header">{lang === 'en' ? 'Weights (v2)' : '权重（v2）'}</div>
+      <div class="box-header">{lang === 'en' ? 'Weights (v3)' : '权重（v3）'}</div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -126,6 +126,11 @@ const jsonLd = {
             ? 'Dormant: an entry with no commit or release in 180 days is removed from the ranking and kept as a reference page.'
             : '停更闸门：近 180 天既无提交也无发版的条目移出排名，仅保留详情页。'}
         </div>
+        <div class="notice" style="margin-top:8px">
+          {lang === 'en'
+            ? 'Score v3: each score is a percentile against a frozen reference cohort (not the current cohort), so adding or removing entries never moves an existing score. Scores are whole numbers; equal scores share a rank (shown as “=”). Growth uses the longest available window (30d → 14d → 7d) and is always labelled; if 30 days of history are not yet available, the 25% growth weight is redistributed across the metrics that are available (each page shows “Evidence n/5”).'
+            : '评分 v3：分数是相对「冻结参考分布」的分位（不再用当日 cohort），新增或下榜不会推动已有条目。分数取整，同分并列（显示为「=」）。增速使用可得的最长窗口（30d → 14d → 7d）并始终标注；历史不足 30 天时，25% 的增速权重按可得指标重分配（每页标注「证据 n/5 项」）。'}
+        </div>
       </div>
     </div>
   </section>
@@ -133,7 +138,7 @@ const jsonLd = {
   <section class="section" id="changelog">
     <div class="section-title">
       <h2>{t(lang, 'changelog.title')}</h2>
-      <span class="muted">score_version v2</span>
+      <span class="muted">score_version v3</span>
     </div>
     <p class="muted" style="margin:0 0 14px;font-size:13px">{t(lang, 'changelog.lede')}</p>
     {[

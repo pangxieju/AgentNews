@@ -121,7 +121,8 @@ type MetricKey =
 
 export type Metrics = Partial<Record<MetricKey, number | string | null>>;
 
-export const SCORE_VERSION = 'v2';
+/** 打分算法版本：v3 = 固定参考分布（冻结分母）+ 整数分 + 并列名次 + 增速窗口回退 */
+export const SCORE_VERSION = 'v3';
 
 /** 打分输出（score_daily / score_periodic 的 TS 形态） */
 export type ScoreRow = {
@@ -144,6 +145,12 @@ export type ScoreRow = {
   delta_30d: number | null;
   growth_7d_pct: number | null;
   growth_30d_pct: number | null;
+  /** 统一增速：优先 30d，不足则回退 14d / 7d（见 growth_with_window） */
+  growth_pct?: number | null;
+  /** 统一增速对应的窗口，前端据此标注（如「14d 增速」） */
+  growth_window?: '30d' | '14d' | '7d' | null;
+  /** 参与打分的指标（可得的），用于展示「证据 n/6 项」 */
+  score_basis?: string[];
   /** 关键原始指标（前端展示与排序用） */
   metrics: {
     stars: number | null;

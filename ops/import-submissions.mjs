@@ -45,9 +45,10 @@ function loadListed() {
   const out = [];
   const blocks = raw.split(/(?=^- slug:)/m).slice(1);
   for (const b of blocks) {
-    const slug = /^ {4}slug: (.+)$/m.exec(b)?.[1] ?? '';
-    const name = /^ {4}name: (.+)$/m.exec(b)?.[1] ?? '';
-    const homepage = /^ {4}homepage: (.+)$/m.exec(b)?.[1] ?? '';
+    // agents.yaml：`- slug:` 顶格，其余字段 2 空格缩进
+    const slug = /^- slug: (.+)$/m.exec(b)?.[1] ?? '';
+    const name = /^ {2}name: (.+)$/m.exec(b)?.[1] ?? '';
+    const homepage = /^ {2}homepage: (.+)$/m.exec(b)?.[1] ?? '';
     const repos = Array.from(b.matchAll(/identifier: ([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)/g), (m) => m[1].toLowerCase());
     out.push({ slug: slug.toLowerCase(), name: name.toLowerCase(), repo: repos.join(' '), homepage: homepage.toLowerCase() });
   }

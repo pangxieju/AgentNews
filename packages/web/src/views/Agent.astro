@@ -4,7 +4,7 @@ import AgentIcon from '../components/AgentIcon';
 import GroupPos from '../components/GroupPos.astro';
 import LineChart from '../components/charts/LineChart.astro';
 import { elapsedHours, medianReleaseGapDays } from '@agentnews/core';
-import { loadLatestScores, loadSecurity, loadAgentsMeta, loadHistory, loadVersionHistory, fmt, fmtPct, fmtSigned } from '../lib/data';
+import { loadLatestScores, loadSecurity, loadAgentsMeta, loadHistory, loadVersionHistory, loadBenchAgent, loadExternal, fmt, fmtPct, fmtSigned } from '../lib/data';
 import { buildGroupBoard, type HealthKey } from '../lib/group';
 import { installInfo, isListed } from '../lib/shared';
 import { buildPairs, pairSlug } from '../lib/pairs';
@@ -33,6 +33,19 @@ const starPts = history.filter((h) => h.stars != null).map((h) => ({ x: h.date, 
 const scorePts = history.filter((h) => h.score != null).map((h) => ({ x: h.date, y: h.score! }));
 /** 折线要 ≥7 天才算趋势；2-6 天只是噪声，仍给「数据积累」提示 */
 const trendReady = starPts.length >= 7;
+/** 统一增速：优先 30d，不足回退 14d/7d；窗口随值一起展示 */
+const growthVal = row?.growth_pct ?? row?.growth_30d_pct ?? null;
+const growthWin = row?.growth_window ?? (row?.growth_30d_pct != null ? '30d' : null);
+const scoreBasisCount = (row?.score_basis ?? []).length;
+/** 实测能力（Phase 1）：若该 agent 在 bench 数据里，展示能力面板 */
+const benchHit = loadBenchAgent(slug);
+const extFile = loadExternal();
+const extHits = extFile?.agents?.[slug] ?? [];
+const bUsd = (v: number | null | undefined): string =>
+  v == null ? '—' : `$${v < 0.01 ? v.toFixed(4) : v < 1 ? v.toFixed(3) : v.toFixed(2)}`;
+const bDur = (s: number | null | undefined): string =>
+  s == null ? '—' : s < 90 ? `${Math.round(s)}s` : `${(s / 60).toFixed(1)}m`;
+const bPct = (v: number | null | undefined): string => (v == null ? '—' : `${(v * 100).toFixed(1)}%`);
 const versions = loadVersionHistory(slug);
 const info = installInfo(meta?.sources ?? [], meta?.homepage ?? null);
 const siblings = rows
@@ -212,6 +225,11 @@ const jsonLd = row
             <span class={`badge ${bucketBadge(row.oss_bucket)}`}>{bucketText(lang, row.oss_bucket)}</span>
           </h1>
           <p class="lede" style="font-size:13.5px">{t(lang, 'agent.lede', { date })}</p>
+          {row.score != null && (
+            <p class="lede" style="font-size:11.5px;opacity:.65;margin-top:2px">
+              {t(lang, 'agent.coverage', { n: scoreBasisCount })}
+            </p>
+          )}
           {meta?.homepage && (
             <a class="btn" style="margin-top:14px" href={meta.homepage} target="_blank" rel="noopener" data-out={row.slug}>
               {t(lang, 'agent.homepage')}
@@ -226,9 +244,9 @@ const jsonLd = row
               <b>{row.rank_in_form != null ? `#${row.rank_in_form}` : '—'}</b>
             </div>
             <div>
-              <span data-k>{t(lang, 'agent.statGrowth')}</span>
-              <b class={row.growth_30d_pct != null ? (row.growth_30d_pct > 0 ? 'up' : 'down') : ''}>
-                {fmtPct(row.growth_30d_pct)}
+              <span data-k>{growthWin ? t(lang, 'agent.growthWindow', { w: growthWin }) : t(lang, 'agent.statGrowth')}</span>
+              <b class={growthVal != null ? (growthVal > 0 ? 'up' : 'down') : ''}>
+                {fmtPct(growthVal)}
               </b>
             </div>
             <div><span data-k>{t(lang, 'agent.statLevel')}</span><b>{factsOnly ? '—' : row.data_level}</b></div>
@@ -547,19 +565,110 @@ const jsonLd = row
             <div class="box">
               <div class="box-header">{t(lang, 'agent.starTrend')}</div>
               <div class="box-body">
-                <LineChart series={[{ name: t(lang, 'chart.series.star'), points: starPts, tone: 'accent' }]} height={190} />
+                <LineChart series={[{ name: t(lang, 'chart.series.star'), points: starPts, tone: 'accent' }]} height={190} zeroBased />
               </div>
             </div>
             <div class="box">
               <div class="box-header">{t(lang, 'agent.scoreTrend')}</div>
               <div class="box-body">
-                <LineChart series={[{ name: t(lang, 'chart.series.score'), points: scorePts, tone: 'success' }]} height={190} />
+                <LineChart series={[{ name: t(lang, 'chart.series.score'), points: scorePts, tone: 'success' }]} height={190} zeroBased />
               </div>
             </div>
           </div>
         ) : (
           <div class="notice">{t(lang, 'agent.trendEmpty', { date: history[0]?.date ?? date })}</div>
         )}
+      </section>
+      )}
+
+      {!factsOnly && benchHit && (
+      <section class="section">
+        <div class="section-title">
+          <h2>{lang === 'en' ? 'Measured capability' : '实测能力'} <span class="muted" style="font-size:11px;letter-spacing:.06em">BETA</span></h2>
+          <span class="muted">{benchHit.board.label} · {benchHit.board.tasks.length} {lang === 'en' ? 'tasks' : '个任务'}</span>
+        </div>
+        <div class="box">
+          <div class="box-body">
+            <div class="stat-rail" style="margin-bottom:16px">
+              <div><span data-k>{lang === 'en' ? 'Pass rate' : '通过率'}</span><b>{bPct(benchHit.agent.passRate)}</b></div>
+              <div><span data-k>95% CI</span><b style="font-size:14px">{bPct(benchHit.agent.ciLow)}–{bPct(benchHit.agent.ciHigh)}</b></div>
+              <div><span data-k>{lang === 'en' ? '$ / pass' : '$/通过'}</span><b>{bUsd(benchHit.agent.costPerPass)}</b></div>
+              <div><span data-k>{lang === 'en' ? 'min / pass' : '分钟/通过'}</span><b>{bDur(benchHit.agent.timePerPass)}</b></div>
+              <div><span data-k>{lang === 'en' ? 'Rank' : '名次'}</span><b>#{benchHit.agent.rank ?? '—'}{benchHit.agent.tied ? '=' : ''}</b></div>
+              <div><span data-k>{lang === 'en' ? 'Trials' : '试验数'}</span><b>{fmt(benchHit.agent.scored)}</b></div>
+            </div>
+            <div class="box-header" style="border:0;padding:0 0 8px">{lang === 'en' ? 'Weakest tasks (lowest pass rate)' : '最弱任务（通过率最低）'}</div>
+            <div style="display:grid;gap:5px">
+              {[...benchHit.agent.tasks]
+                .filter((tk) => tk.passRate != null)
+                .sort((a, b) => (a.passRate ?? 0) - (b.passRate ?? 0))
+                .slice(0, 8)
+                .map((tk) => (
+                  <div style="display:grid;grid-template-columns:minmax(120px,200px) 1fr 52px;gap:8px;align-items:center;font-size:11.5px">
+                    <span class="mono muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{tk.task}</span>
+                    <span style="background:var(--paper-3,#eee);height:7px;border-radius:4px;overflow:hidden">
+                      <span style={`display:block;height:100%;width:${((tk.passRate ?? 0) * 100).toFixed(0)}%;background:var(--accent,#9385ff)`} />
+                    </span>
+                    <span class="num" style="text-align:right">{bPct(tk.passRate)}</span>
+                  </div>
+                ))}
+            </div>
+            <p class="muted" style="font-size:11px;margin-top:12px">
+              {lang === 'en'
+                ? 'Same tasks, models and attempts as the Bench. Costs are list-price estimates. '
+                : '与 Bench 同任务、同模型、同尝试次数；成本为标价估算。'}
+              <a href={H('/bench/')}>{lang === 'en' ? 'See full board →' : '查看完整实测榜 →'}</a>
+            </p>
+          </div>
+        </div>
+      </section>
+      )}
+
+      {!factsOnly && extHits.length > 0 && (
+      <section class="section">
+        <div class="section-title">
+          <h2>{lang === 'en' ? 'External benchmarks' : '外部评测'}</h2>
+          <span class="muted">
+            {lang === 'en' ? 'best public result per source · not comparable across sources' : '各来源的最佳公开成绩 · 跨榜单不可互比'}
+          </span>
+        </div>
+        <div class="box">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>{lang === 'en' ? 'Source' : '来源'}</th>
+                  <th class="num">{lang === 'en' ? 'Best result' : '最佳成绩'}</th>
+                  <th>{lang === 'en' ? 'Model' : '模型'}</th>
+                  <th class="hide-sm">{lang === 'en' ? 'Date' : '日期'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {extHits.map((x) => (
+                  <tr>
+                    <td>
+                      <a href={x.url} target="_blank" rel="noopener">
+                        {extFile?.sources.find((s) => s.id === x.source)?.name ?? x.source} ↗
+                      </a>
+                    </td>
+                    <td class="num">
+                      <strong>{bPct(x.value)}</strong>
+                      {x.ci != null && <span class="muted" style="font-size:11px"> ± {(x.ci * 100).toFixed(1)}%</span>}
+                    </td>
+                    <td class="muted" style="font-size:12px">{x.model}</td>
+                    <td class="muted hide-sm" style="font-size:12px">{x.date ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="font-size:11px;margin-top:8px">
+            {lang === 'en'
+              ? 'Public leaderboard numbers, taken at face value; each board uses its own tasks and models. Updated '
+              : '公开榜单数字，按原样引用；各榜任务集与模型不同。更新于 '}
+            {extFile?.fetched_at ?? '—'}
+          </p>
+        </div>
       </section>
       )}
 
@@ -730,7 +839,7 @@ const jsonLd = row
                       <td class="num"><strong>{r.score ?? '—'}</strong></td>
                       <td class="num">{fmt(r.metrics?.stars)}</td>
                       <td class="num hide-sm">{fmt(r.metrics?.installs)}</td>
-                      <td class="num hide-sm">{fmtPct(r.growth_30d_pct)}</td>
+                      <td class="num hide-sm">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</td>
                       <td class="mono muted hide-sm" style="font-size:11px">
                         {r.metrics?.version ?? '—'}
                         {r.metrics?.version_at ? <span style="opacity:.6"> · {r.metrics.version_at.slice(0, 10)}</span> : ''}

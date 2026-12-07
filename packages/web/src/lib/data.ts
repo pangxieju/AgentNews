@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { ScoreRow } from '@agentnews/core';
+import type { BenchAgentStat, BenchBoard, ScoreRow } from '@agentnews/core';
 import { parse } from 'yaml';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
@@ -15,6 +15,8 @@ const ARCHIVE_DIR = join(DATA_DIR, 'archive');
 const SNAPSHOT_DIR = join(DATA_DIR, 'snapshots');
 const EVENTS_DIR = join(DATA_DIR, 'events');
 const SECURITY_DIR = join(DATA_DIR, 'security');
+const BENCH_FILE = join(DATA_DIR, 'bench', 'latest.json');
+const EXTERNAL_FILE = join(DATA_DIR, 'external', 'latest.json');
 
 /** 读 JSON 文件；不存在 / 解析失败 → null */
 function readJson<T>(path: string): T | null {
@@ -46,6 +48,57 @@ type ScoreFile = { date: string; version: string; rows: ScoreRow[] };
 export function loadLatestScores(): ScoreFile | null {
   const f = latestFile(SCORES_DIR);
   return f ? readJson<ScoreFile>(join(SCORES_DIR, f)) : null;
+}
+
+export type BenchModel = { id: string; label: string; pooled?: boolean };
+export type BenchFile = {
+  generated_at: string;
+  source: { kind: string; name: string; url: string };
+  models: BenchModel[];
+  boards: BenchBoard[];
+};
+
+/** 读实测能力数据（data/bench/latest.json）；不存在 → null（页面显示空态） */
+export function loadBench(): BenchFile | null {
+  return readJson<BenchFile>(BENCH_FILE);
+}
+
+export type ExternalSource = { id: string; name: string; url: string; metric: string };
+export type ExternalResult = {
+  source: string;
+  label: string;
+  model: string;
+  value: number;
+  ci: number | null;
+  date: string | null;
+  entries: number;
+  url: string;
+};
+export type ExternalFile = {
+  fetched_at: string;
+  sources: ExternalSource[];
+  agents: Record<string, ExternalResult[]>;
+  unmatched: Record<string, number>;
+};
+
+/** 外部公开评测（Terminal-Bench / SWE-bench 等）；不存在 → null */
+export function loadExternal(): ExternalFile | null {
+  return readJson<ExternalFile>(EXTERNAL_FILE);
+}
+
+/**
+ * 某个 agent 的实测数据：优先取「All models」榜，其次任一含它的模型榜。
+ * 返回该 agent 的统计与所属榜单（用于详情页「实测能力」面板）。
+ */
+export function loadBenchAgent(slug: string): { board: BenchBoard; agent: BenchAgentStat } | null {
+  const b = loadBench();
+  if (!b) return null;
+  const boards = [...b.boards].sort((x, y) => (x.model === 'all' ? -1 : y.model === 'all' ? 1 : 0));
+  for (const board of boards) {
+    const agent = board.agents.find((a) => a.agent === slug);
+    if (agent) return { board, agent };
+  }
+  return null;
 }
 
 /** 读所有历史评分快照（按日期倒序）。构建期内只读盘一次：583 页都会调它 */
