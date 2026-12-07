@@ -103,6 +103,18 @@
         "url": "https://www.tbench.ai/leaderboard"
       }
     ],
+    "sonar-foundation-agent": [
+      {
+        "source": "swe-bench",
+        "label": "Sonar Foundation Agent",
+        "model": "Sonar Foundation Agent + Claude 4.5 Opus",
+        "value": 0.792,
+        "ci": null,
+        "date": "2025-12-05",
+        "entries": 2,
+        "url": "https://www.swebench.com/"
+      }
+    ],
     "live-swe-agent": [
       {
         "source": "swe-bench",
@@ -124,6 +136,30 @@
         "ci": null,
         "date": "2025-09-28",
         "entries": 3,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "rovo-dev": [
+      {
+        "source": "swe-bench",
+        "label": "Atlassian Rovo Dev",
+        "model": "Atlassian Rovo Dev (2025-09-02)",
+        "value": 0.768,
+        "ci": null,
+        "date": "2025-09-02",
+        "entries": 1,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "acoder": [
+      {
+        "source": "swe-bench",
+        "label": "ACoder",
+        "model": "ACoder",
+        "value": 0.764,
+        "ci": null,
+        "date": "2025-08-19",
+        "entries": 1,
         "url": "https://www.swebench.com/"
       }
     ],
@@ -160,6 +196,18 @@
         "ci": null,
         "date": "2025-09-15",
         "entries": 1,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "refact": [
+      {
+        "source": "swe-bench",
+        "label": "Refact.ai Agent",
+        "model": "Refact.ai Agent + Claude 4 Sonnet + o4-mini",
+        "value": 0.7440000000000001,
+        "ci": null,
+        "date": "2025-06-03",
+        "entries": 2,
         "url": "https://www.swebench.com/"
       }
     ],
@@ -271,6 +319,18 @@
         "url": "https://www.swebench.com/"
       }
     ],
+    "swe-fixer": [
+      {
+        "source": "swe-bench",
+        "label": "SWE-Fixer",
+        "model": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor)",
+        "value": 0.32799999999999996,
+        "ci": null,
+        "date": "2025-03-06",
+        "entries": 2,
+        "url": "https://www.swebench.com/"
+      }
+    ],
     "lingma": [
       {
         "source": "swe-bench",
@@ -298,12 +358,8 @@
   },
   "unmatched": {
     "terminal-bench:Muse Code": 3,
-    "swe-bench:Sonar Foundation Agent": 2,
     "swe-bench:EPAM AI/Run Developer Agent": 6,
-    "swe-bench:Atlassian Rovo Dev": 1,
-    "swe-bench:ACoder": 1,
     "swe-bench:Harness AI": 1,
-    "swe-bench:Refact.ai Agent": 2,
     "swe-bench:Prometheus-v1.2.1": 1,
     "swe-bench:Salesforce AI Research SAGE": 2,
     "swe-bench:Tools": 5,
@@ -351,7 +407,6 @@
     "swe-bench:Nebius AI": 1,
     "swe-bench:AutoCodeRover": 1,
     "swe-bench:Factory Code Droid": 1,
-    "swe-bench:SWE-Fixer": 2,
     "swe-bench:MASAI": 1,
     "swe-bench:Artemis Agent v1": 1,
     "swe-bench:AppMap Navie": 1,
@@ -370,15 +425,6 @@
     },
     {
       "source": "swe-bench",
-      "label": "Sonar Foundation Agent",
-      "model": "Sonar Foundation Agent + Claude 4.5 Opus",
-      "value": 0.792,
-      "ci": null,
-      "date": "2025-12-05",
-      "entries": 2
-    },
-    {
-      "source": "swe-bench",
       "label": "EPAM AI/Run Developer Agent",
       "model": "EPAM AI/Run Developer Agent v20250719 + Claude 4 Sonnet",
       "value": 0.768,
@@ -388,39 +434,12 @@
     },
     {
       "source": "swe-bench",
-      "label": "Atlassian Rovo Dev",
-      "model": "Atlassian Rovo Dev (2025-09-02)",
-      "value": 0.768,
-      "ci": null,
-      "date": "2025-09-02",
-      "entries": 1
-    },
-    {
-      "source": "swe-bench",
-      "label": "ACoder",
-      "model": "ACoder",
-      "value": 0.764,
-      "ci": null,
-      "date": "2025-08-19",
-      "entries": 1
-    },
-    {
-      "source": "swe-bench",
       "label": "Harness AI",
       "model": "Harness AI",
       "value": 0.748,
       "ci": null,
       "date": "2025-07-31",
       "entries": 1
-    },
-    {
-      "source": "swe-bench",
-      "label": "Refact.ai Agent",
-      "model": "Refact.ai Agent + Claude 4 Sonnet + o4-mini",
-      "value": 0.7440000000000001,
-      "ci": null,
-      "date": "2025-06-03",
-      "entries": 2
     },
     {
       "source": "swe-bench",
@@ -844,15 +863,6 @@
       "ci": null,
       "date": "2024-06-17",
       "entries": 1
-    },
-    {
-      "source": "swe-bench",
-      "label": "SWE-Fixer",
-      "model": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor)",
-      "value": 0.32799999999999996,
-      "ci": null,
-      "date": "2025-03-06",
-      "entries": 2
     },
     {
       "source": "swe-bench",

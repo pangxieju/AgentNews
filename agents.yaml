@@ -1800,3 +1800,62 @@
   note: 京东开源编码 agent；SWE-bench Verified 有提交
   sources:
     - { kind: github, identifier: jd-opensource/joycode-agent, is_primary: true }
+
+# ─────────────────────────────────────────────
+# 由外部公开评测反推收录（第二批，2026-12-07）
+# 逐个核验 repo 与 License；形态为初判
+# ─────────────────────────────────────────────
+- slug: rovo-dev
+  name: Rovo Dev
+  vendor: Atlassian
+  form: cli
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://www.atlassian.com/software/rovo-dev
+  note: Atlassian 开发者 AI agent；开源部分为 GitHub Action 封装，产品主体闭源
+  sources:
+    - { kind: github, identifier: atlassian-labs/rovo-dev-action, is_primary: true }
+
+- slug: acoder
+  name: ACoder
+  vendor: ACoder AI
+  form: autonomous
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://github.com/ACoder-AI/ACoder
+  note: 公开仓库但未声明 License；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: ACoder-AI/ACoder, is_primary: true }
+
+- slug: swe-fixer
+  name: SWE-Fixer
+  vendor: InternLM
+  form: autonomous
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://github.com/InternLM/SWE-Fixer
+  note: 研究向检索-修复 agent；未声明 License
+  sources:
+    - { kind: github, identifier: InternLM/SWE-Fixer, is_primary: true }
+
+- slug: sonar-foundation-agent
+  name: Sonar Foundation Agent
+  vendor: Sonar
+  form: autonomous
+  oss_bucket: semi
+  license_id: unknown
+  homepage: https://github.com/AutoCodeRoverSG/sonar-foundation-agent
+  note: SWE-bench Verified 79.2%；未声明 License
+  sources:
+    - { kind: github, identifier: AutoCodeRoverSG/sonar-foundation-agent, is_primary: true }
+
+- slug: refact
+  name: Refact.ai
+  vendor: Refact AI
+  form: ide-plugin
+  oss_bucket: open
+  license_id: BSD-3-Clause
+  homepage: https://refact.ai
+  note: 自托管 AI 编码助手；上游仓库已归档（2026-05），产品可能继续
+  sources:
+    - { kind: github, identifier: smallcloudai/refact, is_primary: true }

@@ -79,7 +79,7 @@
         "full_name": "x1xhlol/system-prompts-and-models-of-ai-tools",
         "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
         "stars": 145070,
-        "forks": 34586,
+        "forks": 34587,
         "license": "GPL-3.0",
         "homepage": null,
         "language": null,
@@ -284,74 +284,6 @@
       "confidence": "high"
     },
     {
-      "key": "sonar foundation agent",
-      "name": "Sonar Foundation Agent",
-      "sources": [
-        "swe-bench"
-      ],
-      "entries": 2,
-      "best": {
-        "source": "swe-bench",
-        "label": "Sonar Foundation Agent",
-        "model": "Sonar Foundation Agent + Claude 4.5 Opus",
-        "value": 0.792,
-        "ci": null,
-        "date": "2025-12-05",
-        "entries": 2
-      },
-      "repo": {
-        "full_name": "AutoCodeRoverSG/sonar-foundation-agent",
-        "url": "https://github.com/AutoCodeRoverSG/sonar-foundation-agent",
-        "stars": 4,
-        "forks": 0,
-        "license": null,
-        "homepage": null,
-        "language": null,
-        "created_at": "2025-12-19",
-        "pushed_at": "2026-05-12",
-        "description": "Sonar's general-purpose coding agent, scoring 79.2% on SWE-bench Verified and 52.62% on full SWE-bench."
-      },
-      "npm": null,
-      "slug": "sonar-foundation-agent",
-      "form_guess": "autonomous",
-      "oss_guess": null,
-      "confidence": "medium"
-    },
-    {
-      "key": "refact ai agent",
-      "name": "Refact.ai Agent",
-      "sources": [
-        "swe-bench"
-      ],
-      "entries": 2,
-      "best": {
-        "source": "swe-bench",
-        "label": "Refact.ai Agent",
-        "model": "Refact.ai Agent + Claude 4 Sonnet + o4-mini",
-        "value": 0.7440000000000001,
-        "ci": null,
-        "date": "2025-06-03",
-        "entries": 2
-      },
-      "repo": {
-        "full_name": "sajidthedev/ai-refactor-agent",
-        "url": "https://github.com/sajidthedev/ai-refactor-agent",
-        "stars": 5,
-        "forks": 0,
-        "license": null,
-        "homepage": null,
-        "language": "TypeScript",
-        "created_at": "2025-11-24",
-        "pushed_at": "2025-11-24",
-        "description": "An automated system that analyzes your code repositories, detects improvement opportunities"
-      },
-      "npm": null,
-      "slug": "refact-ai-agent",
-      "form_guess": "autonomous",
-      "oss_guess": null,
-      "confidence": "low"
-    },
-    {
       "key": "prometheus",
       "name": "Prometheus-v1.2.1",
       "sources": [
@@ -371,7 +303,7 @@
         "full_name": "prometheus/prometheus",
         "url": "https://github.com/prometheus/prometheus",
         "stars": 68267,
-        "forks": 11103,
+        "forks": 11105,
         "license": "Apache-2.0",
         "homepage": "https://prometheus.io/",
         "language": "Go",
@@ -691,113 +623,6 @@
       "confidence": "low"
     },
     {
-      "key": "swe fixer",
-      "name": "SWE-Fixer",
-      "sources": [
-        "swe-bench"
-      ],
-      "entries": 2,
-      "best": {
-        "source": "swe-bench",
-        "label": "SWE-Fixer",
-        "model": "SWE-Fixer (Qwen2.5-7b retriever + Qwen2.5-72b editor)",
-        "value": 0.32799999999999996,
-        "ci": null,
-        "date": "2025-03-06",
-        "entries": 2
-      },
-      "repo": {
-        "full_name": "InternLM/SWE-Fixer",
-        "url": "https://github.com/InternLM/SWE-Fixer",
-        "stars": 139,
-        "forks": 12,
-        "license": null,
-        "homepage": null,
-        "language": "Shell",
-        "created_at": "2024-12-08",
-        "pushed_at": "2025-05-08",
-        "description": ""
-      },
-      "npm": null,
-      "slug": "swe-fixer",
-      "form_guess": null,
-      "oss_guess": null,
-      "confidence": "high"
-    },
-    {
-      "key": "atlassian rovo dev",
-      "name": "Atlassian Rovo Dev",
-      "sources": [
-        "swe-bench"
-      ],
-      "entries": 1,
-      "best": {
-        "source": "swe-bench",
-        "label": "Atlassian Rovo Dev",
-        "model": "Atlassian Rovo Dev (2025-09-02)",
-        "value": 0.768,
-        "ci": null,
-        "date": "2025-09-02",
-        "entries": 1
-      },
-      "repo": {
-        "full_name": "atlassian-labs/rovo-dev-action",
-        "url": "https://github.com/atlassian-labs/rovo-dev-action",
-        "stars": 10,
-        "forks": 1,
-        "license": "Apache-2.0",
-        "homepage": "https://www.atlassian.com/software/rovo-dev",
-        "language": "Shell",
-        "created_at": "2025-08-15",
-        "pushed_at": "2025-12-17",
-        "description": "A GitHub Action to run Rovo Dev (Atlassian's developer AI agent) in your CI/CD workflows."
-      },
-      "npm": null,
-      "slug": "atlassian-rovo-dev",
-      "form_guess": null,
-      "oss_guess": "open",
-      "confidence": "medium"
-    },
-    {
-      "key": "acoder",
-      "name": "ACoder",
-      "sources": [
-        "swe-bench"
-      ],
-      "entries": 1,
-      "best": {
-        "source": "swe-bench",
-        "label": "ACoder",
-        "model": "ACoder",
-        "value": 0.764,
-        "ci": null,
-        "date": "2025-08-19",
-        "entries": 1
-      },
-      "repo": {
-        "full_name": "ACoder-AI/ACoder",
-        "url": "https://github.com/ACoder-AI/ACoder",
-        "stars": 42,
-        "forks": 2,
-        "license": null,
-        "homepage": null,
-        "language": null,
-        "created_at": "2025-08-11",
-        "pushed_at": "2025-10-22",
-        "description": "AI powered coding Agent"
-      },
-      "npm": {
-        "name": "@aixflow/acoder",
-        "version": "0.2.1",
-        "weekly": 16,
-        "link": "https://www.npmjs.com/package/@aixflow/acoder"
-      },
-      "slug": "acoder",
-      "form_guess": null,
-      "oss_guess": null,
-      "confidence": "high"
-    },
-    {
       "key": "harness ai",
       "name": "Harness AI",
       "sources": [
@@ -816,8 +641,8 @@
       "repo": {
         "full_name": "deepseek-ai/deepseek-harness",
         "url": "https://github.com/deepseek-ai/deepseek-harness",
-        "stars": 291840,
-        "forks": 36656,
+        "stars": 291848,
+        "forks": 36659,
         "license": "MIT",
         "homepage": "https://deepseek.com/harness",
         "language": "TypeScript",
@@ -1277,6 +1102,143 @@
       "form_guess": null,
       "oss_guess": null,
       "confidence": "low"
+    },
+    {
+      "key": "frogmini 14b",
+      "name": "FrogMini-14B-2510",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "FrogMini-14B-2510",
+        "model": "FrogMini-14B-2510",
+        "value": 0.45,
+        "ci": null,
+        "date": "2025-11-10",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "frogmini-14b",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "codeshellagent",
+      "name": "CodeShellAgent",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "CodeShellAgent",
+        "model": "CodeShellAgent + Gemini 2.0 Flash (Experimental)",
+        "value": 0.442,
+        "ci": null,
+        "date": "2025-01-18",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "codeshellagent",
+      "form_guess": "cli",
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "agentless lite",
+      "name": "Agentless Lite",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Agentless Lite",
+        "model": "Agentless Lite + O3 Mini (20250214)",
+        "value": 0.424,
+        "ci": null,
+        "date": "2025-02-14",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "sorendunn/Agentless-Lite",
+        "url": "https://github.com/sorendunn/Agentless-Lite",
+        "stars": 48,
+        "forks": 5,
+        "license": "MIT",
+        "homepage": null,
+        "language": "Python",
+        "created_at": "2025-02-11",
+        "pushed_at": "2025-04-15",
+        "description": "Agentless Lite: RAG-based SWE-Bench software engineering scaffold"
+      },
+      "npm": null,
+      "slug": "agentless-lite",
+      "form_guess": "autonomous",
+      "oss_guess": "open",
+      "confidence": "high"
+    },
+    {
+      "key": "amazon nova premier",
+      "name": "Amazon Nova Premier 1.0",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "Amazon Nova Premier 1.0",
+        "model": "Amazon Nova Premier 1.0 (2025-04-30)",
+        "value": 0.424,
+        "ci": null,
+        "date": "2025-05-27",
+        "entries": 1
+      },
+      "repo": null,
+      "npm": null,
+      "slug": "amazon-nova-premier",
+      "form_guess": null,
+      "oss_guess": null,
+      "confidence": "low"
+    },
+    {
+      "key": "r2e gym",
+      "name": "R2E-Gym",
+      "sources": [
+        "swe-bench"
+      ],
+      "entries": 1,
+      "best": {
+        "source": "swe-bench",
+        "label": "R2E-Gym",
+        "model": "DeepSWE-Preview",
+        "value": 0.42200000000000004,
+        "ci": null,
+        "date": "2025-06-29",
+        "entries": 1
+      },
+      "repo": {
+        "full_name": "R2E-Gym/R2E-Gym",
+        "url": "https://github.com/R2E-Gym/R2E-Gym",
+        "stars": 355,
+        "forks": 71,
+        "license": "Apache-2.0",
+        "homepage": "https://r2e-gym.github.io/",
+        "language": "Python",
+        "created_at": "2025-04-06",
+        "pushed_at": "2025-07-13",
+        "description": "[COLM 2025] Official repository for R2E-Gym: Procedural Environment Generation and Hybrid Verifiers for Scaling Open-Weights SWE Agents"
+      },
+      "npm": null,
+      "slug": "r2e-gym",
+      "form_guess": null,
+      "oss_guess": "open",
+      "confidence": "high"
     }
   ]
 }
