@@ -1729,3 +1729,74 @@
   note: vivo 系统级助手（蓝心大模型）；无公开安装数据（L3）
   sources:
     - { kind: manual, identifier: blueheart, is_primary: true }
+
+# ─────────────────────────────────────────────
+# 由外部公开评测反推收录（2026-12-07）
+# 来源：SWE-bench Verified 未映射条目；仓库与 License 已人工核验
+# 形态为初判，后续按实际使用方式复核
+# ─────────────────────────────────────────────
+- slug: mini-swe-agent
+  name: mini-SWE-agent
+  vendor: SWE-agent
+  form: cli
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/SWE-agent/mini-swe-agent
+  note: 单文件、百行级 SWE agent；SWE-bench 公开榜成绩可查
+  sources:
+    - { kind: github, identifier: SWE-agent/mini-swe-agent, is_primary: true }
+
+- slug: live-swe-agent
+  name: live-SWE-agent
+  vendor: OpenAutoCoder
+  form: cli
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/OpenAutoCoder/live-swe-agent
+  note: 持续学习的 SWE agent；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: OpenAutoCoder/live-swe-agent, is_primary: true }
+
+- slug: agentless
+  name: Agentless
+  vendor: OpenAutoCoder
+  form: autonomous
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/OpenAutoCoder/Agentless
+  note: 无 agent 框架的定位-修复流水线；研究向，非交互式
+  sources:
+    - { kind: github, identifier: OpenAutoCoder/Agentless, is_primary: true }
+
+- slug: moatless-tools
+  name: Moatless Tools
+  vendor: aorwall
+  form: framework
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/aorwall/moatless-tools
+  note: 代码搜索 / 编辑工具集，供 agent 调用
+  sources:
+    - { kind: github, identifier: aorwall/moatless-tools, is_primary: true }
+
+- slug: lingxi
+  name: Lingxi
+  vendor: Lingxi Agent
+  form: autonomous
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/lingxi-agent/Lingxi
+  note: 灵犀 agent；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: lingxi-agent/Lingxi, is_primary: true }
+
+- slug: joycode
+  name: JoyCode
+  vendor: JD Open Source
+  form: autonomous
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://github.com/jd-opensource/joycode-agent
+  note: 京东开源编码 agent；SWE-bench Verified 有提交
+  sources:
+    - { kind: github, identifier: jd-opensource/joycode-agent, is_primary: true }

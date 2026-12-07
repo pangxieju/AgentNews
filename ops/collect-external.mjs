@@ -21,6 +21,14 @@ const OUT = join(OUT_DIR, 'latest.json');
 /** 外部 agent 名称 → 我们的 slug。只放有把握的映射；未命中的写进 unmatched 供人工复核。 */
 const ALIASES = {
   'aider': 'aider',
+  'mini-swe-agent': 'mini-swe-agent',
+  'live-swe-agent': 'live-swe-agent',
+  'agentless-1.5': 'agentless',
+  'moatless tools': 'moatless-tools',
+  'lingxi-v1.5': 'lingxi',
+  'lingxi v1.5': 'lingxi',
+  'joycode': 'joycode',
+
   'claude code': 'claude-code',
   'codex': 'codex-cli',
   'grok build': 'grok-build',
@@ -227,12 +235,22 @@ async function main() {
   const groups = bestPerAgent([...tb, ...sb, ...ai]);
   const agents = {};
   const unmatched = {};
+  const candidates = [];
   for (const g of groups) {
     const best = g.best;
     const slug = ALIASES[norm(best.label)];
     if (!slug) {
       const k = `${g.source}:${best.label}`;
       unmatched[k] = (unmatched[k] ?? 0) + g.entries;
+      candidates.push({
+        source: g.source,
+        label: best.label,
+        model: best.model,
+        value: best.value,
+        ci: best.ci,
+        date: best.date,
+        entries: g.entries,
+      });
       continue;
     }
     if (!agents[slug]) agents[slug] = [];
@@ -259,6 +277,7 @@ async function main() {
     sources: Object.values(SOURCES),
     agents,
     unmatched,
+    candidates,
   };
 
   await mkdir(OUT_DIR, { recursive: true });

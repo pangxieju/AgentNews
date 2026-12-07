@@ -367,8 +367,9 @@ curl -sL https://arena.frontierharness.org/data/lite.json -o lite.json
 ### 外部评测聚合 —— 已完成（无需 API Key）
 - `pnpm collect:external`：每日抓取 Terminal-Bench 4.1（57 条，含 CI/成本）、SWE-bench Verified（180 条）、Aider polyglot（69 条）。
 - 按 agent 取最佳公开成绩 + 来源链接，写入 `data/external/latest.json`；详情页新增「外部评测」板块。
-- 已接入 `daily.yml` 每日定时采集；当前映射 16 个已收录 agent，未命中名称写入 `unmatched` 供补别名。
+- 已接入 `daily.yml` 每日定时采集；当前映射 22 个已收录 agent，未命中名称写入 `unmatched`，并由 `pnpm candidates:external` 生成待收录清单。
 
 ### 剩余
+- 已由外部榜反推 40 个候选（`docs/CANDIDATES.md`），人工核验后入库 6 个；其余待核。
 - 跑 A 层（~45 个可自动化 harness）自有评测（需 API Key + Harbor 环境）。
 - per-task 独立页（长尾 SEO）、版本轨迹、模型×harness 交互线、成本计算器。

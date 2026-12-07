@@ -101,6 +101,10 @@ jobs:
         if: steps.pre.outputs.deployed != 'true'
         run: pnpm rescore
 
+      - name: Merge yaml-only agents (L3)
+        if: steps.pre.outputs.deployed != 'true'
+        run: pnpm merge:yaml
+
       - name: Commit snapshots
         if: steps.pre.outputs.deployed != 'true'
         run: |
