@@ -112,8 +112,8 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)" />
     <ClientRouter />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh-CN" href={zhHref} />
@@ -186,24 +186,24 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
          ═══════════════════════════════════════════════════════════════ */
       :root {
         color-scheme: light;
-        --paper: #f7f4ee;
-        --paper-2: #fffdfa;
-        --paper-3: #efeae1;
-        --rule: #e9e4da;
-        --rule-2: #d9d3c7;
-        --ink: #1a1a19;
-        --ink-2: #55534d;
-        --ink-3: #8b877e;
-        --ink-4: #b8b3a8;
+        --paper: #f6f2ea;
+        --paper-2: #fffdf8;
+        --paper-3: #eee8dd;
+        --rule: #e7e0d3;
+        --rule-2: #d8cfbf;
+        --ink: #1c1b18;
+        --ink-2: #56524c;
+        --ink-3: #8b8679;
+        --ink-4: #b6afa1;
 
-        /* 数据热力刻度：冷 → 温 → 热（只用于编码数值） */
-        --heat-1: #2761d8;
-        --heat-2: #4b8fd6;
-        --heat-3: #d9a53a;
-        --heat-4: #d9772a;
-        --heat-5: #c2410c;
-        --ok: #247a4d;
-        --bad: #b3261e;
+        /* 数据热力尺度：冷 → 温 → 热（只用于编码数值） */
+        --heat-1: #3c6f8f;
+        --heat-2: #5a8f7f;
+        --heat-3: #b98d3d;
+        --heat-4: #ad6534;
+        --heat-5: #96382c;
+        --ok: #3d7a52;
+        --bad: #a53a32;
 
         /* 优先 Geist / Inter；Windows 回退到 Segoe UI + 微软雅黑 */
         --sans: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei UI',
@@ -212,8 +212,9 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         --mono: 'Geist Mono', 'Cascadia Mono', Consolas, ui-monospace, SFMono-Regular, 'SF Mono',
           Menlo, 'DejaVu Sans Mono', monospace;
 
-        --gh-attention: #9a6b00;
-        --accent: var(--heat-1);
+        --signal: #a3652f;
+        --gh-attention: #8e6a24;
+        --accent: var(--signal);
         --success: var(--ok);
         --danger: var(--bad);
 
@@ -223,28 +224,29 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         --r: 16px;
         --r-lg: 24px;
         --r-pill: 999px;
-        --shadow-1: 0 1px 2px rgba(26, 24, 20, 0.04), 0 12px 30px -18px rgba(26, 24, 20, 0.18);
-        --shadow-2: 0 2px 6px rgba(26, 24, 20, 0.05), 0 30px 70px -34px rgba(26, 24, 20, 0.28);
+        --shadow-1: 0 1px 2px rgba(28, 27, 24, 0.04), 0 12px 30px -18px rgba(28, 27, 24, 0.18);
+        --shadow-2: 0 2px 6px rgba(28, 27, 24, 0.05), 0 30px 70px -34px rgba(28, 27, 24, 0.26);
         --rail: 288px;
       }
       :root[data-theme='dark'] {
         color-scheme: dark;
-        --paper: #12110f;
-        --paper-2: #191816;
-        --paper-3: #23211e;
-        --rule: #302e2a;
-        --rule-2: #413e38;
-        --ink: #f4f1ea;
-        --ink-2: #b3aea4;
-        --ink-3: #87827a;
-        --ink-4: #5e5a53;
-        --heat-1: #6f9bff;
-        --heat-2: #63b3f0;
-        --heat-3: #f0c04a;
-        --heat-4: #ff8b52;
-        --heat-5: #ff5a3c;
-        --ok: #57c98a;
-        --bad: #ff6b5b;
+        --paper: #14120f;
+        --paper-2: #1b1916;
+        --paper-3: #25221d;
+        --rule: #322e28;
+        --rule-2: #443f36;
+        --ink: #f3efe6;
+        --ink-2: #b6b0a3;
+        --ink-3: #8b8578;
+        --ink-4: #615c53;
+        --heat-1: #7fa6c9;
+        --heat-2: #7fb3a3;
+        --heat-3: #e0b866;
+        --heat-4: #e09a63;
+        --heat-5: #d9765f;
+        --ok: #6fc58f;
+        --bad: #e88070;
+        --signal: #d79a5f;
         --gh-attention: #d9a53a;
         --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -20px rgba(0, 0, 0, 0.6);
         --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.4), 0 34px 80px -36px rgba(0, 0, 0, 0.75);
@@ -252,22 +254,23 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme='light']) {
           color-scheme: dark;
-          --paper: #12110f;
-          --paper-2: #191816;
-          --paper-3: #23211e;
-          --rule: #302e2a;
-          --rule-2: #413e38;
-          --ink: #f4f1ea;
-          --ink-2: #b3aea4;
-          --ink-3: #87827a;
-          --ink-4: #5e5a53;
-          --heat-1: #6f9bff;
-          --heat-2: #63b3f0;
-          --heat-3: #f0c04a;
-          --heat-4: #ff8b52;
-          --heat-5: #ff5a3c;
-          --ok: #57c98a;
-          --bad: #ff6b5b;
+          --paper: #14120f;
+          --paper-2: #1b1916;
+          --paper-3: #25221d;
+          --rule: #322e28;
+          --rule-2: #443f36;
+          --ink: #f3efe6;
+          --ink-2: #b6b0a3;
+          --ink-3: #8b8578;
+          --ink-4: #615c53;
+          --heat-1: #7fa6c9;
+          --heat-2: #7fb3a3;
+          --heat-3: #e0b866;
+          --heat-4: #e09a63;
+          --heat-5: #d9765f;
+          --ok: #6fc58f;
+          --bad: #e88070;
+          --signal: #d79a5f;
           --gh-attention: #d9a53a;
           --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 14px 34px -20px rgba(0, 0, 0, 0.6);
           --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.4), 0 34px 80px -36px rgba(0, 0, 0, 0.75);

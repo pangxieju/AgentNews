@@ -77,7 +77,7 @@ const cellTip = (a: BenchAgentStat, task: string): string => {
 
 
 /* ── 散点：x = cost per pass（log），y = pass rate，CI 竖线 ── */
-const PALETTE = ['#9385ff', '#f0a57f', '#75b8ed', '#83d7c5', '#f2a777', '#a978e7', '#d3d3d3', '#e57373', '#ffd54f', '#81c784'];
+const PALETTE = ['#3c6f8f', '#5a8f7f', '#b98d3d', '#ad6534', '#96382c', '#7f6f97', '#8b8679', '#c07c64', '#c2a45a', '#6f8f6a'];
 const pts = (board?.agents ?? []).filter(
   (a): a is BenchAgentStat & { costPerPass: number } => typeof a.costPerPass === 'number' && a.costPerPass > 0,
 );
