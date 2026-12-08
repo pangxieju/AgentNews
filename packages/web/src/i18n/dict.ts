@@ -52,6 +52,21 @@ const zh: Dict = {
   'nav.compareEn': 'Diff',
   'nav.methodEn': 'Method',
 
+  // ── 全局搜索 ──
+  'search.trigger': '搜索',
+  'search.open': '搜索 agent 或页面',
+  'search.placeholder': '搜索 agent、厂商、形态或页面…',
+  'search.agents': 'Agents',
+  'search.pages': '页面',
+  'search.recent': '最近访问',
+  'search.top': '快速入口',
+  'search.empty': '没有匹配结果。试试名称、厂商、slug 或形态。',
+  'search.hint': '↑↓ 选择 · Enter 打开 · Esc 关闭',
+  'search.close': '关闭搜索',
+  'search.results': '{n} 个结果',
+  'search.bench': '实测能力榜',
+  'search.models': '模型用量',
+
   // ── 页脚 ──
   'footer.line': '{name} · {tagline} · 快照 {date} · 开源 {open} / 闭源 {closed}',
   'footer.principles': '可比的才排名 · 综合分是观点，非客观事实',
@@ -154,6 +169,8 @@ const zh: Dict = {
   'picker.openOnly': '开源',
   'picker.closedOnly': '闭源',
   'picker.star': '{n} star',
+  'picker.keyHint': '↑↓ 选择 · Enter 打开',
+  'picker.otherBucket': '另有 {n} 个匹配在{bucket} · 切换',
 
   // ── 榜单 ──
   'rank.crumb': 'Board',
@@ -184,6 +201,17 @@ const zh: Dict = {
   'rank.pin': '钉选 {name} 以便对比',
   'rank.unpin': '取消钉选 {name}',
   'rank.pinTitle': '钉选，稍后对比',
+  'rank.searchPlaceholder': '在本榜单内搜索…',
+  'rank.searchAria': '在当前榜单内搜索 agent',
+  'rank.clearSearch': '清除搜索',
+  'rank.matches': '{n} 个匹配',
+  'rank.noMatch': '没有匹配「{q}」的 agent。',
+  'rank.searchHint': '试试名称、厂商、slug 或形态。',
+  'rank.noMatchCta': '清除搜索',
+  'rank.pinned': '已固定 {name}（{n}/3）',
+  'rank.pinReplaced': '已固定 {name}（3/3），替换了最早固定的一项',
+  'rank.pinnedCta': '去对比',
+  'rank.unpinned': '已取消固定 {name}',
   'rank.noscript': '当前浏览器禁用了 JavaScript，筛选与排序不可用。可直接访问',
 
   // ── 详情 ──
@@ -316,6 +344,12 @@ const zh: Dict = {
     '同一形态内的指标才有可比性。上面选 A / B，或用「快速开始」直接对比某形态的前两名。',
   'compare.bestNote': '的是该行最优值（仅在有 ≥2 个不同数值时标注）。跨形态不排名，详情见',
   'compare.noscript': '对比需要 JavaScript。可以直接打开两个 agent 详情页手工比对，或访问',
+  'compare.searchPlaceholder': '输入名称或厂商筛选…',
+  'compare.noMatch': '没有匹配的 agent',
+  'compare.listAria': '候选 agent',
+  'compare.openAria': '选择第 {n} 个 agent',
+  'compare.clearPick': '清除',
+  'compare.alreadyPicked': '已在对比中',
 
   // ── 口径 ──
   'about.crumb': '方法与口径',
@@ -408,6 +442,21 @@ const en: Dict = {
   'nav.boardEn': 'Board',
   'nav.compareEn': 'Diff',
   'nav.methodEn': 'Method',
+
+  // ── Command palette ──
+  'search.trigger': 'Search',
+  'search.open': 'Search agents or pages',
+  'search.placeholder': 'Search agents, vendors, forms or pages…',
+  'search.agents': 'Agents',
+  'search.pages': 'Pages',
+  'search.recent': 'Recent',
+  'search.top': 'Quick picks',
+  'search.empty': 'No matches. Try a name, vendor, slug or form.',
+  'search.hint': '↑↓ select · Enter open · Esc close',
+  'search.close': 'Close search',
+  'search.results': '{n} results',
+  'search.bench': 'Measured capability benchmarks',
+  'search.models': 'Model usage',
 
   'footer.line': '{name} · {tagline} · Snapshot {date} · {open} open / {closed} closed',
   'footer.principles': 'Only comparable things get ranked · Score is an opinion, not a fact',
@@ -503,6 +552,8 @@ const en: Dict = {
   'picker.openOnly': 'Open',
   'picker.closedOnly': 'Closed',
   'picker.star': '{n} stars',
+  'picker.keyHint': '↑↓ select · Enter open',
+  'picker.otherBucket': '{n} more matches in {bucket} · switch',
 
   'rank.crumb': 'Board',
   'rank.eyebrowOpen': 'Open Source · Snapshot {date}',
@@ -532,6 +583,17 @@ const en: Dict = {
   'rank.pin': 'Pin {name} to compare',
   'rank.unpin': 'Unpin {name}',
   'rank.pinTitle': 'Pin for comparison',
+  'rank.searchPlaceholder': 'Search this board…',
+  'rank.searchAria': 'Search agents on this board',
+  'rank.clearSearch': 'Clear search',
+  'rank.matches': '{n} matches',
+  'rank.noMatch': 'No agents match “{q}”.',
+  'rank.searchHint': 'Try a name, vendor, slug or form.',
+  'rank.noMatchCta': 'Clear search',
+  'rank.pinned': 'Pinned {name} ({n}/3)',
+  'rank.pinReplaced': 'Pinned {name} (3/3); replaced the oldest pin',
+  'rank.pinnedCta': 'Compare',
+  'rank.unpinned': 'Unpinned {name}',
   'rank.noscript': 'JavaScript is disabled, so filtering and sorting are unavailable. You can open',
 
   'agent.crumb': 'Board',
@@ -665,6 +727,12 @@ const en: Dict = {
     'Metrics are only comparable within a form. Choose A / B above, or use “Quick start” to compare the top two of any form.',
   'compare.bestNote': ' marks the best value in a row (only when ≥2 distinct values exist). No cross-form ranking — see',
   'compare.noscript': 'Comparison needs JavaScript. You can open two agent pages and compare manually, or visit',
+  'compare.searchPlaceholder': 'Filter by name or vendor…',
+  'compare.noMatch': 'No matching agents',
+  'compare.listAria': 'Candidate agents',
+  'compare.openAria': 'Choose agent {n}',
+  'compare.clearPick': 'Clear',
+  'compare.alreadyPicked': 'Already selected',
 
   'about.crumb': 'Method',
   'about.title': 'Method',

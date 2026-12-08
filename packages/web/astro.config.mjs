@@ -28,6 +28,7 @@ export default defineConfig({
   output: 'static',
   site,
   trailingSlash: 'always',
+  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   build: {
     inlineStylesheets: 'auto',
   },

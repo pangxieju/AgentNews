@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { bucketText, flagLabel, formLabel, granLabel, type Lang, pathFor, t } from '../i18n/dict';
+import { visit } from '../lib/nav';
 import { PIN_EVENT, readPins, togglePin } from '../lib/pins';
 import { defaultSortFor, FOCUS_FORMS, fmt, fmtSigned, GRANS_UI, isListed, rankUrl } from '../lib/shared';
 import AgentIcon from './AgentIcon';
@@ -7,6 +8,7 @@ import AgentIcon from './AgentIcon';
 export type RankRow = {
   slug: string;
   name: string;
+  vendor: string | null;
   form: string;
   oss_bucket: string;
   score: number | null;
@@ -81,6 +83,19 @@ function signedTone(text: string): string | undefined {
   if (text.startsWith('+')) return 'up';
   if (text.startsWith('-')) return 'down';
   return undefined;
+}
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** 搜索命中高亮 */
+function hit(text: string, tokens: string[]) {
+  if (!tokens.length) return text;
+  const re = new RegExp(`(${tokens.map(escapeRe).join('|')})`, 'ig');
+  return text.split(re).map((part, i) =>
+    tokens.includes(part.toLowerCase()) ? <mark key={i} class="q-hit">{part}</mark> : part,
+  );
 }
 
 /** 发版时间 → 可比较的时间戳（缺失或非法为 null，排序时排最后） */
@@ -209,6 +224,8 @@ export default function RankBoard(props: Props) {
   const [sortKey, setSortKey] = useState<SortKey>(defaultSortFor(props.g) as SortKey);
   const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
   const [pins, setPins] = useState<string[]>([]);
+  const [query, setQuery] = useState('');
+  const tokens = useMemo(() => query.trim().toLowerCase().split(/\s+/).filter(Boolean), [query]);
 
   // 并列名次：同 form × 同开闭源、同 rank_in_form 的条目 > 1 → 显示「=」，不制造假名次
   const tieKeys = useMemo(() => {
@@ -264,8 +281,15 @@ export default function RankBoard(props: Props) {
     if (bucket === 'open') list = list.filter((r) => r.oss_bucket !== 'closed');
     if (bucket === 'closed') list = list.filter((r) => r.oss_bucket === 'closed');
     if (form !== 'all') list = list.filter((r) => r.form === form);
+    if (tokens.length) {
+      list = list.filter((r) => {
+        const form = `${formLabel('zh', r.form)} ${formLabel('en', r.form)}`;
+        const hay = `${r.name} ${r.slug} ${r.vendor ?? ''} ${form}`.toLowerCase();
+        return tokens.every((tok) => hay.includes(tok));
+      });
+    }
     return list;
-  }, [allRows, bucket, form]);
+  }, [allRows, bucket, form, tokens, lang]);
 
   const groups = useMemo(() => {
     const col = COLS.find((c) => c.key === sortKey);
@@ -287,7 +311,7 @@ export default function RankBoard(props: Props) {
 
   useEffect(() => {
     const url = H(rankUrl(bucket, form, gran));
-    if (window.location.pathname !== url) window.history.replaceState(null, '', url);
+    if (window.location.pathname !== url) window.history.replaceState(window.history.state, '', url);
     const title = bucket === 'open' ? t(lang, 'rank.titleOpen') : t(lang, 'rank.titleClosed');
     document.title = `${title} · AgentNews`;
     const h1 = document.getElementById('rank-title');
@@ -315,6 +339,35 @@ export default function RankBoard(props: Props) {
       setSortKey(key);
       setSortDir('desc');
     }
+  };
+
+  /** 钉选即反馈：toast 里带「去对比」，不打断当前浏览 */
+  const onPin = (slug: string, name: string) => {
+    const wasPinned = pins.includes(slug);
+    const next = togglePin(slug);
+    setPins(next);
+    const toast = (window as unknown as {
+      anToast?: (message: string, action?: { label: string; href: string }) => void;
+    }).anToast;
+    if (!toast) return;
+    if (wasPinned) {
+      toast(t(lang, 'rank.unpinned', { name }));
+      return;
+    }
+    const qs = next.map((s, i) => `${['a', 'b', 'c'][i]}=${s}`).join('&');
+    const replaced = pins.length >= 3;
+    toast(
+      replaced ? t(lang, 'rank.pinReplaced', { name }) : t(lang, 'rank.pinned', { name, n: next.length }),
+      next.length >= 2 ? { label: t(lang, 'rank.pinnedCta'), href: `${H('/compare/')}?${qs}` } : undefined,
+    );
+  };
+
+  /** 整行可点：只拦截空白区域，名称链接 / 钉选按钮保持原生行为 */
+  const openRow = (e: Event, slug: string) => {
+    const target = e.target as Element | null;
+    if (target?.closest('a, button')) return;
+    if (window.getSelection()?.toString()) return;
+    visit(H(`/agent/${slug}/`));
   };
 
   /** 排名变动徽标（# 与「变动」列共用）；无基线或不参与排名时返回 null */
@@ -361,6 +414,39 @@ export default function RankBoard(props: Props) {
         <span class="rank-toolbar-count">
           {t(lang, 'rank.count', { n: filtered.length, forms: groups.length, ranked: rankedCount })}
         </span>
+        <div class="rank-search">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z" />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            placeholder={t(lang, 'rank.searchPlaceholder')}
+            aria-label={t(lang, 'rank.searchAria')}
+            autocomplete="off"
+            onInput={(e) => setQuery((e.currentTarget as HTMLInputElement).value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && query) {
+                e.preventDefault();
+                setQuery('');
+              }
+            }}
+          />
+          {query && (
+            <button
+              type="button"
+              class="rank-search-clear"
+              aria-label={t(lang, 'rank.clearSearch')}
+              title={t(lang, 'rank.clearSearch')}
+              onClick={() => setQuery('')}
+            >
+              ×
+            </button>
+          )}
+          <span class="rank-search-count" aria-live="polite">
+            {query ? t(lang, 'rank.matches', { n: filtered.length }) : ''}
+          </span>
+        </div>
       </div>
 
       <nav class="tabs" aria-label={t(lang, 'picker.form')}>
@@ -382,7 +468,17 @@ export default function RankBoard(props: Props) {
 
       {!hasDeltas && <p class="rank-hint">{t(lang, 'rank.hint')}</p>}
 
-      {groups.length === 0 && (
+      {groups.length === 0 && query && (
+        <div class="rank-empty-search" role="status">
+          <h3>{t(lang, 'rank.noMatch', { q: query })}</h3>
+          <p>{t(lang, 'rank.searchHint')}</p>
+          <button type="button" class="btn btn-sm" onClick={() => setQuery('')}>
+            {t(lang, 'rank.noMatchCta')}
+          </button>
+        </div>
+      )}
+
+      {groups.length === 0 && !query && (
         <div class="box rank-empty">
           <div class="box-body">
             <h3 style="margin-bottom:3px">{t(lang, 'rank.emptyTitle')}</h3>
@@ -443,7 +539,7 @@ export default function RankBoard(props: Props) {
                 </thead>
                 <tbody>
                   {grp.rows.map((r) => (
-                    <tr key={r.slug} class="rank-row">
+                    <tr key={r.slug} class="rank-row" onClick={(e) => openRow(e, r.slug)}>
                       <td class="pos">{r.rank_in_form ?? '—'}{isTie(r) ? '=' : ''}{moveBadge(r)}</td>
                       <td>
                         <div class="agent-cell">
@@ -455,7 +551,7 @@ export default function RankBoard(props: Props) {
                             size={22}
                           />
                           <span class="tags">
-                            <a class="name" href={H(`/agent/${r.slug}/`)}>{r.name}</a>
+                            <a class="name" href={H(`/agent/${r.slug}/`)}>{hit(r.name, tokens)}</a>
                             <span class={`badge ${r.oss_bucket === 'open' ? 'b-open' : r.oss_bucket === 'semi' ? 'b-semi' : 'b-closed'}`}>
                               {bucketText(lang, r.oss_bucket)}
                             </span>
@@ -498,7 +594,7 @@ export default function RankBoard(props: Props) {
                           title={t(lang, 'rank.pinTitle')}
                           onClick={(e) => {
                             e.stopPropagation();
-                            setPins(togglePin(r.slug));
+                            onPin(r.slug, r.name);
                           }}
                         >
                           {pins.includes(r.slug) ? '✓' : '+'}
@@ -523,7 +619,7 @@ export default function RankBoard(props: Props) {
                       size={28}
                     />
                     <span class="rank-card-name">
-                      <span class="name">{r.name}</span>
+                      <span class="name">{hit(r.name, tokens)}</span>
                       <span class="tags">
                         <span class={`badge ${r.oss_bucket === 'open' ? 'b-open' : r.oss_bucket === 'semi' ? 'b-semi' : 'b-closed'}`}>
                           {bucketText(lang, r.oss_bucket)}
@@ -538,10 +634,11 @@ export default function RankBoard(props: Props) {
                       type="button"
                       class={`pin-btn${pins.includes(r.slug) ? ' is-pinned' : ''}`}
                       aria-label={t(lang, 'rank.pin', { name: r.name })}
+                      aria-pressed={pins.includes(r.slug)}
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
-                        setPins(togglePin(r.slug));
+                        onPin(r.slug, r.name);
                       }}
                     >
                       {pins.includes(r.slug) ? '✓' : '+'}

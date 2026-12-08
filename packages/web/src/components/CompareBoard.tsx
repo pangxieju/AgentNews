@@ -6,6 +6,7 @@ import AgentIcon from './AgentIcon';
 export type CompareItem = {
   slug: string;
   name: string;
+  vendor: string | null;
   form: string;
   oss_bucket: string;
   score: number | null;
@@ -123,6 +124,10 @@ function blank(row: Row, item: CompareItem): boolean {
 
 export default function CompareBoard({ items, lang }: Props) {
   const [slots, setSlots] = useState<string[]>(() => SLOT_KEYS.map(() => ''));
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const [comboQ, setComboQ] = useState('');
+  const [comboActive, setComboActive] = useState(0);
+  const comboInputRef = useRef<HTMLInputElement>(null);
   const H = (p: string) => pathFor(lang, p);
   const table = rows(lang);
 
@@ -148,7 +153,7 @@ export default function CompareBoard({ items, lang }: Props) {
     const qs = p.toString();
     const url = `${window.location.pathname}${qs ? `?${qs}` : ''}`;
     if (url !== window.location.pathname + window.location.search) {
-      window.history.replaceState(null, '', url);
+      window.history.replaceState(window.history.state, '', url);
     }
   }, [slots]);
 
@@ -177,19 +182,55 @@ export default function CompareBoard({ items, lang }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeKey]);
 
-  const grouped = useMemo(
-    () =>
-      [...new Set(items.map((i) => i.form))]
-        .map((f) => ({
-          form: f,
-          list: items.filter((i) => i.form === f).sort((a, b) => (b.score ?? -1) - (a.score ?? -1)),
-        }))
-        .filter((g) => g.list.length > 0),
-    [items],
-  );
-
   const setSlot = (idx: number, slug: string) =>
     setSlots((prev) => prev.map((v, i) => (i === idx ? slug : v)));
+
+  /* ── 可搜索的 combobox：原生 select 在 150+ 选项时不可用 ── */
+  const comboOptions = useMemo(() => {
+    const needle = comboQ.trim().toLowerCase();
+    return items
+      .filter((i) => {
+        if (!needle) return true;
+        return `${i.name} ${i.slug} ${i.vendor ?? ''} ${formLabel(lang, i.form)}`
+          .toLowerCase()
+          .includes(needle);
+      })
+      .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+  }, [items, comboQ, lang]);
+
+  useEffect(() => {
+    if (openIdx == null) return;
+    comboInputRef.current?.focus();
+  }, [openIdx]);
+
+  useEffect(() => {
+    if (openIdx == null) return;
+    const onDown = (e: MouseEvent) => {
+      if (!(e.target as Element | null)?.closest?.('.cmp-combo')) setOpenIdx(null);
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [openIdx]);
+
+  useEffect(() => {
+    if (openIdx == null) return;
+    document.getElementById(`cmp-opt-${openIdx}-${comboActive}`)?.scrollIntoView({ block: 'nearest' });
+  }, [openIdx, comboActive, comboQ]);
+
+  const openCombo = (idx: number) => {
+    if (openIdx === idx) {
+      setOpenIdx(null);
+      return;
+    }
+    setOpenIdx(idx);
+    setComboQ('');
+    setComboActive(0);
+  };
+
+  const chooseCombo = (idx: number, slug: string) => {
+    setSlot(idx, slug);
+    setOpenIdx(null);
+  };
 
   /** 快速开始：预填该形态前二（第三位留空，最多可再加 1 个） */
   const preset = (form: string) => {
@@ -221,30 +262,165 @@ export default function CompareBoard({ items, lang }: Props) {
   return (
     <div>
       <div class="cmp-pickers">
-        {slots.map((slug, idx) => (
-          <label key={SLOT_KEYS[idx]} class="cmp-pick">
-            <span class="cmp-pick-label">
-              {String.fromCharCode(65 + idx)}
-              <i>{idx === 0 ? t(lang, 'compare.required') : t(lang, 'compare.optional')}</i>
-            </span>
-            <select
-              value={slug}
-              onChange={(e) => setSlot(idx, (e.currentTarget as HTMLSelectElement).value)}
-            >
-              <option value="">{t(lang, 'compare.pickPlaceholder')}</option>
-              {grouped.map((g) => (
-                <optgroup key={g.form} label={formLabel(lang, g.form)}>
-                  {g.list.map((i) => (
-                    <option key={i.slug} value={i.slug} disabled={slots.includes(i.slug) && i.slug !== slug}>
-                      {i.name}
-                      {i.score != null ? ` · ${i.score}` : ` · ${t(lang, 'app.notRanked')}`}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
-        ))}
+        {slots.map((slug, idx) => {
+          const selected = slug ? bySlug.get(slug) ?? null : null;
+          const isOpen = openIdx === idx;
+          const disabled = (candidate: string) =>
+            slots.some((s, si) => si !== idx && s === candidate);
+          const move = (dir: 1 | -1) => {
+            if (!comboOptions.length) return;
+            let i = comboActive;
+            for (let step = 0; step < comboOptions.length; step += 1) {
+              i = (i + dir + comboOptions.length) % comboOptions.length;
+              const candidate = comboOptions[i];
+              if (candidate && !disabled(candidate.slug)) {
+                setComboActive(i);
+                return;
+              }
+            }
+            setComboActive(i);
+          };
+          const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              setOpenIdx(null);
+              return;
+            }
+            if (e.key === 'Tab') {
+              setOpenIdx(null);
+              return;
+            }
+            if (e.key === 'ArrowDown') {
+              e.preventDefault();
+              move(1);
+              return;
+            }
+            if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              move(-1);
+              return;
+            }
+            if (e.key === 'Enter') {
+              const candidate = comboOptions[comboActive];
+              if (!candidate) return;
+              e.preventDefault();
+              if (!disabled(candidate.slug)) chooseCombo(idx, candidate.slug);
+            }
+          };
+
+          return (
+            <div key={SLOT_KEYS[idx]} class="cmp-pick">
+              <span class="cmp-pick-label">
+                {String.fromCharCode(65 + idx)}
+                <i>{idx === 0 ? t(lang, 'compare.required') : t(lang, 'compare.optional')}</i>
+              </span>
+              <div class="cmp-combo">
+                <button
+                  type="button"
+                  class={`cmp-combo-btn${selected ? ' is-filled' : ''}`}
+                  aria-haspopup="listbox"
+                  aria-expanded={isOpen}
+                  aria-label={t(lang, 'compare.openAria', { n: idx + 1 })}
+                  onClick={() => openCombo(idx)}
+                >
+                  {selected ? (
+                    <>
+                      <AgentIcon
+                        slug={selected.slug}
+                        name={selected.name}
+                        icon={selected.icon}
+                        iconFallback={selected.iconFallback}
+                        size={22}
+                      />
+                      <span class="cmp-combo-name">{selected.name}</span>
+                    </>
+                  ) : (
+                    <span class="placeholder">{t(lang, 'compare.pickPlaceholder')}</span>
+                  )}
+                  {!selected && <span class="cmp-combo-caret" aria-hidden="true">▾</span>}
+                </button>
+                {selected && (
+                  <button
+                    type="button"
+                    class="cmp-combo-x"
+                    aria-label={`${t(lang, 'compare.clearPick')} ${selected.name}`}
+                    title={t(lang, 'compare.clearPick')}
+                    onClick={() => {
+                      setSlot(idx, '');
+                      setOpenIdx(null);
+                    }}
+                  >
+                    ×
+                  </button>
+                )}
+
+                {isOpen && (
+                  <div class="cmp-combo-pop">
+                    <div class="cmp-combo-search">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z" />
+                      </svg>
+                      <input
+                        ref={comboInputRef}
+                        type="text"
+                        value={comboQ}
+                        placeholder={t(lang, 'compare.searchPlaceholder')}
+                        aria-label={t(lang, 'compare.searchPlaceholder')}
+                        role="combobox"
+                        aria-expanded="true"
+                        aria-controls={`cmp-list-${idx}`}
+                        aria-activedescendant={comboOptions[comboActive] ? `cmp-opt-${idx}-${comboActive}` : undefined}
+                        autocomplete="off"
+                        onInput={(e) => {
+                          setComboQ((e.currentTarget as HTMLInputElement).value);
+                          setComboActive(0);
+                        }}
+                        onKeyDown={(e) => onKey(e as unknown as KeyboardEvent)}
+                      />
+                    </div>
+                    <div class="cmp-combo-list" id={`cmp-list-${idx}`} role="listbox" aria-label={t(lang, 'compare.listAria')}>
+                      {comboOptions.map((i, oi) => {
+                        const isDisabled = disabled(i.slug);
+                        return (
+                          // biome-ignore lint/a11y/useFocusableInteractive: focus stays in the combobox search input
+                          // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard handled by the combobox search input
+                          <div
+                            key={i.slug}
+                            id={`cmp-opt-${idx}-${oi}`}
+                            role="option"
+                            aria-selected={selected?.slug === i.slug}
+                            aria-disabled={isDisabled}
+                            class={`cmp-combo-opt${oi === comboActive ? ' is-active' : ''}`}
+                            onMouseMove={() => setComboActive(oi)}
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={() => {
+                              if (!isDisabled) chooseCombo(idx, i.slug);
+                            }}
+                          >
+                            <AgentIcon slug={i.slug} name={i.name} icon={i.icon} iconFallback={i.iconFallback} size={22} />
+                            <span class="cmp-combo-main">
+                              <span class="cmp-combo-name">{i.name}</span>
+                              <span class="cmp-combo-meta">
+                                {formLabel(lang, i.form)}
+                                {i.vendor ? ` · ${i.vendor}` : ''}
+                                {isDisabled ? ` · ${t(lang, 'compare.alreadyPicked')}` : ''}
+                              </span>
+                            </span>
+                            <span class="cmp-combo-score">{i.score ?? '—'}</span>
+                          </div>
+                        );
+                      })}
+                      {comboOptions.length === 0 && (
+                        <div class="cmp-combo-empty">{t(lang, 'compare.noMatch')}</div>
+                      )}
+                    </div>
+                    <div class="cmp-combo-foot">{t(lang, 'search.hint')}</div>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
       {active.length < 2 && (

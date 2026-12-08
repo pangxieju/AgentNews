@@ -1,24 +1,22 @@
 import { useEffect, useState } from 'preact/hooks';
 import { type Lang, pathFor, t } from '../i18n/dict';
 import { clearPins, PIN_EVENT, readPins, removePin } from '../lib/pins';
+import { readSearchIndex, type SearchAgent } from '../lib/search-index';
 import AgentIcon from './AgentIcon';
 
-export type PinMeta = Record<
-  string,
-  { name: string; form: string; score: number | null; icon: string | null; iconFallback: string | null }
->;
-
 interface Props {
-  meta: PinMeta;
   lang: Lang;
 }
 
 /** 全局对比托盘：钉选 1–3 个 agent 后出现，随时可跳到 /compare/ */
-export default function PinTray({ meta, lang }: Props) {
+export default function PinTray({ lang }: Props) {
   const [pins, setPins] = useState<string[]>([]);
+  const [meta, setMeta] = useState<Record<string, SearchAgent>>({});
 
   useEffect(() => {
     setPins(readPins());
+    const index = readSearchIndex();
+    setMeta(Object.fromEntries(index.agents.map((a) => [a.s, a])));
     const onPins = (e: Event) => setPins((e as CustomEvent<string[]>).detail ?? readPins());
     window.addEventListener(PIN_EVENT, onPins);
     return () => window.removeEventListener(PIN_EVENT, onPins);
@@ -26,10 +24,15 @@ export default function PinTray({ meta, lang }: Props) {
 
   if (pins.length === 0) return null;
 
-  const items = pins.map((s) => ({
-    slug: s,
-    ...(meta[s] ?? { name: s, form: '', score: null, icon: null, iconFallback: null }),
-  }));
+  const items = pins.map((s) => {
+    const a = meta[s];
+    return {
+      slug: s,
+      name: a?.n ?? s,
+      icon: a?.i ?? null,
+      iconFallback: a?.if ?? null,
+    };
+  });
   const href =
     pathFor(lang, '/compare/') +
     `?${pins.map((s, i) => `${['a', 'b', 'c'][i]}=${s}`).join('&')}`;

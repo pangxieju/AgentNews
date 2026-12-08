@@ -31,6 +31,7 @@ const rows = (data?.rows ?? []).filter(isListed);
 const slim: RankRow[] = rows.map((r) => ({
   slug: r.slug,
   name: r.name ?? r.slug,
+  vendor: metaAll[r.slug]?.vendor ?? null,
   form: r.form,
   oss_bucket: r.oss_bucket,
   score: r.score,

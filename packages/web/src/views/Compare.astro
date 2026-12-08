@@ -17,6 +17,7 @@ const meta = loadAgentsMeta();
 const items: CompareItem[] = (data?.rows ?? []).filter(isListed).map((r) => ({
   slug: r.slug,
   name: r.name ?? r.slug,
+  vendor: meta[r.slug]?.vendor ?? null,
   form: r.form,
   oss_bucket: r.oss_bucket,
   score: r.score,

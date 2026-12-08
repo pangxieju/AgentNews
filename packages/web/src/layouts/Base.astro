@@ -1,10 +1,13 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import { loadLatestScores, loadAgentsMeta } from '../lib/data';
-import { isListed } from '../lib/shared';
+import { FOCUS_FORMS, isListed, rankUrl } from '../lib/shared';
 import PinTray from '../components/PinTray';
+import CommandPalette from '../components/CommandPalette';
 import {
   HTML_LANG,
   type Lang,
+  formLabel,
   langOf,
   pathFor,
   stripLang,
@@ -62,17 +65,37 @@ const NAV = [
 const isActive = (href: string) =>
   href === '/' ? base === '/' || base === '' : base.startsWith(href.replace(/\/$/, ''));
 
-/** 托盘用的轻量元信息 */
-const pinMeta: Record<string, { name: string; form: string; score: number | null; icon: string | null; iconFallback: string | null }> = {};
-for (const r of rows) {
-  pinMeta[r.slug] = {
-    name: r.name ?? r.slug,
-    form: r.form,
-    score: r.score,
-    icon: agentsMeta[r.slug]?.icon ?? null,
-    iconFallback: agentsMeta[r.slug]?.iconFallback ?? null,
-  };
-}
+/** 托盘 / 全局搜索共用的轻量索引（body 内联一份，客户端读取） */
+const searchAgents = rows.filter(isListed).map((r) => ({
+  s: r.slug,
+  n: r.name ?? r.slug,
+  v: agentsMeta[r.slug]?.vendor ?? null,
+  f: r.form,
+  b: r.oss_bucket,
+  sc: r.score,
+  i: agentsMeta[r.slug]?.icon ?? null,
+  if: agentsMeta[r.slug]?.iconFallback ?? null,
+}));
+
+const searchPages = [
+  { h: pathFor(lang, '/'), l: t(lang, 'nav.index'), k: t(lang, 'app.tagline'), a: 'Index home' },
+  { h: pathFor(lang, rankUrl('open', 'all', 'month')), l: t(lang, 'rank.titleOpen'), k: t(lang, 'nav.board'), a: 'Open board' },
+  { h: pathFor(lang, rankUrl('closed', 'all', 'month')), l: t(lang, 'rank.titleClosed'), k: t(lang, 'nav.board'), a: 'Closed board' },
+  { h: pathFor(lang, '/bench/'), l: t(lang, 'nav.bench'), k: t(lang, 'search.bench'), a: 'Bench benchmark' },
+  { h: pathFor(lang, '/usage/'), l: t(lang, 'nav.usage'), k: t(lang, 'nav.usage'), a: 'Usage OpenRouter' },
+  { h: pathFor(lang, '/usage/models/'), l: t(lang, 'search.models'), k: t(lang, 'nav.usage'), a: 'Models model usage' },
+  { h: pathFor(lang, '/compare/'), l: t(lang, 'compare.title'), k: t(lang, 'nav.compare'), a: 'Compare diff' },
+  { h: pathFor(lang, '/about/'), l: t(lang, 'about.title'), k: t(lang, 'nav.method'), a: 'Method about' },
+  { h: pathFor(lang, '/data/'), l: t(lang, 'data.title'), k: t(lang, 'footer.data'), a: 'Data download' },
+  ...FOCUS_FORMS.map((f) => ({
+    h: pathFor(lang, `/forms/${f}/`),
+    l: formLabel(lang, f),
+    k: t(lang, 'forms.crumb'),
+    a: `${formLabel('en', f)} form guide`,
+  })),
+];
+
+const searchIndexJson = JSON.stringify({ agents: searchAgents, pages: searchPages }).replace(/</g, '\\u003c');
 const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').length;
 ---
 
@@ -91,6 +114,7 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0f10" media="(prefers-color-scheme: dark)" />
+    <ClientRouter />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh-CN" href={zhHref} />
     <link rel="alternate" hreflang="en" href={enHref} />
@@ -236,6 +260,7 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
+      html { scrollbar-gutter: stable; }
       body {
         background: var(--paper);
         color: var(--ink);
@@ -724,6 +749,9 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
 
       /* ── 榜单控件 ─────────────────────────────────────────── */
       .rank-toolbar {
+        position: sticky;
+        top: 50px;
+        z-index: 25;
         display: flex;
         align-items: center;
         gap: 18px;
@@ -731,6 +759,9 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         padding: 10px 0;
         border-top: 1px solid var(--rule);
         border-bottom: 1px solid var(--rule);
+        background: var(--paper);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
       }
       .rank-toolbar-count {
         font-family: var(--mono);
@@ -1469,7 +1500,419 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       .colophon nav { display: flex; gap: 14px; flex-wrap: wrap; }
       .colophon a:hover { color: var(--ink); }
 
+      /* ═══════════════════════════════════════════════════════════
+         交互层：焦点环、命令面板、toast、导航进度条、过渡
+         ═══════════════════════════════════════════════════════════ */
+      :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      a, button, .btn, .chip, .tab, .segmented a, .segmented button,
+      .picker-item, .rank-row td, .board-row, .form-card {
+        transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease,
+          opacity 0.14s ease;
+      }
+      button:active, .btn:active, .chip:active, .tab:active { transform: translateY(1px); }
+      button, .btn { touch-action: manipulation; }
+      html { scroll-behavior: smooth; }
+      body.an-modal-open { overflow: hidden; }
+      mark.q-hit, .pal-mark {
+        background: color-mix(in srgb, var(--heat-3) 34%, transparent);
+        color: inherit;
+        padding: 0;
+      }
+
+      /* Astro ClientRouter：更快、更短的交叉淡入 */
+      @keyframes an-vt-out { to { opacity: 0; } }
+      @keyframes an-vt-in {
+        from { opacity: 0; transform: translateY(3px); }
+        to { opacity: 1; transform: none; }
+      }
+      ::view-transition-old(root) { animation: an-vt-out 0.12s ease both; }
+      ::view-transition-new(root) { animation: an-vt-in 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+      .an-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0;
+        background: var(--ink);
+        z-index: 130;
+        opacity: 0;
+        pointer-events: none;
+        transition: width 0.25s ease, opacity 0.2s ease;
+      }
+      .an-progress.is-active {
+        opacity: 1;
+        width: 62%;
+        transition: width 1.4s cubic-bezier(0.08, 0.72, 0.16, 1), opacity 0.2s ease;
+      }
+      .an-progress.is-done {
+        opacity: 0;
+        width: 100% !important;
+        transition: width 0.12s ease, opacity 0.18s ease 0.06s;
+      }
+
+      /* 顶栏搜索入口 */
+      .search-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 26px;
+        padding: 0 7px;
+        border: 1px solid var(--rule-2);
+        background: var(--paper-2);
+        color: var(--ink-2);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .search-trigger:hover { color: var(--ink); border-color: var(--ink); background: var(--paper-3); }
+      .search-trigger-label { line-height: 1; }
+      .search-trigger-kbd {
+        padding: 1px 4px;
+        border: 1px solid var(--rule);
+        background: var(--paper-3);
+        color: var(--ink-3);
+        font-size: 9px;
+        letter-spacing: 0;
+      }
+
+      /* 命令面板 */
+      .pal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: min(13vh, 110px) 16px 24px;
+        background: color-mix(in srgb, var(--ink) 26%, transparent);
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+        animation: an-fade-in 0.12s ease both;
+      }
+      @keyframes an-fade-in { from { opacity: 0; } to { opacity: 1; } }
+      .pal-dialog {
+        display: flex;
+        flex-direction: column;
+        width: min(680px, 100%);
+        max-height: min(68vh, 620px);
+        overflow: hidden;
+        background: var(--paper-2);
+        border: 1px solid var(--rule-2);
+        box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.45);
+        animation: an-toast-in 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .pal-input-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--rule);
+        flex: none;
+      }
+      .pal-input-row svg { color: var(--ink-3); flex: none; }
+      .pal-input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: none;
+        background: none;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .pal-input::placeholder { color: var(--ink-4); }
+      .pal-input:focus-visible { outline: none; }
+      .pal-close {
+        border: 1px solid var(--rule);
+        background: var(--paper-3);
+        color: var(--ink-3);
+        padding: 2px 6px;
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+      }
+      .pal-close:hover { color: var(--ink); border-color: var(--ink); }
+      .pal-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; }
+      .pal-section + .pal-section { border-top: 1px solid var(--rule); margin-top: 4px; padding-top: 4px; }
+      .pal-section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 7px 14px 4px;
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+      .pal-section-count { color: var(--ink-4); }
+      .pal-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        border-left: 2px solid transparent;
+        cursor: pointer;
+      }
+      .pal-item.is-active { background: var(--paper-3); border-left-color: var(--ink); }
+      .pal-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+      .pal-name { font-size: 14px; font-weight: 500; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .pal-meta {
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--ink-3);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pal-side { flex: none; }
+      .pal-page-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        flex: none;
+        border: 1px solid var(--rule);
+        background: var(--paper-3);
+        color: var(--ink-3);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+      .pal-empty { padding: 30px 18px; text-align: center; }
+      .pal-empty .eyebrow { justify-content: center; color: var(--ink-4); }
+      .pal-empty p { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); }
+      .pal-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex: none;
+        padding: 6px 14px;
+        border-top: 1px solid var(--rule);
+        background: var(--paper-3);
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+      }
+      .pal-foot-count { color: var(--ink-4); white-space: nowrap; }
+
+      /* 交互反馈 toast */
+      .an-toast-host {
+        position: fixed;
+        left: 50%;
+        bottom: 72px;
+        transform: translateX(-50%);
+        z-index: 120;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        pointer-events: none;
+        width: max-content;
+        max-width: 92vw;
+      }
+      .an-toast {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: min(92vw, 560px);
+        padding: 8px 12px;
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.03em;
+        box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.55);
+        pointer-events: auto;
+        animation: an-toast-in 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .an-toast a { color: var(--paper); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+      .an-toast.is-out { animation: an-toast-out 0.2s ease both; }
+      @keyframes an-toast-in {
+        from { opacity: 0; transform: translateY(6px) scale(0.99); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes an-toast-out { to { opacity: 0; transform: translateY(4px); } }
+
+      /* 榜单内搜索 */
+      .rank-search {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1 1 220px;
+        min-width: 190px;
+        padding: 4px 8px;
+        border: 1px solid var(--rule-2);
+        background: var(--paper-2);
+      }
+      .rank-search:focus-within { border-color: var(--ink); }
+      .rank-search svg { color: var(--ink-3); flex: none; }
+      .rank-search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: none;
+        outline: none;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .rank-search input::placeholder { color: var(--ink-4); }
+      .rank-search input:focus-visible { outline: none; }
+      .rank-search input::-webkit-search-cancel-button { display: none; }
+      .rank-search-clear {
+        border: 0;
+        background: none;
+        color: var(--ink-3);
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0 2px;
+      }
+      .rank-search-clear:hover { color: var(--ink); }
+      .rank-search-count {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: 0.04em;
+        color: var(--ink-3);
+        white-space: nowrap;
+      }
+      .rank-empty-search { padding: 18px; border: 1px solid var(--rule); background: var(--paper-2); }
+      .rank-empty-search h3 { margin-bottom: 3px; }
+      .rank-empty-search p { font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
+
+      /* 对比：可搜索的 combobox */
+      .cmp-pick { position: relative; }
+      .cmp-combo { position: relative; }
+      .cmp-combo-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 31px;
+        padding: 4px 0;
+        border: 0;
+        border-bottom: 1px solid var(--rule-2);
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 14px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .cmp-combo-btn:hover, .cmp-combo-btn[aria-expanded='true'] { border-bottom-color: var(--ink); }
+      .cmp-combo-caret { color: var(--ink-3); font-size: 10px; flex: none; }
+      .cmp-combo-btn .placeholder { color: var(--ink-4); flex: 1; }
+      .cmp-combo-btn.is-filled { padding-right: 22px; }
+      .cmp-combo-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .cmp-combo-x {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 0;
+        background: none;
+        color: var(--ink-3);
+        font-family: var(--mono);
+        font-size: 15px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 4px 6px;
+        flex: none;
+      }
+      .cmp-combo-x:hover { color: var(--ink); }
+      .cmp-combo-pop {
+        position: absolute;
+        z-index: 60;
+        top: calc(100% + 5px);
+        left: 0;
+        right: 0;
+        min-width: 260px;
+        display: flex;
+        flex-direction: column;
+        background: var(--paper-2);
+        border: 1px solid var(--rule-2);
+        box-shadow: 0 20px 46px -20px rgba(0, 0, 0, 0.45);
+        animation: an-fade-in 0.1s ease both;
+      }
+      .cmp-combo-search {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--rule);
+        flex: none;
+      }
+      .cmp-combo-search svg { color: var(--ink-3); flex: none; }
+      .cmp-combo-search input {
+        width: 100%;
+        border: 0;
+        outline: none;
+        background: none;
+        color: var(--ink);
+        font: inherit;
+        font-size: 13px;
+      }
+      .cmp-combo-search input:focus-visible { outline: none; }
+      .cmp-combo-list { list-style: none; margin: 0; padding: 4px 0; max-height: 286px; overflow-y: auto; overscroll-behavior: contain; }
+      .cmp-combo-opt { display: flex; align-items: center; gap: 8px; padding: 7px 11px; cursor: pointer; }
+      .cmp-combo-opt.is-active, .cmp-combo-opt:hover { background: var(--paper-3); }
+      .cmp-combo-opt[aria-disabled='true'] { opacity: 0.42; cursor: not-allowed; }
+      .cmp-combo-opt .cmp-combo-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+      .cmp-combo-opt .cmp-combo-name { font-size: 13px; }
+      .cmp-combo-opt .cmp-combo-meta {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        color: var(--ink-3);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cmp-combo-opt .cmp-combo-score { font-family: var(--mono); font-size: 12px; color: var(--ink-2); flex: none; }
+      .cmp-combo-empty { padding: 14px 11px; font-size: 12px; color: var(--ink-3); }
+      .cmp-combo-foot {
+        border-top: 1px solid var(--rule);
+        padding: 5px 10px;
+        font-family: var(--mono);
+        font-size: 9px;
+        letter-spacing: 0.04em;
+        color: var(--ink-4);
+        flex: none;
+      }
+
+      /* 首页选型：键盘选中态 */
+      .picker-item.is-active { background: var(--paper-3); box-shadow: inset 2px 0 0 var(--ink); }
+      .picker-keyhint {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: 0.04em;
+        color: var(--ink-4);
+      }
+
+      /* 数字单元格：任何视口下都不从中间断行 */
+      td.num, th.num { white-space: nowrap; }
+      td.num { overflow-wrap: normal; }
+      .micro > span:last-child { white-space: nowrap; }
+
       /* ── 响应式 ───────────────────────────────────────────── */
+      @media (max-width: 1180px) {
+        .search-trigger-label, .search-trigger-kbd { display: none; }
+        .search-trigger { width: 26px; padding: 0; }
+      }
       @media (max-width: 1080px) {
         .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .measure-head { grid-template-columns: 1fr; gap: 14px; }
@@ -1494,7 +1937,9 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         .box-body { padding: 13px; }
         .rank-table { display: none; }
         .rank-cards { display: block; }
-        .rank-toolbar { gap: 12px; }
+        .rank-card .pin-btn { opacity: 1; border-color: var(--rule); }
+        .brand-name { display: none; }
+        .rank-toolbar { gap: 12px; position: static; }
         .rank-toolbar-count { margin-left: 0; width: 100%; }
         .tabs { gap: 0; }
         .board-2 { grid-template-columns: 1fr; }
@@ -1519,20 +1964,35 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         .pin-name { max-width: 6.5em; }
         .pin-clear { display: none; }
         body { padding-bottom: 64px; }
+        .rank-search { flex-basis: 100%; min-width: 100%; }
+        .cmp-combo-pop { min-width: 0; }
+        .pal-overlay { padding: 0; align-items: stretch; }
+        .pal-dialog { width: 100%; height: 100dvh; max-height: 100dvh; border: 0; }
+        .pal-input-row { padding: 14px; }
+      }
+      @media (max-width: 380px) {
+        .readout b { font-size: 13px; }
+        .readout div { padding: 6px 7px; }
+        .form-grid { grid-template-columns: 1fr; }
       }
       @media (prefers-reduced-motion: reduce) {
         * { animation: none !important; transition: none !important; }
+        html { scroll-behavior: auto; }
+        ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+          animation: none !important;
+        }
       }
     </style>
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, 'app.skip')}</a>
+    <div id="an-progress" class="an-progress" aria-hidden="true"></div>
 
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href={pathFor(lang, '/')} aria-label="AgentNews">
           <span class="brand-mark" aria-hidden="true">A</span>
-          AgentNews
+          <span class="brand-name">AgentNews</span>
         </a>
         <nav class="topnav" aria-label={t(lang, 'app.tagline')}>
           {NAV.map((item) => (
@@ -1542,6 +2002,19 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
           ))}
         </nav>
         <div class="topbar-meta">
+          <button
+            class="search-trigger"
+            type="button"
+            data-command-open
+            aria-label={t(lang, 'search.open')}
+            title={t(lang, 'search.open')}
+          >
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z" />
+            </svg>
+            <span class="search-trigger-label">{t(lang, 'search.trigger')}</span>
+            <kbd class="search-trigger-kbd" aria-hidden="true">⌘K</kbd>
+          </button>
           <span class="snap-chip">{t(lang, 'app.snapshot').toUpperCase()} <b>{date}</b></span>
           <div class="segmented lang-switch" role="group" aria-label={t(lang, 'app.lang')}>
             <a href={swapLangPath(path, 'en')} data-lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
@@ -1598,40 +2071,137 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       </div>
     </footer>
 
-    <PinTray client:idle meta={pinMeta} lang={lang} />
+    <script type="application/json" id="an-index" set:html={searchIndexJson}></script>
+
+    <CommandPalette client:load lang={lang} />
+    <PinTray client:idle lang={lang} />
 
     <script is:inline>
-      document.getElementById('theme-toggle')?.addEventListener('click', () => {
-        const root = document.documentElement;
-        const current =
-          root.dataset.theme ||
-          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        const next = current === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('an-theme', next);
-        } catch {}
-      });
-
+      // 主题 / 语言 / 复制：事件委托到 document，ClientRouter 换页后仍然有效
       document.addEventListener('click', (e) => {
-        // 语言切换：记住选择，避免下次访问被自动跳转
-        const langLink = e.target.closest('[data-lang]');
-        if (langLink) {
+        const el = e.target && e.target.closest ? e.target.closest('#theme-toggle, [data-lang], [data-copy]') : null;
+        if (!el) return;
+
+        if (el.id === 'theme-toggle') {
+          const root = document.documentElement;
+          const current =
+            root.dataset.theme ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const next = current === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
           try {
-            localStorage.setItem('an-lang', langLink.getAttribute('data-lang') || 'zh');
+            localStorage.setItem('an-theme', next);
           } catch {}
           return;
         }
-        const btn = e.target.closest('[data-copy]');
-        if (!btn) return;
-        const text = btn.getAttribute('data-copy') || '';
-        const old = btn.textContent;
+
+        // 语言切换：记住选择，避免下次访问被自动跳转
+        if (el.hasAttribute('data-lang')) {
+          try {
+            localStorage.setItem('an-lang', el.getAttribute('data-lang') || 'zh');
+          } catch {}
+          return;
+        }
+
+        const text = el.getAttribute('data-copy') || '';
+        const old = el.textContent;
         const done = () => {
-          btn.textContent = btn.getAttribute('data-copied') || 'Copied';
-          setTimeout(() => (btn.textContent = old), 1200);
+          el.textContent = el.getAttribute('data-copied') || 'Copied';
+          setTimeout(() => (el.textContent = old), 1200);
         };
         if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(() => {});
       });
+    </script>
+    <script is:inline>
+      // 数据 / RSS / 徽标是文件而不是页面：绕开 ClientRouter，直接交给浏览器
+      document.addEventListener(
+        'click',
+        function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a || a.target || a.hasAttribute('download') || a.hasAttribute('data-astro-reload')) return;
+          var href = a.getAttribute('href') || '';
+          if (!/(?:\.json|\.csv|\.xml|\.svg|\.txt|\.zip|\.tsv|\.webmanifest|\.ico|\.png|\.jpe?g|\.webp)(?:[?#\/]|$)/i.test(href) && !href.startsWith('/api/')) return;
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = a.href;
+        },
+        true,
+      );
+    </script>
+    <script is:inline>
+      /* 轻量 toast：交互反馈（固定对比位 / 复制等），不打断操作 */
+      (function () {
+        var host = null;
+        window.anToast = function (message, action) {
+          try {
+            if (!host || !host.isConnected) {
+              host = document.createElement('div');
+              host.className = 'an-toast-host';
+              document.body.appendChild(host);
+            }
+            var el = document.createElement('div');
+            el.className = 'an-toast';
+            el.setAttribute('role', 'status');
+            var text = document.createElement('span');
+            text.textContent = message;
+            el.appendChild(text);
+            if (action && action.href && action.label) {
+              var a = document.createElement('a');
+              a.href = action.href;
+              a.textContent = action.label;
+              el.appendChild(a);
+            }
+            // 只保留最新一条，避免连续操作时堆叠遮挡内容
+            while (host.firstChild) host.removeChild(host.firstChild);
+            host.appendChild(el);
+            setTimeout(function () {
+              el.classList.add('is-out');
+              setTimeout(function () { el.remove(); }, 220);
+            }, action ? 4200 : 2400);
+          } catch (_) {}
+        };
+      })();
+    </script>
+    <script is:inline>
+      // Windows / Linux 用户看到 Ctrl K，而不是 ⌘K
+      (function () {
+        function fixKbd() {
+          try {
+            if (!/Mac|iPhone|iPad|iPod/i.test(navigator.platform || '')) {
+              var k = document.querySelector('.search-trigger-kbd');
+              if (k) k.textContent = 'Ctrl K';
+            }
+          } catch (_) {}
+        }
+        fixKbd();
+        document.addEventListener('astro:page-load', fixKbd);
+      })();
+    </script>
+    <script is:inline>
+      /* 顶部进度条：ClientRouter 导航期间给出即时反馈 */
+      (function () {
+        function bar() {
+          return document.getElementById('an-progress');
+        }
+        document.addEventListener('astro:before-preparation', function () {
+          var el = bar();
+          if (!el) return;
+          el.classList.remove('is-done');
+          el.classList.add('is-active');
+          el.style.width = '';
+        });
+        document.addEventListener('astro:after-swap', function () {
+          var el = bar();
+          if (!el) return;
+          el.style.width = '100%';
+          el.classList.remove('is-active');
+          el.classList.add('is-done');
+          setTimeout(function () {
+            el.classList.remove('is-done');
+            el.style.width = '0';
+          }, 220);
+        });
+      })();
     </script>
     <script is:inline>
       /* 第一方事件（/api/e → D1）。无 cookie、不存 IP/UA，session 为 sessionStorage 随机串。 */
@@ -1651,7 +2221,15 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
             } catch (_) {}
           }
           window.anTrack = track;
-          track('view');
+          var lastView = '';
+          function trackView() {
+            var key = location.pathname + location.search;
+            if (key === lastView) return;
+            lastView = key;
+            track('view');
+          }
+          trackView();
+          document.addEventListener('astro:page-load', trackView);
           document.addEventListener(
             'click',
             function (ev) {
