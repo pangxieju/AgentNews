@@ -436,14 +436,14 @@ export default function CompareBoard({ items, lang }: Props) {
 
       {mixedForms && (
         <div class="notice" style="margin:16px 0">
-          <strong>{t(lang, 'compare.mixedTitle')}</strong>
+          <strong>{t(lang, 'compare.mixedTitle')}</strong>{' '}
           {t(lang, 'compare.mixed')}
         </div>
       )}
 
       {mixedNamespaces && (
         <div class="notice" style="margin:16px 0">
-          <strong>{t(lang, 'compare.mixedNsTitle')}</strong>
+          <strong>{t(lang, 'compare.mixedNsTitle')}</strong>{' '}
           {t(lang, 'compare.mixedNs')}
         </div>
       )}

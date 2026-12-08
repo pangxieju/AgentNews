@@ -173,7 +173,7 @@ const jsonLd = [
     </div>
     <div class="form-grid">
       {formCards.map((c) => (
-        <a class="form-card" href={H(`/forms/${c.form}/`)}>
+        <a class="form-card" href={H(`/forms/${c.form}/`)} data-idx={c.idx} data-form={c.form}>
           <span class="idx">{t(lang, 'home.formMeta', { idx: c.idx, n: c.count })}</span>
           <h3>{c.label}{c.en && c.en.toLowerCase() !== c.label.toLowerCase() && <em>{c.en}</em>}</h3>
           <p class="fit">{c.fit}</p>
@@ -353,5 +353,8 @@ const jsonLd = [
   .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 768px) {
     .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: 1fr; }
   }
 </style>
