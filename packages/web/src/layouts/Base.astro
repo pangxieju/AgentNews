@@ -130,11 +130,6 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
     <meta name="twitter:title" content={`${pageTitle} · AgentNews`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script
-      defer
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token":"5b350508c5574514afc7579cf2e6f896"}'
-    ></script>
     {props.jsonLd && (
       <script
         type="application/ld+json"
