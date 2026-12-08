@@ -1,0 +1,13 @@
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-01","title":"OpenHands 更新到 v1.47.0","detail":"v1.46.0 → v1.47.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-01","title":"Qwen Code 更新到 0.29.1","detail":"0.29.0 → 0.29.1"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-01","title":"Amp 更新到 0.0.1796054441-g594c87","detail":"0.0.1795968032-gdb44de → 0.0.1796054441-g594c87"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-01","title":"Qoder 更新到 1.1.102","detail":"1.1.101 → 1.1.102"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-01","title":"Orca 更新到 v1.4.284","detail":"v1.4.282 → v1.4.284"}
+{"slug":"cherry-studio","name":"Cherry Studio","kind":"version","date":"2026-12-01","title":"Cherry Studio 更新到 v2.2.6","detail":"v2.2.5 → v2.2.6"}
+{"slug":"browser-use","name":"Browser-use","kind":"release","date":"2026-12-01","title":"Browser-use 发布新版本","detail":"2026-11-30"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-01","title":"Vercel AI SDK 更新到 7.0.185","detail":"7.0.184 → 7.0.185"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-01","title":"CrewAI 更新到 1.15.47","detail":"1.15.45 → 1.15.47"}
+{"slug":"semantic-kernel","name":"Semantic Kernel","kind":"rank_jump","date":"2026-12-01","title":"Semantic Kernel 排名 上升 5 位","from":16,"to":11}
+{"slug":"agent-framework","name":"Agent Framework","kind":"rank_jump","date":"2026-12-01","title":"Agent Framework 排名 上升 5 位","from":27,"to":22}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-01","title":"OpenHarness 更新到 v0.7.5_cli","detail":"v0.7.2_cli → v0.7.5_cli"}
+{"slug":"ms-agent","name":"MS-Agent","kind":"version","date":"2026-12-01","title":"MS-Agent 更新到 v1.6.0","detail":"1.7.0 → v1.6.0"}

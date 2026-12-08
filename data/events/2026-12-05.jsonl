@@ -1,0 +1,22 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"version","date":"2026-12-05","title":"Codex CLI 更新到 0.174.0","detail":"0.173.0 → 0.174.0"}
+{"slug":"opencode","name":"OpenCode","kind":"release","date":"2026-12-05","title":"OpenCode 发布新版本","detail":"2026-12-03"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-05","title":"Claude Code 更新到 2.1.336","detail":"2.1.335 → 2.1.336"}
+{"slug":"copilot-cli","name":"Copilot CLI","kind":"version","date":"2026-12-05","title":"Copilot CLI 更新到 1.0.120","detail":"1.0.119 → 1.0.120"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-05","title":"Qwen Code 更新到 0.29.4","detail":"0.29.3 → 0.29.4"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-05","title":"Amp 更新到 0.0.1796400035-g428e2c","detail":"0.0.1796313654-g9c1bc9 → 0.0.1796400035-g428e2c"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-05","title":"Factory Droid 更新到 1.27.0","detail":"1.26.0 → 1.27.0"}
+{"slug":"codearts-agent","name":"CodeArts Agent","kind":"version","date":"2026-12-05","title":"CodeArts Agent 更新到 26.11.400","detail":"26.11.300 → 26.11.400"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-05","title":"Qoder 更新到 1.1.106","detail":"1.1.105 → 1.1.106"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-05","title":"Orca 更新到 v1.4.290","detail":"v1.4.287 → v1.4.290"}
+{"slug":"open-interpreter","name":"Open Interpreter","kind":"release","date":"2026-12-05","title":"Open Interpreter 发布新版本","detail":"2026-12-04"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-05","title":"Vercel AI SDK 更新到 7.1.0","detail":"7.0.188 → 7.1.0"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-05","title":"CrewAI 更新到 1.15.49","detail":"1.15.48 → 1.15.49"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"release","date":"2026-12-05","title":"Pydantic AI 发布新版本","detail":"2026-12-04"}
+{"slug":"semantic-kernel","name":"Semantic Kernel","kind":"rank_jump","date":"2026-12-05","title":"Semantic Kernel 排名 上升 5 位","from":16,"to":11}
+{"slug":"google-adk","name":"Google ADK","kind":"version","date":"2026-12-05","title":"Google ADK 更新到 2.16.0","detail":"2.15.1 → 2.16.0"}
+{"slug":"strands-agents","name":"Strands Agents","kind":"release","date":"2026-12-05","title":"Strands Agents 发布新版本","detail":"2026-12-03"}
+{"slug":"cloudflare-agents","name":"Cloudflare Agents","kind":"version","date":"2026-12-05","title":"Cloudflare Agents 更新到 0.35.0","detail":"0.34.1 → 0.35.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-05","title":"OpenHarness 更新到 v0.7.21_cli","detail":"v0.7.16_cli → v0.7.21_cli"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-05","title":"Claude Agent SDK 更新到 0.3.336","detail":"0.3.335 → 0.3.336"}
+{"slug":"fastgpt","name":"FastGPT","kind":"version","date":"2026-12-05","title":"FastGPT 更新到 v4.17.7","detail":"v4.17.6 → v4.17.7"}
+{"slug":"langbot","name":"LangBot","kind":"version","date":"2026-12-05","title":"LangBot 更新到 4.12.0","detail":"4.11.9 → 4.12.0"}

@@ -1,0 +1,30 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"version","date":"2026-12-03","title":"Codex CLI 更新到 0.173.0","detail":"0.172.0 → 0.173.0"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-03","title":"Claude Code 更新到 2.1.334","detail":"2.1.333 → 2.1.334"}
+{"slug":"copilot-cli","name":"Copilot CLI","kind":"version","date":"2026-12-03","title":"Copilot CLI 更新到 1.0.119","detail":"1.0.118 → 1.0.119"}
+{"slug":"gemini-cli","name":"Gemini CLI","kind":"version","date":"2026-12-03","title":"Gemini CLI 更新到 0.72.0","detail":"0.71.1 → 0.72.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-03","title":"Qwen Code 更新到 0.29.2","detail":"0.29.1 → 0.29.2"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-03","title":"Amp 更新到 0.0.1796227245-g2b8106","detail":"0.0.1796140857-g919975 → 0.0.1796227245-g2b8106"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-03","title":"Factory Droid 更新到 1.25.0","detail":"1.24.0 → 1.25.0"}
+{"slug":"zed","name":"Zed","kind":"version","date":"2026-12-03","title":"Zed 更新到 v1.31.0","detail":"v1.30.2 → v1.31.0"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-03","title":"Qoder 更新到 1.1.104","detail":"1.1.103 → 1.1.104"}
+{"slug":"theia","name":"Eclipse Theia","kind":"version","date":"2026-12-03","title":"Eclipse Theia 更新到 v1.77.1","detail":"v1.77.0 → v1.77.1"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-03","title":"Orca 更新到 v1.4.287","detail":"v1.4.285 → v1.4.287"}
+{"slug":"autocua","name":"AutoCua","kind":"version","date":"2026-12-03","title":"AutoCua 更新到 3.2.0","detail":"3.1.0 → 3.2.0"}
+{"slug":"browser-use","name":"Browser-use","kind":"release","date":"2026-12-03","title":"Browser-use 发布新版本","detail":"2026-12-02"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-03","title":"Vercel AI SDK 更新到 7.0.187","detail":"7.0.186 → 7.0.187"}
+{"slug":"openai-agents","name":"OpenAI Agents SDK","kind":"version","date":"2026-12-03","title":"OpenAI Agents SDK 更新到 0.26.2","detail":"0.26.1 → 0.26.2"}
+{"slug":"mastra","name":"Mastra","kind":"version","date":"2026-12-03","title":"Mastra 更新到 1.41.0","detail":"1.40.2 → 1.41.0"}
+{"slug":"agno","name":"Agno","kind":"version","date":"2026-12-03","title":"Agno 更新到 3.3.0","detail":"3.2.1 → 3.3.0"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"release","date":"2026-12-03","title":"Pydantic AI 发布新版本","detail":"2026-12-02"}
+{"slug":"astrbot","name":"AstrBot","kind":"version","date":"2026-12-03","title":"AstrBot 更新到 4.30.2","detail":"4.30.0 → 4.30.2"}
+{"slug":"omnigent","name":"Omnigent","kind":"version","date":"2026-12-03","title":"Omnigent 更新到 0.24.0","detail":"0.23.0 → 0.24.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-03","title":"OpenHarness 更新到 v1.4.56_desktop","detail":"v0.7.7_cli → v1.4.56_desktop"}
+{"slug":"ms-agent","name":"MS-Agent","kind":"release","date":"2026-12-03","title":"MS-Agent 发布新版本","detail":"2026-12-01"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-03","title":"Claude Agent SDK 更新到 0.3.334","detail":"0.3.333 → 0.3.334"}
+{"slug":"langflow","name":"Langflow","kind":"version","date":"2026-12-03","title":"Langflow 更新到 1.13.5","detail":"1.13.4 → 1.13.5"}
+{"slug":"langbot","name":"LangBot","kind":"version","date":"2026-12-03","title":"LangBot 更新到 v4.11.9","detail":"4.11.9 → v4.11.9"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-03","title":"Hermes Agent 更新到 v0.23.6","detail":"v0.23.5 → v0.23.6"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-03","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.2","detail":"autogpt-platform-beta-v0.12.1 → autogpt-platform-beta-v0.12.2"}
+{"slug":"openmanus","name":"OpenManus","kind":"version","date":"2026-12-03","title":"OpenManus 更新到 v0.3.0","detail":"0.1.0 → v0.3.0"}
+{"slug":"swe-agent","name":"SWE-agent","kind":"version","date":"2026-12-03","title":"SWE-agent 更新到 v1.1.0","detail":"0.0.1 → v1.1.0"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-03","title":"Feynman 更新到 v0.5.77","detail":"v0.5.76 → v0.5.77"}
