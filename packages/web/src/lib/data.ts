@@ -327,7 +327,11 @@ export type UsageSnapshot = {
 };
 
 export function loadUsage(): UsageSnapshot | null {
-  const f = latestFile(USAGE_DIR);
+  // 优先读日期文件；latest.json 只是历史遗留的便捷副本，不能盖过正式日快照
+  const files = existsSync(USAGE_DIR)
+    ? readdirSync(USAGE_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
+    : [];
+  const f = files[files.length - 1] ?? latestFile(USAGE_DIR);
   return f ? readJson<UsageSnapshot>(join(USAGE_DIR, f)) : null;
 }
 
@@ -335,12 +339,16 @@ export function loadUsage(): UsageSnapshot | null {
 export function loadUsageHistory(limit = 30): UsageSnapshot[] {
   if (!existsSync(USAGE_DIR)) return [];
   const files = readdirSync(USAGE_DIR)
-    .filter((f) => f.endsWith('.json'))
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
     .sort()
     .slice(-limit);
-  return files
-    .map((f) => readJson<UsageSnapshot>(join(USAGE_DIR, f)))
-    .filter((x): x is UsageSnapshot => x != null);
+  const byDate = new Map<string, UsageSnapshot>();
+  for (const f of files) {
+    const snapshot = readJson<UsageSnapshot>(join(USAGE_DIR, f));
+    // 同一天可能有 latest 副本 / 重跑覆盖，按 generated_at 去重
+    if (snapshot) byDate.set(snapshot.generated_at, snapshot);
+  }
+  return [...byDate.values()].sort((a, b) => a.generated_at.localeCompare(b.generated_at));
 }
 
 export type PromptVersion = {

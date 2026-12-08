@@ -214,6 +214,11 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
 
         /* 仅保留仍在使用的一个日系变量（徽标 / 提示条的 attention 色） */
         --gh-attention: #9a6b00;
+
+        /* 语义色别名：进度条 / 分类份额 / 涨跌色共用 */
+        --accent: var(--heat-1);
+        --success: var(--ok);
+        --danger: var(--bad);
       }
       :root[data-theme='dark'] {
         color-scheme: dark;
@@ -2110,6 +2115,14 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
           setTimeout(() => (el.textContent = old), 1200);
         };
         if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(() => {});
+      });
+
+      // ClientRouter 换页会重建 html 属性；把用户保存的主题重新贴回去
+      document.addEventListener('astro:after-swap', () => {
+        try {
+          const saved = localStorage.getItem('an-theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        } catch {}
       });
     </script>
     <script is:inline>
