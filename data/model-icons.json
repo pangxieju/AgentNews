@@ -1,0 +1,67 @@
+{
+  "amazon": {
+    "file": "amazon.png",
+    "source": "https://github.com/amazon-science",
+    "login": "amazon-science"
+  },
+  "anthropic": {
+    "file": "anthropic.png",
+    "source": "https://github.com/anthropics",
+    "login": "anthropics"
+  },
+  "baidu": {
+    "file": "baidu.png",
+    "source": "https://github.com/baidu",
+    "login": "baidu"
+  },
+  "deepseek": {
+    "file": "deepseek.png",
+    "source": "https://github.com/deepseek-ai",
+    "login": "deepseek-ai"
+  },
+  "google": {
+    "file": "google.png",
+    "source": "https://github.com/google",
+    "login": "google"
+  },
+  "meta": {
+    "file": "meta.png",
+    "source": "https://github.com/meta-llama",
+    "login": "meta-llama"
+  },
+  "minimax": {
+    "file": "minimax.png",
+    "source": "https://github.com/MiniMaxAI",
+    "login": "MiniMaxAI"
+  },
+  "moonshotai": {
+    "file": "moonshotai.png",
+    "source": "https://github.com/MoonshotAI",
+    "login": "MoonshotAI"
+  },
+  "nvidia": {
+    "file": "nvidia.png",
+    "source": "https://github.com/NVIDIA",
+    "login": "NVIDIA"
+  },
+  "openai": {
+    "file": "openai.png",
+    "source": "https://github.com/openai",
+    "login": "openai"
+  },
+  "tencent": {
+    "file": "tencent.png",
+    "source": "https://github.com/Tencent",
+    "login": "Tencent"
+  },
+  "xiaomi": {
+    "file": "xiaomi.png",
+    "source": "https://github.com/XiaoMi",
+    "login": "XiaoMi"
+  },
+  "z-ai": {
+    "file": "z-ai.png",
+    "source": "https://github.com/zai-org",
+    "login": "zai-org"
+  }
+}

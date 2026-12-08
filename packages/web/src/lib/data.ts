@@ -283,6 +283,13 @@ export function loadModels(): ModelSnapshot | null {
   return f ? readJson<ModelSnapshot>(join(MODELS_DIR, f)) : null;
 }
 
+export type ModelIconMeta = { file: string; source?: string; login?: string };
+
+/** 模型厂商图标清单（data/model-icons.json：author → 本地文件名） */
+export function loadModelIcons(): Record<string, ModelIconMeta> {
+  return readJson<Record<string, ModelIconMeta>>(join(DATA_DIR, 'model-icons.json')) ?? {};
+}
+
 export type UsageWindow = 'day' | 'week' | 'month';
 export type UsageApp = {
   rank: number | null;

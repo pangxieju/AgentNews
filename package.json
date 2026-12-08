@@ -12,6 +12,7 @@
     "submissions": "node ops/import-submissions.mjs",
     "icons": "pnpm --filter @agentnews/pipeline icons",
     "icons:audit": "pnpm --filter @agentnews/pipeline icons:audit",
+    "models:icons": "pnpm --filter @agentnews/pipeline models:icons",
     "backfill": "pnpm --filter @agentnews/pipeline backfill",
     "sync:history": "pnpm --filter @agentnews/pipeline sync:history",
     "rescore": "pnpm --filter @agentnews/pipeline rescore",

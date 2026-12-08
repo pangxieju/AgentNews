@@ -11,6 +11,7 @@
     "icons": "tsx src/icons-cli.ts",
     "discover": "tsx src/discover.ts",
     "icons:audit": "tsx src/icons-audit.ts",
+    "models:icons": "tsx src/model-icons.ts",
     "backfill": "tsx src/backfill.ts",
     "sync:history": "tsx src/sync-history.ts",
     "rescore": "tsx src/rescore.ts",

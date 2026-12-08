@@ -16,6 +16,7 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { syncModelIcons } from '../model-icons.js';
 
 const RANK_ENDPOINT = 'https://openrouter.ai/api/frontend/v1/public/stats/rankings/models';
 const CATALOG_ENDPOINT = 'https://openrouter.ai/api/v1/models';
@@ -321,5 +322,17 @@ export async function writeModelSnapshot(
   await mkdir(dir, { recursive: true });
   const path = join(dir, `${date}.json`);
   await writeFile(path, JSON.stringify(snapshot, null, 2));
+
+  // 模型厂商图标：只补缺；失败不阻断快照落盘
+  try {
+    const authors = new Set<string>();
+    for (const list of Object.values(snapshot.authors)) for (const a of list) authors.add(a.author);
+    for (const w of Object.values(snapshot.windows)) for (const m of w.top) authors.add(m.author);
+    const r = await syncModelIcons([...authors]);
+    if (r.fetched) console.log(`[model-icons] 新增 ${r.fetched} 个厂商图标`);
+  } catch (e) {
+    console.warn(`[model-icons] 跳过：${e instanceof Error ? e.message : e}`);
+  }
+
   return { path, snapshot };
 }
