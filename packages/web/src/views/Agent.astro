@@ -638,8 +638,8 @@ const jsonLd = row
                 .map((tk) => (
                   <div style="display:grid;grid-template-columns:minmax(120px,200px) 1fr 52px;gap:8px;align-items:center;font-size:11.5px">
                     <span class="mono muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{tk.task}</span>
-                    <span style="background:var(--paper-3,#eee);height:7px;border-radius:4px;overflow:hidden">
-                      <span style={`display:block;height:100%;width:${((tk.passRate ?? 0) * 100).toFixed(0)}%;background:var(--accent,#9385ff)`} />
+                    <span style="background:var(--paper-3,#e3e9ee);height:7px;border-radius:4px;overflow:hidden">
+                      <span style={`display:block;height:100%;width:${((tk.passRate ?? 0) * 100).toFixed(0)}%;background:var(--accent,#2b4ad6)`} />
                     </span>
                     <span class="num" style="text-align:right">{bPct(tk.passRate)}</span>
                   </div>
@@ -922,16 +922,16 @@ const jsonLd = row
                 ) : (
                   <>
                     <div style="display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;margin-bottom:8px">
-                      <span style="color:var(--success, #2e7d32)">+{promptMeta.diffSummary.addedLines} lines / +{promptMeta.diffSummary.addedChars.toLocaleString('en-US')} chars</span>
-                      <span style="color:var(--danger, #c62828)">−{promptMeta.diffSummary.removedLines} lines / −{promptMeta.diffSummary.removedChars.toLocaleString('en-US')} chars</span>
+                      <span style="color:var(--success, #1c7a4e)">+{promptMeta.diffSummary.addedLines} lines / +{promptMeta.diffSummary.addedChars.toLocaleString('en-US')} chars</span>
+                      <span style="color:var(--danger, #ab2f28)">−{promptMeta.diffSummary.removedLines} lines / −{promptMeta.diffSummary.removedChars.toLocaleString('en-US')} chars</span>
                     </div>
                     {(promptMeta.diffSummary.sectionsAdded.length > 0 || promptMeta.diffSummary.sectionsRemoved.length > 0) && (
                       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
                         {promptMeta.diffSummary.sectionsAdded.map((s) => (
-                          <span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid var(--rule);color:var(--success, #2e7d32)">+{s}</span>
+                          <span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid var(--rule);color:var(--success, #1c7a4e)">+{s}</span>
                         ))}
                         {promptMeta.diffSummary.sectionsRemoved.map((s) => (
-                          <span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid var(--rule);color:var(--danger, #c62828)">−{s}</span>
+                          <span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid var(--rule);color:var(--danger, #ab2f28)">−{s}</span>
                         ))}
                       </div>
                     )}
