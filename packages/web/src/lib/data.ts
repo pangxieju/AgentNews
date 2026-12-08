@@ -145,8 +145,12 @@ export function loadBenchAgent(slug: string): { board: BenchBoard; agent: BenchA
 let _allScores: ScoreFile[] | null = null;
 let _allScoresKey = '';
 export function loadAllScores(): ScoreFile[] {
-  // 按目录里最新的文件名做失效：dev 下新增快照时自动重读
-  const key = latestFile(SCORES_DIR) ?? '';
+  // 失效键包含「文件数 + 最新文件名」：dev 下回填较早的快照（文件数变化）也会重读，
+  // 否则 loadAllScores 会一直返回启动时的旧数组。
+  const files = existsSync(SCORES_DIR)
+    ? readdirSync(SCORES_DIR).filter((f) => f.endsWith('.json')).sort()
+    : [];
+  const key = `${files.length}:${files[files.length - 1] ?? ''}`;
   if (_allScores && key === _allScoresKey) return _allScores;
   _allScores = readJsonDir<ScoreFile>(SCORES_DIR, true);
   _allScoresKey = key;

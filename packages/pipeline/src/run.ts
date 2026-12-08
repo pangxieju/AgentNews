@@ -32,6 +32,7 @@ import { collectInstallHistory, type InstallHistory, writeInstallHistory } from 
 import { syncIcons } from './icons.js';
 import { collectSecurity, pickSecurityTargets, writeSecurity } from './security.js';
 import { loadState, mergeState, newcomerAgeDays, saveState } from './state.js';
+import { syncRemoteHistory } from './sync-history.js';
 import { writeUsageSnapshot } from './usage.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -187,6 +188,18 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
   const agents = await loadAgents();
   const today = isoDate();
   console.log(`[run] ${today} · ${agents.length} agents`);
+
+  // 0.0 历史补齐：把远端已有、本地缺失的日文件拉回来，供当天的增量与趋势使用。
+  //     只补缺、不覆盖；网络/API 失败不阻断采集。
+  try {
+    const sync = await syncRemoteHistory({ dataDir: DATA_DIR, token: opts.token });
+    if (sync.fetched) console.log(`[history-sync] 补齐 ${sync.fetched} 份历史文件`);
+    if (sync.missingDates.length) {
+      console.warn(`[history-sync] 远端仍缺 ${sync.missingDates.length} 天：${sync.missingDates.join(', ')}`);
+    }
+  } catch (e) {
+    console.warn(`[history-sync] 跳过：${e instanceof Error ? e.message : e}`);
+  }
 
   // 0. 图标缓存（下载到 packages/web/public/icons，随仓库发布）
   //    SKIP_ICONS=1 用于本地/CI 调试：只跳过图片抓取，不影响指标采集

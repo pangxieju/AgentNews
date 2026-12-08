@@ -12,6 +12,7 @@
     "discover": "tsx src/discover.ts",
     "icons:audit": "tsx src/icons-audit.ts",
     "backfill": "tsx src/backfill.ts",
+    "sync:history": "tsx src/sync-history.ts",
     "rescore": "tsx src/rescore.ts",
     "bench": "tsx src/bench.ts",
     "merge:yaml": "tsx src/merge-yaml.ts"

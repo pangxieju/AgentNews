@@ -45,6 +45,9 @@ AgentNews 的做法：
 - 榜单支持**榜内即时搜索**、整行点击、钉选 toast（含「去对比」快捷入口）
 - 对比页的 agent 选择器支持输入筛选、键盘上下选择；移动端钉选按钮常显
 - 数据 / RSS / 徽标等文件链接绕开客户端路由，直接交给浏览器
+- 详情页趋势图按可用序列独立渲染：闭源条目没有 Star 也会显示综合分走势；不足 2 个点才显示空态
+- 采集前自动从远端补齐缺失的日快照 / 评分 / 用量文件（只补缺、不覆盖）；也可手动 `pnpm sync:history`
+- 用量页支持日 / 周 / 月窗口；周环比缺历史时自动回退到月环比，趋势图在用量快照不足时回退到评分快照
 
 ---
 
@@ -138,6 +141,7 @@ pnpm typecheck        # tsc（含 Pages Functions）
 pnpm check            # astro check（.astro 模板 / JSON-LD 类型）
 pnpm lint             # Biome
 pnpm collect          # 采集 + 打分 → data/
+pnpm sync:history     # 从远端补齐缺失的历史日文件（只补缺，不覆盖）
 pnpm build            # 构建静态站点 → packages/web/dist
 ```
 

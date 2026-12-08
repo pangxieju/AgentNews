@@ -258,6 +258,7 @@ const zh: Dict = {
   'agent.trend': '趋势',
   'agent.trendHint': '每日快照 · {n} 个数据点',
   'agent.trendEmpty': '趋势图需要至少 2 天快照。当前首份快照为 {date}，下一次采集后即可看到折线。',
+  'agent.trendNoData': '暂无可画趋势的指标：该条目没有 Star / 综合分历史（可能仅收录，数据未公开）。',
   'agent.starTrend': 'Star 走势',
   'agent.scoreTrend': '综合分走势',
   'agent.metric': '指标',
@@ -639,6 +640,8 @@ const en: Dict = {
   'agent.trendHint': 'Daily snapshots · {n} data points',
   'agent.trendEmpty':
     'A trend needs at least 2 days of snapshots. First snapshot is {date}; the line appears after the next collection.',
+  'agent.trendNoData':
+    'No plottable trend yet: this entry has no Star or score history (it may be listed-only with no public data).',
   'agent.starTrend': 'Stars trend',
   'agent.scoreTrend': 'Score trend',
   'agent.metric': 'Metric',

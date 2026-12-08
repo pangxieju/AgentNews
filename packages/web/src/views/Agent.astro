@@ -31,8 +31,11 @@ const meta = agentsMeta[slug];
 const history = loadHistory(slug);
 const starPts = history.filter((h) => h.stars != null).map((h) => ({ x: h.date, y: h.stars! }));
 const scorePts = history.filter((h) => h.score != null).map((h) => ({ x: h.date, y: h.score! }));
-/** 折线要 ≥7 天才算趋势；2-6 天只是噪声，仍给「数据积累」提示 */
-const trendReady = starPts.length >= 7;
+/** 折线要 ≥2 个点才画；Star / 综合分分开展示——闭源条目没有 Star，但综合分仍有趋势。 */
+const starReady = starPts.length >= 2;
+const scoreReady = scorePts.length >= 2;
+const trendReady = starReady || scoreReady;
+const trendPoints = new Set([...starPts, ...scorePts].map((p) => p.x)).size;
 /** 统一增速：优先 30d，不足回退 14d/7d；窗口随值一起展示 */
 const growthVal = row?.growth_pct ?? row?.growth_30d_pct ?? null;
 const growthWin = row?.growth_window ?? (row?.growth_30d_pct != null ? '30d' : null);
@@ -64,6 +67,7 @@ const DIFF_CAT: Record<string, { zh: string; en: string }> = {
 const usagePts = history
   .filter((h) => h.tokens_month != null)
   .map((h) => ({ x: h.date, y: h.tokens_month! }));
+const usageReady = usagePts.length >= 2;
 const info = installInfo(meta?.sources ?? [], meta?.homepage ?? null);
 const siblings = rows
   .filter((r) => isListed(r) && r.form === row?.form && r.slug !== slug && r.score != null)
@@ -575,25 +579,33 @@ const jsonLd = row
       <section class="section">
         <div class="section-title">
           <h2>{t(lang, 'agent.trend')}</h2>
-          <span class="muted">{t(lang, 'agent.trendHint', { n: history.length })}</span>
+          <span class="muted">{t(lang, 'agent.trendHint', { n: trendPoints })}</span>
         </div>
         {trendReady ? (
           <div class="chart-grid">
-            <div class="box">
-              <div class="box-header">{t(lang, 'agent.starTrend')}</div>
-              <div class="box-body">
-                <LineChart series={[{ name: t(lang, 'chart.series.star'), points: starPts, tone: 'accent' }]} height={190} zeroBased />
+            {starReady && (
+              <div class="box">
+                <div class="box-header">{t(lang, 'agent.starTrend')}</div>
+                <div class="box-body">
+                  <LineChart series={[{ name: t(lang, 'chart.series.star'), points: starPts, tone: 'accent' }]} height={190} zeroBased />
+                </div>
               </div>
-            </div>
-            <div class="box">
-              <div class="box-header">{t(lang, 'agent.scoreTrend')}</div>
-              <div class="box-body">
-                <LineChart series={[{ name: t(lang, 'chart.series.score'), points: scorePts, tone: 'success' }]} height={190} zeroBased />
+            )}
+            {scoreReady && (
+              <div class="box">
+                <div class="box-header">{t(lang, 'agent.scoreTrend')}</div>
+                <div class="box-body">
+                  <LineChart series={[{ name: t(lang, 'chart.series.score'), points: scorePts, tone: 'success' }]} height={190} zeroBased />
+                </div>
               </div>
-            </div>
+            )}
           </div>
         ) : (
-          <div class="notice">{t(lang, 'agent.trendEmpty', { date: history[0]?.date ?? date })}</div>
+          <div class="notice">
+            {history.length < 2
+              ? t(lang, 'agent.trendEmpty', { date: history[0]?.date ?? date })
+              : t(lang, 'agent.trendNoData')}
+          </div>
         )}
       </section>
       )}
@@ -821,7 +833,7 @@ const jsonLd = row
                 </div>
               )}
             </div>
-            {usagePts.length >= 7 && (
+            {usageReady && (
               <div style="padding:8px 16px 16px">
                 <LineChart series={[{ name: 'OpenRouter tokens / mo', points: usagePts }]} unit="tokens" height={160} />
               </div>

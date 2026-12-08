@@ -13,6 +13,7 @@
     "icons": "pnpm --filter @agentnews/pipeline icons",
     "icons:audit": "pnpm --filter @agentnews/pipeline icons:audit",
     "backfill": "pnpm --filter @agentnews/pipeline backfill",
+    "sync:history": "pnpm --filter @agentnews/pipeline sync:history",
     "rescore": "pnpm --filter @agentnews/pipeline rescore",
     "stats": "node ops/stats.mjs",
     "check": "pnpm --filter @agentnews/web check",
