@@ -554,7 +554,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -618,7 +619,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -746,7 +748,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -939,7 +942,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -1199,7 +1203,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -1262,7 +1267,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -1392,7 +1398,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -1856,7 +1864,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -1919,7 +1928,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -1982,7 +1992,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2113,7 +2124,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2176,7 +2188,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2240,7 +2253,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2303,7 +2317,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2366,7 +2381,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2429,7 +2445,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2492,7 +2509,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2556,7 +2574,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2619,7 +2638,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -2683,7 +2703,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -3080,7 +3101,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -3143,7 +3165,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -3205,7 +3228,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -3266,7 +3291,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -3327,7 +3354,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -3388,7 +3417,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -3449,7 +3480,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -3577,7 +3610,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -3904,7 +3939,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -4295,7 +4332,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -4356,7 +4395,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -4417,7 +4458,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -4479,7 +4522,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -6766,7 +6811,8 @@
       "growth_pct": null,
       "growth_window": null,
       "score_basis": [
-        "installs"
+        "installs",
+        "activity"
       ],
       "metrics": {
         "stars": null,
@@ -8161,7 +8207,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8289,7 +8337,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8351,7 +8401,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8412,7 +8464,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8609,7 +8663,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8670,7 +8726,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8799,7 +8857,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8860,7 +8920,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -8922,7 +8984,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9118,7 +9182,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9180,7 +9246,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9242,7 +9310,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9304,7 +9374,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9366,7 +9438,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9428,7 +9502,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9490,7 +9566,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9552,7 +9630,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9614,7 +9694,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9676,7 +9758,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9738,7 +9822,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9800,7 +9886,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9862,7 +9950,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9924,7 +10014,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -9986,7 +10078,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -10048,7 +10142,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,
@@ -10110,7 +10206,9 @@
       "growth_30d_pct": null,
       "growth_pct": null,
       "growth_window": null,
-      "score_basis": [],
+      "score_basis": [
+        "activity"
+      ],
       "metrics": {
         "stars": null,
         "forks": null,

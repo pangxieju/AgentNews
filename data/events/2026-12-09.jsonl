@@ -1,0 +1,17 @@
+{"slug":"opencode","name":"OpenCode","kind":"release","date":"2026-12-09","title":"OpenCode 发布新版本","detail":"2026-12-08"}
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-09","title":"OpenHands 更新到 v1.51.0","detail":"v1.50.0 → v1.51.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"release","date":"2026-12-09","title":"Qwen Code 发布新版本","detail":"2026-12-08"}
+{"slug":"crush","name":"Crush","kind":"version","date":"2026-12-09","title":"Crush 更新到 0.105.0","detail":"v0.105.0 → 0.105.0"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-09","title":"Amp 更新到 0.0.1796745649-g55d1ec","detail":"0.0.1796688056-g082d31 → 0.0.1796745649-g55d1ec"}
+{"slug":"grok-build","name":"Grok Build","kind":"prompt","date":"2026-12-09","title":"Grok Build 系统提示词更新到 2.0.15","detail":"2.0.13 → 2.0.15"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-09","title":"Factory Droid 更新到 1.29.0","detail":"1.28.0 → 1.29.0"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-09","title":"Qoder 更新到 1.1.108","detail":"1.1.107 → 1.1.108"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-09","title":"Orca 更新到 v1.4.299","detail":"v1.4.296 → v1.4.299"}
+{"slug":"cherry-studio","name":"Cherry Studio","kind":"version","date":"2026-12-09","title":"Cherry Studio 更新到 v2.2.7","detail":"v2.2.6 → v2.2.7"}
+{"slug":"semantic-kernel","name":"Semantic Kernel","kind":"version","date":"2026-12-09","title":"Semantic Kernel 更新到 1.48.0","detail":"1.47.0 → 1.48.0"}
+{"slug":"agentscope","name":"AgentScope","kind":"version","date":"2026-12-09","title":"AgentScope 更新到 2.0.13","detail":"2.0.12 → 2.0.13"}
+{"slug":"cloudflare-agents","name":"Cloudflare Agents","kind":"version","date":"2026-12-09","title":"Cloudflare Agents 更新到 0.35.1","detail":"0.35.0 → 0.35.1"}
+{"slug":"agent-framework","name":"Agent Framework","kind":"version","date":"2026-12-09","title":"Agent Framework 更新到 1.27.0","detail":"1.26.0 → 1.27.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-09","title":"OpenHarness 更新到 v0.7.30_cli","detail":"v0.7.24_cli → v0.7.30_cli"}
+{"slug":"langbot","name":"LangBot","kind":"version","date":"2026-12-09","title":"LangBot 更新到 4.12.1","detail":"4.12.0 → 4.12.1"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-09","title":"Hermes Agent 更新到 v1.0.0","detail":"v0.23.6 → v1.0.0"}
