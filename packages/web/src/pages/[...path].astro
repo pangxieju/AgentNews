@@ -12,6 +12,7 @@ import About from '../views/About.astro';
 import Data from '../views/Data.astro';
 import Bench from '../views/Bench.astro';
 import Usage from '../views/Usage.astro';
+import UsageModels from '../views/UsageModels.astro';
 import Vs from '../views/Vs.astro';
 import NotFound from '../views/NotFound.astro';
 import { loadBench, loadLatestScores } from '../lib/data';
@@ -39,6 +40,7 @@ export function getStaticPaths() {
     'data',
     'bench',
     'usage',
+    'usage/models',
     ...benchModels.map((m) => `bench/${m.id}`),
   ];
   return paths.flatMap((p) => [
@@ -52,7 +54,18 @@ const lang: Lang = seg[0] === 'zh' ? 'zh' : 'en';
 const parts = lang === 'zh' ? seg.slice(1) : seg;
 const [a, b, c, d] = parts;
 const pair = a === 'vs' && b ? parsePair(b) : null;
-const IS_UNKNOWN = a !== undefined && a !== 'top' && a !== 'agent' && a !== 'forms' && a !== 'compare' && a !== 'about' && a !== 'data' && a !== 'bench' && a !== 'usage' && a !== 'vs';
+const IS_UNKNOWN =
+  (a !== undefined &&
+    a !== 'top' &&
+    a !== 'agent' &&
+    a !== 'forms' &&
+    a !== 'compare' &&
+    a !== 'about' &&
+    a !== 'data' &&
+    a !== 'bench' &&
+    a !== 'usage' &&
+    a !== 'vs') ||
+  (a === 'usage' && b !== undefined && b !== 'models');
 ---
 {a === undefined && <Home lang={lang} />}
 {a === 'top' && b === undefined && <Rank lang={lang} bucket="open" form="all" g="month" />}
@@ -66,5 +79,6 @@ const IS_UNKNOWN = a !== undefined && a !== 'top' && a !== 'agent' && a !== 'for
 {a === 'data' && b === undefined && <Data lang={lang} />}
 {a === 'bench' && <Bench lang={lang} model={b} />}
 {a === 'usage' && b === undefined && <Usage lang={lang} />}
+{a === 'usage' && b === 'models' && <UsageModels lang={lang} />}
 {a === 'vs' && pair !== null && <Vs lang={lang} aSlug={pair.a} bSlug={pair.b} />}
 {IS_UNKNOWN && <NotFound lang={lang} />}

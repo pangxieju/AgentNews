@@ -7,7 +7,7 @@
   },
   "windows": {
     "day": {
-      "total_tokens": 11128232020156,
+      "total_tokens": 11128232196490,
       "count": 200,
       "top": [
         {
@@ -20,7 +20,7 @@
           ],
           "tokens": 2768010133944,
           "requests": 24818483,
-          "share": 0.24873763675401844,
+          "share": 0.24873763281261052,
           "change": null
         },
         {
@@ -34,7 +34,7 @@
           ],
           "tokens": 1862676667484,
           "requests": 17985861,
-          "share": 0.16738298267956928,
+          "share": 0.16738298002727822,
           "change": null
         },
         {
@@ -47,7 +47,7 @@
           ],
           "tokens": 1361517017241,
           "requests": 17680199,
-          "share": 0.12234800773159236,
+          "share": 0.12234800579290946,
           "change": null
         },
         {
@@ -61,7 +61,7 @@
           ],
           "tokens": 929990759273,
           "requests": 9265140,
-          "share": 0.08357039623082581,
+          "share": 0.0835703949065991,
           "change": null
         },
         {
@@ -74,7 +74,7 @@
           ],
           "tokens": 397108266706,
           "requests": 4548617,
-          "share": 0.03568475800888569,
+          "share": 0.035684757443437735,
           "change": null
         },
         {
@@ -87,7 +87,7 @@
           ],
           "tokens": 388057133480,
           "requests": 4163599,
-          "share": 0.03487140929279079,
+          "share": 0.034871408740230876,
           "change": null
         },
         {
@@ -100,7 +100,7 @@
           ],
           "tokens": 389208828709,
           "requests": 5866244,
-          "share": 0.03497490239276516,
+          "share": 0.03497490183856533,
           "change": null
         },
         {
@@ -111,7 +111,7 @@
           "categories": [],
           "tokens": 336978606220,
           "requests": 2211265,
-          "share": 0.030281414478926016,
+          "share": 0.030281413999097517,
           "change": null
         },
         {
@@ -125,7 +125,7 @@
           ],
           "tokens": 264487886827,
           "requests": 2719550,
-          "share": 0.02376728723376243,
+          "share": 0.02376728685715447,
           "change": null
         },
         {
@@ -138,7 +138,7 @@
           ],
           "tokens": 185456713676,
           "requests": 1815282,
-          "share": 0.016665424780871903,
+          "share": 0.016665424516797523,
           "change": null
         },
         {
@@ -151,7 +151,7 @@
           ],
           "tokens": 126572202467,
           "requests": 1600769,
-          "share": 0.01137397227499806,
+          "share": 0.011373972094770151,
           "change": null
         },
         {
@@ -164,7 +164,7 @@
           ],
           "tokens": 107167236743,
           "requests": 10712804,
-          "share": 0.009630212287890245,
+          "share": 0.009630212135293335,
           "change": null
         },
         {
@@ -175,7 +175,7 @@
           "categories": [],
           "tokens": 99488824232,
           "requests": 40431201,
-          "share": 0.008940218360993998,
+          "share": 0.008940218219330486,
           "change": null
         },
         {
@@ -186,7 +186,7 @@
           "categories": [],
           "tokens": 77662055210,
           "requests": 892375,
-          "share": 0.006978831414490161,
+          "share": 0.0069788313039060865,
           "change": null
         },
         {
@@ -197,7 +197,7 @@
           "categories": [],
           "tokens": 77365917115,
           "requests": 1255610,
-          "share": 0.006952219990998665,
+          "share": 0.006952219880836266,
           "change": null
         },
         {
@@ -212,7 +212,7 @@
           ],
           "tokens": 73271682579,
           "requests": 411750,
-          "share": 0.0065843057950523256,
+          "share": 0.006584305690719764,
           "change": null
         },
         {
@@ -226,7 +226,7 @@
           ],
           "tokens": 69219815260,
           "requests": 502484,
-          "share": 0.0062201987822167685,
+          "share": 0.006220198683653716,
           "change": null
         },
         {
@@ -239,7 +239,7 @@
           ],
           "tokens": 66054934032,
           "requests": 1033197,
-          "share": 0.005935797700152015,
+          "share": 0.0059357976060954816,
           "change": null
         },
         {
@@ -252,7 +252,7 @@
           ],
           "tokens": 57257686191,
           "requests": 438393,
-          "share": 0.0051452635142125065,
+          "share": 0.0051452634326824955,
           "change": null
         },
         {
@@ -265,390 +265,13 @@
           ],
           "tokens": 52303626289,
           "requests": 1128494,
-          "share": 0.00470008409190832,
-          "change": null
-        },
-        {
-          "rank": 30,
-          "appId": 2524738,
-          "slug": "langchain",
-          "title": "LangChain",
-          "categories": [],
-          "tokens": 51762121099,
-          "requests": 2403886,
-          "share": 0.004651423604867862,
-          "change": null
-        },
-        {
-          "rank": 31,
-          "appId": 171054,
-          "slug": null,
-          "title": "HackerAI",
-          "categories": [],
-          "tokens": 49299360203,
-          "requests": 457986,
-          "share": 0.00443011613288675,
-          "change": null
-        },
-        {
-          "rank": 32,
-          "appId": 2237546,
-          "slug": null,
-          "title": "Cursor",
-          "categories": [
-            "programming-app",
-            "cli-agent"
-          ],
-          "tokens": 37993182233,
-          "requests": 273785,
-          "share": 0.0034141256368653066,
-          "change": null
-        },
-        {
-          "rank": 33,
-          "appId": 169155,
-          "slug": "janitor-ai",
-          "title": "Janitor AI",
-          "categories": [
-            "roleplay"
-          ],
-          "tokens": 34474595921,
-          "requests": 1944124,
-          "share": 0.0030979400733699585,
-          "change": null
-        },
-        {
-          "rank": 34,
-          "appId": 184102,
-          "slug": "open-webui",
-          "title": "Open WebUI",
-          "categories": [
-            "general-chat"
-          ],
-          "tokens": 32920838770,
-          "requests": 400931,
-          "share": 0.0029583170723230935,
-          "change": null
-        },
-        {
-          "rank": 35,
-          "appId": 2823465,
-          "slug": null,
-          "title": "RunAI Coder",
-          "categories": [],
-          "tokens": 31255779456,
-          "requests": 181340,
-          "share": 0.0028086922881719214,
-          "change": null
-        },
-        {
-          "rank": 36,
-          "appId": 4885443,
-          "slug": null,
-          "title": "ai-copilot-prod",
-          "categories": [],
-          "tokens": 30289100488,
-          "requests": 345664,
-          "share": 0.0027218250332253042,
-          "change": null
-        },
-        {
-          "rank": 37,
-          "appId": 2637375,
-          "slug": "lemonade",
-          "title": "Lemonade",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 30255443676,
-          "requests": 664967,
-          "share": 0.002718800580469553,
-          "change": null
-        },
-        {
-          "rank": 38,
-          "appId": 3296290,
-          "slug": "mira",
-          "title": "Mira is the leading AI agent inside Telegram",
-          "categories": [
-            "personal-agent",
-            "video-gen"
-          ],
-          "tokens": 29348993740,
-          "requests": 1803292,
-          "share": 0.002637345598729579,
-          "change": null
-        },
-        {
-          "rank": 40,
-          "appId": 2267189,
-          "slug": "zed-editor",
-          "title": "Zed Editor",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 27949772537,
-          "requests": 144231,
-          "share": 0.002511609435027595,
-          "change": null
-        },
-        {
-          "rank": 41,
-          "appId": 4780809,
-          "slug": null,
-          "title": "CodeGPT",
-          "categories": [
-            "ide-extension",
-            "cli-agent",
-            "cloud-agent"
-          ],
-          "tokens": 27845531289,
-          "requests": 195268,
-          "share": 0.0025022421565766067,
-          "change": null
-        },
-        {
-          "rank": 43,
-          "appId": 190604,
-          "slug": "cline",
-          "title": "Cline",
-          "categories": [
-            "ide-extension",
-            "cli-agent"
-          ],
-          "tokens": 26826555189,
-          "requests": 208558,
-          "share": 0.002410675401124853,
-          "change": null
-        },
-        {
-          "rank": 45,
-          "appId": 2299688,
-          "slug": "gdevelop",
-          "title": "GDevelop",
-          "categories": [
-            "native-app-builder"
-          ],
-          "tokens": 24271119565,
-          "requests": 349773,
-          "share": 0.0021810400359229534,
-          "change": null
-        },
-        {
-          "rank": 46,
-          "appId": 3844484,
-          "slug": "craft-rpgs",
-          "title": "Craft",
-          "categories": [
-            "roleplay",
-            "game",
-            "creative-writing",
-            "writing-assistant"
-          ],
-          "tokens": 23457250488,
-          "requests": 1133214,
-          "share": 0.0021079045121914315,
-          "change": null
-        },
-        {
-          "rank": 47,
-          "appId": 3660852,
-          "slug": null,
-          "title": "Sekai Agent",
-          "categories": [],
-          "tokens": 23454675544,
-          "requests": 10176503,
-          "share": 0.0021076731237736363,
-          "change": null
-        },
-        {
-          "rank": 49,
-          "appId": 4130613,
-          "slug": null,
-          "title": "Perisclaw",
-          "categories": [
-            "personal-agent",
-            "general-chat"
-          ],
-          "tokens": 21483805418,
-          "requests": 1277780,
-          "share": 0.0019305677109434343,
-          "change": null
-        },
-        {
-          "rank": 53,
-          "appId": 3906588,
-          "slug": null,
-          "title": "Zoo Code",
-          "categories": [],
-          "tokens": 19688488985,
-          "requests": 123693,
-          "share": 0.0017692378222649602,
-          "change": null
-        },
-        {
-          "rank": 54,
-          "appId": 3118063,
-          "slug": null,
-          "title": "Paperclip",
-          "categories": [
-            "cloud-agent",
-            "programming-app"
-          ],
-          "tokens": 18174320823,
-          "requests": 205301,
-          "share": 0.0016331723484990048,
-          "change": null
-        },
-        {
-          "rank": 55,
-          "appId": 2285082,
-          "slug": null,
-          "title": "websim",
-          "categories": [],
-          "tokens": 17925671586,
-          "requests": 503459,
-          "share": 0.0016108283466351298,
-          "change": null
-        },
-        {
-          "rank": 56,
-          "appId": 4979222,
-          "slug": null,
-          "title": "PR Reviewer",
-          "categories": [],
-          "tokens": 16463169448,
-          "requests": 261725,
-          "share": 0.0014794056610413135,
-          "change": null
-        },
-        {
-          "rank": 57,
-          "appId": 5091430,
-          "slug": null,
-          "title": "Mithril Agent",
-          "categories": [
-            "cli-agent",
-            "cloud-agent",
-            "roleplay",
-            "general-chat"
-          ],
-          "tokens": 16428747585,
-          "requests": 34644,
-          "share": 0.001476312459629117,
-          "change": null
-        },
-        {
-          "rank": 58,
-          "appId": 5638764,
-          "slug": null,
-          "title": "Prime Intellect",
-          "categories": [],
-          "tokens": 16337083820,
-          "requests": 1736269,
-          "share": 0.0014680754130943236,
-          "change": null
-        },
-        {
-          "rank": 59,
-          "appId": 5016037,
-          "slug": null,
-          "title": "Storandy",
-          "categories": [],
-          "tokens": 16007942583,
-          "requests": 56025,
-          "share": 0.0014384982766360037,
-          "change": null
-        },
-        {
-          "rank": 60,
-          "appId": 3248223,
-          "slug": null,
-          "title": "goose",
-          "categories": [
-            "cloud-agent",
-            "cli-agent",
-            "programming-app"
-          ],
-          "tokens": 15842732206,
-          "requests": 332642,
-          "share": 0.0014236522187266465,
-          "change": null
-        },
-        {
-          "rank": 61,
-          "appId": 3637102,
-          "slug": null,
-          "title": "Ask-Chat.ai",
-          "categories": [],
-          "tokens": 15514891187,
-          "requests": 2993091,
-          "share": 0.0013941919218523364,
-          "change": null
-        },
-        {
-          "rank": 62,
-          "appId": 142576,
-          "slug": "sillytavern",
-          "title": "SillyTavern",
-          "categories": [
-            "roleplay"
-          ],
-          "tokens": 14795740500,
-          "requests": 693552,
-          "share": 0.0013295679379438916,
-          "change": null
-        },
-        {
-          "rank": 63,
-          "appId": 4705724,
-          "slug": null,
-          "title": "Daum",
-          "categories": [],
-          "tokens": 14131976003,
-          "requests": 1880621,
-          "share": 0.0012699210420310677,
-          "change": null
-        },
-        {
-          "rank": 65,
-          "appId": 3514834,
-          "slug": null,
-          "title": "mammouth",
-          "categories": [],
-          "tokens": 13412401738,
-          "requests": 122945,
-          "share": 0.0012052589947537757,
-          "change": null
-        },
-        {
-          "rank": 67,
-          "appId": 4184836,
-          "slug": null,
-          "title": "Internal LLM Proxy",
-          "categories": [],
-          "tokens": 13029011995,
-          "requests": 343594,
-          "share": 0.0011708070043292783,
-          "change": null
-        },
-        {
-          "rank": 68,
-          "appId": 194607,
-          "slug": null,
-          "title": "Chatbox AI",
-          "categories": [
-            "general-chat"
-          ],
-          "tokens": 12996185175,
-          "requests": 486278,
-          "share": 0.0011678571359278519,
+          "share": 0.004700084017432463,
           "change": null
         }
       ]
     },
     "week": {
-      "total_tokens": 70911844670845,
+      "total_tokens": 70911844847179,
       "count": 200,
       "top": [
         {
@@ -661,7 +284,7 @@
           ],
           "tokens": 14003992254244,
           "requests": 111068688,
-          "share": 0.19748452912552225,
+          "share": 0.1974845286344444,
           "change": null
         },
         {
@@ -675,7 +298,7 @@
           ],
           "tokens": 11376421198851,
           "requests": 106814325,
-          "share": 0.16043047888060866,
+          "share": 0.1604304784816718,
           "change": null
         },
         {
@@ -688,7 +311,7 @@
           ],
           "tokens": 8125136939838,
           "requests": 90498890,
-          "share": 0.11458081477858668,
+          "share": 0.11458081449366259,
           "change": null
         },
         {
@@ -702,7 +325,7 @@
           ],
           "tokens": 7863729121179,
           "requests": 75412503,
-          "share": 0.11089443741987616,
+          "share": 0.11089443714411885,
           "change": null
         },
         {
@@ -715,7 +338,7 @@
           ],
           "tokens": 2826668478167,
           "requests": 29289574,
-          "share": 0.03986172537589011,
+          "share": 0.03986172527676735,
           "change": null
         },
         {
@@ -728,7 +351,7 @@
           ],
           "tokens": 2688467996424,
           "requests": 37730337,
-          "share": 0.037912819909046144,
+          "share": 0.03791281981476966,
           "change": null
         },
         {
@@ -739,7 +362,7 @@
           "categories": [],
           "tokens": 2551133741990,
           "requests": 17981078,
-          "share": 0.03597612999396255,
+          "share": 0.03597612990450196,
           "change": null
         },
         {
@@ -752,7 +375,7 @@
           ],
           "tokens": 2531450259461,
           "requests": 25468147,
-          "share": 0.035698553199558655,
+          "share": 0.03569855311078831,
           "change": null
         },
         {
@@ -766,7 +389,7 @@
           ],
           "tokens": 1697129345190,
           "requests": 18079739,
-          "share": 0.02393294594249591,
+          "share": 0.02393294588298269,
           "change": null
         },
         {
@@ -779,7 +402,7 @@
           ],
           "tokens": 1243799678779,
           "requests": 13521623,
-          "share": 0.017540083529802478,
+          "share": 0.017540083486186166,
           "change": null
         },
         {
@@ -792,7 +415,7 @@
           ],
           "tokens": 1209672143969,
           "requests": 104476135,
-          "share": 0.01705881647253706,
+          "share": 0.017058816430117498,
           "change": null
         },
         {
@@ -805,7 +428,7 @@
           ],
           "tokens": 863498645417,
           "requests": 11034660,
-          "share": 0.012177072101637522,
+          "share": 0.012177072071357223,
           "change": null
         },
         {
@@ -816,7 +439,7 @@
           "categories": [],
           "tokens": 567388791862,
           "requests": 8870560,
-          "share": 0.008001326075998677,
+          "share": 0.00800132605610206,
           "change": null
         },
         {
@@ -831,7 +454,7 @@
           ],
           "tokens": 528630468654,
           "requests": 2881343,
-          "share": 0.007454755564571336,
+          "share": 0.0074547555460338566,
           "change": null
         },
         {
@@ -842,7 +465,7 @@
           "categories": [],
           "tokens": 519058825265,
           "requests": 6177715,
-          "share": 0.0073197760920526165,
+          "share": 0.007319776073850786,
           "change": null
         },
         {
@@ -855,7 +478,7 @@
           ],
           "tokens": 427400552491,
           "requests": 6395973,
-          "share": 0.006027209621677255,
+          "share": 0.006027209606689604,
           "change": null
         },
         {
@@ -866,7 +489,7 @@
           "categories": [],
           "tokens": 403994920191,
           "requests": 12750973,
-          "share": 0.00569714300997588,
+          "share": 0.005697142995808995,
           "change": null
         },
         {
@@ -880,7 +503,7 @@
           ],
           "tokens": 369395121277,
           "requests": 2701290,
-          "share": 0.005209216076547431,
+          "share": 0.005209216063593855,
           "change": null
         },
         {
@@ -891,7 +514,7 @@
           "categories": [],
           "tokens": 352900189668,
           "requests": 3312923,
-          "share": 0.004976604279666876,
+          "share": 0.004976604267291729,
           "change": null
         },
         {
@@ -902,390 +525,13 @@
           "categories": [],
           "tokens": 319630133610,
           "requests": 93197130,
-          "share": 0.004507429401867106,
-          "change": null
-        },
-        {
-          "rank": 31,
-          "appId": 2641550,
-          "slug": null,
-          "title": "Namazu Data Factory",
-          "categories": [],
-          "tokens": 310942077271,
-          "requests": 19721116,
-          "share": 0.004384910288461895,
-          "change": null
-        },
-        {
-          "rank": 32,
-          "appId": 2823243,
-          "slug": null,
-          "title": "ZCode",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 276692802706,
-          "requests": 1710325,
-          "share": 0.00390192645516893,
-          "change": null
-        },
-        {
-          "rank": 33,
-          "appId": 2237546,
-          "slug": null,
-          "title": "Cursor",
-          "categories": [
-            "programming-app",
-            "cli-agent"
-          ],
-          "tokens": 273336030200,
-          "requests": 1808505,
-          "share": 0.003854589194072687,
-          "change": null
-        },
-        {
-          "rank": 34,
-          "appId": 3660852,
-          "slug": null,
-          "title": "Sekai Agent",
-          "categories": [],
-          "tokens": 264964800110,
-          "requests": 67548145,
-          "share": 0.0037365379696424504,
-          "change": null
-        },
-        {
-          "rank": 35,
-          "appId": 2938662,
-          "slug": "nous-research-api",
-          "title": "Nous Research API",
-          "categories": [
-            "general-chat"
-          ],
-          "tokens": 236638424040,
-          "requests": 5286303,
-          "share": 0.0033370789483536385,
-          "change": null
-        },
-        {
-          "rank": 36,
-          "appId": 169155,
-          "slug": "janitor-ai",
-          "title": "Janitor AI",
-          "categories": [
-            "roleplay"
-          ],
-          "tokens": 236479769152,
-          "requests": 13340724,
-          "share": 0.0033348415945132974,
-          "change": null
-        },
-        {
-          "rank": 37,
-          "appId": 190604,
-          "slug": "cline",
-          "title": "Cline",
-          "categories": [
-            "ide-extension",
-            "cli-agent"
-          ],
-          "tokens": 235640793617,
-          "requests": 1885852,
-          "share": 0.003323010347718149,
-          "change": null
-        },
-        {
-          "rank": 38,
-          "appId": 4885443,
-          "slug": null,
-          "title": "ai-copilot-prod",
-          "categories": [],
-          "tokens": 228955863285,
-          "requests": 2556336,
-          "share": 0.0032287393502137152,
-          "change": null
-        },
-        {
-          "rank": 39,
-          "appId": 2637375,
-          "slug": "lemonade",
-          "title": "Lemonade",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 227570349908,
-          "requests": 4986435,
-          "share": 0.0032092008177805062,
-          "change": null
-        },
-        {
-          "rank": 40,
-          "appId": 4780809,
-          "slug": null,
-          "title": "CodeGPT",
-          "categories": [
-            "ide-extension",
-            "cli-agent",
-            "cloud-agent"
-          ],
-          "tokens": 217396944898,
-          "requests": 1428780,
-          "share": 0.0030657352929838746,
-          "change": null
-        },
-        {
-          "rank": 41,
-          "appId": 2267189,
-          "slug": "zed-editor",
-          "title": "Zed Editor",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 216570629047,
-          "requests": 1041975,
-          "share": 0.003054082573260737,
-          "change": null
-        },
-        {
-          "rank": 42,
-          "appId": 4927060,
-          "slug": null,
-          "title": "Orbio",
-          "categories": [],
-          "tokens": 212219314108,
-          "requests": 1015971,
-          "share": 0.00299272025841478,
-          "change": null
-        },
-        {
-          "rank": 43,
-          "appId": 184102,
-          "slug": "open-webui",
-          "title": "Open WebUI",
-          "categories": [
-            "general-chat"
-          ],
-          "tokens": 206965266527,
-          "requests": 2713562,
-          "share": 0.0029186275930019995,
-          "change": null
-        },
-        {
-          "rank": 44,
-          "appId": 3296290,
-          "slug": "mira",
-          "title": "Mira is the leading AI agent inside Telegram",
-          "categories": [
-            "personal-agent",
-            "video-gen"
-          ],
-          "tokens": 194174227664,
-          "requests": 11988247,
-          "share": 0.0027382481525520604,
-          "change": null
-        },
-        {
-          "rank": 47,
-          "appId": 2299688,
-          "slug": "gdevelop",
-          "title": "GDevelop",
-          "categories": [
-            "native-app-builder"
-          ],
-          "tokens": 165809217188,
-          "requests": 2374757,
-          "share": 0.0023382443082343267,
-          "change": null
-        },
-        {
-          "rank": 49,
-          "appId": 5450281,
-          "slug": null,
-          "title": "longrun",
-          "categories": [],
-          "tokens": 148287332570,
-          "requests": 1326538,
-          "share": 0.0020911504031281745,
-          "change": null
-        },
-        {
-          "rank": 53,
-          "appId": 3844484,
-          "slug": "craft-rpgs",
-          "title": "Craft",
-          "categories": [
-            "roleplay",
-            "game",
-            "creative-writing",
-            "writing-assistant"
-          ],
-          "tokens": 144617126930,
-          "requests": 6952660,
-          "share": 0.0020393931028205013,
-          "change": null
-        },
-        {
-          "rank": 54,
-          "appId": 3248223,
-          "slug": null,
-          "title": "goose",
-          "categories": [
-            "cloud-agent",
-            "cli-agent",
-            "programming-app"
-          ],
-          "tokens": 140445323470,
-          "requests": 2793457,
-          "share": 0.001980562261804244,
-          "change": null
-        },
-        {
-          "rank": 56,
-          "appId": 3906588,
-          "slug": null,
-          "title": "Zoo Code",
-          "categories": [],
-          "tokens": 129521912557,
-          "requests": 845194,
-          "share": 0.001826520141426418,
-          "change": null
-        },
-        {
-          "rank": 57,
-          "appId": 2285082,
-          "slug": null,
-          "title": "websim",
-          "categories": [],
-          "tokens": 127751947115,
-          "requests": 3205320,
-          "share": 0.0018015600596486031,
-          "change": null
-        },
-        {
-          "rank": 58,
-          "appId": 3118063,
-          "slug": null,
-          "title": "Paperclip",
-          "categories": [
-            "cloud-agent",
-            "programming-app"
-          ],
-          "tokens": 122880795107,
-          "requests": 1391740,
-          "share": 0.0017328669939046409,
-          "change": null
-        },
-        {
-          "rank": 59,
-          "appId": 5638764,
-          "slug": null,
-          "title": "Prime Intellect",
-          "categories": [],
-          "tokens": 122079743937,
-          "requests": 4045489,
-          "share": 0.0017215705571285525,
-          "change": null
-        },
-        {
-          "rank": 60,
-          "appId": 2823465,
-          "slug": null,
-          "title": "RunAI Coder",
-          "categories": [],
-          "tokens": 121392963865,
-          "requests": 842276,
-          "share": 0.0017118855732561422,
-          "change": null
-        },
-        {
-          "rank": 61,
-          "appId": 4130613,
-          "slug": null,
-          "title": "Perisclaw",
-          "categories": [
-            "personal-agent",
-            "general-chat"
-          ],
-          "tokens": 120648710782,
-          "requests": 7200079,
-          "share": 0.0017013901040372178,
-          "change": null
-        },
-        {
-          "rank": 62,
-          "appId": 5091430,
-          "slug": null,
-          "title": "Mithril Agent",
-          "categories": [
-            "cli-agent",
-            "cloud-agent",
-            "roleplay",
-            "general-chat"
-          ],
-          "tokens": 119271938070,
-          "requests": 232803,
-          "share": 0.0016819748326056165,
-          "change": null
-        },
-        {
-          "rank": 63,
-          "appId": 4919301,
-          "slug": null,
-          "title": "nymbo NYM-4 P6 judge",
-          "categories": [],
-          "tokens": 113867871106,
-          "requests": 25522112,
-          "share": 0.0016057665913860528,
-          "change": null
-        },
-        {
-          "rank": 64,
-          "appId": 4862767,
-          "slug": null,
-          "title": "Ouroboros",
-          "categories": [],
-          "tokens": 110165473945,
-          "requests": 528097,
-          "share": 0.0015535553257197089,
-          "change": null
-        },
-        {
-          "rank": 65,
-          "appId": 3514834,
-          "slug": null,
-          "title": "mammouth",
-          "categories": [],
-          "tokens": 107762807859,
-          "requests": 918339,
-          "share": 0.0015196728890527094,
-          "change": null
-        },
-        {
-          "rank": 66,
-          "appId": 4303215,
-          "slug": null,
-          "title": "Brummstadt support",
-          "categories": [],
-          "tokens": 107592208981,
-          "requests": 263862,
-          "share": 0.0015172671008689177,
-          "change": null
-        },
-        {
-          "rank": 67,
-          "appId": 4184836,
-          "slug": null,
-          "title": "Internal LLM Proxy",
-          "categories": [],
-          "tokens": 106190826804,
-          "requests": 2727973,
-          "share": 0.0014975047863570773,
+          "share": 0.004507429390658639,
           "change": null
         }
       ]
     },
     "month": {
-      "total_tokens": 291258770803123,
+      "total_tokens": 291258770979457,
       "count": 200,
       "top": [
         {
@@ -1298,7 +544,7 @@
           ],
           "tokens": 51278450165435,
           "requests": 472637613,
-          "share": 0.17605804633466912,
+          "share": 0.17605804622807997,
           "change": null
         },
         {
@@ -1312,7 +558,7 @@
           ],
           "tokens": 55450428148800,
           "requests": 489587387,
-          "share": 0.190382002903809,
+          "share": 0.19038200278854783,
           "change": null
         },
         {
@@ -1326,7 +572,7 @@
           ],
           "tokens": 33198665799496,
           "requests": 312298408,
-          "share": 0.1139834028275039,
+          "share": 0.11398340275849603,
           "change": null
         },
         {
@@ -1339,7 +585,7 @@
           ],
           "tokens": 25632290241506,
           "requests": 283968093,
-          "share": 0.0880052132707523,
+          "share": 0.08800521321747214,
           "change": null
         },
         {
@@ -1352,7 +598,7 @@
           ],
           "tokens": 13258154244459,
           "requests": 186674413,
-          "share": 0.04552018882693452,
+          "share": 0.045520188799375666,
           "change": null
         },
         {
@@ -1365,7 +611,7 @@
           ],
           "tokens": 11506695542870,
           "requests": 116893934,
-          "share": 0.03950677780841139,
+          "share": 0.039506777784493186,
           "change": null
         },
         {
@@ -1376,7 +622,7 @@
           "categories": [],
           "tokens": 10324618213310,
           "requests": 67260299,
-          "share": 0.03544826541992429,
+          "share": 0.035448265398463186,
           "change": null
         },
         {
@@ -1389,7 +635,7 @@
           ],
           "tokens": 9623233916153,
           "requests": 90483042,
-          "share": 0.03304015151069166,
+          "share": 0.03304015149068848,
           "change": null
         },
         {
@@ -1403,7 +649,7 @@
           ],
           "tokens": 8693294843725,
           "requests": 83403186,
-          "share": 0.02984732380677817,
+          "share": 0.029847323788707993,
           "change": null
         },
         {
@@ -1416,7 +662,7 @@
           ],
           "tokens": 6948252988373,
           "requests": 409699280,
-          "share": 0.02385594421487718,
+          "share": 0.0238559442004343,
           "change": null
         },
         {
@@ -1429,7 +675,7 @@
           ],
           "tokens": 4548190376278,
           "requests": 45307905,
-          "share": 0.015615634041634952,
+          "share": 0.01561563403218093,
           "change": null
         },
         {
@@ -1442,7 +688,7 @@
           ],
           "tokens": 3425993065658,
           "requests": 45293615,
-          "share": 0.011762712093479951,
+          "share": 0.011762712086358564,
           "change": null
         },
         {
@@ -1453,7 +699,7 @@
           "categories": [],
           "tokens": 2756745958650,
           "requests": 80931836,
-          "share": 0.009464937145235117,
+          "share": 0.00946493713950485,
           "change": null
         },
         {
@@ -1464,7 +710,7 @@
           "categories": [],
           "tokens": 2240554397742,
           "requests": 25163737,
-          "share": 0.0076926589766339,
+          "share": 0.007692658971976608,
           "change": null
         },
         {
@@ -1475,7 +721,7 @@
           "categories": [],
           "tokens": 2206920721986,
           "requests": 35906080,
-          "share": 0.00757718202236654,
+          "share": 0.007577182017779159,
           "change": null
         },
         {
@@ -1490,7 +736,7 @@
           ],
           "tokens": 2204379359817,
           "requests": 22394508,
-          "share": 0.007568456578109557,
+          "share": 0.0075684565735274585,
           "change": null
         },
         {
@@ -1503,7 +749,7 @@
           ],
           "tokens": 1699293645887,
           "requests": 26395546,
-          "share": 0.005834308924676611,
+          "share": 0.005834308921144401,
           "change": null
         },
         {
@@ -1514,7 +760,7 @@
           "categories": [],
           "tokens": 1458503647199,
           "requests": 47663552,
-          "share": 0.00500758704425378,
+          "share": 0.005007587041222085,
           "change": null
         },
         {
@@ -1528,7 +774,7 @@
           ],
           "tokens": 1441212750979,
           "requests": 10663183,
-          "share": 0.004948220948007746,
+          "share": 0.004948220945011992,
           "change": null
         },
         {
@@ -1539,389 +785,7 @@
           "categories": [],
           "tokens": 1397746774673,
           "requests": 14052074,
-          "share": 0.004798986038493619,
-          "change": null
-        },
-        {
-          "rank": 31,
-          "appId": 190604,
-          "slug": "cline",
-          "title": "Cline",
-          "categories": [
-            "ide-extension",
-            "cli-agent"
-          ],
-          "tokens": 1384276005864,
-          "requests": 12036592,
-          "share": 0.0047527358645611546,
-          "change": null
-        },
-        {
-          "rank": 32,
-          "appId": 2938662,
-          "slug": "nous-research-api",
-          "title": "Nous Research API",
-          "categories": [
-            "general-chat"
-          ],
-          "tokens": 1375502723810,
-          "requests": 27222169,
-          "share": 0.0047226139148261875,
-          "change": null
-        },
-        {
-          "rank": 33,
-          "appId": 4780809,
-          "slug": null,
-          "title": "CodeGPT",
-          "categories": [
-            "ide-extension",
-            "cli-agent",
-            "cloud-agent"
-          ],
-          "tokens": 1280701467716,
-          "requests": 8010420,
-          "share": 0.004397125841685615,
-          "change": null
-        },
-        {
-          "rank": 34,
-          "appId": 2237546,
-          "slug": null,
-          "title": "Cursor",
-          "categories": [
-            "programming-app",
-            "cli-agent"
-          ],
-          "tokens": 1246411625680,
-          "requests": 8661742,
-          "share": 0.0042793960238282905,
-          "change": null
-        },
-        {
-          "rank": 35,
-          "appId": 2823243,
-          "slug": null,
-          "title": "ZCode",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 1168767865237,
-          "requests": 5464897,
-          "share": 0.004012816033021822,
-          "change": null
-        },
-        {
-          "rank": 37,
-          "appId": 2637375,
-          "slug": "lemonade",
-          "title": "Lemonade",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 1136390818590,
-          "requests": 21916616,
-          "share": 0.0039016535552096588,
-          "change": null
-        },
-        {
-          "rank": 38,
-          "appId": 169155,
-          "slug": "janitor-ai",
-          "title": "Janitor AI",
-          "categories": [
-            "roleplay"
-          ],
-          "tokens": 983573766972,
-          "requests": 56103031,
-          "share": 0.0033769756160814427,
-          "change": null
-        },
-        {
-          "rank": 39,
-          "appId": 4885443,
-          "slug": null,
-          "title": "ai-copilot-prod",
-          "categories": [],
-          "tokens": 952821224156,
-          "requests": 10577003,
-          "share": 0.0032713906658627685,
-          "change": null
-        },
-        {
-          "rank": 40,
-          "appId": 2267189,
-          "slug": "zed-editor",
-          "title": "Zed Editor",
-          "categories": [
-            "programming-app"
-          ],
-          "tokens": 911580260767,
-          "requests": 4565050,
-          "share": 0.0031297950556248987,
-          "change": null
-        },
-        {
-          "rank": 41,
-          "appId": 3124093,
-          "slug": null,
-          "title": "Fleet Dashboard Post Helper",
-          "categories": [],
-          "tokens": 892907904452,
-          "requests": 4951162,
-          "share": 0.003065685891586637,
-          "change": null
-        },
-        {
-          "rank": 42,
-          "appId": 4927060,
-          "slug": null,
-          "title": "Orbio",
-          "categories": [],
-          "tokens": 851737388551,
-          "requests": 5145032,
-          "share": 0.0029243321538520595,
-          "change": null
-        },
-        {
-          "rank": 43,
-          "appId": 184102,
-          "slug": "open-webui",
-          "title": "Open WebUI",
-          "categories": [
-            "general-chat"
-          ],
-          "tokens": 830038582650,
-          "requests": 10887412,
-          "share": 0.002849832059516128,
-          "change": null
-        },
-        {
-          "rank": 44,
-          "appId": 3296290,
-          "slug": "mira",
-          "title": "Mira is the leading AI agent inside Telegram",
-          "categories": [
-            "personal-agent",
-            "video-gen"
-          ],
-          "tokens": 711547587337,
-          "requests": 45070442,
-          "share": 0.002443008275338675,
-          "change": null
-        },
-        {
-          "rank": 45,
-          "appId": 2299688,
-          "slug": "gdevelop",
-          "title": "GDevelop",
-          "categories": [
-            "native-app-builder"
-          ],
-          "tokens": 688567374354,
-          "requests": 9951534,
-          "share": 0.0023641086325240264,
-          "change": null
-        },
-        {
-          "rank": 47,
-          "appId": 3248223,
-          "slug": null,
-          "title": "goose",
-          "categories": [
-            "cloud-agent",
-            "cli-agent",
-            "programming-app"
-          ],
-          "tokens": 635352178390,
-          "requests": 9290800,
-          "share": 0.0021814010154546305,
-          "change": null
-        },
-        {
-          "rank": 48,
-          "appId": 2704012,
-          "slug": null,
-          "title": "Teamily AI",
-          "categories": [],
-          "tokens": 601753218199,
-          "requests": 7478510,
-          "share": 0.0020660432526708574,
-          "change": null
-        },
-        {
-          "rank": 49,
-          "appId": 194607,
-          "slug": null,
-          "title": "Chatbox AI",
-          "categories": [
-            "general-chat"
-          ],
-          "tokens": 595096491987,
-          "requests": 18268320,
-          "share": 0.002043188228619068,
-          "change": null
-        },
-        {
-          "rank": 53,
-          "appId": 3844484,
-          "slug": "craft-rpgs",
-          "title": "Craft",
-          "categories": [
-            "roleplay",
-            "game",
-            "creative-writing",
-            "writing-assistant"
-          ],
-          "tokens": 572280259593,
-          "requests": 30585063,
-          "share": 0.0019648515923313915,
-          "change": null
-        },
-        {
-          "rank": 54,
-          "appId": 3906588,
-          "slug": null,
-          "title": "Zoo Code",
-          "categories": [],
-          "tokens": 566348822651,
-          "requests": 3837251,
-          "share": 0.001944486756877185,
-          "change": null
-        },
-        {
-          "rank": 56,
-          "appId": 4725308,
-          "slug": null,
-          "title": "Proto Agent",
-          "categories": [
-            "personal-agent",
-            "general-chat",
-            "cli-agent",
-            "programming-app",
-            "native-app-builder"
-          ],
-          "tokens": 550693284954,
-          "requests": 6898883,
-          "share": 0.0018907354564310867,
-          "change": null
-        },
-        {
-          "rank": 57,
-          "appId": 2285082,
-          "slug": null,
-          "title": "websim",
-          "categories": [],
-          "tokens": 506503791645,
-          "requests": 13691156,
-          "share": 0.0017390164431730446,
-          "change": null
-        },
-        {
-          "rank": 59,
-          "appId": 3118063,
-          "slug": null,
-          "title": "Paperclip",
-          "categories": [
-            "cloud-agent",
-            "programming-app"
-          ],
-          "tokens": 453976668933,
-          "requests": 4994523,
-          "share": 0.0015586712382298232,
-          "change": null
-        },
-        {
-          "rank": 60,
-          "appId": 4303215,
-          "slug": null,
-          "title": "Brummstadt support",
-          "categories": [],
-          "tokens": 436002410004,
-          "requests": 998118,
-          "share": 0.0014969589029087704,
-          "change": null
-        },
-        {
-          "rank": 61,
-          "appId": 4184836,
-          "slug": null,
-          "title": "Internal LLM Proxy",
-          "categories": [],
-          "tokens": 428412863560,
-          "requests": 10730147,
-          "share": 0.001470901159057581,
-          "change": null
-        },
-        {
-          "rank": 62,
-          "appId": 142576,
-          "slug": "sillytavern",
-          "title": "SillyTavern",
-          "categories": [
-            "roleplay"
-          ],
-          "tokens": 416488643394,
-          "requests": 19837559,
-          "share": 0.0014299608634808338,
-          "change": null
-        },
-        {
-          "rank": 63,
-          "appId": 5450281,
-          "slug": null,
-          "title": "longrun",
-          "categories": [],
-          "tokens": 406308834761,
-          "requests": 2812790,
-          "share": 0.001395009783364242,
-          "change": null
-        },
-        {
-          "rank": 64,
-          "appId": 4919301,
-          "slug": null,
-          "title": "nymbo NYM-4 P6 judge",
-          "categories": [],
-          "tokens": 399710695702,
-          "requests": 101777169,
-          "share": 0.001372355910861772,
-          "change": null
-        },
-        {
-          "rank": 65,
-          "appId": 2641550,
-          "slug": null,
-          "title": "Namazu Data Factory",
-          "categories": [],
-          "tokens": 381811953850,
-          "requests": 31150356,
-          "share": 0.0013109028538340107,
-          "change": null
-        },
-        {
-          "rank": 66,
-          "appId": 4130613,
-          "slug": null,
-          "title": "Perisclaw",
-          "categories": [
-            "personal-agent",
-            "general-chat"
-          ],
-          "tokens": 380967111046,
-          "requests": 23320759,
-          "share": 0.0013080021933606098,
-          "change": null
-        },
-        {
-          "rank": 67,
-          "appId": 5634293,
-          "slug": null,
-          "title": "Celestix",
-          "categories": [],
-          "tokens": 380382609922,
-          "requests": 160320469,
-          "share": 0.0013059953829823736,
+          "share": 0.0047989860355882145,
           "change": null
         }
       ]
@@ -1955,9 +819,9 @@
         "month": 6
       },
       "share": {
-        "day": 0.12234800773159236,
-        "week": 0.11458081477858668,
-        "month": 0.0880052132707523
+        "day": 0.12234800579290946,
+        "week": 0.11458081449366259,
+        "month": 0.08800521321747214
       }
     },
     "goose": {
@@ -1989,9 +853,9 @@
         "month": 47
       },
       "share": {
-        "day": 0.0014236522187266465,
-        "week": 0.001980562261804244,
-        "month": 0.0021814010154546305
+        "day": 0.0014236521961679609,
+        "week": 0.001980562256879249,
+        "month": 0.002181401014133966
       }
     },
     "openhands": {
@@ -2021,9 +885,9 @@
         "month": 14
       },
       "share": {
-        "day": 0.016665424780871903,
-        "week": 0.017540083529802478,
-        "month": 0.015615634041634952
+        "day": 0.016665424516797523,
+        "week": 0.017540083486186166,
+        "month": 0.01561563403218093
       }
     },
     "codex-cli": {
@@ -2053,9 +917,9 @@
         "month": 7
       },
       "share": {
-        "day": 0.03497490239276516,
-        "week": 0.037912819909046144,
-        "month": 0.04552018882693452
+        "day": 0.03497490183856533,
+        "week": 0.03791281981476966,
+        "month": 0.045520188799375666
       }
     },
     "qwen-code": {
@@ -2085,9 +949,9 @@
         "month": 167
       },
       "share": {
-        "day": 0.00024192884764836698,
-        "week": 0.00030964424549835014,
-        "month": 0.00036878363876501085
+        "day": 0.0002419288438148487,
+        "week": 0.0003096442447283686,
+        "month": 0.0003687836385417417
       }
     },
     "claude-code": {
@@ -2117,9 +981,9 @@
         "month": 3
       },
       "share": {
-        "day": 0.24873763675401844,
-        "week": 0.19748452912552225,
-        "month": 0.17605804633466912
+        "day": 0.24873763281261052,
+        "week": 0.1974845286344444,
+        "month": 0.17605804622807997
       }
     },
     "cline": {
@@ -2150,9 +1014,9 @@
         "month": 31
       },
       "share": {
-        "day": 0.002410675401124853,
-        "week": 0.003323010347718149,
-        "month": 0.0047527358645611546
+        "day": 0.00241067536292615,
+        "week": 0.0033230103394549355,
+        "month": 0.004752735861683751
       }
     },
     "roo-code": {
@@ -2183,9 +1047,9 @@
         "month": 98
       },
       "share": {
-        "day": 0.0003859066952613555,
-        "week": 0.0005164252527484506,
-        "month": 0.0006865370012158822
+        "day": 0.0003859066891464156,
+        "week": 0.000516425251464274,
+        "month": 0.0006865370008002386
       }
     },
     "kilo-code": {
@@ -2216,9 +1080,9 @@
         "month": 5
       },
       "share": {
-        "day": 0.08357039623082581,
-        "week": 0.11089443741987616,
-        "month": 0.1139834028275039
+        "day": 0.0835703949065991,
+        "week": 0.11089443714411885,
+        "month": 0.11398340275849603
       }
     },
     "cursor": {
@@ -2249,9 +1113,9 @@
         "month": 34
       },
       "share": {
-        "day": 0.0034141256368653066,
-        "week": 0.003854589194072687,
-        "month": 0.0042793960238282905
+        "day": 0.003414125582766289,
+        "week": 0.003854589184487615,
+        "month": 0.004279396021237457
       }
     },
     "crush": {
@@ -2281,9 +1145,9 @@
         "month": 131
       },
       "share": {
-        "day": 0.0005800785024348826,
-        "week": 0.0005771140956205552,
-        "month": 0.0004904692108913764
+        "day": 0.0005800784932431654,
+        "week": 0.0005771140941854658,
+        "month": 0.0004904692105944363
       }
     },
     "forgecode": {
@@ -2311,8 +1175,8 @@
         "month": null
       },
       "share": {
-        "day": 0.0003093011874452047,
-        "week": 0.00024692070563493566,
+        "day": 0.00030930118254412836,
+        "week": 0.0002469207050209266,
         "month": null
       }
     },
@@ -2341,9 +1205,9 @@
         "month": 28
       },
       "share": {
-        "day": 0.004651423604867862,
-        "week": 0.00569714300997588,
-        "month": 0.00500758704425378
+        "day": 0.004651423531163062,
+        "week": 0.005697142995808995,
+        "month": 0.005007587041222085
       }
     },
     "agent-zero": {
@@ -2373,9 +1237,9 @@
         "month": 195
       },
       "share": {
-        "day": 0.0002786911012803024,
-        "week": 0.00025785247495497307,
-        "month": 0.0002894677390058394
+        "day": 0.00027869109686426256,
+        "week": 0.00025785247431378035,
+        "month": 0.0002894677388305897
       }
     }
   }

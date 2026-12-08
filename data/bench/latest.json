@@ -31369,5 +31369,1384 @@
         }
       ]
     }
-  ]
+  ],
+  "index": {
+    "version": "bench-index-v1",
+    "entries": [
+      {
+        "agent": "angelx",
+        "index": 86.75,
+        "ciLow": 0.8307529411756132,
+        "ciHigh": 0.8972552679836218,
+        "rank": 1,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.2843135802469135,
+            "timePerPass": 837.8024691358024
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.92,
+            "scored": 100,
+            "costPerPass": 0.05526630434782608,
+            "timePerPass": 651.4239130434781
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.2751571428571429,
+            "timePerPass": 546.3095238095239
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.9,
+            "scored": 100,
+            "costPerPass": 0.36437888888888886,
+            "timePerPass": 387.16666666666663
+          }
+        ],
+        "costPerTask": 0.21234576435640473,
+        "timePerTask": 605.6756431638677,
+        "cacheHit": null,
+        "trials": 400
+      },
+      {
+        "agent": "nomos",
+        "index": 85.5,
+        "ciLow": 0.7995121871510563,
+        "ciHigh": 0.897107148646936,
+        "rank": 2,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.05868214285714286,
+            "timePerPass": 1060.6666666666667
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.87,
+            "scored": 100,
+            "costPerPass": 0.058463218390804594,
+            "timePerPass": 1450.2758620689656
+          }
+        ],
+        "costPerTask": 0.05007964193349754,
+        "timePerTask": 1255.471264367816,
+        "cacheHit": null,
+        "trials": 200
+      },
+      {
+        "agent": "alma",
+        "label": "alma",
+        "index": 82.4,
+        "ciLow": 0.788185127237469,
+        "ciHigh": 0.8548741199545055,
+        "rank": 3,
+        "tied": true,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.79,
+            "scored": 100,
+            "costPerPass": 0.500186075949367,
+            "timePerPass": 1484.1012658227849
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.8,
+            "scored": 100,
+            "costPerPass": 0.09160875,
+            "timePerPass": 1276.875
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.85,
+            "scored": 100,
+            "costPerPass": 0.07556352941176472,
+            "timePerPass": 1193.7529411764706
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.82,
+            "scored": 100,
+            "costPerPass": 0.4317573170731708,
+            "timePerPass": 1103.2804878048782
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.86,
+            "scored": 100,
+            "costPerPass": 0.437706976744186,
+            "timePerPass": 1021.6627906976744
+          }
+        ],
+        "costPerTask": 0.2526264,
+        "timePerTask": 998.3900000000001,
+        "cacheHit": 0.8692046463709832,
+        "trials": 500
+      },
+      {
+        "agent": "zcode",
+        "label": "zcode",
+        "index": 82.4,
+        "ciLow": 0.788185127237469,
+        "ciHigh": 0.8548741199545055,
+        "rank": 3,
+        "tied": true,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.78,
+            "scored": 100,
+            "costPerPass": 0.5128076923076923,
+            "timePerPass": 1670.9102564102564
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.77,
+            "scored": 100,
+            "costPerPass": 0.08468051948051948,
+            "timePerPass": 1245.6493506493505
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.88,
+            "scored": 100,
+            "costPerPass": 0.049456060606060594,
+            "timePerPass": 1004.5681818181818
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.82,
+            "scored": 100,
+            "costPerPass": 0.3548963414634147,
+            "timePerPass": 977.6951219512196
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.87,
+            "scored": 100,
+            "costPerPass": 0.3227528735632184,
+            "timePerPass": 1169.3218390804598
+          }
+        ],
+        "costPerTask": 0.21731842105263158,
+        "timePerTask": 993.1,
+        "cacheHit": 0.8616479041714967,
+        "trials": 500
+      },
+      {
+        "agent": "cline-cli",
+        "label": "cline-cli",
+        "index": 81.2,
+        "ciLow": 0.7754216622802987,
+        "ciHigh": 0.8438205757564177,
+        "rank": 5,
+        "tied": true,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.75,
+            "scored": 100,
+            "costPerPass": 0.4393546666666666,
+            "timePerPass": 1473.6000000000001
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.06910205761316872,
+            "timePerPass": 1222.358024691358
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.85,
+            "scored": 100,
+            "costPerPass": 0.07023764705882352,
+            "timePerPass": 1264.2235294117647
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.78,
+            "scored": 100,
+            "costPerPass": 0.4468153846153846,
+            "timePerPass": 1194.076923076923
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.87,
+            "scored": 100,
+            "costPerPass": 0.36640689655172415,
+            "timePerPass": 1133.4942528735633
+          }
+        ],
+        "costPerTask": 0.2233926210526316,
+        "timePerTask": 1017.4839999999998,
+        "cacheHit": 0.8718749208439586,
+        "trials": 500
+      },
+      {
+        "agent": "hermes",
+        "label": "hermes",
+        "index": 81.19999999999999,
+        "ciLow": 0.7754216622802987,
+        "ciHigh": 0.8438205757564177,
+        "rank": 5,
+        "tied": true,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.75,
+            "scored": 100,
+            "costPerPass": 0.5695493333333334,
+            "timePerPass": 1702.8266666666666
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.10146296296296295,
+            "timePerPass": 1402.5679012345677
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.12320740740740742,
+            "timePerPass": 1331.9135802469134
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.86,
+            "scored": 100,
+            "costPerPass": 0.3665329457364341,
+            "timePerPass": 1284.2441860465117
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.83,
+            "scored": 100,
+            "costPerPass": 0.43427831325301214,
+            "timePerPass": 1313.1807228915663
+          }
+        ],
+        "costPerTask": 0.25686356842105257,
+        "timePerTask": 1137.2880000000002,
+        "cacheHit": 0.8780914895672995,
+        "trials": 500
+      },
+      {
+        "agent": "mini-swe-agent",
+        "label": "mini-swe-agent",
+        "index": 81,
+        "ciLow": 0.7732995724391238,
+        "ciHigh": 0.8419731640717162,
+        "rank": 7,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.72,
+            "scored": 100,
+            "costPerPass": 0.6620055555555556,
+            "timePerPass": 2034.375
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.74,
+            "scored": 100,
+            "costPerPass": 0.14359459459459462,
+            "timePerPass": 1549.7432432432431
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.87,
+            "scored": 100,
+            "costPerPass": 0.06490919540229885,
+            "timePerPass": 1031.7701149425288
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.79,
+            "scored": 100,
+            "costPerPass": 0.5370113924050633,
+            "timePerPass": 1143.3417721518988
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.93,
+            "scored": 100,
+            "costPerPass": 0.5350967741935483,
+            "timePerPass": 1080.6559139784945
+          }
+        ],
+        "costPerTask": 0.31384168421052633,
+        "timePerTask": 1083.49,
+        "cacheHit": 0.9063855827675255,
+        "trials": 500
+      },
+      {
+        "agent": "maka",
+        "label": "maka",
+        "index": 80.39999999999999,
+        "ciLow": 0.7669417867660043,
+        "ciHigh": 0.8364224451672065,
+        "rank": 8,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.71,
+            "scored": 100,
+            "costPerPass": 0.5149394366197183,
+            "timePerPass": 1623.2957746478874
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.08244074074074074,
+            "timePerPass": 1417.79012345679
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.82,
+            "scored": 100,
+            "costPerPass": 0.06594756097560976,
+            "timePerPass": 1265.158536585366
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.8,
+            "scored": 100,
+            "costPerPass": 0.45174749999999997,
+            "timePerPass": 1076.7749999999999
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.88,
+            "scored": 100,
+            "costPerPass": 0.49228068181818185,
+            "timePerPass": 1240.4886363636365
+          }
+        ],
+        "costPerTask": 0.25621320000000003,
+        "timePerTask": 1058.286,
+        "cacheHit": 0.8545191129093035,
+        "trials": 500
+      },
+      {
+        "agent": "kimi-code",
+        "label": "kimi-code",
+        "index": 80.19999999999999,
+        "ciLow": 0.7648252982841597,
+        "ciHigh": 0.8345694321231747,
+        "rank": 9,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.72,
+            "scored": 100,
+            "costPerPass": 0.5542388888888888,
+            "timePerPass": 1441.0694444444443
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.76,
+            "scored": 100,
+            "costPerPass": 0.10846315789473684,
+            "timePerPass": 1441.3552631578948
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.87,
+            "scored": 100,
+            "costPerPass": 0.06792260536398466,
+            "timePerPass": 1096.8505747126437
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.44495000000000007,
+            "timePerPass": 1038.2738095238096
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.82,
+            "scored": 100,
+            "costPerPass": 0.4030548780487805,
+            "timePerPass": 892.5975609756098
+          }
+        ],
+        "costPerTask": 0.24959558947368424,
+        "timePerTask": 938.2679999999997,
+        "cacheHit": 0.8882175711258042,
+        "trials": 500
+      },
+      {
+        "agent": "flywheel",
+        "index": 80,
+        "ciLow": 0.6086866446346176,
+        "ciHigh": 0.9113954589934752,
+        "rank": 10,
+        "tied": true,
+        "components": [
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.8,
+            "scored": 25,
+            "costPerPass": 0.06812499999999999,
+            "timePerPass": 963.4999999999999
+          }
+        ],
+        "costPerTask": 0.05449999999999999,
+        "timePerTask": 963.4999999999999,
+        "cacheHit": null,
+        "trials": 25
+      },
+      {
+        "agent": "grok-build",
+        "label": "Grok Build",
+        "index": 80,
+        "ciLow": 0.7627101702740526,
+        "ciHigh": 0.8327150586074054,
+        "rank": 10,
+        "tied": true,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.72,
+            "scored": 100,
+            "costPerPass": 0.6370328703703704,
+            "timePerPass": 1802.388888888889
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.74,
+            "scored": 100,
+            "costPerPass": 0.10502837837837838,
+            "timePerPass": 1760.1756756756756
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.06547420634920637,
+            "timePerPass": 1316.2142857142856
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.85,
+            "scored": 100,
+            "costPerPass": 0.3407870588235294,
+            "timePerPass": 1067.5176470588235
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.85,
+            "scored": 100,
+            "costPerPass": 0.4972564705882353,
+            "timePerPass": 1094.5882352941176
+          }
+        ],
+        "costPerTask": 0.26221527368421055,
+        "timePerTask": 1108.732,
+        "cacheHit": 0.8770629874547925,
+        "trials": 500
+      },
+      {
+        "agent": "deepai-health-expert-work",
+        "index": 79.7979797979798,
+        "ciLow": 0.7084540803773877,
+        "ciHigh": 0.8652437228462106,
+        "rank": 12,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.797979797979798,
+            "scored": 99,
+            "costPerPass": 0.39847207594936707,
+            "timePerPass": 1086.3516455696201
+          }
+        ],
+        "costPerTask": 0.3179726666666667,
+        "timePerTask": 1086.3516455696201,
+        "cacheHit": null,
+        "trials": 99
+      },
+      {
+        "agent": "opencode-2.2.7",
+        "label": "opencode-2.2.7",
+        "index": 79.60000000000001,
+        "ciLow": 0.7584839354593685,
+        "ciHigh": 0.8290022903703367,
+        "rank": 13,
+        "tied": true,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.67,
+            "scored": 100,
+            "costPerPass": 0.48217164179104455,
+            "timePerPass": 2813.7462686567164
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.73,
+            "scored": 100,
+            "costPerPass": 0.05174246575342467,
+            "timePerPass": 1298.0958904109589
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.89,
+            "scored": 100,
+            "costPerPass": 0.05625505617977528,
+            "timePerPass": 1394.1910112359549
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.2875428571428571,
+            "timePerPass": 1448.5357142857142
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.85,
+            "scored": 100,
+            "costPerPass": 0.33953176470588237,
+            "timePerPass": 1316.2117647058824
+          }
+        ],
+        "costPerTask": 0.18820640000000005,
+        "timePerTask": 1281.84,
+        "cacheHit": 0.9054937520175386,
+        "trials": 500
+      },
+      {
+        "agent": "codex",
+        "label": "codex",
+        "index": 79.6,
+        "ciLow": 0.7584839354593685,
+        "ciHigh": 0.8290022903703367,
+        "rank": 13,
+        "tied": true,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.74,
+            "scored": 100,
+            "costPerPass": 0.2897572072072072,
+            "timePerPass": 1487.027027027027
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.76,
+            "scored": 100,
+            "costPerPass": 0.07591184210526315,
+            "timePerPass": 1562.7631578947369
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.8,
+            "scored": 100,
+            "costPerPass": 0.057394999999999995,
+            "timePerPass": 1571.3124999999998
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.43783214285714284,
+            "timePerPass": 1312.5833333333333
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.3621035714285714,
+            "timePerPass": 1630.6190476190477
+          }
+        ],
+        "costPerTask": 0.19819236842105262,
+        "timePerTask": 1203.488,
+        "cacheHit": 0.8838680833049637,
+        "trials": 500
+      },
+      {
+        "agent": "copilot-cli",
+        "label": "Copilot CLI",
+        "index": 79.4,
+        "ciLow": 0.7563727994796797,
+        "ciHigh": 0.8271439248241491,
+        "rank": 15,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.76,
+            "scored": 100,
+            "costPerPass": 0.5365938596491227,
+            "timePerPass": 1533.9473684210525
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.09288106995884772,
+            "timePerPass": 1183.0987654320986
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.79,
+            "scored": 100,
+            "costPerPass": 0.10719873417721518,
+            "timePerPass": 1329.3544303797469
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.8,
+            "scored": 100,
+            "costPerPass": 0.4284987499999998,
+            "timePerPass": 1268.9499999999998
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.5265654320987654,
+            "timePerPass": 1373.0617283950617
+          }
+        ],
+        "costPerTask": 0.2679180315789474,
+        "timePerTask": 1060.328,
+        "cacheHit": 0.8574848608001586,
+        "trials": 500
+      },
+      {
+        "agent": "sweet",
+        "index": 79,
+        "ciLow": 0.7001985069803768,
+        "ciHigh": 0.8583445046835422,
+        "rank": 16,
+        "tied": false,
+        "components": [
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.79,
+            "scored": 100,
+            "costPerPass": 0.1154721518987342,
+            "timePerPass": 860.0253164556962
+          }
+        ],
+        "costPerTask": 0.09122300000000001,
+        "timePerTask": 860.0253164556962,
+        "cacheHit": null,
+        "trials": 100
+      },
+      {
+        "agent": "claude-code",
+        "label": "Claude Code",
+        "index": 78.4,
+        "ciLow": 0.7458363816926994,
+        "ciHigh": 0.8178328349817475,
+        "rank": 17,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.73,
+            "scored": 100,
+            "costPerPass": 0.5372643835616439,
+            "timePerPass": 1968.7534246575344
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.74,
+            "scored": 100,
+            "costPerPass": 0.1123963963963964,
+            "timePerPass": 1759.5675675675675
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.06673333333333334,
+            "timePerPass": 1325.8095238095239
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.78,
+            "scored": 100,
+            "costPerPass": 0.7307679487179486,
+            "timePerPass": 1268.3333333333333
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.83,
+            "scored": 100,
+            "costPerPass": 0.395767469879518,
+            "timePerPass": 1204.686746987952
+          }
+        ],
+        "costPerTask": 0.28555182339181284,
+        "timePerTask": 1168.428,
+        "cacheHit": 0.8923992746732905,
+        "trials": 500
+      },
+      {
+        "agent": "pi",
+        "label": "Pi",
+        "index": 78.2,
+        "ciLow": 0.7437328590676937,
+        "ciHigh": 0.8159668560808768,
+        "rank": 18,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.76,
+            "scored": 100,
+            "costPerPass": 0.38525921052631584,
+            "timePerPass": 1610.2894736842104
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.73,
+            "scored": 100,
+            "costPerPass": 0.07859178082191783,
+            "timePerPass": 1476.2602739726028
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.78,
+            "scored": 100,
+            "costPerPass": 0.05773717948717949,
+            "timePerPass": 1328.128205128205
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.77,
+            "scored": 100,
+            "costPerPass": 0.274061038961039,
+            "timePerPass": 1073.0389610389611
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.87,
+            "scored": 100,
+            "costPerPass": 0.3240597701149425,
+            "timePerPass": 1252.8505747126437
+          }
+        ],
+        "costPerTask": 0.1776326,
+        "timePerTask": 1050.7299999999998,
+        "cacheHit": 0.8899531040044263,
+        "trials": 500
+      },
+      {
+        "agent": "minimax-code",
+        "label": "minimax-code",
+        "index": 77.8,
+        "ciLow": 0.7395294756647782,
+        "ciHigh": 0.8122312364320395,
+        "rank": 19,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.66,
+            "scored": 100,
+            "costPerPass": 0.6224666666666665,
+            "timePerPass": 1776.590909090909
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.74,
+            "scored": 100,
+            "costPerPass": 0.11093108108108106,
+            "timePerPass": 1387.662162162162
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.78,
+            "scored": 100,
+            "costPerPass": 0.07987051282051283,
+            "timePerPass": 1332.8589743589744
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.83,
+            "scored": 100,
+            "costPerPass": 0.39542248995983936,
+            "timePerPass": 1120.2409638554218
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.88,
+            "scored": 100,
+            "costPerPass": 0.4590125,
+            "timePerPass": 1072.2954545454545
+          }
+        ],
+        "costPerTask": 0.25715638947368424,
+        "timePerTask": 1022.4939999999997,
+        "cacheHit": 0.889464318000675,
+        "trials": 500
+      },
+      {
+        "agent": "opencode",
+        "label": "OpenCode",
+        "index": 77.40000000000002,
+        "ciLow": 0.7353308968855181,
+        "ciHigh": 0.8084908121595469,
+        "rank": 20,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.69,
+            "scored": 100,
+            "costPerPass": 0.4474927536231884,
+            "timePerPass": 1722.231884057971
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.75,
+            "scored": 100,
+            "costPerPass": 0.09640666666666665,
+            "timePerPass": 1381.8533333333335
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.8,
+            "scored": 100,
+            "costPerPass": 0.0455725,
+            "timePerPass": 1360.1875
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.78,
+            "scored": 100,
+            "costPerPass": 0.3705410256410257,
+            "timePerPass": 1237.4615384615386
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.85,
+            "scored": 100,
+            "costPerPass": 0.3731870588235293,
+            "timePerPass": 1186.7882352941176
+          }
+        ],
+        "costPerTask": 0.20475279999999998,
+        "timePerTask": 1057.374,
+        "cacheHit": 0.8899400217530812,
+        "trials": 500
+      },
+      {
+        "agent": "oh-my-pi",
+        "label": "oh-my-pi",
+        "index": 76.4,
+        "ciLow": 0.7248548911970089,
+        "ciHigh": 0.7991193102186742,
+        "rank": 21,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.71,
+            "scored": 100,
+            "costPerPass": 0.5386056338028171,
+            "timePerPass": 1899.718309859155
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.72,
+            "scored": 100,
+            "costPerPass": 0.07647222222222223,
+            "timePerPass": 1459.2638888888891
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.77,
+            "scored": 100,
+            "costPerPass": 0.06794545454545454,
+            "timePerPass": 1436.2857142857142
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.87,
+            "scored": 100,
+            "costPerPass": 0.32075019157088125,
+            "timePerPass": 1056.9885057471265
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.75,
+            "scored": 100,
+            "costPerPass": 0.3119746666666667,
+            "timePerPass": 1641.12
+          }
+        ],
+        "costPerTask": 0.20006242105263158,
+        "timePerTask": 1131.1660000000002,
+        "cacheHit": 0.8571347532460823,
+        "trials": 500
+      },
+      {
+        "agent": "deepseek-minimal",
+        "label": "deepseek-minimal",
+        "index": 75.2,
+        "ciLow": 0.7123207803781036,
+        "ciHigh": 0.787836411882321,
+        "rank": 22,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.73,
+            "scored": 100,
+            "costPerPass": 0.49443607305936077,
+            "timePerPass": 1717.2054794520548
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.69,
+            "scored": 100,
+            "costPerPass": 0.14832318840579714,
+            "timePerPass": 1819.8405797101452
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.8,
+            "scored": 100,
+            "costPerPass": 0.07850083333333334,
+            "timePerPass": 1399.4624999999999
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.74,
+            "scored": 100,
+            "costPerPass": 0.41860135135135146,
+            "timePerPass": 1301.1486486486488
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.8,
+            "scored": 100,
+            "costPerPass": 0.40466875,
+            "timePerPass": 1476.9374999999998
+          }
+        ],
+        "costPerTask": 0.23350187368421044,
+        "timePerTask": 1154.644,
+        "cacheHit": 0.9028052413431256,
+        "trials": 500
+      },
+      {
+        "agent": "deepseek-code",
+        "label": "deepseek-code",
+        "index": 72.80000000000001,
+        "ciLow": 0.6873666188831685,
+        "ciHigh": 0.7651565550667395,
+        "rank": 23,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.65,
+            "scored": 100,
+            "costPerPass": 0.6260538461538461,
+            "timePerPass": 2312.2
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.7,
+            "scored": 100,
+            "costPerPass": 0.11767761904761903,
+            "timePerPass": 1599.7
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.85,
+            "scored": 100,
+            "costPerPass": 0.08339921568627452,
+            "timePerPass": 1399.1058823529413
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.68,
+            "scored": 100,
+            "costPerPass": 0.5008563725490195,
+            "timePerPass": 1624.5882352941176
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.76,
+            "scored": 100,
+            "costPerPass": 0.46922368421052635,
+            "timePerPass": 1622.3947368421052
+          }
+        ],
+        "costPerTask": 0.2535550736842106,
+        "timePerTask": 1229.94,
+        "cacheHit": 0.8990371193962452,
+        "trials": 500
+      },
+      {
+        "agent": "antigravity-cli",
+        "label": "antigravity-cli",
+        "index": 72.19999999999999,
+        "ciLow": 0.6811506232701696,
+        "ciHigh": 0.7594640461021093,
+        "rank": 24,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.68,
+            "scored": 100,
+            "costPerPass": 0.8288034313725491,
+            "timePerPass": 2322.411764705882
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.7,
+            "scored": 100,
+            "costPerPass": 0.15438714285714283,
+            "timePerPass": 1725.957142857143
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.77,
+            "scored": 100,
+            "costPerPass": 0.10161818181818182,
+            "timePerPass": 1485.3376623376623
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.7,
+            "scored": 100,
+            "costPerPass": 0.8297700000000002,
+            "timePerPass": 1380.1714285714286
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.76,
+            "scored": 100,
+            "costPerPass": 0.9399236842105262,
+            "timePerPass": 1426.2763157894738
+          }
+        ],
+        "costPerTask": 0.40700714035087715,
+        "timePerTask": 1196.242,
+        "cacheHit": 0.9368423674112372,
+        "trials": 500
+      },
+      {
+        "agent": "deepseek-creator",
+        "label": "deepseek-creator",
+        "index": 72,
+        "ciLow": 0.6790805551718124,
+        "ciHigh": 0.75756461267459,
+        "rank": 25,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.64,
+            "scored": 100,
+            "costPerPass": 0.570375,
+            "timePerPass": 1987.453125
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.68,
+            "scored": 100,
+            "costPerPass": 0.16499411764705882,
+            "timePerPass": 1941.6323529411764
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.83,
+            "scored": 100,
+            "costPerPass": 0.08757309236947793,
+            "timePerPass": 1592.409638554217
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.69,
+            "scored": 100,
+            "costPerPass": 0.39014782608695636,
+            "timePerPass": 1367.521739130435
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.76,
+            "scored": 100,
+            "costPerPass": 0.45832631578947364,
+            "timePerPass": 1573.1578947368419
+          }
+        ],
+        "costPerTask": 0.23255995789473688,
+        "timePerTask": 1210.634,
+        "cacheHit": 0.9177195554389695,
+        "trials": 500
+      },
+      {
+        "agent": "deepseek-standard",
+        "label": "deepseek-standard",
+        "index": 71.6,
+        "ciLow": 0.6749432769152115,
+        "ciHigh": 0.7537628878794382,
+        "rank": 26,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.67,
+            "scored": 100,
+            "costPerPass": 0.6931940298507463,
+            "timePerPass": 2296.5522388059703
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.66,
+            "scored": 100,
+            "costPerPass": 0.15181717171717168,
+            "timePerPass": 2000.181818181818
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.81,
+            "scored": 100,
+            "costPerPass": 0.08091563786008234,
+            "timePerPass": 1207.2222222222222
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.71,
+            "scored": 100,
+            "costPerPass": 0.41222816901408454,
+            "timePerPass": 1411.7464788732395
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.73,
+            "scored": 100,
+            "costPerPass": 0.40610410958904103,
+            "timePerPass": 1481.986301369863
+          }
+        ],
+        "costPerTask": 0.24772546666666667,
+        "timePerTask": 1184.1699999999998,
+        "cacheHit": 0.9090862428653845,
+        "trials": 500
+      },
+      {
+        "agent": "exo",
+        "label": "exo",
+        "index": 70,
+        "ciLow": 0.6584314090816448,
+        "ciHigh": 0.7385187435059938,
+        "rank": 27,
+        "tied": false,
+        "components": [
+          {
+            "model": "glm-5.3",
+            "label": "GLM-5.3",
+            "passRate": 0.65,
+            "scored": 100,
+            "costPerPass": 0.8887261538461539,
+            "timePerPass": 2416.076923076923
+          },
+          {
+            "model": "glm-5.3-flash",
+            "label": "GLM-5.3-Flash",
+            "passRate": 0.69,
+            "scored": 100,
+            "costPerPass": 0.1597623188405797,
+            "timePerPass": 1945
+          },
+          {
+            "model": "deepseek-v4.1-flash-1017",
+            "label": "DeepSeek-V4.1-Flash-1017",
+            "passRate": 0.73,
+            "scored": 100,
+            "costPerPass": 0.10554794520547944,
+            "timePerPass": 1862.4246575342465
+          },
+          {
+            "model": "muse-spark-open",
+            "label": "Muse Spark Open",
+            "passRate": 0.84,
+            "scored": 100,
+            "costPerPass": 0.32190833333333346,
+            "timePerPass": 681.0952380952381
+          },
+          {
+            "model": "kimi-k3",
+            "label": "Kimi-K3",
+            "passRate": 0.59,
+            "scored": 100,
+            "costPerPass": 0.5696050847457627,
+            "timePerPass": 1517.084745762712
+          }
+        ],
+        "costPerTask": 0.2742856,
+        "timePerTask": 1147.8540000000003,
+        "cacheHit": 0.8476333585739436,
+        "trials": 500
+      },
+      {
+        "agent": "droid",
+        "index": 68,
+        "ciLow": 0.48409913734576715,
+        "ciHigh": 0.8279501248310885,
+        "rank": 28,
+        "tied": false,
+        "components": [
+          {
+            "model": "swe-2-1",
+            "label": "SWE-2.1",
+            "passRate": 0.68,
+            "scored": 25,
+            "costPerPass": 0.5640473145780049,
+            "timePerPass": 1065.3529411764705
+          }
+        ],
+        "costPerTask": 0.3835521739130434,
+        "timePerTask": 1065.3529411764705,
+        "cacheHit": null,
+        "trials": 25
+      }
+    ]
+  }
 }

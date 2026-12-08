@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { BenchAgentStat, BenchBoard, ScoreRow } from '@agentnews/core';
+import type { BenchAgentStat, BenchBoard, BenchIndex, BenchIndexEntry, ScoreRow } from '@agentnews/core';
 import { parse } from 'yaml';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
@@ -16,10 +16,11 @@ const SNAPSHOT_DIR = join(DATA_DIR, 'snapshots');
 const EVENTS_DIR = join(DATA_DIR, 'events');
 const SECURITY_DIR = join(DATA_DIR, 'security');
 const BENCH_FILE = join(DATA_DIR, 'bench', 'latest.json');
+const BENCH_HISTORY_DIR = join(DATA_DIR, 'bench', 'history');
 const EXTERNAL_FILE = join(DATA_DIR, 'external', 'latest.json');
-const USAGE_FILE = join(DATA_DIR, 'usage', 'latest.json');
 const USAGE_DIR = join(DATA_DIR, 'usage');
-const PROMPTS_FILE = join(DATA_DIR, 'prompts', 'latest.json');
+const MODELS_DIR = join(DATA_DIR, 'models');
+const PROMPTS_DIR = join(DATA_DIR, 'prompts');
 
 /** 读 JSON 文件；不存在 / 解析失败 → null */
 function readJson<T>(path: string): T | null {
@@ -59,11 +60,47 @@ export type BenchFile = {
   source: { kind: string; name: string; url: string };
   models: BenchModel[];
   boards: BenchBoard[];
+  index?: BenchIndex;
 };
 
 /** 读实测能力数据（data/bench/latest.json）；不存在 → null（页面显示空态） */
 export function loadBench(): BenchFile | null {
   return readJson<BenchFile>(BENCH_FILE);
+}
+
+export type BenchHistoryEntry = {
+  agent: string;
+  label: string;
+  index: number;
+  ciLow: number;
+  ciHigh: number;
+  rank: number | null;
+  tied: boolean;
+  components: number;
+  costPerTask: number | null;
+  timePerTask: number | null;
+  trials: number;
+};
+export type BenchHistoryFile = {
+  date: string;
+  generated_at: string;
+  version: string;
+  entries: BenchHistoryEntry[];
+};
+
+/** Bench 指数历史（按日期升序） */
+export function loadBenchHistory(): BenchHistoryFile[] {
+  if (!existsSync(BENCH_HISTORY_DIR)) return [];
+  return readdirSync(BENCH_HISTORY_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => readJson<BenchHistoryFile>(join(BENCH_HISTORY_DIR, f)))
+    .filter((x): x is BenchHistoryFile => x != null);
+}
+
+/** 单个 agent 的指数条目：优先 latest.index，缺失时由页面用 boards 现算 */
+export function loadBenchIndexEntry(slug: string): BenchIndexEntry | null {
+  return loadBench()?.index?.entries.find((e) => e.agent === slug) ?? null;
 }
 
 export type ExternalSource = { id: string; name: string; url: string; metric: string };
@@ -205,7 +242,42 @@ export function rankBaselines(daysAgo: 7 | 30): {
   return { date: base?.date ?? null, ranks };
 }
 
-/* ───────────────── OpenRouter 用量 / Phistory 提示词 ───────────────── */
+/* ───────────────── OpenRouter 用量 / 模型 / Phistory ───────────────── */
+
+export type ModelUsage = {
+  rank: number;
+  id: string;
+  name: string;
+  variantTag: string | null;
+  author: string;
+  authorName: string;
+  tokens: number;
+  requests: number;
+  share: number;
+  change: number | null;
+  contextLength: number | null;
+  promptPrice: number | null;
+  completionPrice: number | null;
+  openWeight: boolean | null;
+};
+export type ModelAuthor = {
+  author: string;
+  name: string;
+  tokens: number;
+  share: number;
+  models: number;
+};
+export type ModelSnapshot = {
+  generated_at: string;
+  source: { name: string; url: string; note: string };
+  windows: Record<UsageWindow, { total_tokens: number; count: number; top: ModelUsage[] }>;
+  authors: Record<UsageWindow, ModelAuthor[]>;
+};
+
+export function loadModels(): ModelSnapshot | null {
+  const f = latestFile(MODELS_DIR);
+  return f ? readJson<ModelSnapshot>(join(MODELS_DIR, f)) : null;
+}
 
 export type UsageWindow = 'day' | 'week' | 'month';
 export type UsageApp = {
@@ -244,14 +316,15 @@ export type UsageSnapshot = {
 };
 
 export function loadUsage(): UsageSnapshot | null {
-  return readJson<UsageSnapshot>(USAGE_FILE);
+  const f = latestFile(USAGE_DIR);
+  return f ? readJson<UsageSnapshot>(join(USAGE_DIR, f)) : null;
 }
 
 /** 最近 N 天的用量快照（按日期升序），用于趋势与环比 */
 export function loadUsageHistory(limit = 30): UsageSnapshot[] {
   if (!existsSync(USAGE_DIR)) return [];
   const files = readdirSync(USAGE_DIR)
-    .filter((f) => f.endsWith('.json') && f !== 'latest.json')
+    .filter((f) => f.endsWith('.json'))
     .sort()
     .slice(-limit);
   return files
@@ -259,6 +332,24 @@ export function loadUsageHistory(limit = 30): UsageSnapshot[] {
     .filter((x): x is UsageSnapshot => x != null);
 }
 
+export type PromptVersion = {
+  version: string;
+  publishedAt: string | null;
+  diffUrl: string | null;
+};
+export type PromptDiffCategory = { key: string; added: number; removed: number };
+export type PromptDiffSummary = {
+  fromVersion: string;
+  toVersion: string;
+  addedLines: number;
+  removedLines: number;
+  addedChars: number;
+  removedChars: number;
+  sectionsAdded: string[];
+  sectionsRemoved: string[];
+  categories: PromptDiffCategory[];
+  identical: boolean;
+};
 export type PromptEntry = {
   phistoryId: string;
   name: string;
@@ -269,6 +360,8 @@ export type PromptEntry = {
   versions: number;
   snapshots: number;
   variants: string[];
+  recentVersions?: PromptVersion[];
+  diffSummary?: PromptDiffSummary | null;
   promptUrl: string | null;
   traceUrl: string | null;
   diffUrl: string | null;
@@ -281,7 +374,8 @@ export type PromptCatalog = {
 };
 
 export function loadPrompts(): PromptCatalog | null {
-  return readJson<PromptCatalog>(PROMPTS_FILE);
+  const f = latestFile(PROMPTS_DIR);
+  return f ? readJson<PromptCatalog>(join(PROMPTS_DIR, f)) : null;
 }
 
 /* ───────────────── 版本历史 ───────────────── */

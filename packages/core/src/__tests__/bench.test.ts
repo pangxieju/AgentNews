@@ -3,7 +3,9 @@ import {
   agentStat,
   assignRanks,
   type BenchTrial,
+  buildBenchIndex,
   computeBoard,
+  computeBoards,
   isPass,
   wilson,
 } from '../bench.js';
@@ -91,5 +93,44 @@ describe('computeBoard', () => {
     const names = board.agents.map((x) => x.agent);
     expect(names).toContain('a');
     expect(names).not.toContain('b'); // 缺 m2，被排除
+  });
+});
+
+describe('buildBenchIndex', () => {
+  it('各模型榜 pass rate 等权平均，池化榜只补成本/时间', () => {
+    const trials: BenchTrial[] = [
+      t('a', 'x', 'pass', { model: 'm1' }),
+      t('a', 'x', 'pass', { model: 'm1' }),
+      t('a', 'x', 'pass', { model: 'm2' }),
+      t('a', 'x', 'fail', { model: 'm2' }),
+      t('b', 'x', 'pass', { model: 'm1' }),
+      t('b', 'x', 'pass', { model: 'm1' }),
+      t('b', 'x', 'pass', { model: 'm2' }),
+      t('b', 'x', 'pass', { model: 'm2' }),
+    ];
+    const boards = computeBoards(trials, [
+      { id: 'm1', label: 'M1' },
+      { id: 'm2', label: 'M2' },
+    ]);
+    const index = buildBenchIndex(boards);
+    const a = index.entries.find((e) => e.agent === 'a')!;
+    const b = index.entries.find((e) => e.agent === 'b')!;
+    expect(index.version).toBe('bench-index-v1');
+    expect(a.index).toBeCloseTo(75, 5);
+    expect(a.components).toHaveLength(2);
+    expect(b.index).toBeCloseTo(100, 5);
+    expect(b.rank).toBe(1);
+    expect(a.rank).toBe(2);
+  });
+
+  it('只有一个模型榜时指数就是该榜分数', () => {
+    const trials: BenchTrial[] = [
+      t('a', 'x', 'pass', { model: 'm1' }),
+      t('a', 'x', 'fail', { model: 'm1' }),
+    ];
+    const boards = computeBoards(trials, [{ id: 'm1', label: 'M1' }]);
+    const index = buildBenchIndex(boards);
+    expect(index.entries[0]!.index).toBeCloseTo(50, 5);
+    expect(index.entries[0]!.components).toHaveLength(1);
   });
 });

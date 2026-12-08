@@ -23,7 +23,9 @@ import {
   scoreGroupAgainst,
 } from '@agentnews/core';
 import { parse } from 'yaml';
+import { writeBenchHistory } from './bench-history.js';
 import { collectAgent, type GitHubMode, githubHasQuota } from './collectors/index.js';
+import { writeModelSnapshot } from './collectors/openrouter-models.js';
 import { writePromptCatalog } from './collectors/phistory.js';
 import { diffEvents, readSnapshotMetrics, writeEvents } from './events.js';
 import { collectInstallHistory, type InstallHistory, writeInstallHistory } from './history.js';
@@ -187,16 +189,19 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
   console.log(`[run] ${today} · ${agents.length} agents`);
 
   // 0. 图标缓存（下载到 packages/web/public/icons，随仓库发布）
-  try {
-    const r = await syncIcons(agents, {
-      dir: join(ROOT, 'packages', 'web', 'public', 'icons'),
-      manifestPath: join(DATA_DIR, 'icons.json'),
-      concurrency: 6,
-      log: (s) => console.log(`[icons]${s}`),
-    });
-    console.log(`[icons] ${r.ok}/${agents.length} 已缓存${r.failed.length ? `，失败：${r.failed.join(', ')}` : ''}`);
-  } catch (e) {
-    console.warn(`[icons] 同步失败（不影响采集）：${e instanceof Error ? e.message : e}`);
+  //    SKIP_ICONS=1 用于本地/CI 调试：只跳过图片抓取，不影响指标采集
+  if (process.env.SKIP_ICONS !== '1') {
+    try {
+      const r = await syncIcons(agents, {
+        dir: join(ROOT, 'packages', 'web', 'public', 'icons'),
+        manifestPath: join(DATA_DIR, 'icons.json'),
+        concurrency: 6,
+        log: (s) => console.log(`[icons]${s}`),
+      });
+      console.log(`[icons] ${r.ok}/${agents.length} 已缓存${r.failed.length ? `，失败：${r.failed.join(', ')}` : ''}`);
+    } catch (e) {
+      console.warn(`[icons] 同步失败（不影响采集）：${e instanceof Error ? e.message : e}`);
+    }
   }
 
   // 0. 首次收录状态（新秀榜口径，PRD §5.6）
@@ -293,10 +298,22 @@ export async function runDaily(opts: { token?: string } = {}): Promise<{
     console.warn(`[usage] 跳过：${e instanceof Error ? e.message : e}`);
   }
   try {
+    const models = await writeModelSnapshot(join(DATA_DIR, 'models'), today);
+    console.log(`[models] top ${models.snapshot.windows.month.top.length} → ${models.path}`);
+  } catch (e) {
+    console.warn(`[models] 跳过：${e instanceof Error ? e.message : e}`);
+  }
+  try {
     const prompts = await writePromptCatalog(join(DATA_DIR, 'prompts'), today, agents);
     console.log(`[prompts] ${Object.keys(prompts.catalog.agents).length} agents → ${prompts.path}`);
   } catch (e) {
     console.warn(`[prompts] 跳过：${e instanceof Error ? e.message : e}`);
+  }
+  try {
+    const bh = await writeBenchHistory(DATA_DIR, today);
+    if (bh) console.log(`[bench] index ${bh.index.entries.length} agents → ${bh.path}`);
+  } catch (e) {
+    console.warn(`[bench] 指数历史跳过：${e instanceof Error ? e.message : e}`);
   }
 
   // 2.5 安装量历史（npm / PyPI 公开 API）—— 周榜用安装增量（star 历史无法合法回填）

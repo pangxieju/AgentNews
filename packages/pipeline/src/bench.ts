@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   type BenchTrial,
+  buildBenchIndex,
   computeBoards,
   type Outcome,
 } from '@agentnews/core';
@@ -153,6 +154,7 @@ async function main(): Promise<void> {
     source,
     models,
     boards,
+    index: buildBenchIndex(boards),
   };
   await mkdir(OUT_DIR, { recursive: true });
   const path = join(OUT_DIR, 'latest.json');

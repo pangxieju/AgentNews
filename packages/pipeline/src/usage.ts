@@ -6,7 +6,7 @@
  * - 趋势图需要历史序列，不能只靠当天快照里的一个数字；
  * - 页面要能区分「OpenRouter 全站榜单」与「我们收录的 agent」，口径不能混。
  *
- * 文件：data/usage/YYYY-MM-DD.json（最新一份同时写 latest.json）
+ * 文件：data/usage/YYYY-MM-DD.json（每天一份，不重复写 latest，控制仓库体积）
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -64,7 +64,7 @@ export type UsageSnapshot = {
   agents: Record<string, UsageAgent>;
 };
 
-const TOP_N = 50;
+const TOP_N = 20;
 
 const toApp = (a: OpenRouterAppUsage, win: OpenRouterWindow): UsageApp => ({
   rank: a.rank[win],
@@ -100,6 +100,8 @@ export async function buildUsageSnapshot(
     if (!src) continue;
     const hit = market.bySlug.get(src.identifier) ?? market.byId.get(src.identifier);
     if (!hit) continue;
+    const hasUsage = hit.tokens.day > 0 || hit.tokens.week > 0 || hit.tokens.month > 0;
+    if (!hasUsage) continue;
     catalog[agent.slug] = {
       slug: agent.slug,
       name: agent.name,
@@ -128,7 +130,7 @@ export async function buildUsageSnapshot(
   };
 }
 
-/** 写当日快照 + latest.json（幂等，同日重跑覆盖） */
+/** 写当日快照（幂等，同日重跑覆盖） */
 export async function writeUsageSnapshot(
   dir: string,
   date: string,
@@ -139,6 +141,5 @@ export async function writeUsageSnapshot(
   const path = join(dir, `${date}.json`);
   const text = JSON.stringify(snapshot, null, 2);
   await writeFile(path, text);
-  await writeFile(join(dir, 'latest.json'), text);
   return { path, snapshot };
 }

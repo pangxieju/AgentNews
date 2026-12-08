@@ -225,3 +225,131 @@ export function computeBoards(
   );
   return [all, ...perModel];
 }
+
+/* ───────────────── Bench Index（AA 风格的综合能力指数） ───────────────── */
+
+export const BENCH_INDEX_VERSION = 'bench-index-v1';
+
+export type BenchIndexComponent = {
+  model: string;
+  label: string;
+  passRate: number;
+  scored: number;
+  costPerPass: number | null;
+  timePerPass: number | null;
+};
+
+export type BenchIndexEntry = {
+  agent: string;
+  label?: string;
+  /** 0–100，等于各模型榜 passRate 的等权平均 ×100 */
+  index: number;
+  ciLow: number;
+  ciHigh: number;
+  rank: number | null;
+  tied: boolean;
+  /** 参与合成的模型榜数量 */
+  components: BenchIndexComponent[];
+  costPerTask: number | null;
+  timePerTask: number | null;
+  cacheHit: number | null;
+  trials: number;
+};
+
+export type BenchIndex = {
+  version: string;
+  entries: BenchIndexEntry[];
+};
+
+/**
+ * 综合能力指数。
+ *
+ * 口径：
+ * - 组件 = 每个「单模型榜」的 pass rate（all 池化榜只用来补充成本/时间，不参与合成，
+ *   否则池化榜会把同一批 trial 重复计入）；
+ * - 指数 = 组件 pass rate 的等权平均 ×100；只有 1 个组件时就是该模型下的 score；
+ * - CI = 把各组件 trial 合计后重算 Wilson，比「CI 求平均」更保守；
+ * - 指数是 AgentNews 的观点，不是模型能力或 agent 能力的客观事实。
+ */
+export function buildBenchIndex(boards: BenchBoard[]): BenchIndex {
+  const allBoard = boards.find((b) => b.model === 'all') ?? null;
+  const componentBoards = boards.filter((b) => b.model !== 'all' && b.agents.length > 0);
+  const useBoards = componentBoards.length > 0 ? componentBoards : boards;
+  const allStatByAgent = new Map((allBoard?.agents ?? []).map((a) => [a.agent, a]));
+
+  const byAgent = new Map<string, BenchIndexComponent[]>();
+  for (const board of useBoards) {
+    for (const a of board.agents) {
+      const list = byAgent.get(a.agent) ?? [];
+      list.push({
+        model: board.model,
+        label: board.label,
+        passRate: a.passRate,
+        scored: a.scored,
+        costPerPass: a.costPerPass,
+        timePerPass: a.timePerPass,
+      });
+      byAgent.set(a.agent, list);
+    }
+  }
+
+  const entries: BenchIndexEntry[] = [];
+  for (const [agent, components] of byAgent) {
+    const n = components.length;
+    const index = (components.reduce((s, c) => s + c.passRate, 0) / n) * 100;
+    const trials = components.reduce((s, c) => s + c.scored, 0);
+    const passes = components.reduce((s, c) => s + c.passRate * c.scored, 0);
+    const [ciLow, ciHigh] = wilson(passes, trials);
+    const allStat = allStatByAgent.get(agent);
+    const weighted = (key: 'costPerPass' | 'timePerPass'): number | null => {
+      const vals = components.filter((c) => typeof c[key] === 'number') as Array<
+        BenchIndexComponent & Record<typeof key, number>
+      >;
+      if (vals.length === 0) return null;
+      const totalScored = vals.reduce((s, c) => s + c.scored, 0);
+      if (totalScored <= 0) return null;
+      return vals.reduce((s, c) => s + c[key] * c.scored, 0) / totalScored;
+    };
+    const costPerTask =
+      allStat?.costPerTask ??
+      (() => {
+        const c = weighted('costPerPass');
+        const rate = components.reduce((s, x) => s + x.passRate, 0) / n;
+        return c != null && rate > 0 ? c * rate : c;
+      })();
+    entries.push({
+      agent,
+      label: allStat?.label,
+      index,
+      ciLow,
+      ciHigh,
+      rank: null,
+      tied: false,
+      components,
+      costPerTask,
+      timePerTask: allStat?.timePerTask ?? weighted('timePerPass'),
+      cacheHit: allStat?.cacheHit ?? null,
+      trials,
+    });
+  }
+
+  entries.sort((a, b) => b.index - a.index || a.agent.localeCompare(b.agent));
+  let prevKey: number | null = null;
+  let prevRank = 0;
+  const keyOf = (e: BenchIndexEntry) => Math.round(e.index * 1e4);
+  const counts = new Map<number, number>();
+  for (const e of entries) counts.set(keyOf(e), (counts.get(keyOf(e)) ?? 0) + 1);
+  entries.forEach((e, i) => {
+    const key = keyOf(e);
+    if (prevKey != null && key === prevKey) {
+      e.rank = prevRank;
+    } else {
+      prevRank = i + 1;
+      prevKey = key;
+      e.rank = prevRank;
+    }
+    e.tied = (counts.get(key) ?? 0) > 1;
+  });
+
+  return { version: BENCH_INDEX_VERSION, entries };
+}

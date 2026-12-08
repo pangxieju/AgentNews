@@ -1,0 +1,294 @@
+---
+/**
+ * 用量榜 · 模型（OpenRouter 第二个 tab）。
+ *
+ * 回答「这些 agent 在烧哪些模型」，与应用榜互补；不参与综合分。
+ */
+import Base from '../layouts/Base.astro';
+import { loadModels, type ModelUsage, type UsageWindow } from '../lib/data';
+import { type Lang, pathFor } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+const en = lang === 'en';
+
+const models = loadModels();
+const date = models?.generated_at ?? '—';
+
+const WINDOWS: Array<{ key: UsageWindow; label: string; blurb: string }> = [
+  {
+    key: 'day',
+    label: en ? 'Today' : '今日',
+    blurb: en ? 'Last 24 complete hours.' : '最近 24 小时。',
+  },
+  {
+    key: 'week',
+    label: en ? 'This week' : '本周',
+    blurb: en ? 'Trailing 7 days.' : '滚动 7 天。',
+  },
+  {
+    key: 'month',
+    label: en ? 'This month' : '本月',
+    blurb: en ? 'Trailing 30 days.' : '滚动 30 天。',
+  },
+];
+
+const fmtTokens = (n: number | null | undefined): string => {
+  if (n == null) return '—';
+  if (n >= 1e12) return `${(n / 1e12).toFixed(n >= 1e13 ? 0 : 1)}T`;
+  if (n >= 1e9) return `${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)}B`;
+  if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M`;
+  if (n >= 1e3) return `${(n / 1e3).toFixed(0)}K`;
+  return String(Math.round(n));
+};
+const fmtShare = (v: number | null | undefined): string =>
+  v == null ? '—' : `${(v * 100).toFixed(v < 0.01 ? 2 : 1)}%`;
+const fmtPrice = (v: number | null | undefined): string =>
+  v == null ? '—' : `$${v < 0.1 ? v.toFixed(3) : v.toFixed(2)}`;
+const fmtCtx = (v: number | null | undefined): string => {
+  if (v == null) return '—';
+  if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(v >= 10_000_000 ? 0 : 1)}M`;
+  if (v >= 1_000) return `${Math.round(v / 1_000)}K`;
+  return String(v);
+};
+
+const topModels = (window: UsageWindow): ModelUsage[] => models?.windows[window].top.slice(0, 25) ?? [];
+const authors = (window: UsageWindow) => models?.authors[window] ?? [];
+
+const openShare = (window: UsageWindow): number | null => {
+  const list = models?.windows[window].top ?? [];
+  const total = list.reduce((s, m) => s + m.tokens, 0);
+  if (!total) return null;
+  return list.filter((m) => m.openWeight === true).reduce((s, m) => s + m.tokens, 0) / total;
+};
+const topAuthor = (window: UsageWindow) => authors(window)[0] ?? null;
+const topModel = (window: UsageWindow) => topModels(window)[0] ?? null;
+
+const title = en ? 'Model usage rankings' : '模型用量榜';
+const description = en
+  ? `Which models AI agents actually burn tokens on, via OpenRouter. Day, week and month windows, author share and open-weight share. Data through ${date}.`
+  : `AI agent 实际在烧哪些模型的 token：基于 OpenRouter 的日/周/月窗口、厂商份额与开源权重占比。数据截至 ${date}。`;
+---
+
+<Base lang={lang} pageTitle={title} description={description}>
+  <div class="page-head">
+    <div class="crumbs">
+      <a href={H('/')}>AgentNews</a><span>/</span><span>{en ? 'Usage' : '用量'}</span>
+    </div>
+    <span class="eyebrow">{en ? 'Real usage · OpenRouter' : '真实用量 · OpenRouter'} · {date}</span>
+    <h1>{title}</h1>
+    <p class="lede">
+      {en
+        ? 'Agents use models. This board answers which models they actually route tokens to, and which labs capture that usage.'
+        : 'Agent 用模型。本榜回答它们实际把 token 路由到哪些模型，以及哪些厂商拿走了这些用量。'}
+      <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">{en ? 'Source' : '数据来源'}</a>
+    </p>
+  </div>
+
+  <nav class="usage-tabs" aria-label={en ? 'Usage views' : '用量视图'}>
+    <a href={H('/usage/')}>{en ? 'Agents' : 'Agent'}</a>
+    <a href={H('/usage/models/')} aria-current="page">{en ? 'Models' : '模型'}</a>
+  </nav>
+
+  {!models && (
+    <div class="warn">
+      {en ? 'No model snapshot yet. Run ' : '暂无模型快照，请先运行 '}<code>pnpm collect</code>.
+    </div>
+  )}
+
+  {models && (
+    <>
+      <section class="section">
+        <div class="stat-rail model-summary">
+          <div>
+            <span data-k>{en ? 'Tokens · month' : '本月 token'}</span>
+            <b>{fmtTokens(models.windows.month.total_tokens)}</b>
+          </div>
+          <div>
+            <span data-k>{en ? 'Models returned' : '返回模型数'}</span>
+            <b>{models.windows.month.count}</b>
+          </div>
+          <div>
+            <span data-k>{en ? 'Top author' : '第一厂商'}</span>
+            <b>{topAuthor('month') ? `${topAuthor('month')!.name} ${fmtShare(topAuthor('month')!.share)}` : '—'}</b>
+          </div>
+          <div>
+            <span data-k>{en ? 'Open-weight share' : '开源权重占比'}</span>
+            <b>{fmtShare(openShare('month'))}</b>
+          </div>
+        </div>
+      </section>
+
+      <div class="wtabs">
+        {WINDOWS.map((w, i) => (
+          <input type="radio" name="model-window" id={`mwin-${w.key}`} checked={i === 2} />
+        ))}
+        <div class="tabbar" role="tablist" aria-label={en ? 'Time window' : '时间窗口'}>
+          {WINDOWS.map((w) => (
+            <label for={`mwin-${w.key}`} role="tab">{w.label}</label>
+          ))}
+        </div>
+
+        <div class="panes">
+          {WINDOWS.map((w) => (
+            <div class={`pane pane-${w.key}`}>
+              <p class="muted window-note">{w.blurb}</p>
+
+              <section class="section two-col">
+                <div>
+                  <div class="section-title">
+                    <h2>{en ? 'Top models' : 'Top 模型'}</h2>
+                    <span class="muted">
+                      {w.key === 'month' && topModel('month')
+                        ? `${en ? 'Leader' : '第一'} · ${topModel('month')!.name} ${fmtShare(topModel('month')!.share)}`
+                        : en ? 'Ranked by tokens processed' : '按 token 处理量排名'}
+                    </span>
+                  </div>
+                  <div class="box">
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th class="pos">#</th>
+                            <th>{en ? 'Model' : '模型'}</th>
+                            <th class="num">Tokens</th>
+                            <th class="num">{en ? 'Share' : '份额'}</th>
+                            <th class="num hide-sm">{en ? 'Context' : '上下文'}</th>
+                            <th class="num hide-sm">$/M in</th>
+                            <th class="num hide-sm">$/M out</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {topModels(w.key).map((m) => (
+                            <tr>
+                              <td class="pos">{m.rank}</td>
+                              <td>
+                                <div class="model-cell">
+                                  <a href={`https://openrouter.ai/${m.id}`} target="_blank" rel="noopener">{m.name}</a>
+                                  {m.variantTag && <span class="tag">{m.variantTag}</span>}
+                                  <span class="author">{m.authorName}</span>
+                                  {m.openWeight === true && <span class="tag open">open</span>}
+                                  {m.openWeight === false && <span class="tag">closed</span>}
+                                </div>
+                              </td>
+                              <td class="num"><strong>{fmtTokens(m.tokens)}</strong></td>
+                              <td class="num">{fmtShare(m.share)}</td>
+                              <td class="num hide-sm">{fmtCtx(m.contextLength)}</td>
+                              <td class="num hide-sm">{fmtPrice(m.promptPrice)}</td>
+                              <td class="num hide-sm">{fmtPrice(m.completionPrice)}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="section-title">
+                    <h2>{en ? 'Author share' : '厂商份额'}</h2>
+                    <span class="muted">{en ? 'Top 10 labs / providers' : '前 10 个厂商 / 供应商'}</span>
+                  </div>
+                  <div class="box cat-box">
+                    {authors(w.key).map((a) => (
+                      <div class="cat-row">
+                        <div class="cat-label">
+                          <span>{a.name} <span class="muted" style="font-size:10px">{a.models} models</span></span>
+                          <b>{fmtShare(a.share)}</b>
+                        </div>
+                        <div class="cat-track"><i style={`width:${Math.max(1, a.share * 100).toFixed(1)}%`} /></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-title">
+          <h2>{en ? 'How to read this' : '口径说明'}</h2>
+        </div>
+        <div class="box prose-box">
+          <p>
+            {en
+              ? 'Only traffic routed through OpenRouter is counted. BYOK and direct provider calls are invisible. Token = prompt + completion; variants are aggregated by model slug.'
+              : '只统计经 OpenRouter 转发的流量；BYOK 与直连厂商不可见。token = prompt + completion；同一模型的变体按 slug 聚合。'}
+          </p>
+          <p>
+            {en
+              ? 'Share uses all models returned by OpenRouter in that window as denominator, not the whole market. Open-weight is the provider-declared flag, not a legal determination.'
+              : '份额分母是该窗口 OpenRouter 返回的全部模型，不是全站总量。是否开源权重取自供应商申报字段，不构成法律判定。'}
+          </p>
+          <p>
+            <a href={H('/usage/')}>{en ? 'Agent usage board' : 'App / Agent 用量榜'}</a>
+            {' · '}
+            <a href={H('/data/')}>{en ? 'Download' : '下载数据'}</a>
+            {' · '}
+            <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">{en ? 'OpenRouter methodology' : 'OpenRouter 口径'}</a>
+          </p>
+        </div>
+      </section>
+    </>
+  )}
+</Base>
+
+<style>
+  .usage-tabs {
+    display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 4px 0 18px;
+  }
+  .usage-tabs a {
+    padding: 7px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+    color: var(--ink-3); border-bottom: 2px solid transparent;
+  }
+  .usage-tabs a:hover { color: var(--ink); background: var(--paper-3); text-decoration: none; }
+  .usage-tabs a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--accent); }
+  .model-summary { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; }
+  .model-summary > div {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    padding: 12px 14px; border: 1px solid var(--rule); border-right: 0;
+  }
+  .model-summary > div:last-child { border-right: 1px solid var(--rule); }
+  .model-summary > div:first-child { border-top: 1px solid var(--rule); }
+  .model-summary b { font-size: 17px; }
+  .wtabs { position: relative; }
+  .wtabs > input { position: absolute; opacity: 0; pointer-events: none; }
+  .tabbar { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 8px 0 16px; }
+  .tabbar label {
+    padding: 8px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+    color: var(--ink-3); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  .tabbar label:hover { color: var(--ink); background: var(--paper-3); }
+  .pane { display: none; }
+  #mwin-day:checked ~ .tabbar label[for='mwin-day'],
+  #mwin-week:checked ~ .tabbar label[for='mwin-week'],
+  #mwin-month:checked ~ .tabbar label[for='mwin-month'] {
+    color: var(--ink); border-bottom-color: var(--accent);
+  }
+  #mwin-day:checked ~ .panes .pane-day,
+  #mwin-week:checked ~ .panes .pane-week,
+  #mwin-month:checked ~ .panes .pane-month { display: block; }
+  .window-note { margin: 0 0 12px; font-size: 12px; }
+  .two-col { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .model-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .model-cell a { font-weight: 500; }
+  .author { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+  .tag {
+    font-family: var(--mono); font-size: 9px; letter-spacing: .04em; padding: 1px 5px;
+    border: 1px solid var(--rule); color: var(--ink-3); text-transform: uppercase;
+  }
+  .tag.open { color: var(--success, #2e7d32); }
+  .cat-box { padding: 14px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 11px 28px; }
+  .cat-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+  .cat-label b { font-family: var(--mono); font-weight: 500; }
+  .cat-track { height: 5px; background: var(--paper-3); margin-top: 4px; overflow: hidden; }
+  .cat-track i { display: block; height: 100%; background: var(--accent); }
+  .prose-box { padding: 16px 18px; }
+  .prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+</style>

@@ -100,4 +100,15 @@ describe('diffEvents', () => {
     const events = diffEvents('2026-11-10', [cur], [prevRow], { a: {} });
     expect(events.some((e) => e.kind === 'rank_jump')).toBe(false);
   });
+
+  it('提示词版本变化单独产生 prompt 事件', () => {
+    const prev: Record<string, Metrics> = { a: { prompt_version: '1.0.0' } };
+    const cur = row('a', { metrics: { ...row('a').metrics, prompt_version: '1.0.1' } });
+    const events = diffEvents('2026-11-10', [cur], [row('a')], prev);
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ kind: 'prompt', detail: '1.0.0 → 1.0.1' });
+
+    // 首次拿到提示词版本（从无到有）不应报「更新」
+    expect(diffEvents('2026-11-10', [cur], [row('a')], { a: {} })).toEqual([]);
+  });
 });

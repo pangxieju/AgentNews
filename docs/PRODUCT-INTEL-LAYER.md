@@ -99,10 +99,12 @@
 **落地方式（已实现）**
 
 - `collectors/openrouter.ts` 扩展：日/周/月 token、请求、名次、分类、官方 change；
-- 新增 `data/usage/YYYY-MM-DD.json` + `latest.json`：Top Apps、我们收录的 agent 映射、分类份额、总量；
-- 新增 `/usage/` 页面：三窗口切换、收录 agent 表、Top Apps、分类份额、开源/闭源份额、趋势图、口径说明；
+- 新增 `collectors/openrouter-models.ts`：模型榜日/周/月、厂商份额、开源权重占比；
+- 新增 `data/usage/YYYY-MM-DD.json`：Top Apps（前 20）、我们收录的 agent 映射、分类份额、总量（前端自动取最新一份，不重复写 latest）；
+- 新增 `data/models/YYYY-MM-DD.json`：Top 模型、上下文、价格、厂商份额；
+- 新增 `/usage/` 与 `/usage/models/` 两个 tab：三窗口切换、收录 agent 表、Top Apps、分类份额、开源/闭源份额、趋势图、模型榜、厂商份额、口径说明；
 - 详情页用量区块升级为日/周/月 + 分类 + 趋势线；
-- 数据出口：`/data/usage.json`。
+- 数据出口：`/data/usage.json`、`/data/models.json`。
 
 ---
 
@@ -112,10 +114,11 @@
 /                     首页：选型入口 + 今日动向（新增 prompt 事件）
 /top/...              榜单（不变）
 /usage/               ⭐ 新增：真实用量榜（OpenRouter）
-/bench/               实测榜（增强：Pareto 前沿 + 最值得关注象限）
+/usage/models/        ⭐ 新增：模型用量榜（第二个 tab）
+/bench/               实测榜（增强：Pareto 前沿 + 最值得关注象限 + Bench Index v1 + 前沿随时间）
 /agent/{slug}/        详情页（增强：用量趋势 + 提示词档案）
 /compare/             对比（不变）
-/data/                数据下载（新增 usage.json / prompts.json）
+/data/                数据下载（新增 usage.json / models.json / prompts.json / bench index）
 /about/               口径（需补一段「用量与提示词」的边界说明）
 ```
 
@@ -148,10 +151,30 @@
 }
 ```
 
-- `top` 截断到前 50（页面展示前 20）；完整 Top 200 由 OpenRouter 接口返回，不落盘以控制仓库体积。
+- `top` 截断到前 20（页面展示前 20）；完整 Top 200 由 OpenRouter 接口返回，不落盘以控制仓库体积。
 - `share` 的分母是 `total_tokens`（Top 榜内总量），页面必须标注。
 
-### 3.2 `data/prompts/YYYY-MM-DD.json`
+### 3.2 `data/models/YYYY-MM-DD.json`
+
+```jsonc
+{
+  "generated_at": "2026-12-08",
+  "source": { "name": "OpenRouter", "url": "..." },
+  "windows": {
+    "day": { "total_tokens": 0, "count": 601, "top": [ModelUsage] },
+    "week": { ... },
+    "month": { ... }
+  },
+  "authors": {
+    "month": [{ "author": "deepseek", "name": "DeepSeek", "tokens": 0, "share": 0.44, "models": 14 }]
+  }
+}
+```
+
+- `ModelUsage`：rank、id、name、variantTag（batch/TEE/free）、author、tokens、requests、share、contextLength、promptPrice、completionPrice、openWeight。
+- 份额分母是该窗口 OpenRouter 返回的全部模型；开源权重取供应商申报字段。
+
+### 3.3 `data/prompts/YYYY-MM-DD.json`
 
 ```jsonc
 {
@@ -164,13 +187,36 @@
       "latestVersion": "2.1.337", "previousVersion": "2.1.336",
       "publishedAt": "...", "capturedAt": "...",
       "versions": 466, "snapshots": 821, "variants": ["default","sdk","code-mode"],
-      "promptUrl": "...", "traceUrl": "...", "diffUrl": "..."
+      "promptUrl": "...", "traceUrl": "...", "diffUrl": "...",
+      "recentVersions": [{ "version": "2.1.337", "publishedAt": "...", "diffUrl": "..." }],
+      "diffSummary": {
+        "fromVersion": "2.1.336", "toVersion": "2.1.337",
+        "addedLines": 1, "removedLines": 1, "addedChars": 70, "removedChars": 70,
+        "sectionsAdded": [], "sectionsRemoved": [],
+        "categories": [{ "key": "memory", "added": 40, "removed": 0 }],
+        "identical": false
+      }
     }
   }
 }
 ```
 
-### 3.3 新指标（进每日快照）
+- `diffSummary` 只存结构统计与关键词，**不存正文**；正文与 diff 留在 phistory.cc。
+
+### 3.4 `data/bench/history/YYYY-MM-DD.json`
+
+```jsonc
+{
+  "date": "2026-12-08",
+  "version": "bench-index-v1",
+  "entries": [{ "agent": "alma", "index": 82.4, "ciLow": 0.788, "ciHigh": 0.855, "rank": 3, "components": [...] }]
+}
+```
+
+- `index` = 各单模型榜 pass rate 的等权平均 ×100；池化榜只补成本/时间，不参与合成。
+- 指数版本变化时，前沿曲线不可跨版本比较。
+
+### 3.5 新指标（进每日快照）
 
 `openrouter_tokens_day/week/month`、`openrouter_requests_day/week/month`、`openrouter_rank_day/week/month`、`openrouter_category`、`prompt_version`、`prompt_version_at`、`prompt_versions`、`prompt_snapshots`。
 
@@ -184,7 +230,10 @@ dispatch-worker 01:00 CST / daily.yml 兜底 01:30
       ├─ 原有采集（GitHub / npm / PyPI / 商店 / OSV / OpenRouter app）
       ├─ 新增：Phistory 元数据
       ├─ 新增：OpenRouter 全量 Top Apps + 分类
-      └─ 新增：写 data/usage + data/prompts
+      ├─ 新增：OpenRouter 模型榜 + 厂商份额
+      ├─ 新增：Phistory 结构 diff 摘要
+      ├─ 新增：Bench Index 日快照
+      └─ 新增：写 data/usage + data/models + data/prompts + data/bench/history
   → 打分（权重/口径不变，用量与提示词不进综合分）
   → 事件流（新增 prompt 事件）
   → 归档 / 提交 / 构建 / 部署
@@ -201,12 +250,12 @@ dispatch-worker 01:00 CST / daily.yml 兜底 01:30
 | P0 | OpenRouter 日/周/月 + Top Apps + 分类份额 + `/usage/` | ✅ 本期 |
 | P0 | Phistory 元数据 + 详情页档案 + `prompt` 事件 | ✅ 本期 |
 | P0 | Bench Pareto 前沿 + 最值得关注象限 | ✅ 本期 |
-| P1 | Bench 综合指数 + 指数版本号 + 前沿随时间 | 待做 |
-| P1 | Token 结构 / cache hit 图表 | 待做 |
-| P1 | OpenRouter 模型榜（模型 × 用量）与用量 × 能力互链 | 待做 |
+| P1 | Bench 综合指数 + 指数版本号 + 前沿随时间 | ✅ 本期 |
+| P1 | Token 结构 / cache hit 图表 | ✅ Cache hit 列；Token 结构图待做 |
+| P1 | OpenRouter 模型榜（模型 × 用量）与用量 × 能力互链 | ✅ 模型榜；互链待做 |
 | P1 | 「按预算推荐」升级 HomePicker | 待做 |
 | P2 | 按任务/语言/领域拆用量 | 待做 |
-| P2 | 提示词 diff 摘要（不镜像正文） | 待评估 |
+| P2 | 提示词 diff 摘要（不镜像正文） | ✅ 本期 |
 
 ---
 

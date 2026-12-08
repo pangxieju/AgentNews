@@ -47,10 +47,10 @@ AgentNews 的做法：
 
 | 页面 | 说明 |
 |---|---|
-| `/bench/` | 质量 × 成本散点、带 CI 的排名、任务热力图（可按模型切换） |
+| `/bench/` | 质量 × 成本散点、Pareto 前沿、Bench Index v1、带 CI 的排名、任务热力图 |
 | `/bench/{model}/` | 单个模型下的实测榜 |
-| `/agent/{slug}/` | 详情页「实测能力 BETA」面板：通过率/CI、$/pass、最弱任务 |
-| `/data/bench.json` | 原始聚合数据下载 |
+| `/agent/{slug}/` | 详情页「实测能力 BETA」面板：Bench Index、通过率/CI、$/pass、最弱任务 |
+| `/data/bench.json` | 原始聚合数据下载（含 `index`） |
 
 ```bash
 pnpm bench <trials.jsonl>                 # 接入自有评测（trial 级 JSONL）
@@ -61,6 +61,38 @@ pnpm bench --from-arena-lite <lite.json>  # 导入公开 lite 数据集（交叉
 竞品与产品策略见 **[docs/COMPETITIVE-frontierharness.md](docs/COMPETITIVE-frontierharness.md)**。
 
 > 注意：仓库内 `data/bench/latest.json` 目前是公开数据集 demo（页面有横幅），跑自有评测后覆盖即可。
+
+---
+
+## 真实用量（Usage，OpenRouter）
+
+「装了多少」之外的第二层证据：经 OpenRouter 转发的 token / 请求量。日 / 周 / 月三个窗口，
+带 Top Apps、分类份额、开源 / 闭源份额与环比变化。
+
+| 页面 / 数据 | 说明 |
+|---|---|
+| `/usage/` | 收录 agent 的用量榜 + OpenRouter 全站 Top Apps + 分类份额 |
+| `/usage/models/` | 模型用量榜：Top 模型、厂商份额、开源权重占比 |
+| `/agent/{slug}/` | 详情页「用量 · OpenRouter」：日 / 周 / 月 token、请求、名次、分类、趋势 |
+| `/data/usage.json` | 当日用量快照（含 Top Apps 与 agent 映射） |
+| `/data/models.json` | 模型用量快照（Top 模型 + 厂商份额） |
+
+口径：只统计经 OpenRouter 转发的请求（BYOK / 直连不可见）；份额分母是 Top 榜内总量，不是全站；
+**不参与综合分**。
+
+## 系统提示词档案（Phistory）
+
+coding-agent CLI 的提示词版本索引：最新版本、发布时间、累计版本数、快照数、diff / trace 深链。
+详情页还会展示**结构级 diff 摘要**（行数、小节标题、能力关键词），**只索引元数据，不镜像提示词正文**；
+提示词变化不代表能力或安全评级。
+
+| 页面 / 数据 | 说明 |
+|---|---|
+| `/agent/{slug}/` | 「系统提示词档案」卡片（有 Phistory 映射的条目） |
+| `/data/prompts.json` | 版本索引与外部链接 |
+| 事件流 | 新增 `prompt` 事件：提示词版本变化 |
+
+功能拆解与后续路线见 **[docs/PRODUCT-INTEL-LAYER.md](docs/PRODUCT-INTEL-LAYER.md)**。
 
 ---
 
@@ -136,13 +168,17 @@ data/
   snapshots/YYYY-MM-DD.jsonl 原始指标（每日）
   scores/YYYY-MM-DD.json     评分结果（每日）
   history/YYYY-MM-DD.json    npm/PyPI 安装历史回填（审计）
-  events/YYYY-MM-DD.jsonl    事件流（release / version / listed / rank_jump / newcomer）
+  events/YYYY-MM-DD.jsonl    事件流（release / version / prompt / listed / rank_jump / newcomer）
   security/YYYY-MM-DD.json   OSV 公告汇总（不评级）
+  usage/YYYY-MM-DD.json      OpenRouter 用量快照（Top Apps / 分类 / agent 映射）
+  models/YYYY-MM-DD.json     OpenRouter 模型用量快照（Top 模型 / 厂商份额）
+  prompts/YYYY-MM-DD.json    Phistory 提示词版本索引（元数据 + 结构 diff 摘要）
+  bench/history/YYYY-MM-DD.json  Bench Index 日快照（前沿随时间）
   archive/2026-W46.json      周/月冻结归档（审计，经 /data/archive/{label}.json 暴露）
   plans.yml                  定价与约束（人工核验）
 packages/
   core/                      打分引擎（纯函数，无 I/O，100% 可测）
-  pipeline/                  采集器（GitHub / npm / PyPI / VS Code / JetBrains / OpenRouter / OSV）
+  pipeline/                  采集器（GitHub / npm / PyPI / VS Code / JetBrains / OpenRouter / Phistory / OSV）
   web/                       Astro 静态站
 docs/                        PRD / TECH / DEPLOY（随仓库走）
 ```

@@ -91,6 +91,27 @@ const jsonLd = {
 
   <section class="section">
     <div class="section-title">
+      <h2>{lang === 'en' ? 'Usage & prompt data' : '用量与提示词数据'}</h2>
+      <span class="muted">OpenRouter · Phistory</span>
+    </div>
+    <div class="box">
+      <div class="box-body muted">
+        <p style="margin:0 0 10px">
+          {lang === 'en'
+            ? 'Usage comes from OpenRouter: app usage and model usage. It counts only traffic routed through OpenRouter; BYOK and direct provider traffic is invisible. Shares use the returned top list as denominator, not the whole market. Usage is evidence, not a scoring input.'
+            : '用量来自 OpenRouter：只统计经 OpenRouter 转发的请求，BYOK 与直连不可见；份额分母是 Top 榜内 token 总量，不是全站。用量是证据，不进综合分。'}
+        </p>
+        <p style="margin:0">
+          {lang === 'en'
+            ? 'Prompt versions come from Phistory metadata only. We link to the original prompt / diff and do not mirror the text. A prompt change is a factual event, not a capability or security rating.'
+            : '提示词版本只取 Phistory 元数据与结构级 diff 摘要（行数、小节、关键词）：正文与完整 diff 留在原站，我们不镜像。提示词变化是事实事件，不代表能力或安全评级。'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
       <h2>{t(lang, 'changelog.algo')}</h2>
       <span class="muted">score_version v3 · {t(lang, 'changelog.current')}</span>
     </div>

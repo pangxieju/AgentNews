@@ -4,7 +4,7 @@ import AgentIcon from '../components/AgentIcon';
 import GroupPos from '../components/GroupPos.astro';
 import LineChart from '../components/charts/LineChart.astro';
 import { elapsedHours, medianReleaseGapDays } from '@agentnews/core';
-import { loadLatestScores, loadSecurity, loadAgentsMeta, loadHistory, loadVersionHistory, loadBenchAgent, loadExternal, loadPrompts, fmt, fmtPct, fmtSigned } from '../lib/data';
+import { loadLatestScores, loadSecurity, loadAgentsMeta, loadHistory, loadVersionHistory, loadBenchAgent, loadBenchIndexEntry, loadExternal, loadPrompts, fmt, fmtPct, fmtSigned } from '../lib/data';
 import { buildGroupBoard, type HealthKey } from '../lib/group';
 import { installInfo, isListed } from '../lib/shared';
 import { buildPairs, pairSlug } from '../lib/pairs';
@@ -39,6 +39,7 @@ const growthWin = row?.growth_window ?? (row?.growth_30d_pct != null ? '30d' : n
 const scoreBasisCount = (row?.score_basis ?? []).length;
 /** 实测能力（Phase 1）：若该 agent 在 bench 数据里，展示能力面板 */
 const benchHit = loadBenchAgent(slug);
+const benchIndex = loadBenchIndexEntry(slug);
 const extFile = loadExternal();
 const extHits = extFile?.agents?.[slug] ?? [];
 const bUsd = (v: number | null | undefined): string =>
@@ -49,6 +50,16 @@ const bPct = (v: number | null | undefined): string => (v == null ? '—' : `${(
 const versions = loadVersionHistory(slug);
 /** Phistory 系统提示词档案（只展示元数据，正文留在原站） */
 const promptMeta = loadPrompts()?.agents?.[slug] ?? null;
+const DIFF_CAT: Record<string, { zh: string; en: string }> = {
+  tools: { zh: '工具调用', en: 'Tool use' },
+  planning: { zh: '计划/步骤', en: 'Planning' },
+  safety: { zh: '安全/拒绝', en: 'Safety' },
+  format: { zh: '格式/风格', en: 'Format' },
+  testing: { zh: '测试/验证', en: 'Testing' },
+  memory: { zh: '记忆/上下文', en: 'Memory' },
+  delegation: { zh: '子代理/委派', en: 'Delegation' },
+  permissions: { zh: '权限/审批', en: 'Permissions' },
+};
 /** OpenRouter 用量趋势（来自每日评分快照，旧归档缺字段则跳过） */
 const usagePts = history
   .filter((h) => h.tokens_month != null)
@@ -596,6 +607,9 @@ const jsonLd = row
         <div class="box">
           <div class="box-body">
             <div class="stat-rail" style="margin-bottom:16px">
+              {benchIndex && (
+                <div><span data-k>Bench Index v1</span><b>{benchIndex.index.toFixed(1)}</b></div>
+              )}
               <div><span data-k>{lang === 'en' ? 'Pass rate' : '通过率'}</span><b>{bPct(benchHit.agent.passRate)}</b></div>
               <div><span data-k>95% CI</span><b style="font-size:14px">{bPct(benchHit.agent.ciLow)}–{bPct(benchHit.agent.ciHigh)}</b></div>
               <div><span data-k>{lang === 'en' ? '$ / pass' : '$/通过'}</span><b>{bUsd(benchHit.agent.costPerPass)}</b></div>
@@ -779,7 +793,7 @@ const jsonLd = row
             <span class="muted">{t(lang, 'agent.usageNote')}</span>
           </div>
           <div class="box">
-            <div class="stat-rail" style="border-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+            <div class="metric-grid">
               <div>
                 <span data-k>{lang === 'en' ? 'Today · tokens' : '今日 token'}</span>
                 <b>{fmt(row.metrics.openrouter_tokens_day)}</b>
@@ -832,7 +846,7 @@ const jsonLd = row
             <span class="muted">Phistory · {lang === 'en' ? 'metadata only' : '仅索引元数据'}</span>
           </div>
           <div class="box">
-            <div class="stat-rail" style="border-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+            <div class="metric-grid">
               <div>
                 <span data-k>{lang === 'en' ? 'Latest prompt version' : '最新提示词版本'}</span>
                 <b>{promptMeta.latestVersion}</b>
@@ -860,6 +874,79 @@ const jsonLd = row
               {promptMeta.promptUrl && <a href={promptMeta.promptUrl} target="_blank" rel="noopener">{lang === 'en' ? 'Read prompt' : '阅读提示词'}</a>}
               {promptMeta.traceUrl && <a href={promptMeta.traceUrl} target="_blank" rel="noopener">{lang === 'en' ? 'Request trace' : '请求 trace'}</a>}
             </div>
+            {promptMeta.recentVersions && promptMeta.recentVersions.length > 1 && (
+              <div style="padding:0 16px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <span class="mono" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-right:4px">
+                  {lang === 'en' ? 'Recent versions' : '最近版本'}
+                </span>
+                {[...promptMeta.recentVersions].reverse().map((v, i) => (
+                  <a
+                    href={v.diffUrl ?? promptMeta.diffUrl ?? promptMeta.promptUrl ?? 'https://phistory.cc'}
+                    target="_blank"
+                    rel="noopener"
+                    class="mono"
+                    style={`font-size:11px;padding:2px 6px;border:1px solid var(--rule);color:${i === 0 ? 'var(--ink)' : 'var(--ink-3)'};background:${i === 0 ? 'var(--paper-3)' : 'transparent'}`}
+                    title={v.publishedAt ? v.publishedAt.slice(0, 10) : ''}
+                  >
+                    {v.version}
+                  </a>
+                ))}
+              </div>
+            )}
+            {promptMeta.diffSummary && (
+              <div style="border-top:1px solid var(--rule);padding:12px 16px 16px">
+                <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px">
+                  <span class="mono" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)">
+                    {lang === 'en' ? 'Structural diff' : '结构变化摘要'}
+                  </span>
+                  <span class="mono" style="font-size:11px">{promptMeta.diffSummary.fromVersion} → {promptMeta.diffSummary.toVersion}</span>
+                </div>
+                {promptMeta.diffSummary.identical ? (
+                  <p class="muted" style="margin:0;font-size:12px">
+                    {lang === 'en'
+                      ? 'No structural line changes between the two versions (normalized prompt).'
+                      : '两个版本在归一化提示词中没有结构性行变化。'}
+                  </p>
+                ) : (
+                  <>
+                    <div style="display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;margin-bottom:8px">
+                      <span style="color:var(--success, #2e7d32)">+{promptMeta.diffSummary.addedLines} lines / +{promptMeta.diffSummary.addedChars.toLocaleString('en-US')} chars</span>
+                      <span style="color:var(--danger, #c62828)">−{promptMeta.diffSummary.removedLines} lines / −{promptMeta.diffSummary.removedChars.toLocaleString('en-US')} chars</span>
+                    </div>
+                    {(promptMeta.diffSummary.sectionsAdded.length > 0 || promptMeta.diffSummary.sectionsRemoved.length > 0) && (
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+                        {promptMeta.diffSummary.sectionsAdded.map((s) => (
+                          <span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid var(--rule);color:var(--success, #2e7d32)">+{s}</span>
+                        ))}
+                        {promptMeta.diffSummary.sectionsRemoved.map((s) => (
+                          <span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid var(--rule);color:var(--danger, #c62828)">−{s}</span>
+                        ))}
+                      </div>
+                    )}
+                    {promptMeta.diffSummary.categories.length > 0 && (
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        {promptMeta.diffSummary.categories.map((c) => {
+                          const label = DIFF_CAT[c.key] ?? { zh: c.key, en: c.key };
+                          const parts = [];
+                          if (c.added) parts.push(`+${c.added}`);
+                          if (c.removed) parts.push(`−${c.removed}`);
+                          return (
+                            <span class="mono" style="font-size:10.5px;padding:2px 6px;border:1px solid var(--rule);color:var(--ink-2)">
+                              {lang === 'en' ? label.en : label.zh} {parts.join(' / ')}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </>
+                )}
+                <p class="muted" style="margin:8px 0 0;font-size:11px">
+                  {lang === 'en'
+                    ? 'Automated structural summary: line counts, section headings and capability keywords only. No prompt text is stored or shown.'
+                    : '自动结构摘要：只统计行数、小节标题和能力关键词，不存储、不展示提示词正文。'}
+                </p>
+              </div>
+            )}
           </div>
           <p class="muted" style="margin-top:8px;font-size:11.5px">
             {lang === 'en'
@@ -1004,3 +1091,28 @@ const jsonLd = row
     </>
   )}
 </Base>
+<style>
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    border-top: 1px solid var(--rule);
+  }
+  .metric-grid > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+  }
+  .metric-grid > div:last-child { border-right: 0; }
+  .metric-grid span[data-k] {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .metric-grid b { font-family: var(--mono); font-size: 16px; font-weight: 500; }
+</style>

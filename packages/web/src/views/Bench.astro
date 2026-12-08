@@ -5,10 +5,11 @@
  */
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
-import { loadAgentsMeta, loadBench, type BenchModel } from '../lib/data';
+import LineChart from '../components/charts/LineChart.astro';
+import { loadAgentsMeta, loadBench, loadBenchHistory, type BenchModel } from '../lib/data';
 import { type Lang, pathFor, t } from '../i18n/dict';
 import { fmt } from '../lib/shared';
-import type { BenchAgentStat, BenchBoard } from '@agentnews/core';
+import { buildBenchIndex, type BenchAgentStat, type BenchBoard, type BenchIndexEntry } from '@agentnews/core';
 
 interface Props {
   lang: Lang;
@@ -254,6 +255,27 @@ const title = en ? 'Bench · measured' : '实测榜';
 const desc = en
   ? 'Measured pass rate vs cost per pass for AI agent harnesses: same tasks, same models, with 95% confidence intervals.'
   : 'AI agent harness 的实测通过率 × 单次通过成本：同任务、同模型，带 95% 置信区间。';
+
+/* ── Bench Index（AA 风格）：组件是各模型榜，等权平均 ── */
+const benchIndex = bench?.index ?? (bench ? buildBenchIndex(bench.boards) : null);
+const indexTop = benchIndex?.entries.slice(0, 12) ?? [];
+const indexByAgent = new Map<string, BenchIndexEntry>(
+  (benchIndex?.entries ?? []).map((e) => [e.agent, e]),
+);
+const benchHistory = loadBenchHistory();
+const indexFrontier = benchHistory
+  .map((h) => {
+    const top = h.entries[0];
+    return top
+      ? {
+          x: h.date,
+          y: Number(top.index.toFixed(2)),
+          agent: top.agent,
+          label: top.label ?? top.agent,
+        }
+      : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => x != null);
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 ---
 
@@ -300,6 +322,60 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
           </a>
         ))}
       </div>
+
+      {/* Bench Index v1：AA 风格的综合指数 */}
+      {benchIndex && indexTop.length > 0 && (
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'Bench Index' : '能力指数'} <span class="mono" style="font-size:10px;letter-spacing:.08em">{benchIndex.version}</span></h2>
+            <span class="muted">
+              {en
+                ? 'equal-weight mean of per-model pass rates · one component per model board'
+                : '各模型榜通过率等权平均 · 每个模型榜为一个组件'}
+            </span>
+          </div>
+          <div class="box">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="pos">#</th>
+                    <th>Agent</th>
+                    <th class="num">Index</th>
+                    <th class="num hide-sm">95% CI</th>
+                    <th class="num hide-sm">{en ? 'Components' : '组件'}</th>
+                    <th class="num hide-sm">$/task</th>
+                    <th class="num hide-sm">min/task</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {indexTop.map((e) => (
+                    <tr>
+                      <td class="pos">{e.rank ?? '—'}{e.tied ? '=' : ''}</td>
+                      <td>
+                        <div class="agent-cell">
+                          <AgentIcon slug={e.agent} name={e.label ?? e.agent} icon={iconFor(e.agent)} size={22} />
+                          <a class="name" href={H(`/agent/${e.agent}/`)}>{e.label ?? e.agent}</a>
+                        </div>
+                      </td>
+                      <td class="num"><strong>{e.index.toFixed(1)}</strong></td>
+                      <td class="num hide-sm">{fmtPct(e.ciLow)}–{fmtPct(e.ciHigh)}</td>
+                      <td class="num hide-sm">{e.components.length}</td>
+                      <td class="num hide-sm">{fmtUsd(e.costPerTask)}</td>
+                      <td class="num hide-sm">{fmtMin(e.timePerTask)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="muted" style="font-size:11.5px;margin-top:8px">
+            {en
+              ? 'The index is an AgentNews view, not an objective fact. A higher index can still be worse for your use case; check cost, time and the per-task heatmap. Components = model boards the agent appears in.'
+              : '指数是 AgentNews 的观点，不是客观事实；指数高不代表适合你的场景，请看成本、时间和任务热力图。组件数 = 该 agent 参加的模型榜数量。'}
+          </p>
+        </section>
+      )}
 
       {/* 英雄散点 */}
       <div class="box" style="overflow-x:auto">
@@ -422,9 +498,11 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                 <tr>
                   <th class="pos">#</th>
                   <th>{en ? 'Agent' : 'Agent'}</th>
+                  <th class="num">{en ? 'Index' : '指数'}</th>
                   <th class="num">{en ? 'Pass rate (95% CI)' : '通过率（95% CI）'}</th>
                   <th class="num">{en ? '$ / pass' : '$/通过'}</th>
                   <th class="num hide-sm">{en ? 'min / pass' : '分钟/通过'}</th>
+                  <th class="num hide-sm">{en ? 'Cache hit' : '缓存命中'}</th>
                   <th class="num hide-sm">{en ? 'Trials' : '试验数'}</th>
                 </tr>
               </thead>
@@ -438,12 +516,14 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                         <a class="name" href={H(`/agent/${a.agent}/`)}>{a.label ?? a.agent}</a>
                       </div>
                     </td>
+                    <td class="num">{indexByAgent.get(a.agent)?.index.toFixed(1) ?? '—'}</td>
                     <td class="num">
                       <strong>{fmtPct(a.passRate)}</strong>
                       <span class="muted" style="font-size:11px"> ({fmtPct(a.ciLow)}–{fmtPct(a.ciHigh)})</span>
                     </td>
                     <td class="num">{fmtUsd(a.costPerPass)}</td>
                     <td class="num hide-sm">{fmtMin(a.timePerPass)}</td>
+                    <td class="num hide-sm">{fmtPct(a.cacheHit)}</td>
                     <td class="num hide-sm">{fmt(a.scored)}</td>
                   </tr>
                 ))}
@@ -457,6 +537,37 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             : '口径：通过数 ÷ 计分尝试数；infra 错误不计分；timeout 仍按判分结果；reward hacking 记为失败。成本 = 标价 × 上报 token。同分并列（显示「=」）。CI 重叠表示差异在统计上不显著。'}
         </p>
       </section>
+
+      {indexFrontier.length >= 2 ? (
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'Index frontier over time' : '指数前沿随时间'}</h2>
+            <span class="muted">
+              {en ? 'Best Bench Index per snapshot · same index version' : '每个快照的最高指数 · 同一指数版本'}
+            </span>
+          </div>
+          <div class="box" style="padding:16px">
+            <LineChart series={[{ name: 'Best Bench Index', points: indexFrontier }]} height={220} zeroBased />
+          </div>
+          <p class="muted" style="font-size:11.5px;margin-top:8px">
+            {en
+              ? `Latest frontier: ${indexFrontier[indexFrontier.length - 1]!.label} (${indexFrontier[indexFrontier.length - 1]!.y.toFixed(1)}). Do not compare across index versions.`
+              : `最新前沿：${indexFrontier[indexFrontier.length - 1]!.label}（${indexFrontier[indexFrontier.length - 1]!.y.toFixed(1)}）。不同指数版本之间不可直接比较。`}
+          </p>
+        </section>
+      ) : (
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'Index frontier over time' : '指数前沿随时间'}</h2>
+            <span class="muted">{en ? 'Accumulating' : '积累中'}</span>
+          </div>
+          <div class="notice">
+            {en
+              ? `Index history starts at ${indexFrontier[0]?.x ?? bench.generated_at}. At least 2 daily snapshots are needed to draw the frontier.`
+              : `指数历史从 ${indexFrontier[0]?.x ?? bench.generated_at} 开始积累，至少需要 2 个日快照才能画前沿曲线。`}
+          </div>
+        </section>
+      )}
 
       {sensLines.length > 0 && (
       <section class="section">

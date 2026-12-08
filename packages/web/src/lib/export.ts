@@ -49,6 +49,15 @@ export type PublicRow = {
     last_commit: string | null;
     version: string | null;
     version_at: string | null;
+    /** OpenRouter 用量（可选，历史归档可能缺） */
+    openrouter_tokens_day?: number | null;
+    openrouter_tokens_week?: number | null;
+    openrouter_tokens_month?: number | null;
+    openrouter_rank_month?: number | null;
+    openrouter_category?: string | null;
+    /** Phistory 提示词版本（可选） */
+    prompt_version?: string | null;
+    prompt_versions?: number | null;
   };
 };
 
@@ -90,6 +99,13 @@ export function buildScoresExport(date?: string) {
       last_commit: r.metrics?.last_commit ? String(r.metrics.last_commit).slice(0, 10) : null,
       version: r.metrics?.version ?? null,
       version_at: r.metrics?.version_at ? String(r.metrics.version_at).slice(0, 10) : null,
+      openrouter_tokens_day: r.metrics?.openrouter_tokens_day ?? null,
+      openrouter_tokens_week: r.metrics?.openrouter_tokens_week ?? null,
+      openrouter_tokens_month: r.metrics?.openrouter_tokens_month ?? null,
+      openrouter_rank_month: r.metrics?.openrouter_rank_month ?? null,
+      openrouter_category: r.metrics?.openrouter_category ?? null,
+      prompt_version: r.metrics?.prompt_version ?? null,
+      prompt_versions: r.metrics?.prompt_versions ?? null,
     },
   }));
   return {

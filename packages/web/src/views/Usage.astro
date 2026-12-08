@@ -175,6 +175,7 @@ const movers = (window: UsageWindow) =>
     .slice(0, 5);
 
 const topMover = movers('week')[0] ?? null;
+const weekMovers = movers('week');
 const openShareMonth = bucketShare('month');
 
 const title = en ? 'AI agent usage rankings' : 'AI Agent 用量榜';
@@ -197,6 +198,11 @@ const description = en
       <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">{en ? 'Source' : '数据来源'}</a>
     </p>
   </div>
+
+  <nav class="usage-tabs" aria-label={en ? 'Usage views' : '用量视图'}>
+    <a href={H('/usage/')} aria-current="page">{en ? 'Agents' : 'Agent'}</a>
+    <a href={H('/usage/models/')}>{en ? 'Models' : '模型'}</a>
+  </nav>
 
   {!usage && (
     <div class="warn">
@@ -226,6 +232,25 @@ const description = en
           </div>
         </div>
       </section>
+
+      {weekMovers.length > 0 && (
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'New & trending' : '本周新晋与加速'}</h2>
+            <span class="muted">{en ? 'Week-over-week change, tracked agents only' : '周环比变化，仅收录 agent'}</span>
+          </div>
+          <div class="trend-strip">
+            {weekMovers.map((x, i) => (
+              <a class="trend-card" href={H(`/agent/${x.a.slug}/`)}>
+                <span class="trend-rank">{String(i + 1).padStart(2, '0')}</span>
+                <span class="trend-name">{x.a.name}</span>
+                <b class="up">{x.change > 0 ? '+' : ''}{(x.change * 100).toFixed(1)}%</b>
+                <span class="muted">{fmtTokens(x.a.tokens.week)} tokens</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div class="tabs">
         {WINDOWS.map((w, i) => (
@@ -396,13 +421,45 @@ const description = en
 </Base>
 
 <style>
-  .usage-summary { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .usage-tabs {
+    display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 4px 0 18px;
+  }
+  .usage-tabs a {
+    padding: 7px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
+    color: var(--ink-3); border-bottom: 2px solid transparent;
+  }
+  .usage-tabs a:hover { color: var(--ink); background: var(--paper-3); text-decoration: none; }
+  .usage-tabs a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--accent); }
+  .usage-summary { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; }
+  .usage-summary > div {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    border-right: 0;
+  }
+  .usage-summary > div:last-child { border-right: 1px solid var(--rule); }
+  .usage-summary > div:first-child { border-top: 1px solid var(--rule); }
+  .usage-summary b { font-size: 17px; }
+  .trend-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border: 1px solid var(--rule); }
+  .trend-card {
+    display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; align-items: baseline;
+    padding: 12px 14px; border-right: 1px solid var(--rule); color: var(--ink);
+  }
+  .trend-card:last-child { border-right: 0; }
+  .trend-card:hover { background: var(--paper-3); text-decoration: none; }
+  .trend-rank { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+  .trend-name { font-weight: 500; }
+  .trend-card b { font-family: var(--mono); font-size: 13px; grid-column: 2; }
+  .trend-card .muted { grid-column: 2; font-size: 11px; }
   .tabs { position: relative; }
   .tabs > input { position: absolute; opacity: 0; pointer-events: none; }
   .tabbar { display: flex; gap: 4px; border-bottom: 1px solid var(--rule); margin: 8px 0 16px; }
   .tabbar label {
     padding: 8px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
-    color: var(--ink-3); border-bottom: 2px solid transparent; cursor: pointer;
+    color: var(--ink-3); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
   }
   .tabbar label:hover { color: var(--ink); background: var(--paper-3); }
   .pane { display: none; }
