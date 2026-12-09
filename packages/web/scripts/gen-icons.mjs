@@ -11,7 +11,7 @@
  *
  * favicon.svg 是手写的矢量版（与这里同一套几何），浏览器优先用它。
  *
- * 几何与顶栏 .brand-mark 一致：ink 方块 + paper 色的等宽 "A"。
+ * 几何与顶栏 .brand-mark 一致：品牌钴蓝方块 + 白色等宽 "A"。
  * 渲染方式：4x 超采样后盒式降采样，避免小尺寸下锯齿。
  */
 
@@ -22,8 +22,8 @@ import { deflateSync } from 'node:zlib';
 
 const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
-const INK = [0x0e, 0x0f, 0x10];
-const PAPER = [0xfc, 0xfc, 0xfb];
+const INK = [0x2b, 0x4a, 0xd6];
+const PAPER = [0xff, 0xff, 0xff];
 
 /* ───────────────────────── 几何 ───────────────────────── */
 

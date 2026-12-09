@@ -201,6 +201,10 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         --accent-line: color-mix(in srgb, var(--accent) 32%, var(--rule));
         --on-ink-accent: #9db0ff;
 
+        /* 品牌色：logo 固定使用信号钴蓝，不随主题反转 */
+        --brand: #2b4ad6;
+        --brand-ink: #ffffff;
+
         /* 数据热力尺度：冷 → 温 → 热（只用于编码数值，不用于交互） */
         --heat-1: #0f7288;
         --heat-2: #25784f;
@@ -249,6 +253,8 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         --accent-tint: color-mix(in srgb, var(--accent) 14%, var(--paper-2));
         --accent-line: color-mix(in srgb, var(--accent) 38%, var(--rule));
         --on-ink-accent: #2b4ad6;
+        --brand: #2b4ad6;
+        --brand-ink: #ffffff;
         --heat-1: #5fc6dc;
         --heat-2: #5fd2a0;
         --heat-3: #e6bd67;
@@ -279,6 +285,8 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
           --accent-tint: color-mix(in srgb, var(--accent) 14%, var(--paper-2));
           --accent-line: color-mix(in srgb, var(--accent) 38%, var(--rule));
           --on-ink-accent: #2b4ad6;
+          --brand: #2b4ad6;
+          --brand-ink: #ffffff;
           --heat-1: #5fc6dc;
           --heat-2: #5fd2a0;
           --heat-3: #e6bd67;
@@ -3147,6 +3155,7 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       }
       .topbar .brand { font-size: 16px; }
       .topbar .brand-mark { width: 32px; height: 32px; font-size: 15px; }
+      .brand-mark { background: var(--brand); color: var(--brand-ink); }
       .topnav-primary {
         display: flex;
         align-items: center;
