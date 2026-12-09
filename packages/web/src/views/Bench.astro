@@ -394,11 +394,11 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
       <div class="box" style="overflow-x:auto">
         <div class="box-header">{en ? 'Pass rate vs cost per pass' : '通过率 × 单次通过成本'}</div>
         <div class="box-body">
-          <svg viewBox={`0 0 ${W} ${HT}`} width="100%" style="max-width:900px;height:auto" role="img" aria-label={en ? 'scatter of pass rate vs cost per pass' : '通过率与单次通过成本散点图'}>
+          <svg viewBox={`0 0 ${W} ${HT}`} width="100%" style="min-width:720px;max-width:900px;height:auto" role="img" aria-label={en ? 'scatter of pass rate vs cost per pass' : '通过率与单次通过成本散点图'}>
             <defs>
               {scatters.map((s) => (
                 <clipPath id={`bench-clip-${s.i}`}>
-                  <circle cx={s.x} cy={s.y} r={8} />
+                  <circle cx={s.x} cy={s.y} r={9} />
                 </clipPath>
               ))}
             </defs>
@@ -451,13 +451,13 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                   <line x1={s.x - 3} x2={s.x + 3} y1={s.yHi} y2={s.yHi} stroke={s.color} stroke-width="1.5" opacity="0.55" />
                   {s.icon ? (
                     <g>
-                      <circle cx={s.x} cy={s.y} r={10} fill="var(--paper-2, #fff)" stroke={s.color} stroke-width="1.6" />
+                      <circle cx={s.x} cy={s.y} r={11} fill="var(--paper-2, #fff)" stroke={s.color} stroke-width="1.6" />
                       <image
                         href={s.icon}
-                        x={s.x - 8}
-                        y={s.y - 8}
-                        width="16"
-                        height="16"
+                        x={s.x - 9}
+                        y={s.y - 9}
+                        width="18"
+                        height="18"
                         preserveAspectRatio="xMidYMid slice"
                         clip-path={`url(#bench-clip-${s.i})`}
                       />
@@ -487,7 +487,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             <div style="display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:10px;font-size:11px">
               {board.agents.map((a) => (
                 <span class="agent-cell" style="gap:6px">
-                  <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={16} />
+                  <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={18} />
                   <span>{a.label ?? a.agent}</span>
                   <span class="muted">{fmtPct(a.passRate)}</span>
                 </span>
@@ -592,7 +592,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         </div>
         <div class="box" style="overflow-x:auto">
           <div class="box-body">
-            <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style="max-width:900px;height:auto" role="img" aria-label="model sensitivity">
+            <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style="min-width:720px;max-width:900px;height:auto" role="img" aria-label="model sensitivity">
               {syTicks.map((tk) => (
                 <g>
                   <line x1={SPAD.l} x2={SW - SPAD.r} y1={tk.y} y2={tk.y} stroke="var(--rule)" stroke-dasharray="2 3" />
@@ -620,15 +620,15 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                   {ln.points.map((p) =>
                     sensLabeled.has(ln.agent) && ln.icon ? (
                       <g>
-                        <circle cx={p.x} cy={p.y} r={8} fill="var(--paper-2, #fff)" stroke={ln.color} stroke-width="1.2" />
-                        <image href={ln.icon} x={p.x - 6.5} y={p.y - 6.5} width="13" height="13" preserveAspectRatio="xMidYMid slice" />
+                        <circle cx={p.x} cy={p.y} r={12} fill="var(--paper-2, #fff)" stroke={ln.color} stroke-width="1.5" />
+                        <image href={ln.icon} x={p.x - 10.5} y={p.y - 10.5} width="21" height="21" preserveAspectRatio="xMidYMid slice" />
                       </g>
                     ) : (
                       <circle cx={p.x} cy={p.y} r="3.2" fill={ln.color} stroke="var(--paper-2,#fff)" stroke-width="1" />
                     ),
                   )}
                   {sensLabeled.has(ln.agent) && (
-                    <text x={ln.points[0]!.x + 6} y={ln.points[0]!.y - 4} font-size="9.5" fill={ln.color}>{ln.label}</text>
+                    <text x={ln.points[0]!.x + 16} y={ln.points[0]!.y - 7} font-size="11" fill={ln.color}>{ln.label}</text>
                   )}
                 </g>
               ))}
@@ -664,7 +664,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                   <tr>
                     <td style="font-size:11px;white-space:nowrap;position:sticky;left:0;background:var(--paper-2);padding-right:6px">
                       <span class="agent-cell bench-hit" style="gap:6px" data-tip={scatterTip(a)}>
-                        <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={16} />
+                        <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={18} />
                         {a.label ?? a.agent}
                       </span>
                     </td>
