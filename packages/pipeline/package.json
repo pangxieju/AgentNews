@@ -16,6 +16,7 @@
     "sync:history": "tsx src/sync-history.ts",
     "rescore": "tsx src/rescore.ts",
     "bench": "tsx src/bench.ts",
+    "bench:icons": "tsx src/bench-icons.ts",
     "merge:yaml": "tsx src/merge-yaml.ts"
   },
   "dependencies": {

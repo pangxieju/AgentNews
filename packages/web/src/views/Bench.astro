@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
 import LineChart from '../components/charts/LineChart.astro';
-import { loadAgentsMeta, loadBench, loadBenchHistory, type BenchModel } from '../lib/data';
+import { loadAgentsMeta, loadBench, loadBenchHistory, loadBenchIcons, type BenchModel } from '../lib/data';
 import { type Lang, pathFor, t } from '../i18n/dict';
 import { fmt } from '../lib/shared';
 import { buildBenchIndex, type BenchAgentStat, type BenchBoard, type BenchIndexEntry } from '@agentnews/core';
@@ -20,6 +20,18 @@ const H = (p: string) => pathFor(lang, p);
 
 const bench = loadBench();
 const metaAll = loadAgentsMeta();
+const benchIcons = loadBenchIcons();
+// 评测 harness 的官方展示名（lite 数据里是 id；只在标签仍是 id 时替换，不覆盖目录里的正式名）
+for (const b of bench?.boards ?? []) {
+  for (const a of b.agents) {
+    const meta = benchIcons[a.agent];
+    if (meta?.label && (!a.label || a.label === a.agent)) a.label = meta.label;
+  }
+}
+for (const e of bench?.index?.entries ?? []) {
+  const meta = benchIcons[e.agent];
+  if (meta?.label && (!e.label || e.label === e.agent)) e.label = meta.label;
+}
 /** 评测 id → 我们目录里的 slug（只用于取图标；不影响数据口径） */
 const ICON_ALIAS: Record<string, string> = {
   codex: 'codex-cli',
@@ -30,6 +42,8 @@ const ICON_ALIAS: Record<string, string> = {
   hermes: 'hermes-agent',
 };
 const iconFor = (id: string): string | null => {
+  const benchIcon = benchIcons[id];
+  if (benchIcon) return `/icons/bench/${benchIcon.file}`;
   const m = metaAll[ICON_ALIAS[id] ?? id] ?? metaAll[id];
   return m?.icon ?? null;
 };

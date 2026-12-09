@@ -1,0 +1,201 @@
+{
+  "alma": {
+    "file": "alma.7bb49e99.png",
+    "label": "Alma",
+    "color": "#de7cb7",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/alma.now.png"
+  },
+  "angelx": {
+    "file": "angelx.c369d4e0.png",
+    "label": "angelX",
+    "color": "#c0392b",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-newjordan.png"
+  },
+  "antigravity-cli": {
+    "file": "antigravity-cli.ea402c28.png",
+    "label": "Antigravity CLI",
+    "color": "#2fb344",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/antigravity.google.png"
+  },
+  "claude-code": {
+    "file": "claude-code.0a015969.png",
+    "label": "Claude Code",
+    "color": "#d97757",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/claude.ai.png"
+  },
+  "cline-cli": {
+    "file": "cline-cli.6b772ab2.png",
+    "label": "Cline CLI",
+    "color": "#5b3df5",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/cline.bot.png"
+  },
+  "codex": {
+    "file": "codex.2f85f76c.png",
+    "label": "Codex CLI",
+    "color": "#10a37f",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/openai.com.png"
+  },
+  "copilot-cli": {
+    "file": "copilot-cli.c7f0e91d.png",
+    "label": "GitHub Copilot CLI",
+    "color": "#8957e5",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-github.png"
+  },
+  "deepai-health-expert-work": {
+    "file": "deepai-health-expert-work.3b7f9d7d.png",
+    "label": "DeepAI Health Expert Work",
+    "color": "#65a30d",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-joneqian.png"
+  },
+  "deepseek-code": {
+    "file": "deepseek-code.64d70aaf.png",
+    "label": "DSH Code",
+    "color": "#1d8fe1",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/deepseek.com.png"
+  },
+  "deepseek-creator": {
+    "file": "deepseek-creator.64d70aaf.png",
+    "label": "DSH Creator",
+    "color": "#06b6d4",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/deepseek.com.png"
+  },
+  "deepseek-minimal": {
+    "file": "deepseek-minimal.64d70aaf.png",
+    "label": "DSH Minimal",
+    "color": "#97a9ff",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/deepseek.com.png"
+  },
+  "deepseek-standard": {
+    "file": "deepseek-standard.64d70aaf.png",
+    "label": "DSH Standard",
+    "color": "#4d6bfe",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/deepseek.com.png"
+  },
+  "droid": {
+    "file": "droid.dd7c75fd.png",
+    "label": "Droid",
+    "color": "#475569",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/factory.ai.png"
+  },
+  "exo": {
+    "file": "exo.d0bdd0fd.png",
+    "label": "Exo",
+    "color": "#0f766e",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/exoharness.ai.png"
+  },
+  "flywheel": {
+    "file": "flywheel.2e232768.png",
+    "label": "Flywheel",
+    "color": "#7c3aed",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-wsauret.png"
+  },
+  "grok-build": {
+    "file": "grok-build.2f8b9e2c.png",
+    "label": "Grok Build",
+    "color": {
+      "light": "#1f2328",
+      "dark": "#e6e8eb"
+    },
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/grok.com.png"
+  },
+  "hermes": {
+    "file": "hermes.e551dfde.png",
+    "label": "Hermes Agent",
+    "color": "#d99a0b",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/nousresearch.com.png"
+  },
+  "kimi-code": {
+    "file": "kimi-code.b6289df6.jpg",
+    "label": "KimiCode",
+    "color": "#a3305e",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/kimi.com.jpg"
+  },
+  "maka": {
+    "file": "maka.a726d1f1.png",
+    "label": "Maka",
+    "color": "#9b7a2e",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-Maka-Agent.png"
+  },
+  "mini-swe-agent": {
+    "file": "mini-swe-agent.0952bd9b.png",
+    "label": "mini-SWE-agent",
+    "color": "#8b95a5",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-SWE-agent.png"
+  },
+  "minimax-code": {
+    "file": "minimax-code.2963b24e.png",
+    "label": "MiniMax Code",
+    "color": "#f14564",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/minimax.io.png"
+  },
+  "nomos": {
+    "file": "nomos.76a7bf48.png",
+    "label": "Nomos",
+    "color": "#0e7490",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-mgantlett.png"
+  },
+  "oh-my-pi": {
+    "file": "oh-my-pi.0a27aec3.png",
+    "label": "Oh My Pi",
+    "color": "#9b51e0",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/omp.sh.png"
+  },
+  "opencode": {
+    "file": "opencode.8726647d.png",
+    "label": "OpenCode v1",
+    "color": "#9aab1a",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/opencode.ai.png"
+  },
+  "opencode-2.2.7": {
+    "file": "opencode-2.2.7.8726647d.png",
+    "label": "OpenCode v2",
+    "color": "#facc15",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/opencode.ai.png"
+  },
+  "pi": {
+    "file": "pi.e457a08c.png",
+    "label": "Pi",
+    "color": "#e0409f",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/pi.dev.png"
+  },
+  "sweet": {
+    "file": "sweet.dc4f45c2.png",
+    "label": "Sweet",
+    "color": "#ea580c",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/gh-0reilly.png"
+  },
+  "zcode": {
+    "file": "zcode.bbe3ebd8.png",
+    "label": "ZCode",
+    "color": "#7c4d3f",
+    "source": "arena",
+    "url": "https://arena.frontierharness.org/static/logos/z.ai.png"
+  }
+}

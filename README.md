@@ -67,6 +67,7 @@ AgentNews 的做法：
 ```bash
 pnpm bench <trials.jsonl>                 # 接入自有评测（trial 级 JSONL）
 pnpm bench --from-arena-lite <lite.json>  # 导入公开 lite 数据集（交叉校验）
+pnpm bench:icons                          # 同步 Arena harness logo → public/icons/bench/
 ```
 
 口径、产物格式、预算与运行步骤见 **[docs/BENCH-RUNBOOK.md](docs/BENCH-RUNBOOK.md)**；

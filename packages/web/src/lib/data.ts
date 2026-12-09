@@ -290,6 +290,19 @@ export function loadModelIcons(): Record<string, ModelIconMeta> {
   return readJson<Record<string, ModelIconMeta>>(join(DATA_DIR, 'model-icons.json')) ?? {};
 }
 
+export type BenchIconMeta = {
+  file: string;
+  label?: string;
+  color?: string | { light?: string; dark?: string } | null;
+  source?: string;
+  url?: string;
+};
+
+/** Bench harness 图标清单（data/bench-icons.json → packages/web/public/icons/bench/） */
+export function loadBenchIcons(): Record<string, BenchIconMeta> {
+  return readJson<Record<string, BenchIconMeta>>(join(DATA_DIR, 'bench-icons.json')) ?? {};
+}
+
 export type UsageWindow = 'day' | 'week' | 'month';
 export type UsageApp = {
   rank: number | null;
