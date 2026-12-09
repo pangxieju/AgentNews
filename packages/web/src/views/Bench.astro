@@ -648,7 +648,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
           <h2>{en ? 'Task heatmap' : '任务热力图'}</h2>
           <span class="muted">{en ? 'pass rate per task · greener = better' : '每个任务的通过率 · 越绿越好'}</span>
         </div>
-        <div class="box" style="overflow-x:auto">
+        <div class="box heat-scroll" style="overflow-x:auto">
           <div class="box-body" style="min-width:max-content">
             <table style="border-collapse:separate;border-spacing:2px">
               <thead>
@@ -702,6 +702,10 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
   <div id="bench-tip" class="bench-tip" role="tooltip" hidden></div>
 
   <style is:inline>
+    .heat-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+    .heat-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+    .heat-scroll .box-body { padding-left: 14px; padding-right: 14px; }
+
     .bench-tip {
       position: fixed;
       z-index: 9999;
