@@ -182,16 +182,16 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       :root {
         color-scheme: light;
 
-        /* 冷瓷画布 + 白卡片：把注意力留给数字，而不是背景 */
-        --paper: #edf0f3;
+        /* 冷白画布 + 纯白卡片：明亮、高对比，把注意力留给数字 */
+        --paper: #f8fafc;
         --paper-2: #ffffff;
-        --paper-3: #e3e9ee;
-        --rule: #d5dde5;
-        --rule-2: #bcc8d3;
-        --ink: #10151a;
-        --ink-2: #46525f;
-        --ink-3: #5f6b77;
-        --ink-4: #8491a0;
+        --paper-3: #eef2f6;
+        --rule: #e3e9ef;
+        --rule-2: #ccd6e0;
+        --ink: #0c1117;
+        --ink-2: #3d4955;
+        --ink-3: #5b6875;
+        --ink-4: #8a97a6;
 
         /* 交互信号色：所有可点、可选中、可聚焦的地方只说这一种颜色 */
         --accent: #2b4ad6;
@@ -228,15 +228,15 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         --r: 16px;
         --r-lg: 24px;
         --r-pill: 999px;
-        --shadow-1: 0 1px 2px rgba(16, 21, 26, 0.04), 0 12px 30px -18px rgba(16, 21, 26, 0.18);
-        --shadow-2: 0 2px 6px rgba(16, 21, 26, 0.05), 0 30px 70px -34px rgba(16, 21, 26, 0.28);
+        --shadow-1: 0 1px 2px rgba(12, 17, 23, 0.04), 0 14px 34px -22px rgba(12, 17, 23, 0.16);
+        --shadow-2: 0 2px 8px rgba(12, 17, 23, 0.05), 0 34px 80px -36px rgba(12, 17, 23, 0.24);
         --rail: 288px;
       }
       :root[data-theme='dark'] {
         color-scheme: dark;
-        --paper: #0d1116;
-        --paper-2: #151b22;
-        --paper-3: #1e262f;
+        --paper: #10151b;
+        --paper-2: #171e26;
+        --paper-3: #212a34;
         --rule: #28323d;
         --rule-2: #3a4652;
         --ink: #e9eef4;
@@ -264,9 +264,9 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme='light']) {
           color-scheme: dark;
-          --paper: #0d1116;
-          --paper-2: #151b22;
-          --paper-3: #1e262f;
+          --paper: #10151b;
+          --paper-2: #171e26;
+          --paper-3: #212a34;
           --rule: #28323d;
           --rule-2: #3a4652;
           --ink: #e9eef4;
@@ -3122,40 +3122,283 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         }
         :root:not([data-theme='light']) .agent-icon img { background: #dfe6ec; }
       }
+
+      /* ═══════════════════════════════════════════════════════════════
+         LAYOUT V3 — 顶部导航 + 通栏画布
+         移除常驻左栏，把宽度让给数据；顶栏两层：页面导航 / 形态筛选。
+         ═══════════════════════════════════════════════════════════════ */
+      body { padding-left: 0; background: var(--paper); }
+      .siderail { display: none; }
+
+      .topbar { border-bottom: 1px solid var(--rule); }
+      .topbar::before {
+        content: '';
+        display: block;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 40%, var(--heat-1)));
+      }
+      .topbar-inner {
+        max-width: 1360px;
+        padding: 0 36px;
+        min-height: 64px;
+        height: auto;
+        gap: 26px;
+        align-items: center;
+      }
+      .topbar .brand { font-size: 16px; }
+      .topbar .brand-mark { width: 32px; height: 32px; font-size: 15px; }
+      .topnav-primary {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .topnav-primary::-webkit-scrollbar { display: none; }
+      .topnav-primary a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 11px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--ink-2);
+        font-family: var(--sans);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        transition: color 0.15s ease, background 0.15s ease;
+      }
+      .topnav-primary a:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-color: transparent;
+        transform: none;
+      }
+      .topnav-primary a[aria-current='page'] {
+        color: var(--ink);
+        background: transparent;
+        border-color: transparent;
+        font-weight: 600;
+      }
+      .topnav-primary a[aria-current='page']:hover { color: var(--ink); background: transparent; }
+      .topnav-primary a[aria-current='page']::after {
+        content: '';
+        position: absolute;
+        left: 11px;
+        right: 11px;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+      .topbar-meta { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+      .topbar-lang, .topbar-theme { display: inline-flex; }
+      .search-trigger { background: var(--paper-3); border-color: transparent; }
+      .search-trigger:hover { background: var(--accent-soft); border-color: var(--accent-line); }
+      .search-trigger svg { flex: none; }
+      @media (max-width: 1180px) {
+        .topbar .search-trigger { width: 34px; padding: 0; gap: 0; }
+        .topbar .search-trigger svg { width: 14px; height: 14px; }
+        .search-trigger-label, .search-trigger-kbd { display: none; }
+      }
+
+      .formbar { background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+      .formbar-inner {
+        max-width: 1360px;
+        margin: 0 auto;
+        padding: 10px 36px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .formbar .topnav-forms {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .formbar .topnav-forms::-webkit-scrollbar { display: none; }
+      .formbar .topnav-forms a {
+        padding: 5px 12px;
+        font-size: 12px;
+        background: var(--paper-3);
+        border-color: transparent;
+      }
+      .formbar .topnav-forms a:hover {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent-line);
+      }
+      .formbar .topnav-forms a[aria-current='page'] {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .formbar .topbar-snap { margin-left: auto; background: var(--paper-3); border-color: transparent; }
+
+      .container, .colophon-inner, .colophon-base { max-width: 1360px; }
+      .container { padding: 0 36px; }
+      main { padding-top: 30px; }
+
+      /* ── 首页：hero + 快照面板 ───────────────────────────── */
+      .measure-head {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        gap: 48px;
+        align-items: end;
+        padding: 22px 0 12px;
+      }
+      .measure-head > * { position: relative; z-index: 1; }
+      .measure-head::before {
+        content: '';
+        position: absolute;
+        z-index: 0;
+        left: -40px;
+        right: -40px;
+        top: -70px;
+        height: 360px;
+        pointer-events: none;
+        background: radial-gradient(52% 100% at 18% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%);
+      }
+      .measure-head .display { font-size: clamp(40px, 5.6vw, 72px); }
+      .measure-head > div:first-child { max-width: 800px; }
+      .readout {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--rule);
+        border-radius: 22px;
+        background: var(--paper-2);
+        box-shadow: var(--shadow-1);
+        overflow: hidden;
+      }
+      .readout div {
+        min-width: 0;
+        padding: 15px 20px;
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        border-radius: 0;
+        background: transparent;
+        text-align: left;
+      }
+      .readout div:last-child { border-bottom: 0; }
+      .readout b { font-size: 26px; margin-top: 2px; letter-spacing: -0.04em; }
+
+      .form-card { min-height: 208px; padding: 96px 20px 18px; }
+      .form-card::before { height: 78px; background: color-mix(in srgb, var(--paper-3) 70%, var(--paper-2)); }
+      .form-card::after { top: 2px; font-size: 74px; }
+      .form-card:hover::before { background: color-mix(in srgb, var(--accent) 7%, var(--paper-2)); }
+
+      /* ── 榜单工具条：白色卡片 ─────────────────────────────── */
+      .rank-toolbar {
+        top: 74px;
+        padding: 12px 16px;
+        border: 1px solid var(--rule);
+        border-radius: var(--r-lg);
+        background: color-mix(in srgb, var(--paper-2) 92%, transparent);
+        box-shadow: var(--shadow-1);
+        margin-bottom: 16px;
+      }
+      .rank-toolbar-count { margin-left: auto; }
+
+      /* ── 页脚 ─────────────────────────────────────────────── */
+      .colophon {
+        margin-top: 80px;
+        padding: 42px 0 30px;
+        border-top: 1px solid var(--rule);
+        background: var(--paper-2);
+        font-size: 13px;
+        color: var(--ink-2);
+      }
+      .colophon-inner {
+        margin: 0 auto;
+        padding: 0 36px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 36px;
+        flex-wrap: wrap;
+      }
+      .colophon-brand { display: grid; gap: 14px; max-width: 44ch; }
+      .colophon-brand .brand { font-size: 16px; }
+      .colophon-brand .brand-mark { width: 30px; height: 30px; font-size: 14px; }
+      .colophon-brand p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-3); }
+      .colophon-nav { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 4px; }
+      .colophon-nav a {
+        padding: 6px 13px;
+        border: 1px solid var(--rule);
+        border-radius: var(--r-pill);
+        color: var(--ink-2);
+        font-size: 12px;
+      }
+      .colophon-nav a:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+      .colophon-base {
+        margin: 28px auto 0;
+        padding: 16px 36px 0;
+        border-top: 1px solid var(--rule);
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.03em;
+        color: var(--ink-3);
+      }
+
+      /* ── 响应式 ───────────────────────────────────────────── */
+      @media (max-width: 1024px) {
+        .topbar-inner { min-height: 58px; padding: 0 18px; gap: 12px; }
+        .topnav-primary { display: flex; }
+        .topbar-snap { display: none; }
+        .formbar-inner { padding: 7px 18px; }
+        .formbar .topnav-forms { display: flex; }
+        .container { padding: 0 18px; }
+        .colophon-inner, .colophon-base { padding-left: 18px; padding-right: 18px; }
+        .measure-head { grid-template-columns: 1fr; gap: 20px; }
+        .readout { flex-direction: row; }
+        .readout div { flex: 1; border-bottom: 0; border-right: 1px solid var(--rule); }
+        .readout div:last-child { border-right: 0; }
+        .rank-toolbar { top: 0; position: static; }
+      }
+      @media (max-width: 640px) {
+        .topbar-inner { padding: 0 14px; gap: 8px; }
+        .container { padding: 0 14px; }
+        .colophon-inner, .colophon-base { padding-left: 14px; padding-right: 14px; }
+        .topnav-primary a { padding: 7px 9px; font-size: 13px; }
+        .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .readout div { border-right: 1px solid var(--rule); border-bottom: 0; padding: 11px 12px; }
+        .readout div:last-child { border-right: 0; }
+        .readout b { font-size: 18px; }
+        .colophon-inner { gap: 20px; }
+        .colophon-brand .brand-name { display: inline; }
+      }
     </style>
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, 'app.skip')}</a>
     <div id="an-progress" class="an-progress" aria-hidden="true"></div>
 
-    <aside class="siderail" aria-label={t(lang, 'app.tagline')}>
-      <div class="rail-top">
+    <header class="topbar">
+      <div class="topbar-inner">
         <a class="brand" href={pathFor(lang, '/')} aria-label="AgentNews">
           <span class="brand-mark" aria-hidden="true">A</span>
           <span class="brand-name">AgentNews</span>
         </a>
-        <span class="brand-sub">{t(lang, 'app.tagline')} · {date}</span>
-      </div>
 
-      <nav class="railnav" aria-label={t(lang, 'app.tagline')}>
-        {NAV.map((item, i) => (
-          <a href={pathFor(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-            <span class="railnav-num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="railnav-label">
+        <nav class="topnav topnav-primary" aria-label={t(lang, 'app.tagline')}>
+          {NAV.map((item) => (
+            <a href={pathFor(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
               {t(lang, `nav.${item.key}`)}
-              {lang === 'zh' && <i>{t(lang, `nav.${item.key}En`)}</i>}
-            </span>
-          </a>
-        ))}
-      </nav>
+            </a>
+          ))}
+        </nav>
 
-      <div class="rail-foot">
-        <p class="rail-blurb">
-          {lang === 'en'
-            ? 'Small decisions, measured at scale. AI agents from terminal, IDE, desktop, browser and framework forms — normalised onto one board.'
-            : '把终端、IDE、桌面、浏览器与框架里的 AI agent 收进同一张索引，用一把尺子排名。'}
-        </p>
-        <div class="rail-actions">
+        <div class="topbar-meta">
           <button
             class="search-trigger"
             type="button"
@@ -3169,70 +3412,6 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
             <span class="search-trigger-label">{t(lang, 'search.trigger')}</span>
             <kbd class="search-trigger-kbd" aria-hidden="true">⌘K</kbd>
           </button>
-          <button
-            class="theme-btn"
-            data-theme-toggle
-            type="button"
-            aria-label={t(lang, 'app.theme')}
-            title={t(lang, 'app.theme')}
-          >
-            <svg class="icon-moon" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M9.6 1.1a6.9 6.9 0 1 0 5.3 10.5A7.4 7.4 0 0 1 9.6 1.1Z" />
-            </svg>
-            <svg class="icon-sun" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 11.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7ZM8 0a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 0Zm0 13.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 13.5ZM2.3 2.3a.75.75 0 0 1 1.06 0l.7.71a.75.75 0 0 1-1.06 1.06l-.7-.7a.75.75 0 0 1 0-1.07Zm9.64 9.64a.75.75 0 0 1 1.06 0l.7.7a.75.75 0 1 1-1.06 1.07l-.7-.71a.75.75 0 0 1 0-1.06ZM0 8a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1A.75.75 0 0 1 0 8Zm13.5 0a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1a.75.75 0 0 1-.75-.75ZM3 11.94a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 1 1-1.07-1.06l.71-.7a.75.75 0 0 1 1.06 0Zm9.64-9.64a.75.75 0 0 1 0 1.06l-.7.7A.75.75 0 0 1 10.88 3l.7-.7a.75.75 0 0 1 1.06 0Z" />
-            </svg>
-          </button>
-        </div>
-        <div class="rail-meta">
-          <span class="snap-chip">{t(lang, 'app.snapshot').toUpperCase()} <b>{date}</b></span>
-          <div class="segmented lang-switch" role="group" aria-label={t(lang, 'app.lang')}>
-            <a href={swapLangPath(path, 'en')} data-lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-            <a href={swapLangPath(path, 'zh')} data-lang="zh" aria-current={lang === 'zh' ? 'page' : undefined}>中</a>
-          </div>
-        </div>
-        <nav class="rail-links" aria-label={t(lang, 'footer.method')}>
-          <a href={pathFor(lang, '/about/')}>{t(lang, 'footer.method')}</a>
-          <a href={pathFor(lang, '/data/')}>{t(lang, 'footer.data')}</a>
-          <a href="/feed.xml">{t(lang, 'footer.rss')}</a>
-          <a href={SUGGEST_URL} rel="noreferrer" target="_blank">{t(lang, 'footer.suggest')}</a>
-        </nav>
-      </div>
-    </aside>
-
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand brand-mobile" href={pathFor(lang, '/')} aria-label="AgentNews">
-          <span class="brand-mark" aria-hidden="true">A</span>
-          <span class="brand-name">AgentNews</span>
-        </a>
-        <nav class="topnav topnav-primary" aria-label={t(lang, 'app.tagline')}>
-          {NAV.map((item) => (
-            <a href={pathFor(lang, item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-              {t(lang, `nav.${item.key}`)}
-            </a>
-          ))}
-        </nav>
-        <nav class="topnav topnav-forms" aria-label={t(lang, 'forms.crumb')}>
-          {FOCUS_FORMS.map((f) => (
-            <a href={pathFor(lang, `/forms/${f}/`)} aria-current={base === `/forms/${f}` ? 'page' : undefined}>
-              {formLabel(lang, f)}
-            </a>
-          ))}
-        </nav>
-        <div class="topbar-meta">
-          <button
-            class="search-trigger search-trigger-icon"
-            type="button"
-            data-command-open
-            aria-label={t(lang, 'search.open')}
-            title={t(lang, 'search.open')}
-          >
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z" />
-            </svg>
-          </button>
-          <span class="snap-chip topbar-snap">{t(lang, 'app.snapshot').toUpperCase()} <b>{date}</b></span>
           <div class="segmented lang-switch topbar-lang" role="group" aria-label={t(lang, 'app.lang')}>
             <a href={swapLangPath(path, 'en')} data-lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
             <a href={swapLangPath(path, 'zh')} data-lang="zh" aria-current={lang === 'zh' ? 'page' : undefined}>中</a>
@@ -3255,6 +3434,21 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       </div>
     </header>
 
+    {!base.startsWith('/top') && (
+    <div class="formbar">
+      <div class="formbar-inner">
+        <nav class="topnav topnav-forms" aria-label={t(lang, 'forms.crumb')}>
+          {FOCUS_FORMS.map((f) => (
+            <a href={pathFor(lang, `/forms/${f}/`)} aria-current={base === `/forms/${f}` ? 'page' : undefined}>
+              {formLabel(lang, f)}
+            </a>
+          ))}
+        </nav>
+        <span class="snap-chip topbar-snap">{t(lang, 'app.snapshot').toUpperCase()} <b>{date}</b></span>
+      </div>
+    </div>
+    )}
+
     <main id="main">
       <div class="container">
         {hasData ? (
@@ -3275,22 +3469,22 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
 
     <footer class="colophon">
       <div class="colophon-inner">
-        <div>
-          {t(lang, 'footer.line', {
-            name: 'AgentNews',
-            tagline: t(lang, 'app.tagline'),
-            date,
-            open: openCount,
-            closed: rows.length - openCount,
-          })}<br />
-          {t(lang, 'footer.principles')}
+        <div class="colophon-brand">
+          <a class="brand" href={pathFor(lang, '/')} aria-label="AgentNews">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span class="brand-name">AgentNews</span>
+          </a>
+          <p>{t(lang, 'footer.principles')}</p>
         </div>
-        <nav aria-label={t(lang, 'footer.method')}>
+        <nav class="colophon-nav" aria-label={t(lang, 'footer.method')}>
           <a href={pathFor(lang, '/about/')}>{t(lang, 'footer.method')}</a>
           <a href={pathFor(lang, '/data/')}>{t(lang, 'footer.data')}</a>
           <a href="/feed.xml">{t(lang, 'footer.rss')}</a>
           <a href={SUGGEST_URL} rel="noreferrer" target="_blank">{t(lang, 'footer.suggest')}</a>
         </nav>
+      </div>
+      <div class="colophon-base">
+        <span>{t(lang, 'footer.line', { name: 'AgentNews', tagline: t(lang, 'app.tagline'), date, open: openCount, closed: rows.length - openCount })}</span>
       </div>
     </footer>
 
