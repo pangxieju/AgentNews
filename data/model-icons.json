@@ -49,6 +49,11 @@
     "source": "https://github.com/openai",
     "login": "openai"
   },
+  "qwen": {
+    "file": "qwen.png",
+    "source": "https://github.com/QwenLM",
+    "login": "QwenLM"
+  },
   "tencent": {
     "file": "tencent.png",
     "source": "https://github.com/Tencent",

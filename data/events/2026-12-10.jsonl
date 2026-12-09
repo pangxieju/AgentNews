@@ -1,0 +1,25 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"version","date":"2026-12-10","title":"Codex CLI 更新到 0.175.0","detail":"0.174.0 → 0.175.0"}
+{"slug":"opencode","name":"OpenCode","kind":"release","date":"2026-12-10","title":"OpenCode 发布新版本","detail":"2026-12-09"}
+{"slug":"gemini-cli","name":"Gemini CLI","kind":"version","date":"2026-12-10","title":"Gemini CLI 更新到 0.73.0","detail":"0.72.1 → 0.73.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-10","title":"Qwen Code 更新到 0.29.7","detail":"0.29.6 → 0.29.7"}
+{"slug":"copilot-cli","name":"Copilot CLI","kind":"version","date":"2026-12-10","title":"Copilot CLI 更新到 1.0.124","detail":"1.0.122 → 1.0.124"}
+{"slug":"mistral-vibe","name":"Mistral Vibe","kind":"version","date":"2026-12-10","title":"Mistral Vibe 更新到 v3.2.2","detail":"v3.2.1 → v3.2.2"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-10","title":"Amp 更新到 0.0.1796817645-g356eb0","detail":"0.0.1796745649-g55d1ec → 0.0.1796817645-g356eb0"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-10","title":"Factory Droid 更新到 1.30.0","detail":"1.29.0 → 1.30.0"}
+{"slug":"zed","name":"Zed","kind":"version","date":"2026-12-10","title":"Zed 更新到 v1.32.0","detail":"v1.31.0 → v1.32.0"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-10","title":"Qoder 更新到 1.1.109","detail":"1.1.108 → 1.1.109"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-10","title":"Orca 更新到 v1.4.301","detail":"v1.4.299 → v1.4.301"}
+{"slug":"browser-use","name":"Browser-use","kind":"version","date":"2026-12-10","title":"Browser-use 更新到 1.0.12","detail":"1.0.9 → 1.0.12"}
+{"slug":"langchain","name":"LangChain","kind":"version","date":"2026-12-10","title":"LangChain 更新到 1.5.3","detail":"1.5.2 → 1.5.3"}
+{"slug":"langgraph","name":"LangGraph","kind":"version","date":"2026-12-10","title":"LangGraph 更新到 1.3.0","detail":"1.2.25 → 1.3.0"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-10","title":"Vercel AI SDK 更新到 7.1.3","detail":"7.1.1 → 7.1.3"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-10","title":"CrewAI 更新到 1.15.51","detail":"1.15.50 → 1.15.51"}
+{"slug":"agno","name":"Agno","kind":"version","date":"2026-12-10","title":"Agno 更新到 3.3.2","detail":"3.3.1 → 3.3.2"}
+{"slug":"mastra","name":"Mastra","kind":"version","date":"2026-12-10","title":"Mastra 更新到 1.42.0","detail":"1.41.0 → 1.42.0"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"version","date":"2026-12-10","title":"Pydantic AI 更新到 2.80.0","detail":"2.79.0 → 2.80.0"}
+{"slug":"astrbot","name":"AstrBot","kind":"version","date":"2026-12-10","title":"AstrBot 更新到 4.30.4","detail":"4.30.3 → 4.30.4"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-10","title":"OpenHarness 更新到 v0.7.32_cli","detail":"v0.7.30_cli → v0.7.32_cli"}
+{"slug":"youtu-agent","name":"Youtu-Agent","kind":"version","date":"2026-12-10","title":"Youtu-Agent 更新到 0.1.6","detail":"0.1.5 → 0.1.6"}
+{"slug":"langflow","name":"Langflow","kind":"version","date":"2026-12-10","title":"Langflow 更新到 1.14.0","detail":"1.13.5 → 1.14.0"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-10","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.3","detail":"autogpt-platform-beta-v0.12.2 → autogpt-platform-beta-v0.12.3"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-10","title":"Feynman 更新到 v0.5.81","detail":"v0.5.80 → v0.5.81"}
