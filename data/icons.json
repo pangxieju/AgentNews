@@ -280,11 +280,11 @@
     "url": "https://icon.horse/icon/baidu.com"
   },
   "comet": {
-    "file": "comet.3663266b.png",
-    "source": "well-known",
-    "w": 180,
-    "h": 180,
-    "url": "https://www.perplexity.ai/apple-touch-icon.png"
+    "file": "comet.083dda0f.svg",
+    "source": "html",
+    "w": 0,
+    "h": 0,
+    "url": "https://www.perplexity.ai/favicon.svg"
   },
   "continue": {
     "file": "continue.987883db.png",

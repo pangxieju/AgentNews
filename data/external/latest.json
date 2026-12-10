@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-09",
+  "fetched_at": "2026-12-10",
   "sources": [
     {
       "id": "terminal-bench",
@@ -73,11 +73,11 @@
       {
         "source": "terminal-bench",
         "label": "Muse Code",
-        "model": "Muse Wonder ( xhigh )",
-        "value": 0.47,
-        "ci": 0.038,
-        "date": "2026-10-12",
-        "entries": 3,
+        "model": "Muse Ember 1.1 ( xhigh )",
+        "value": 0.473,
+        "ci": 0.036000000000000004,
+        "date": "2026-12-07",
+        "entries": 4,
         "url": "https://www.tbench.ai/leaderboard"
       }
     ],
