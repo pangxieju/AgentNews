@@ -1,0 +1,435 @@
+{
+  "generated_at": "2026-12-12",
+  "source": {
+    "name": "Phistory",
+    "url": "https://phistory.cc",
+    "licenseNote": "Metadata and archive links only. Prompt text remains on phistory.cc and is not mirrored here."
+  },
+  "updated_at": "2026-12-10T09:57:21.422713Z",
+  "agents": {
+    "opencode": {
+      "phistoryId": "opencode",
+      "name": "opencode",
+      "latestVersion": "1.19.6",
+      "previousVersion": "1.19.5",
+      "publishedAt": "2026-11-17T07:22:20.263Z",
+      "capturedAt": "2026-11-17T13:47:00.945703+00:00",
+      "versions": 126,
+      "snapshots": 126,
+      "variants": [
+        "default"
+      ],
+      "recentVersions": [
+        {
+          "version": "1.19.1",
+          "publishedAt": "2026-10-15T19:20:16.648Z",
+          "diffUrl": null
+        },
+        {
+          "version": "1.19.2",
+          "publishedAt": "2026-10-16T02:29:31.737Z",
+          "diffUrl": "https://phistory.cc/?agent=opencode&from=1.19.1&to=1.19.2"
+        },
+        {
+          "version": "1.19.3",
+          "publishedAt": "2026-10-16T12:32:00.280Z",
+          "diffUrl": "https://phistory.cc/?agent=opencode&from=1.19.2&to=1.19.3"
+        },
+        {
+          "version": "1.19.4",
+          "publishedAt": "2026-10-22T13:03:43.704Z",
+          "diffUrl": "https://phistory.cc/?agent=opencode&from=1.19.3&to=1.19.4"
+        },
+        {
+          "version": "1.19.5",
+          "publishedAt": "2026-10-28T06:17:11.100Z",
+          "diffUrl": "https://phistory.cc/?agent=opencode&from=1.19.4&to=1.19.5"
+        },
+        {
+          "version": "1.19.6",
+          "publishedAt": "2026-11-17T07:22:20.263Z",
+          "diffUrl": "https://phistory.cc/?agent=opencode&from=1.19.5&to=1.19.6"
+        }
+      ],
+      "diffSummary": {
+        "fromVersion": "1.19.5",
+        "toVersion": "1.19.6",
+        "addedLines": 1,
+        "removedLines": 1,
+        "addedChars": 31,
+        "removedChars": 31,
+        "sectionsAdded": [],
+        "sectionsRemoved": [],
+        "categories": [],
+        "identical": false
+      },
+      "promptUrl": "https://phistory.cc/captures/opencode/1.19.6/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/opencode/1.19.6/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=opencode&from=1.19.5&to=1.19.6"
+    },
+    "pi": {
+      "phistoryId": "pi",
+      "name": "Pi",
+      "latestVersion": "1.9.0",
+      "previousVersion": "1.8.0",
+      "publishedAt": "2026-12-09T21:09:27.838Z",
+      "capturedAt": "2026-12-09T21:35:39.659771+00:00",
+      "versions": 66,
+      "snapshots": 66,
+      "variants": [
+        "default"
+      ],
+      "recentVersions": [
+        {
+          "version": "1.5.2",
+          "publishedAt": "2026-11-10T12:24:55.226Z",
+          "diffUrl": null
+        },
+        {
+          "version": "1.6.0",
+          "publishedAt": "2026-11-20T11:09:15.529Z",
+          "diffUrl": "https://phistory.cc/?agent=pi&from=1.5.2&to=1.6.0"
+        },
+        {
+          "version": "1.6.1",
+          "publishedAt": "2026-11-25T13:41:09.982Z",
+          "diffUrl": "https://phistory.cc/?agent=pi&from=1.6.0&to=1.6.1"
+        },
+        {
+          "version": "1.7.0",
+          "publishedAt": "2026-11-27T16:58:41.018Z",
+          "diffUrl": "https://phistory.cc/?agent=pi&from=1.6.1&to=1.7.0"
+        },
+        {
+          "version": "1.8.0",
+          "publishedAt": "2026-12-03T12:40:45.354Z",
+          "diffUrl": "https://phistory.cc/?agent=pi&from=1.7.0&to=1.8.0"
+        },
+        {
+          "version": "1.9.0",
+          "publishedAt": "2026-12-09T21:09:27.838Z",
+          "diffUrl": "https://phistory.cc/?agent=pi&from=1.8.0&to=1.9.0"
+        }
+      ],
+      "diffSummary": {
+        "fromVersion": "1.8.0",
+        "toVersion": "1.9.0",
+        "addedLines": 0,
+        "removedLines": 0,
+        "addedChars": 0,
+        "removedChars": 0,
+        "sectionsAdded": [],
+        "sectionsRemoved": [],
+        "categories": [],
+        "identical": true
+      },
+      "promptUrl": "https://phistory.cc/captures/pi/1.9.0/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/pi/1.9.0/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=pi&from=1.8.0&to=1.9.0"
+    },
+    "codex-cli": {
+      "phistoryId": "codex",
+      "name": "Codex CLI",
+      "latestVersion": "0.175.0",
+      "previousVersion": "0.174.0",
+      "publishedAt": "2026-12-09T02:00:04.501Z",
+      "capturedAt": "2026-12-09T06:02:39.309619+00:00",
+      "versions": 118,
+      "snapshots": 212,
+      "variants": [
+        "default",
+        "gpt-5.6",
+        "gpt-5.5"
+      ],
+      "recentVersions": [
+        {
+          "version": "0.170.0",
+          "publishedAt": "2026-11-18T03:45:45.798Z",
+          "diffUrl": null
+        },
+        {
+          "version": "0.171.0",
+          "publishedAt": "2026-11-20T00:51:29.762Z",
+          "diffUrl": "https://phistory.cc/?agent=codex&from=0.170.0&to=0.171.0"
+        },
+        {
+          "version": "0.172.0",
+          "publishedAt": "2026-11-24T00:09:39.503Z",
+          "diffUrl": "https://phistory.cc/?agent=codex&from=0.171.0&to=0.172.0"
+        },
+        {
+          "version": "0.173.0",
+          "publishedAt": "2026-12-02T02:23:00.683Z",
+          "diffUrl": "https://phistory.cc/?agent=codex&from=0.172.0&to=0.173.0"
+        },
+        {
+          "version": "0.174.0",
+          "publishedAt": "2026-12-04T02:12:08.941Z",
+          "diffUrl": "https://phistory.cc/?agent=codex&from=0.173.0&to=0.174.0"
+        },
+        {
+          "version": "0.175.0",
+          "publishedAt": "2026-12-09T02:00:04.501Z",
+          "diffUrl": "https://phistory.cc/?agent=codex&from=0.174.0&to=0.175.0"
+        }
+      ],
+      "diffSummary": {
+        "fromVersion": "0.174.0",
+        "toVersion": "0.175.0",
+        "addedLines": 0,
+        "removedLines": 0,
+        "addedChars": 0,
+        "removedChars": 0,
+        "sectionsAdded": [],
+        "sectionsRemoved": [],
+        "categories": [],
+        "identical": true
+      },
+      "promptUrl": "https://phistory.cc/captures/codex/0.175.0/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/codex/0.175.0/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=codex&from=0.174.0&to=0.175.0"
+    },
+    "claude-code": {
+      "phistoryId": "claude-code",
+      "name": "Claude Code",
+      "latestVersion": "2.1.337",
+      "previousVersion": "2.1.336",
+      "publishedAt": "2026-12-04T17:10:04.750Z",
+      "capturedAt": "2026-12-04T19:52:04.901718+00:00",
+      "versions": 466,
+      "snapshots": 821,
+      "variants": [
+        "default",
+        "sdk",
+        "code-mode"
+      ],
+      "recentVersions": [
+        {
+          "version": "2.1.331",
+          "publishedAt": "2026-11-23T18:36:26.468Z",
+          "diffUrl": null
+        },
+        {
+          "version": "2.1.332",
+          "publishedAt": "2026-11-24T22:06:38.097Z",
+          "diffUrl": "https://phistory.cc/?agent=claude-code&from=2.1.331&to=2.1.332"
+        },
+        {
+          "version": "2.1.333",
+          "publishedAt": "2026-11-30T19:04:51.467Z",
+          "diffUrl": "https://phistory.cc/?agent=claude-code&from=2.1.332&to=2.1.333"
+        },
+        {
+          "version": "2.1.334",
+          "publishedAt": "2026-12-01T18:55:49.579Z",
+          "diffUrl": "https://phistory.cc/?agent=claude-code&from=2.1.333&to=2.1.334"
+        },
+        {
+          "version": "2.1.336",
+          "publishedAt": "2026-12-03T18:09:26.098Z",
+          "diffUrl": "https://phistory.cc/?agent=claude-code&from=2.1.334&to=2.1.336"
+        },
+        {
+          "version": "2.1.337",
+          "publishedAt": "2026-12-04T17:10:04.750Z",
+          "diffUrl": "https://phistory.cc/?agent=claude-code&from=2.1.336&to=2.1.337"
+        }
+      ],
+      "diffSummary": {
+        "fromVersion": "2.1.336",
+        "toVersion": "2.1.337",
+        "addedLines": 1,
+        "removedLines": 1,
+        "addedChars": 70,
+        "removedChars": 70,
+        "sectionsAdded": [],
+        "sectionsRemoved": [],
+        "categories": [],
+        "identical": false
+      },
+      "promptUrl": "https://phistory.cc/captures/claude-code/2.1.337/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/claude-code/2.1.337/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=claude-code&from=2.1.336&to=2.1.337"
+    },
+    "kimi-cli": {
+      "phistoryId": "kimi",
+      "name": "Kimi CLI",
+      "latestVersion": "1.51.0",
+      "previousVersion": "1.50.0",
+      "publishedAt": "2026-09-21T16:02:35Z",
+      "capturedAt": "2026-09-21T17:12:32.530144+00:00",
+      "versions": 23,
+      "snapshots": 23,
+      "variants": [
+        "default"
+      ],
+      "recentVersions": [
+        {
+          "version": "1.46.0",
+          "publishedAt": "2026-05-29T05:56:52Z",
+          "diffUrl": null
+        },
+        {
+          "version": "1.47.0",
+          "publishedAt": "2026-06-05T10:35:01Z",
+          "diffUrl": "https://phistory.cc/?agent=kimi&from=1.46.0&to=1.47.0"
+        },
+        {
+          "version": "1.48.0",
+          "publishedAt": "2026-06-22T12:50:45Z",
+          "diffUrl": "https://phistory.cc/?agent=kimi&from=1.47.0&to=1.48.0"
+        },
+        {
+          "version": "1.49.0",
+          "publishedAt": "2026-07-16T10:23:29Z",
+          "diffUrl": "https://phistory.cc/?agent=kimi&from=1.48.0&to=1.49.0"
+        },
+        {
+          "version": "1.50.0",
+          "publishedAt": "2026-09-01T16:53:20Z",
+          "diffUrl": "https://phistory.cc/?agent=kimi&from=1.49.0&to=1.50.0"
+        },
+        {
+          "version": "1.51.0",
+          "publishedAt": "2026-09-21T16:02:35Z",
+          "diffUrl": "https://phistory.cc/?agent=kimi&from=1.50.0&to=1.51.0"
+        }
+      ],
+      "diffSummary": {
+        "fromVersion": "1.50.0",
+        "toVersion": "1.51.0",
+        "addedLines": 0,
+        "removedLines": 0,
+        "addedChars": 0,
+        "removedChars": 0,
+        "sectionsAdded": [],
+        "sectionsRemoved": [],
+        "categories": [],
+        "identical": true
+      },
+      "promptUrl": "https://phistory.cc/captures/kimi/1.51.0/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/kimi/1.51.0/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=kimi&from=1.50.0&to=1.51.0"
+    },
+    "hermes-agent": {
+      "phistoryId": "hermes",
+      "name": "Hermes Agent",
+      "latestVersion": "v0.22.4",
+      "previousVersion": "v0.22.3",
+      "publishedAt": "2026-10-21T18:49:24Z",
+      "capturedAt": "2026-10-21T19:31:54.330969+00:00",
+      "versions": 37,
+      "snapshots": 37,
+      "variants": [
+        "default"
+      ],
+      "recentVersions": [
+        {
+          "version": "v2026.9.14",
+          "publishedAt": "2026-09-14T16:04:14Z",
+          "diffUrl": null
+        },
+        {
+          "version": "v2026.9.21",
+          "publishedAt": "2026-09-21T18:10:55Z",
+          "diffUrl": "https://phistory.cc/?agent=hermes&from=v2026.9.14&to=v2026.9.21"
+        },
+        {
+          "version": "v2026.9.24",
+          "publishedAt": "2026-09-24T10:09:38Z",
+          "diffUrl": "https://phistory.cc/?agent=hermes&from=v2026.9.21&to=v2026.9.24"
+        },
+        {
+          "version": "v0.22.2",
+          "publishedAt": "2026-10-15T08:21:32Z",
+          "diffUrl": "https://phistory.cc/?agent=hermes&from=v2026.9.24&to=v0.22.2"
+        },
+        {
+          "version": "v0.22.3",
+          "publishedAt": "2026-10-21T12:21:11Z",
+          "diffUrl": "https://phistory.cc/?agent=hermes&from=v0.22.2&to=v0.22.3"
+        },
+        {
+          "version": "v0.22.4",
+          "publishedAt": "2026-10-21T18:49:24Z",
+          "diffUrl": "https://phistory.cc/?agent=hermes&from=v0.22.3&to=v0.22.4"
+        }
+      ],
+      "diffSummary": {
+        "fromVersion": "v0.22.3",
+        "toVersion": "v0.22.4",
+        "addedLines": 1,
+        "removedLines": 1,
+        "addedChars": 31,
+        "removedChars": 30,
+        "sectionsAdded": [],
+        "sectionsRemoved": [],
+        "categories": [],
+        "identical": false
+      },
+      "promptUrl": "https://phistory.cc/captures/hermes/v0.22.4/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/hermes/v0.22.4/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=hermes&from=v0.22.3&to=v0.22.4"
+    },
+    "grok-build": {
+      "phistoryId": "grok",
+      "name": "Grok Build",
+      "latestVersion": "2.0.15",
+      "previousVersion": "2.0.13",
+      "publishedAt": "2026-12-07T21:02:35+00:00",
+      "capturedAt": "2026-12-07T23:11:45.697974+00:00",
+      "versions": 155,
+      "snapshots": 155,
+      "variants": [
+        "default"
+      ],
+      "recentVersions": [
+        {
+          "version": "1.0.97",
+          "publishedAt": "2026-11-30T17:45:00.715Z",
+          "diffUrl": null
+        },
+        {
+          "version": "1.0.98",
+          "publishedAt": "2026-12-01T04:43:00.359Z",
+          "diffUrl": "https://phistory.cc/?agent=grok&from=1.0.97&to=1.0.98"
+        },
+        {
+          "version": "1.0.100",
+          "publishedAt": "2026-12-02T05:27:51.387Z",
+          "diffUrl": "https://phistory.cc/?agent=grok&from=1.0.98&to=1.0.100"
+        },
+        {
+          "version": "2.0.9",
+          "publishedAt": "2026-12-03T00:33:25+00:00",
+          "diffUrl": "https://phistory.cc/?agent=grok&from=1.0.100&to=2.0.9"
+        },
+        {
+          "version": "2.0.13",
+          "publishedAt": "2026-12-05T01:47:12+00:00",
+          "diffUrl": "https://phistory.cc/?agent=grok&from=2.0.9&to=2.0.13"
+        },
+        {
+          "version": "2.0.15",
+          "publishedAt": "2026-12-07T21:02:35+00:00",
+          "diffUrl": "https://phistory.cc/?agent=grok&from=2.0.13&to=2.0.15"
+        }
+      ],
+      "diffSummary": {
+        "fromVersion": "2.0.13",
+        "toVersion": "2.0.15",
+        "addedLines": 4,
+        "removedLines": 4,
+        "addedChars": 568,
+        "removedChars": 570,
+        "sectionsAdded": [],
+        "sectionsRemoved": [],
+        "categories": [],
+        "identical": false
+      },
+      "promptUrl": "https://phistory.cc/captures/grok/2.0.15/variants/default/prompt.md",
+      "traceUrl": "https://phistory.cc/captures/grok/2.0.15/variants/default/trace.jsonl",
+      "diffUrl": "https://phistory.cc/?agent=grok&from=2.0.13&to=2.0.15"
+    }
+  }
+}

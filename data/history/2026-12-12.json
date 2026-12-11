@@ -1,0 +1,305 @@
+{
+  "date": "2026-12-12",
+  "agents": {
+    "aider": {
+      "installs_1d_ago": 43142,
+      "installs_7d_ago": 49463,
+      "installs_30d_ago": 110376,
+      "channel": "pypi"
+    },
+    "opencode": {
+      "installs_1d_ago": 2739290,
+      "installs_7d_ago": 3464524,
+      "installs_30d_ago": 3526891,
+      "channel": "npm"
+    },
+    "pi": {
+      "installs_1d_ago": 8690579,
+      "installs_7d_ago": 8480499,
+      "installs_30d_ago": 6323029,
+      "channel": "npm"
+    },
+    "codex-cli": {
+      "installs_1d_ago": 24783370,
+      "installs_7d_ago": 29309957,
+      "installs_30d_ago": 26436594,
+      "channel": "npm"
+    },
+    "gemini-cli": {
+      "installs_1d_ago": 531811,
+      "installs_7d_ago": 530462,
+      "installs_30d_ago": 438360,
+      "channel": "npm"
+    },
+    "qwen-code": {
+      "installs_1d_ago": 288247,
+      "installs_7d_ago": 233539,
+      "installs_30d_ago": 174584,
+      "channel": "npm"
+    },
+    "claude-code": {
+      "installs_1d_ago": 9895615,
+      "installs_7d_ago": 13968739,
+      "installs_30d_ago": 17206343,
+      "channel": "npm"
+    },
+    "kimi-cli": {
+      "installs_1d_ago": 368316,
+      "installs_7d_ago": 429511,
+      "installs_30d_ago": 92142,
+      "channel": "npm"
+    },
+    "kilo-code": {
+      "installs_1d_ago": 30778,
+      "installs_7d_ago": 48714,
+      "installs_30d_ago": 60984,
+      "channel": "npm"
+    },
+    "browser-use": {
+      "installs_1d_ago": 1635555,
+      "installs_7d_ago": 1893256,
+      "installs_30d_ago": 1986329,
+      "channel": "pypi"
+    },
+    "open-interpreter": {
+      "installs_1d_ago": 6917,
+      "installs_7d_ago": 7941,
+      "installs_30d_ago": 10229,
+      "channel": "pypi"
+    },
+    "crewai": {
+      "installs_1d_ago": 493925,
+      "installs_7d_ago": 584080,
+      "installs_30d_ago": 594737,
+      "channel": "pypi"
+    },
+    "langgraph": {
+      "installs_1d_ago": 13004323,
+      "installs_7d_ago": 14797552,
+      "installs_30d_ago": 13963457,
+      "channel": "pypi"
+    },
+    "autogen": {
+      "installs_1d_ago": 106874,
+      "installs_7d_ago": 121994,
+      "installs_30d_ago": 106128,
+      "channel": "pypi"
+    },
+    "agno": {
+      "installs_1d_ago": 570882,
+      "installs_7d_ago": 710558,
+      "installs_30d_ago": 535318,
+      "channel": "pypi"
+    },
+    "pydantic-ai": {
+      "installs_1d_ago": 1355611,
+      "installs_7d_ago": 1556197,
+      "installs_30d_ago": 1507884,
+      "channel": "pypi"
+    },
+    "openai-agents": {
+      "installs_1d_ago": 3524738,
+      "installs_7d_ago": 4947958,
+      "installs_30d_ago": 4371329,
+      "channel": "pypi"
+    },
+    "crush": {
+      "installs_1d_ago": 4717,
+      "installs_7d_ago": 5674,
+      "installs_30d_ago": 12034,
+      "channel": "npm"
+    },
+    "iflow-cli": {
+      "installs_1d_ago": 291,
+      "installs_7d_ago": 1434,
+      "installs_30d_ago": 401,
+      "channel": "npm"
+    },
+    "skyvern": {
+      "installs_1d_ago": 1702,
+      "installs_7d_ago": 1897,
+      "installs_30d_ago": 2582,
+      "channel": "pypi"
+    },
+    "mastra": {
+      "installs_1d_ago": 1215383,
+      "installs_7d_ago": 1462331,
+      "installs_30d_ago": 1229001,
+      "channel": "npm"
+    },
+    "vercel-ai-sdk": {
+      "installs_1d_ago": 42178299,
+      "installs_7d_ago": 49051245,
+      "installs_30d_ago": 44825123,
+      "channel": "npm"
+    },
+    "semantic-kernel": {
+      "installs_1d_ago": 71717,
+      "installs_7d_ago": 92393,
+      "installs_30d_ago": 77803,
+      "channel": "pypi"
+    },
+    "llamaindex": {
+      "installs_1d_ago": 313320,
+      "installs_7d_ago": 400417,
+      "installs_30d_ago": 398618,
+      "channel": "pypi"
+    },
+    "haystack": {
+      "installs_1d_ago": 124803,
+      "installs_7d_ago": 162231,
+      "installs_30d_ago": 147653,
+      "channel": "pypi"
+    },
+    "smolagents": {
+      "installs_1d_ago": 153245,
+      "installs_7d_ago": 176154,
+      "installs_30d_ago": 216435,
+      "channel": "pypi"
+    },
+    "google-adk": {
+      "installs_1d_ago": 2470350,
+      "installs_7d_ago": 2802710,
+      "installs_30d_ago": 2563602,
+      "channel": "pypi"
+    },
+    "strands-agents": {
+      "installs_1d_ago": 7662379,
+      "installs_7d_ago": 9114515,
+      "installs_30d_ago": 8843717,
+      "channel": "pypi"
+    },
+    "agent-framework": {
+      "installs_1d_ago": 28617,
+      "installs_7d_ago": 35776,
+      "installs_30d_ago": 44715,
+      "channel": "pypi"
+    },
+    "atomic-agents": {
+      "installs_1d_ago": 10266,
+      "installs_7d_ago": 15059,
+      "installs_30d_ago": 3697,
+      "channel": "pypi"
+    },
+    "langchain": {
+      "installs_1d_ago": 35744994,
+      "installs_7d_ago": 37704229,
+      "installs_30d_ago": 35123796,
+      "channel": "pypi"
+    },
+    "gpt-engineer": {
+      "installs_1d_ago": 84,
+      "installs_7d_ago": 58,
+      "installs_30d_ago": 182,
+      "channel": "pypi"
+    },
+    "camel": {
+      "installs_1d_ago": 8855,
+      "installs_7d_ago": 11728,
+      "installs_30d_ago": 11554,
+      "channel": "pypi"
+    },
+    "agentscope": {
+      "installs_1d_ago": 35765,
+      "installs_7d_ago": 52266,
+      "installs_30d_ago": 139219,
+      "channel": "pypi"
+    },
+    "letta": {
+      "installs_1d_ago": 1307,
+      "installs_7d_ago": 1881,
+      "installs_30d_ago": 1644,
+      "channel": "pypi"
+    },
+    "beeai-framework": {
+      "installs_1d_ago": 1251,
+      "installs_7d_ago": 2319,
+      "installs_30d_ago": 3725,
+      "channel": "npm"
+    },
+    "voltagent": {
+      "installs_1d_ago": 32970,
+      "installs_7d_ago": 26138,
+      "installs_30d_ago": 36356,
+      "channel": "npm"
+    },
+    "cloudflare-agents": {
+      "installs_1d_ago": 3343054,
+      "installs_7d_ago": 3778736,
+      "installs_30d_ago": 3330167,
+      "channel": "npm"
+    },
+    "amp": {
+      "installs_1d_ago": 104781,
+      "installs_7d_ago": 136550,
+      "installs_30d_ago": 84977,
+      "channel": "npm"
+    },
+    "openmanus": {
+      "installs_1d_ago": null,
+      "installs_7d_ago": 13,
+      "installs_30d_ago": 21,
+      "channel": "pypi"
+    },
+    "swe-agent": {
+      "installs_1d_ago": 50,
+      "installs_7d_ago": 77,
+      "installs_30d_ago": 70,
+      "channel": "pypi"
+    },
+    "qwenpaw": {
+      "installs_1d_ago": 7543,
+      "installs_7d_ago": 5321,
+      "installs_30d_ago": 8799,
+      "channel": "pypi"
+    },
+    "omnigent": {
+      "installs_1d_ago": 10216,
+      "installs_7d_ago": 11000,
+      "installs_30d_ago": 11788,
+      "channel": "pypi"
+    },
+    "autocua": {
+      "installs_1d_ago": 139,
+      "installs_7d_ago": 367,
+      "installs_30d_ago": 270,
+      "channel": "pypi"
+    },
+    "langflow": {
+      "installs_1d_ago": 7700,
+      "installs_7d_ago": 8214,
+      "installs_30d_ago": 8182,
+      "channel": "pypi"
+    },
+    "youtu-agent": {
+      "installs_1d_ago": 114,
+      "installs_7d_ago": 31,
+      "installs_30d_ago": 256,
+      "channel": "pypi"
+    },
+    "astrbot": {
+      "installs_1d_ago": 4800,
+      "installs_7d_ago": 8141,
+      "installs_30d_ago": 9132,
+      "channel": "pypi"
+    },
+    "ms-agent": {
+      "installs_1d_ago": 136,
+      "installs_7d_ago": 204,
+      "installs_30d_ago": 127,
+      "channel": "pypi"
+    },
+    "db-gpt": {
+      "installs_1d_ago": 641,
+      "installs_7d_ago": 369,
+      "installs_30d_ago": 369,
+      "channel": "pypi"
+    },
+    "langbot": {
+      "installs_1d_ago": 651,
+      "installs_7d_ago": 717,
+      "installs_30d_ago": 835,
+      "channel": "pypi"
+    }
+  }
+}
