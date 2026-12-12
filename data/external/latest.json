@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11",
+  "fetched_at": "2026-12-12",
   "sources": [
     {
       "id": "terminal-bench",
@@ -21,100 +21,6 @@
     }
   ],
   "agents": {
-    "github-copilot": [
-      {
-        "source": "terminal-bench",
-        "label": "GitHub Copilot",
-        "model": "Copilot Fusion ( max )",
-        "value": 0.7120000000000001,
-        "ci": 0.028999999999999998,
-        "date": "2026-11-17",
-        "entries": 1,
-        "url": "https://www.tbench.ai/leaderboard"
-      }
-    ],
-    "claude-code": [
-      {
-        "source": "terminal-bench",
-        "label": "Claude Code",
-        "model": "Opus 5.5 ( max )",
-        "value": 0.6579999999999999,
-        "ci": 0.031,
-        "date": "2026-09-22",
-        "entries": 20,
-        "url": "https://www.tbench.ai/leaderboard"
-      }
-    ],
-    "antigravity": [
-      {
-        "source": "terminal-bench",
-        "label": "Antigravity CLI",
-        "model": "Gemini 4 Carbon ( high )",
-        "value": 0.645,
-        "ci": 0.032,
-        "date": "2026-10-28",
-        "entries": 5,
-        "url": "https://www.tbench.ai/leaderboard"
-      }
-    ],
-    "codex-cli": [
-      {
-        "source": "terminal-bench",
-        "label": "Codex",
-        "model": "GPT-6.2 Astra ( max )",
-        "value": 0.621,
-        "ci": 0.023,
-        "date": "2026-11-17",
-        "entries": 11,
-        "url": "https://www.tbench.ai/leaderboard"
-      }
-    ],
-    "muse-code": [
-      {
-        "source": "terminal-bench",
-        "label": "Muse Code",
-        "model": "Muse Ember 1.1 ( xhigh )",
-        "value": 0.473,
-        "ci": 0.036000000000000004,
-        "date": "2026-12-07",
-        "entries": 4,
-        "url": "https://www.tbench.ai/leaderboard"
-      }
-    ],
-    "mini-swe-agent": [
-      {
-        "source": "swe-bench",
-        "label": "mini-SWE-agent",
-        "model": "Claude 4.5 Opus (high)",
-        "value": 0.768,
-        "ci": null,
-        "date": "2026-02-17",
-        "entries": 47,
-        "url": "https://www.swebench.com/"
-      },
-      {
-        "source": "terminal-bench",
-        "label": "mini-swe-agent",
-        "model": "Qwen4 Max ( xhigh )",
-        "value": 0.452,
-        "ci": 0.035,
-        "date": "2026-11-16",
-        "entries": 14,
-        "url": "https://www.tbench.ai/leaderboard"
-      }
-    ],
-    "grok-build": [
-      {
-        "source": "terminal-bench",
-        "label": "Grok Build",
-        "model": "Grok 4.7 ( xhigh )",
-        "value": 0.38799999999999996,
-        "ci": 0.036000000000000004,
-        "date": "2026-09-21",
-        "entries": 3,
-        "url": "https://www.tbench.ai/leaderboard"
-      }
-    ],
     "sonar-foundation-agent": [
       {
         "source": "swe-bench",
@@ -160,6 +66,18 @@
         "ci": null,
         "date": "2025-09-02",
         "entries": 1,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "mini-swe-agent": [
+      {
+        "source": "swe-bench",
+        "label": "mini-SWE-agent",
+        "model": "Claude 4.5 Opus (high)",
+        "value": 0.768,
+        "ci": null,
+        "date": "2026-02-17",
+        "entries": 47,
         "url": "https://www.swebench.com/"
       }
     ],

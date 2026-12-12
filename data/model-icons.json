@@ -49,6 +49,11 @@
     "source": "https://github.com/openai",
     "login": "openai"
   },
+  "perplexity": {
+    "file": "perplexity.png",
+    "source": "https://github.com/perplexity-ai",
+    "login": "perplexity-ai"
+  },
   "qwen": {
     "file": "qwen.png",
     "source": "https://github.com/QwenLM",
