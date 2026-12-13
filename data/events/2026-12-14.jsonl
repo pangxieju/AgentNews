@@ -1,0 +1,9 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"version","date":"2026-12-14","title":"Codex CLI 更新到 0.177.4","detail":"0.177.3 → 0.177.4"}
+{"slug":"codex-cli","name":"Codex CLI","kind":"prompt","date":"2026-12-14","title":"Codex CLI 系统提示词更新到 0.177.3","detail":"0.177.1 → 0.177.3"}
+{"slug":"pi","name":"Pi","kind":"prompt","date":"2026-12-14","title":"Pi 系统提示词更新到 1.10.0","detail":"1.9.1 → 1.10.0"}
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-14","title":"OpenHands 更新到 v1.54.0","detail":"v1.53.0 → v1.54.0"}
+{"slug":"claude-code","name":"Claude Code","kind":"prompt","date":"2026-12-14","title":"Claude Code 系统提示词更新到 2.1.346","detail":"2.1.341 → 2.1.346"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-14","title":"Amp 更新到 0.0.1797177637-gd129ff","detail":"0.0.1797091246-g5200af → 0.0.1797177637-gd129ff"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-14","title":"Orca 更新到 v1.4.309","detail":"v1.4.308 → v1.4.309"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-14","title":"Hermes Agent 更新到 v1.0.3","detail":"v1.0.2 → v1.0.3"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-14","title":"Feynman 更新到 v0.5.83","detail":"v0.5.82 → v0.5.83"}
