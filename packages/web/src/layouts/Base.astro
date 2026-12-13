@@ -2767,6 +2767,14 @@ const NAV_ICONS = [
       .pos-bar::after { display: none; }
       .cmp-wrap { border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; }
       .cmp-empty { border: 1px dashed var(--rule-2); border-radius: var(--r-lg); }
+      /* 对比选择器：弹层要越出卡片；overflow:hidden 会被 focus 滚动，把整行选择器顶出可视区 */
+      .cmp-pickers { overflow: visible; }
+      .cmp-pick:first-child { border-top-left-radius: calc(var(--r) - 1px); border-bottom-left-radius: calc(var(--r) - 1px); }
+      .cmp-pick:last-child { border-top-right-radius: calc(var(--r) - 1px); border-bottom-right-radius: calc(var(--r) - 1px); }
+      @media (max-width: 768px) {
+        .cmp-pick:first-child { border-radius: calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0; }
+        .cmp-pick:last-child { border-radius: 0 0 calc(var(--r) - 1px) calc(var(--r) - 1px); }
+      }
       .cmp-combo-pop { border-radius: 14px; box-shadow: var(--shadow-2); border-color: var(--rule-2); overflow: hidden; }
       .cmp-combo-opt { border-radius: 8px; margin: 0 4px; }
       .rank-empty-search { border-radius: var(--r); }
