@@ -59,6 +59,7 @@ const enHref = new URL(pathFor('en', isFallbackPage ? '/' : base), SITE).href;
 
 const NAV = [
   { key: 'index', href: '/' },
+  { key: 'news', href: '/news/' },
   { key: 'board', href: '/top/open/all/month/' },
   { key: 'bench', href: '/bench/' },
   { key: 'usage', href: '/usage/' },
@@ -82,6 +83,7 @@ const searchAgents = rows.filter(isListed).map((r) => ({
 
 const searchPages = [
   { h: pathFor(lang, '/'), l: t(lang, 'nav.index'), k: t(lang, 'app.tagline'), a: 'Index home' },
+  { h: pathFor(lang, '/news/'), l: t(lang, 'nav.news'), k: t(lang, 'news.eyebrow'), a: 'AI news daily' },
   { h: pathFor(lang, '/best/coding/'), l: t(lang, 'nav.bestCoding'), k: t(lang, 'best.crumb'), a: 'Best coding agents' },
   { h: pathFor(lang, '/best/research/'), l: t(lang, 'nav.bestResearch'), k: t(lang, 'best.crumb'), a: 'Best research agents' },
   { h: pathFor(lang, '/best/automation/'), l: t(lang, 'nav.bestAutomation'), k: t(lang, 'best.crumb'), a: 'Best automation agents' },
@@ -119,6 +121,7 @@ const taskLinks = [
 /** 16px 线性图标（path 数据），与左栏导航一一对应 */
 const NAV_ICONS = [
   'M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM9.5 9.5h4v4h-4z',
+  'M2.5 3.4h4.4v4.4H2.5zM8.1 3.4h5.4v1.5H8.1zM8.1 6.3h5.4v1.5H8.1zM2.5 9.3h11v1.5h-11zM2.5 11.9h7.6v1.5H2.5z',
   'M2.5 13.5h2.4V7.2H2.5zM6.8 13.5h2.4V2.5H6.8zM11.1 13.5h2.4V9.4h-2.4z',
   'M6.2 2.2h3.6v1.1l-1 .9v4l3.7 5.6a1 1 0 0 1-.8 1.6H4.3a1 1 0 0 1-.8-1.6l3.7-5.6v-4l-1-.9z',
   'M1.5 8.2h2.7L6 3.4l2.9 9.2 1.8-4.4h3.8',
@@ -4278,6 +4281,7 @@ const NAV_ICONS = [
           <div class="site-foot-inner">
             <span class="site-foot-brand">AgentNews · {t(lang, 'app.tagline')}</span>
             <nav aria-label={t(lang, 'footer.method')}>
+              <a href={pathFor(lang, '/news/')}>{t(lang, 'nav.news')}</a>
               <a href={pathFor(lang, '/about/')}>{t(lang, 'footer.method')}</a>
               <a href={pathFor(lang, '/data/')}>{t(lang, 'footer.data')}</a>
               <a href="/feed.xml">{t(lang, 'footer.rss')}</a>
@@ -4295,11 +4299,15 @@ const NAV_ICONS = [
         <span>{t(lang, 'nav.index')}</span>
       </a>
       <a href={pathFor(lang, '/top/open/all/month/')} aria-current={base.startsWith('/top') ? 'page' : undefined}>
-        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[1]} /></svg>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[2]} /></svg>
         <span>{t(lang, 'nav.board')}</span>
       </a>
+      <a href={pathFor(lang, '/news/')} aria-current={isActive('/news/') ? 'page' : undefined}>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[1]} /></svg>
+        <span>{t(lang, 'nav.news')}</span>
+      </a>
       <a href={pathFor(lang, '/compare/')} aria-current={isActive('/compare/') ? 'page' : undefined}>
-        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[4]} /></svg>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[5]} /></svg>
         <span>{t(lang, 'nav.compare')}</span>
       </a>
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">

@@ -105,6 +105,13 @@ jobs:
         if: steps.pre.outputs.deployed != 'true'
         run: pnpm merge:yaml
 
+      # 每日新闻：抓一手来源 RSS / 页面，写入 data/news/latest.json
+      # 失败不阻断：保留上一次的新闻，站点照常构建
+      - name: Refresh news feed
+        if: steps.pre.outputs.deployed != 'true'
+        continue-on-error: true
+        run: pnpm news:refresh
+
       - name: Commit snapshots
         if: steps.pre.outputs.deployed != 'true'
         run: |

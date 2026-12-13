@@ -15,7 +15,9 @@ import Usage from '../views/Usage.astro';
 import UsageModels from '../views/UsageModels.astro';
 import Vs from '../views/Vs.astro';
 import Best from '../views/Best.astro';
+import News from '../views/News.astro';
 import NotFound from '../views/NotFound.astro';
+import { NEWS_CATEGORIES, type NewsCategory } from '../lib/news';
 import { loadBench, loadLatestScores } from '../lib/data';
 import { FOCUS_FORMS, GRANS_UI, isListed } from '../lib/shared';
 import { JOB_IDS, isJobId } from '../lib/jobs';
@@ -44,6 +46,8 @@ export function getStaticPaths() {
     'bench',
     'usage',
     'usage/models',
+    'news',
+    ...NEWS_CATEGORIES.map((c) => `news/${c}`),
     ...benchModels.map((m) => `bench/${m.id}`),
   ];
   return paths.flatMap((p) => [
@@ -68,9 +72,11 @@ const IS_UNKNOWN =
     a !== 'bench' &&
     a !== 'usage' &&
     a !== 'vs' &&
-    a !== 'best') ||
+    a !== 'best' &&
+    a !== 'news') ||
   (a === 'usage' && b !== undefined && b !== 'models') ||
-  (a === 'best' && !isJobId(b));
+  (a === 'best' && !isJobId(b)) ||
+  (a === 'news' && b !== undefined && !(NEWS_CATEGORIES as readonly string[]).includes(b));
 ---
 {a === undefined && <Home lang={lang} />}
 {a === 'top' && b === undefined && <Rank lang={lang} bucket="open" form="all" g="month" />}
@@ -86,5 +92,9 @@ const IS_UNKNOWN =
 {a === 'bench' && <Bench lang={lang} model={b} />}
 {a === 'usage' && b === undefined && <Usage lang={lang} />}
 {a === 'usage' && b === 'models' && <UsageModels lang={lang} />}
+{a === 'news' && b === undefined && <News lang={lang} />}
+{a === 'news' && b !== undefined && (NEWS_CATEGORIES as readonly string[]).includes(b) && (
+  <News lang={lang} category={b as NewsCategory} />
+)}
 {a === 'vs' && pair !== null && <Vs lang={lang} aSlug={pair.a} bSlug={pair.b} />}
 {IS_UNKNOWN && <NotFound lang={lang} />}

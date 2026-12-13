@@ -14,7 +14,7 @@ import {
 import { FOCUS_FORMS, isListed } from '../lib/shared';
 import { FORM_GUIDES } from '../i18n/guides';
 import { JOBS, JOB_IDS, jobRows } from '../lib/jobs';
-import { NEWS } from '../lib/news';
+import { featuredNews, loadNews, newsTitle } from '../lib/news';
 import { type Lang, formLabel, pathFor, t } from '../i18n/dict';
 
 interface Props {
@@ -115,6 +115,7 @@ const formCards = FOCUS_FORMS.map((f, i) => {
 });
 
 const titleLines = t(lang, 'home.decisionTitle').split('\n');
+const homeNews = featuredNews(loadNews().items, 6);
 
 /* ── 本周变化：events 流水，跨天去重 ── */
 const recentEvents = (() => {
@@ -229,16 +230,17 @@ const jsonLd = [
 
   <section class="section">
     <div class="section-title">
-      <h2>{t(lang, 'home.watchTitle')}</h2>
+      <h2><a href={H('/news/')}>{t(lang, 'home.watchTitle')}</a></h2>
       <span class="muted">{t(lang, 'home.watchHint')}</span>
+      <a class="news-all" href={H('/news/')}>{t(lang, 'home.watchAll')}</a>
     </div>
     <div class="news-list">
-      {NEWS.map((n) => (
+      {homeNews.map((n) => (
         <a class="news-row" href={n.url} target="_blank" rel="noopener noreferrer">
           <span class="news-source">{n.source}</span>
           <span class="news-date mono">{n.date.slice(5)}</span>
-          <span class="news-title">{n.title[lang]}</span>
-          <span class="news-tag">{n.tag[lang]}</span>
+          <span class="news-title">{newsTitle(n, lang)}</span>
+          <span class="news-tag">{t(lang, `news.cat.${n.category}`)}</span>
           <span class="news-ext" aria-hidden="true">↗</span>
         </a>
       ))}
@@ -469,11 +471,20 @@ const jsonLd = [
   .mini-val { display: inline-flex; align-items: baseline; gap: 8px; }
   .panel-head .chip { height: 20px; font-size: 10px; }
 
-  /* AI 行业动态：编辑筛选的外部阅读清单 */
+  /* AI 行业动态：每日采集的外部阅读清单 */
+  .section-title h2 a { color: inherit; }
+  .section-title h2 a:hover { text-decoration: none; }
+  .news-all {
+    margin-left: auto;
+    font: 500 11.5px var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .news-all:hover { text-decoration: underline; }
   .news-list { border-top: 1px solid var(--rule); }
   .news-row {
     display: grid;
-    grid-template-columns: 76px 46px minmax(0, 1fr) auto 14px;
+    grid-template-columns: 88px 46px minmax(0, 1fr) auto 14px;
     align-items: baseline;
     gap: 14px;
     padding: 12px 2px;
@@ -487,6 +498,10 @@ const jsonLd = [
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--ink-3);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .news-date { font-size: 10.5px; color: var(--ink-4); }
   .news-title { font-size: 13.5px; font-weight: 500; line-height: 1.45; }

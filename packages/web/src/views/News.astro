@@ -1,0 +1,267 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsRow from '../components/NewsRow.astro';
+import {
+  NEWS_CATEGORIES,
+  categoryNews,
+  loadNews,
+  newsSources,
+  newsSummary,
+  newsTitle,
+  sortNews,
+  type NewsCategory,
+} from '../lib/news';
+import { type Lang, pathFor, t } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+  category?: NewsCategory;
+}
+const { lang, category = null } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+
+const feed = loadNews();
+const sorted = sortNews(feed.items);
+
+const isCategoryPage = category !== null;
+const headline = isCategoryPage ? t(lang, `news.cat.${category}`) : t(lang, 'news.title');
+const lede = isCategoryPage ? t(lang, `news.catDesc.${category}`) : t(lang, 'news.lede');
+
+/** 今日要闻：最近两天内，按「模型 > agent > 研究 > 工具 > 行业」各取一条 */
+const top = isCategoryPage
+  ? []
+  : (() => {
+      const newest = sorted[0]?.date;
+      if (!newest) return [];
+      const cutoff = new Date(new Date(`${newest}T00:00:00Z`).getTime() - 86400 * 1000)
+        .toISOString()
+        .slice(0, 10);
+      const recent = sorted.filter((i) => i.date >= cutoff);
+      const weight: Record<string, number> = { models: 0, agents: 1, research: 2, industry: 3 };
+      const ranked = [...recent].sort(
+        (a, b) => weight[a.category] - weight[b.category] || (a.date < b.date ? 1 : -1),
+      );
+      const picked: typeof ranked = [];
+      const used = new Set<string>();
+      for (const item of ranked) {
+        if (picked.length === 3) break;
+        if (used.has(item.category)) continue;
+        if (!newsSummary(item, lang) && picked.length < 2) continue;
+        used.add(item.category);
+        picked.push(item);
+      }
+      return picked;
+    })();
+
+const sourceCount = newsSources(feed.items).length;
+const snapshot = feed.updated ?? '';
+/** 分类页的条目数按当前分类统计，避免头部数字与列表不一致 */
+const itemCount = category ? categoryNews(feed.items, category).length : feed.items.length;
+---
+
+<Base lang={lang} pageTitle={headline} description={lede}>
+  <header class="news-head">
+    <div>
+      <span class="eyebrow">{t(lang, 'news.eyebrow')}</span>
+      <h1>{headline}</h1>
+      <p class="lede">{lede}</p>
+    </div>
+    <dl class="snap-facts">
+      <div>
+        <dt>{t(lang, 'news.updated')}</dt>
+        <dd>{snapshot.slice(5)}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'news.storiesLabel')}</dt>
+        <dd>{itemCount}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'news.sourcesLabel')}</dt>
+        <dd>{sourceCount}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <nav class="news-tabs" aria-label={t(lang, 'news.title')}>
+    <a href={H('/news/')} aria-current={!isCategoryPage ? 'page' : undefined}>
+      {t(lang, 'news.all')}
+    </a>
+    {NEWS_CATEGORIES.map((c) => (
+      <a href={H(`/news/${c}/`)} aria-current={isCategoryPage && category === c ? 'page' : undefined}>
+        {t(lang, `news.cat.${c}`)}
+      </a>
+    ))}
+  </nav>
+
+  {!isCategoryPage && top.length > 0 && (
+    <section class="section">
+      <div class="section-title">
+        <h2>{t(lang, 'news.today')}</h2>
+        <span class="muted">{snapshot}</span>
+      </div>
+      <div class="lead-grid">
+        {top.map((item) => (
+          <a class="lead" href={item.url} target="_blank" rel="noopener noreferrer">
+            <span class="lead-meta">
+              <span class="row-source">{item.source}</span>
+              <span class="row-date mono">{item.date.slice(5)}</span>
+            </span>
+            <span class="lead-title">{newsTitle(item, lang)}</span>
+            {newsSummary(item, lang) && <span class="lead-summary">{newsSummary(item, lang)}</span>}
+            <span class="row-ext" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {isCategoryPage ? (
+    <section class="section">
+      <p class="news-cat-count mono">{t(lang, 'news.stories', { n: itemCount })}</p>
+      {itemCount === 0 ? (
+        <p class="muted" style="font-size:12.5px">{t(lang, 'news.empty')}</p>
+      ) : (
+        <div class="news-list">
+          {categoryNews(feed.items, category).map((item) => <NewsRow item={item} lang={lang} />)}
+        </div>
+      )}
+    </section>
+  ) : (
+    <>
+      {NEWS_CATEGORIES.map((c) => {
+        const list = categoryNews(feed.items, c, 5);
+        const total = categoryNews(feed.items, c).length;
+        return (
+          <section class="section">
+            <div class="section-title">
+              <h2>{t(lang, `news.cat.${c}`)}</h2>
+              <span class="muted">{t(lang, `news.catDesc.${c}`)}</span>
+              <a class="news-more" href={H(`/news/${c}/`)}>
+                {t(lang, 'news.more', { n: total })}
+              </a>
+            </div>
+            {list.length === 0 ? (
+              <p class="muted" style="font-size:12.5px">{t(lang, 'news.empty')}</p>
+            ) : (
+              <div class="news-list">
+                {list.map((item) => <NewsRow item={item} lang={lang} />)}
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </>
+  )}
+
+  <p class="news-note mono">{t(lang, 'news.note')}</p>
+</Base>
+
+<style>
+  .news-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+    align-items: end;
+    padding: 4px 0 18px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 18px;
+  }
+  .news-head h1 { margin: 8px 0 10px; }
+  .news-head .lede { max-width: 72ch; }
+
+  .news-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+  .news-tabs a {
+    height: 28px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--rule);
+    border-radius: calc(var(--r) - 1px);
+    font: 500 12px/1 var(--sans);
+    color: var(--ink-3);
+  }
+  .news-tabs a:hover { color: var(--ink); border-color: var(--ink-4); text-decoration: none; }
+  .news-tabs a[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* 今日要闻：三栏，发丝分隔 */
+  .lead-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+  }
+  .lead {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border-right: 1px solid var(--rule);
+    color: var(--ink);
+    min-width: 0;
+  }
+  .lead:last-child { border-right: 0; }
+  .lead:hover { background: var(--paper-3); text-decoration: none; }
+  .lead-meta { display: flex; align-items: center; gap: 8px; }
+  .lead .row-source {
+    font: 600 9.5px var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .lead .row-date { font-size: 10.5px; color: var(--ink-4); }
+  .lead .row-ext { text-align: right; font-size: 12px; color: var(--ink-4); }
+  .lead-title { font-size: 15px; font-weight: 550; line-height: 1.4; }
+  .lead:hover .lead-title { text-decoration: underline; }
+  .lead-summary {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-3);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .lead .row-ext { margin-top: auto; }
+
+  .news-list { border-top: 1px solid var(--rule); }
+  .news-cat-count {
+    margin-bottom: 8px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .news-more {
+    margin-left: auto;
+    font: 500 11.5px var(--mono);
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .news-more:hover { text-decoration: underline; }
+  .news-note {
+    margin-top: 30px;
+    font: 10px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+  }
+
+  @media (max-width: 900px) {
+    .lead-grid { grid-template-columns: 1fr; }
+    .lead { border-right: 0; border-bottom: 1px solid var(--rule); }
+    .lead:last-child { border-bottom: 0; }
+  }
+  @media (max-width: 640px) {
+    /* 收紧间距，让中文五个分类在 390px 一行放下；更长的英文换行也不裁切 */
+    .news-tabs { gap: 5px; }
+    .news-tabs a { padding: 0 9px; }
+  }
+  @media (max-width: 768px) {
+    .news-head { grid-template-columns: 1fr; gap: 18px; }
+    .news-head .lede { max-width: none; }
+  }
+</style>

@@ -5,6 +5,7 @@
   "scripts": {
     "collect": "pnpm --filter @agentnews/pipeline start",
     "validate": "pnpm --filter @agentnews/pipeline validate",
+    "news:refresh": "node ops/refresh-news.mjs",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "build": "pnpm --filter @agentnews/web build",

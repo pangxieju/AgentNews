@@ -1,0 +1,65 @@
+---
+import { newsSummary, newsTitle, type NewsItem } from '../lib/news';
+import type { Lang } from '../i18n/dict';
+
+interface Props {
+  item: NewsItem;
+  lang: Lang;
+}
+const { item, lang } = Astro.props;
+---
+
+<a class="news-row" href={item.url} target="_blank" rel="noopener noreferrer">
+  <span class="row-source">{item.source}</span>
+  <span class="row-date mono">{item.date.slice(5)}</span>
+  <span class="row-body">
+    <span class="row-title">{newsTitle(item, lang)}</span>
+    {newsSummary(item, lang) && <span class="row-summary">{newsSummary(item, lang)}</span>}
+  </span>
+  <span class="row-ext" aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .news-row {
+    display: grid;
+    grid-template-columns: 84px 48px minmax(0, 1fr) 14px;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  .news-row:hover { background: var(--paper-3); text-decoration: none; }
+  .news-row:hover .row-title { text-decoration: underline; }
+  .row-source {
+    font: 600 9.5px var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row-date { font-size: 10.5px; color: var(--ink-4); }
+  .row-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .row-title { font-size: 13.5px; font-weight: 500; line-height: 1.45; }
+  .row-summary {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-3);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .row-ext { text-align: right; font-size: 12px; color: var(--ink-4); }
+
+  @media (max-width: 768px) {
+    .news-row { grid-template-columns: 1fr auto; gap: 3px 10px; padding: 11px 0; }
+    .row-source { grid-column: 1; }
+    .row-date { grid-column: 2; text-align: right; }
+    .row-body { grid-column: 1 / -1; grid-row: 2; }
+    .row-ext { display: none; }
+  }
+</style>
