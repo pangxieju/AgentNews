@@ -115,7 +115,9 @@ const formCards = FOCUS_FORMS.map((f, i) => {
 });
 
 const titleLines = t(lang, 'home.decisionTitle').split('\n');
-const homeNews = featuredNews(loadNews().items, 6);
+const feed = loadNews();
+const homeNews = featuredNews(feed.items, 6);
+const wireNews = featuredNews(feed.items, 10);
 
 /* ── 本周变化：events 流水，跨天去重 ── */
 const recentEvents = (() => {
@@ -193,6 +195,28 @@ const jsonLd = [
 ---
 
 <Base lang={lang} pageTitle={t(lang, 'app.tagline')} description={description} jsonLd={jsonLd}>
+  <aside class="wire" aria-label={t(lang, 'home.wireLabel')}>
+    <span class="wire-tag"><i aria-hidden="true" />{t(lang, 'home.wireTag')}</span>
+    <div class="wire-track">
+      {[0, 1].map((copy) => (
+        <div class="wire-run" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {wireNews.map((n) => (
+            <a
+              class="wire-item"
+              href={n.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabindex={copy === 1 ? -1 : undefined}
+            >
+              <b>{n.source}</b>
+              <span>{newsTitle(n, lang)}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </aside>
+
   <header class="masthead">
     <div>
       <span class="eyebrow">{t(lang, 'home.eyebrow', { date })}</span>
@@ -460,6 +484,85 @@ const jsonLd = [
 </Base>
 
 <style>
+  /* 头条跑马灯：GTA 式下三分之一条 */
+  .wire {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    margin: 2px 0 18px;
+    border: 1px solid var(--rule-2);
+    border-radius: var(--r);
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+  .wire-tag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    background: var(--sunset);
+    color: #220914;
+    font: 600 9.5px/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .wire-tag i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #220914;
+    animation: wire-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes wire-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.65); }
+  }
+  .wire-track {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 32px), transparent);
+  }
+  .wire-run {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: wire-scroll 72s linear infinite;
+    will-change: transform;
+  }
+  .wire:hover .wire-run,
+  .wire:focus-within .wire-run { animation-play-state: paused; }
+  @keyframes wire-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .wire-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 0;
+    font-size: 12.5px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .wire-item::after {
+    content: '◆';
+    margin: 0 22px;
+    font-size: 7px;
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .wire-item b {
+    font: 600 9px var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .wire-item:hover { color: var(--accent); text-decoration: none; }
+  .wire-item:hover span { text-decoration: underline; text-underline-offset: 2px; }
+
   /* 本周变化 / 升降榜 */
   .week-row .week-agent { display: inline-block; margin-left: 8px; vertical-align: middle; }
   .week-row .week-note { margin-left: 0; }
@@ -522,5 +625,14 @@ const jsonLd = [
     .news-date { grid-column: 2; text-align: right; }
     .news-title { grid-column: 1 / -1; grid-row: 2; }
     .news-tag, .news-ext { display: none; }
+    .wire { margin-bottom: 14px; }
+    .wire-tag { padding: 0 10px; font-size: 8.5px; }
+    .wire-item { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wire-run { animation: none !important; }
+    .wire-track { overflow-x: auto; }
+    .wire-run[aria-hidden='true'] { display: none; }
+    .wire-tag i { animation: none; }
   }
 </style>

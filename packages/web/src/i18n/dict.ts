@@ -214,6 +214,8 @@ const zh: Dict = {
   'home.watchTitle': 'AI 行业动态',
   'home.watchHint': '每天更新 · 外部来源，原文阅读',
   'home.watchAll': '全部新闻 →',
+  'home.wireTag': 'AGENT WIRE',
+  'home.wireLabel': '最新 AI 头条',
   // ── 新闻频道 ──
   'news.title': 'AI 每日新闻',
   'news.eyebrow': 'NEWSROOM · 每日更新',
@@ -697,6 +699,8 @@ const en: Dict = {
   'home.watchTitle': 'AI industry watch',
   'home.watchHint': 'Updated daily · external sources',
   'home.watchAll': 'All news →',
+  'home.wireTag': 'AGENT WIRE',
+  'home.wireLabel': 'Latest AI headlines',
   // ── Newsroom ──
   'news.title': 'AI news, daily',
   'news.eyebrow': 'NEWSROOM · UPDATED DAILY',

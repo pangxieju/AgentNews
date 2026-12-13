@@ -514,14 +514,17 @@ const description = en
 <style>
   .usage-tabs {
     display: inline-flex; gap: 2px; margin: 4px 0 20px; padding: 2px;
-    border: 1px solid var(--rule-2); border-radius: 6px; background: var(--paper-2);
+    border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2);
   }
   .usage-tabs a {
-    padding: 5px 12px; font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: 0;
-    color: var(--ink-3); border: 1px solid transparent; border-radius: 4px; background: none;
+    padding: 5px 14px; font-family: var(--sans); font-size: 12.5px; font-weight: 550; letter-spacing: 0;
+    color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); background: none;
   }
   .usage-tabs a:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; text-decoration: none; }
-  .usage-tabs a[aria-current='page'] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+  .usage-tabs a[aria-current='page'] {
+    color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+    box-shadow: 2px 2px 0 var(--sticker);
+  }
   .usage-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -564,12 +567,12 @@ const description = en
   .usage-tabbar {
     display: inline-flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
     margin: 10px 0 18px; padding: 2px;
-    border: 1px solid var(--rule-2); border-radius: 6px; background: var(--paper-2);
+    border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2);
   }
   .usage-tabbar::-webkit-scrollbar { display: none; }
   .usage-tabbar label {
-    padding: 5px 12px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0;
-    color: var(--ink-3); border: 1px solid transparent; border-radius: 4px;
+    padding: 5px 14px; font-family: var(--sans); font-size: 12px; font-weight: 550; letter-spacing: 0;
+    color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill);
     cursor: pointer; white-space: nowrap; transition: background .18s ease, border-color .18s ease, color .18s ease;
   }
   .usage-tabbar label:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; }
@@ -577,7 +580,9 @@ const description = en
   #win-day:checked ~ .usage-tabbar label[for='win-day'],
   #win-week:checked ~ .usage-tabbar label[for='win-week'],
   #win-month:checked ~ .usage-tabbar label[for='win-month'] {
-    color: var(--paper); background: var(--ink); border-color: var(--ink);
+    color: #220914; background: var(--sunset);
+    border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+    box-shadow: 2px 2px 0 var(--sticker);
   }
   #win-day:checked ~ .usage-panes .usage-pane-day,
   #win-week:checked ~ .usage-panes .usage-pane-week,

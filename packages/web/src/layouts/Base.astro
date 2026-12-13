@@ -143,8 +143,9 @@ const NAV_ICONS = [
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#edf0f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1116" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7eee3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e0716" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
     <ClientRouter />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh-CN" href={zhHref} />
@@ -3497,96 +3498,123 @@ const NAV_ICONS = [
         font-display: swap;
         unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
       }
+      /* 展示字：压缩海报体，只用于西文标题与数字 */
+      @font-face {
+        font-family: 'Anton';
+        src: url('/fonts/anton-latin.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+      }
 
       :root {
-        --paper: #f4f5f7;
-        --paper-2: #ffffff;
-        --paper-3: #eceef1;
-        --rule: #e0e3e8;
-        --rule-2: #c7ccd4;
-        --ink: #0c0f14;
-        --ink-2: #343a44;
-        --ink-3: #5f6672;
-        --ink-4: #959ca8;
-        --accent: #2b46ff;
+        /* 落日奶油纸 + 霓虹品红：Vice City 日间 */
+        --paper: #f7eee3;
+        --paper-2: #fffaf4;
+        --paper-3: #f0e1d1;
+        --rule: #e6d3c0;
+        --rule-2: #cbb19b;
+        --ink: #19101a;
+        --ink-2: #453348;
+        --ink-3: #6d5870;
+        --ink-4: #9d86a0;
+        --accent: #c90f57;
         --accent-ink: #ffffff;
-        --accent-soft: color-mix(in srgb, var(--accent) 6%, transparent);
-        --accent-tint: color-mix(in srgb, var(--accent) 9%, var(--paper-2));
-        --accent-line: color-mix(in srgb, var(--accent) 26%, var(--rule));
-        --on-ink-accent: #c0c9ff;
-        --brand: #0c0f14;
-        --brand-ink: #ffffff;
-        --heat-1: #0b7285;
-        --heat-2: #1c7a4b;
-        --heat-3: #946200;
-        --heat-4: #b24616;
-        --heat-5: #b02a2a;
-        --ok: #16794a;
-        --bad: #b02a2a;
-        --r-xs: 4px;
-        --r-sm: 6px;
-        --r: 8px;
-        --r-lg: 10px;
-        --shadow-1: none;
-        --shadow-2: 0 26px 70px -40px rgba(12, 15, 20, 0.28);
+        --accent-soft: color-mix(in srgb, var(--accent) 7%, transparent);
+        --accent-tint: color-mix(in srgb, var(--accent) 10%, var(--paper-2));
+        --accent-line: color-mix(in srgb, var(--accent) 28%, var(--rule));
+        --on-ink-accent: #ffb3cd;
+        --brand: #19101a;
+        --brand-ink: #fff4e8;
+        --heat-1: #0a7b8c;
+        --heat-2: #177a48;
+        --heat-3: #9a6400;
+        --heat-4: #b2490f;
+        --heat-5: #b01439;
+        --ok: #14794a;
+        --bad: #b01439;
+        /* 落日 / 霓虹 */
+        --sunset: linear-gradient(112deg, #ff2f7e 0%, #ff6a2a 46%, #ffc14a 100%);
+        --sunset-violet: linear-gradient(112deg, #ff2f7e 0%, #8b5cff 52%, #3ee6ff 100%);
+        --glow-1: rgba(255, 47, 126, 0.13);
+        --glow-2: rgba(255, 140, 50, 0.13);
+        --glow-3: rgba(40, 190, 210, 0.08);
+        --sticker: color-mix(in srgb, var(--ink) 88%, transparent);
+        --display: 'Anton', 'Geist', system-ui, sans-serif;
+        --r-xs: 6px;
+        --r-sm: 10px;
+        --r: 14px;
+        --r-lg: 20px;
+        --shadow-1: 0 1px 0 rgba(25, 16, 26, 0.05);
+        --shadow-2: 0 28px 70px -40px rgba(25, 16, 26, 0.38);
         --rail: 238px;
       }
       :root[data-theme='dark'] {
-        --paper: #0b0d11;
-        --paper-2: #12151b;
-        --paper-3: #1a1e25;
-        --rule: #252a33;
-        --rule-2: #353c48;
-        --ink: #edeff3;
-        --ink-2: #b2b8c2;
-        --ink-3: #7e8693;
-        --ink-4: #59616e;
-        --accent: #9aaeff;
-        --accent-ink: #0a0d14;
-        --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
-        --accent-tint: color-mix(in srgb, var(--accent) 13%, var(--paper-2));
-        --accent-line: color-mix(in srgb, var(--accent) 30%, var(--rule));
-        --on-ink-accent: #2b46ff;
-        --brand: #edeff3;
-        --brand-ink: #0b0d11;
-        --heat-1: #5cc4d4;
-        --heat-2: #5fd09a;
-        --heat-3: #e3b75e;
-        --heat-4: #f09a68;
-        --heat-5: #f08a82;
-        --ok: #55cd8f;
-        --bad: #f08a82;
-        --shadow-1: none;
-        --shadow-2: 0 26px 70px -40px rgba(0, 0, 0, 0.8);
+        color-scheme: dark;
+        /* 紫色夜驾 */
+        --paper: #0e0716;
+        --paper-2: #171021;
+        --paper-3: #22162f;
+        --rule: #31213f;
+        --rule-2: #4a345e;
+        --ink: #fff1e8;
+        --ink-2: #d9c6dd;
+        --ink-3: #a68fae;
+        --ink-4: #7a6484;
+        --accent: #ff5c9e;
+        --accent-ink: #1a0610;
+        --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+        --accent-tint: color-mix(in srgb, var(--accent) 14%, var(--paper-2));
+        --accent-line: color-mix(in srgb, var(--accent) 34%, var(--rule));
+        --on-ink-accent: #ff5c9e;
+        --brand: #ff5c9e;
+        --brand-ink: #160711;
+        --heat-1: #59d7e6;
+        --heat-2: #66e0a3;
+        --heat-3: #f0c46a;
+        --heat-4: #ffa073;
+        --heat-5: #ff8ba3;
+        --ok: #5ee0a0;
+        --bad: #ff8095;
+        --glow-1: rgba(255, 50, 140, 0.17);
+        --glow-2: rgba(255, 120, 40, 0.10);
+        --glow-3: rgba(60, 230, 255, 0.07);
+        --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3);
+        --shadow-2: 0 28px 70px -40px rgba(0, 0, 0, 0.85);
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme='light']) {
-          --paper: #0b0d11;
-          --paper-2: #12151b;
-          --paper-3: #1a1e25;
-          --rule: #252a33;
-          --rule-2: #353c48;
-          --ink: #edeff3;
-          --ink-2: #b2b8c2;
-          --ink-3: #7e8693;
-          --ink-4: #59616e;
-          --accent: #9aaeff;
-          --accent-ink: #0a0d14;
-          --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
-          --accent-tint: color-mix(in srgb, var(--accent) 13%, var(--paper-2));
-          --accent-line: color-mix(in srgb, var(--accent) 30%, var(--rule));
-          --on-ink-accent: #2b46ff;
-          --brand: #edeff3;
-          --brand-ink: #0b0d11;
-          --heat-1: #5cc4d4;
-          --heat-2: #5fd09a;
-          --heat-3: #e3b75e;
-          --heat-4: #f09a68;
-          --heat-5: #f08a82;
-          --ok: #55cd8f;
-          --bad: #f08a82;
-          --shadow-1: none;
-          --shadow-2: 0 26px 70px -40px rgba(0, 0, 0, 0.8);
+          color-scheme: dark;
+          --paper: #0e0716;
+          --paper-2: #171021;
+          --paper-3: #22162f;
+          --rule: #31213f;
+          --rule-2: #4a345e;
+          --ink: #fff1e8;
+          --ink-2: #d9c6dd;
+          --ink-3: #a68fae;
+          --ink-4: #7a6484;
+          --accent: #ff5c9e;
+          --accent-ink: #1a0610;
+          --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+          --accent-tint: color-mix(in srgb, var(--accent) 14%, var(--paper-2));
+          --accent-line: color-mix(in srgb, var(--accent) 34%, var(--rule));
+          --on-ink-accent: #ff5c9e;
+          --brand: #ff5c9e;
+          --brand-ink: #160711;
+          --heat-1: #59d7e6;
+          --heat-2: #66e0a3;
+          --heat-3: #f0c46a;
+          --heat-4: #ffa073;
+          --heat-5: #ff8ba3;
+          --ok: #5ee0a0;
+          --bad: #ff8095;
+          --glow-1: rgba(255, 50, 140, 0.17);
+          --glow-2: rgba(255, 120, 40, 0.10);
+          --glow-3: rgba(60, 230, 255, 0.07);
+          --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3);
+          --shadow-2: 0 28px 70px -40px rgba(0, 0, 0, 0.85);
         }
       }
 
@@ -4146,6 +4174,262 @@ const NAV_ICONS = [
         .rank-search { flex: 1 1 100%; order: 9; }
         .movers-grid { grid-template-columns: 1fr; }
         .section { margin-top: 34px; }
+      }
+      /* ══════════════════════════════════════════════════════════════
+         VICE / SUNSET 2026-12 — GTA6-inspired art direction
+         · 落日奶油纸 / 紫色夜驾，霓虹品红信号色
+         · Anton 压缩展示字用于西文标题与数字
+         · 渐变导航药丸、贴纸硬投影、行悬停亮条、头条跑马灯
+         ══════════════════════════════════════════════════════════════ */
+      body {
+        background:
+          radial-gradient(92rem 46rem at 108% -12%, var(--glow-1), transparent 62%),
+          radial-gradient(70rem 40rem at -10% 4%, var(--glow-2), transparent 60%),
+          radial-gradient(80rem 56rem at 46% 116%, var(--glow-3), transparent 66%),
+          var(--paper);
+      }
+      ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+      .an-progress { background: var(--sunset); }
+
+      /* ── 品牌与导航 ─────────────────────────────────────── */
+      .brand-mark,
+      .rail-brand .brand-mark,
+      .mobilebar .brand-mark {
+        background: var(--sunset);
+        color: #220914;
+        border: 1px solid color-mix(in srgb, var(--ink) 62%, transparent);
+        box-shadow: 2px 2px 0 var(--sticker);
+        border-radius: 8px;
+        transform: rotate(-4deg);
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 19px;
+        letter-spacing: 0.02em;
+        transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      a:hover > .brand-mark,
+      .rail-brand:hover .brand-mark,
+      .brand:hover .brand-mark { transform: rotate(3deg) scale(1.05); }
+
+      .rail { background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(16px); }
+      .rail-nav { gap: 3px; }
+      .rail-nav a {
+        padding: 7px 11px;
+        border-radius: var(--r-pill);
+        font-weight: 500;
+        transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      }
+      .rail-nav a:hover { background: var(--paper-3); transform: translateX(2px); }
+      .rail-nav a[aria-current='page'] {
+        background: var(--sunset);
+        color: #230a15;
+        box-shadow: 2px 2px 0 var(--sticker);
+        font-weight: 600;
+      }
+      .rail-nav a[aria-current='page']:hover { transform: none; }
+      .rail-nav a[aria-current='page'] svg { color: #230a15; }
+      .rail-task i { border-radius: 50%; }
+      .rail-search,
+      .theme-btn,
+      .mobilebar-icon,
+      .mobilebar-menu { border-radius: var(--r-pill); }
+      .rail-brand-text b { font-family: var(--display); font-weight: 400; font-size: 18px; letter-spacing: 0.02em; }
+      .mobilebar .brand-name { font-family: var(--display); font-weight: 400; letter-spacing: 0.02em; }
+
+      /* ── 标题与版式 ─────────────────────────────────────── */
+      .masthead-title,
+      .page-head h1,
+      .news-head h1 {
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+        text-wrap: balance;
+      }
+      /* 西文标题换海报体；中文回退到粗黑，保持字重 */
+      :lang(en) .masthead-title,
+      :lang(en) .page-head h1,
+      :lang(en) .news-head h1 {
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.005em;
+      }
+      .masthead-title { font-size: clamp(28px, 3vw, 40px); }
+      .page-head h1,
+      .news-head h1 { font-size: clamp(30px, 3.4vw, 44px); }
+      .masthead .eyebrow,
+      .page-head .eyebrow,
+      .news-head .eyebrow {
+        display: inline-flex;
+        align-self: flex-start;
+        width: fit-content;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 11px 4px 10px;
+        border-radius: var(--r-pill);
+        background: var(--ink);
+        color: var(--paper-2);
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+      }
+      .masthead .eyebrow::before,
+      .page-head .eyebrow::before,
+      .news-head .eyebrow::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--sunset);
+      }
+      .masthead,
+      .news-head { position: relative; }
+      .masthead::before,
+      .news-head::before {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: -80px;
+        width: 320px;
+        height: 240px;
+        background: radial-gradient(closest-side, var(--glow-1), transparent 72%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .masthead > *,
+      .news-head > * { position: relative; z-index: 1; }
+      .section-title h2 {
+        position: relative;
+        padding-left: 15px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      .section-title h2::before {
+        content: '';
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        margin-top: -4px;
+        border-radius: 2px;
+        background: var(--sunset);
+        transform: rotate(45deg);
+      }
+
+      /* ── 数字与索引：海报体 ─────────────────────────────── */
+      .snap-facts { border-radius: var(--r); border-color: var(--rule-2); }
+      .snap-facts > div { background: color-mix(in srgb, var(--paper-2) 88%, transparent); }
+      .snap-facts > div:first-child { background: var(--sunset); color: #220914; }
+      .snap-facts > div:first-child dt { color: color-mix(in srgb, #220914 64%, transparent); }
+      .snap-facts dd {
+        font-family: var(--display);
+        font-weight: 400;
+        font-size: 23px;
+        letter-spacing: 0.01em;
+      }
+      .form-idx,
+      .mini-pos,
+      .verdict-rank { font-family: var(--display); font-weight: 400; letter-spacing: 0.03em; }
+      .form-idx { font-size: 23px; color: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
+      .mini-pos { font-size: 16px; }
+      .verdict-rank { font-size: 12px; }
+
+      /* ── 按钮 / 药丸 / 分段 ─────────────────────────────── */
+      .btn { font-weight: 550; }
+      .btn:hover {
+        border-color: var(--ink);
+        box-shadow: 3px 3px 0 var(--sticker);
+        transform: translate(-1px, -1px);
+      }
+      .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--sticker); }
+      .btn-primary,
+      .btn-primary:hover {
+        background: var(--sunset);
+        border-color: color-mix(in srgb, var(--ink) 58%, transparent);
+        color: #220914;
+        opacity: 1;
+      }
+      .btn-primary { box-shadow: 3px 3px 0 var(--sticker); }
+      .btn-primary:hover { box-shadow: 4px 4px 0 var(--sticker); color: #220914; transform: translate(-1px, -1px); }
+      .segmented a[aria-current='page'],
+      .segmented button[aria-current='page'],
+      .tab[aria-current='page'],
+      .chip[aria-pressed='true'] {
+        background: var(--sunset);
+        border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+        color: #220914;
+      }
+      .tab[aria-current='page']:hover { color: #220914; }
+
+      /* ── 面板 / 控制台 ──────────────────────────────────── */
+      .panel-head { background: color-mix(in srgb, var(--paper-3) 76%, transparent); letter-spacing: 0.12em; }
+      .console {
+        border-color: color-mix(in srgb, var(--ink) 24%, var(--rule));
+        box-shadow: 6px 6px 0 color-mix(in srgb, var(--accent) 15%, transparent);
+      }
+      .console-top { background: var(--sunset); border-bottom-color: transparent; }
+      .console-top .console-tab { color: #34101f; font-weight: 550; }
+      .console-top .console-tab:hover { color: #1c0710; background: rgba(255, 255, 255, 0.22); }
+      .console-top .console-tab[aria-selected='true'] { background: #1c0a14; color: #ffe9f1; }
+      .console-hint { color: color-mix(in srgb, #34101f 82%, transparent); }
+      .console-search { transition: background 0.18s ease, box-shadow 0.18s ease; }
+      .console-search:focus-within {
+        background: color-mix(in srgb, var(--accent) 6%, transparent);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+      .console-row { border-radius: 8px; }
+      .cr-add { border-radius: 50%; }
+
+      /* ── 行悬停：左缘亮条 ──────────────────────────────── */
+      .console-list a.console-row:hover,
+      .console-list a.console-row.is-active,
+      .panel a.week-row:hover,
+      .panel a.mini-row:hover,
+      .panel a.mover:hover,
+      .form-index a.form-row:hover,
+      .news-list a.news-row:hover,
+      .lead-grid a.lead:hover {
+        background: color-mix(in srgb, var(--accent) 6%, transparent);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+      .form-index a.form-row .form-arrow { transition: transform 0.18s ease, color 0.18s ease; }
+      .form-index a.form-row:hover .form-arrow { transform: translateX(4px); color: var(--accent); }
+
+      /* ── 浮层：命令面板 / 对比选择器 ─────────────────────── */
+      .pal-dialog { border-radius: var(--r-lg); border-color: var(--rule-2); box-shadow: var(--shadow-2); }
+      .pal-item.is-active { box-shadow: inset 3px 0 0 var(--accent); }
+      .cmp-combo-opt.is-active { box-shadow: inset 3px 0 0 var(--accent); }
+
+      /* ── 页脚 / 移动端 ──────────────────────────────────── */
+      .site-foot { position: relative; }
+      .site-foot::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        left: 0;
+        width: 120px;
+        height: 2px;
+        background: var(--sunset);
+      }
+      @media (max-width: 1024px) {
+        .mobilebar { border-bottom-color: var(--rule-2); }
+        .tabbar { border-top-color: var(--rule-2); }
+        .snap-facts > div { flex: 1 1 0; }
+        .tabbar a,
+        .tabbar button { position: relative; }
+        .tabbar [aria-current='page']::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 24%;
+          right: 24%;
+          height: 3px;
+          border-radius: 0 0 3px 3px;
+          background: var(--sunset);
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

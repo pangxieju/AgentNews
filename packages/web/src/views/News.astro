@@ -163,7 +163,7 @@ const itemCount = category ? categoryNews(feed.items, category).length : feed.it
     gap: 40px;
     align-items: end;
     padding: 4px 0 18px;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule-2);
     margin-bottom: 18px;
   }
   .news-head h1 { margin: 8px 0 10px; }
@@ -173,26 +173,51 @@ const itemCount = category ? categoryNews(feed.items, category).length : feed.it
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
   .news-tabs a {
-    height: 28px;
-    padding: 0 12px;
+    height: 30px;
+    padding: 0 14px;
     display: inline-flex;
     align-items: center;
-    border: 1px solid var(--rule);
-    border-radius: calc(var(--r) - 1px);
-    font: 500 12px/1 var(--sans);
-    color: var(--ink-3);
+    border: 1px solid var(--rule-2);
+    border-radius: var(--r-pill);
+    font: 550 12px/1 var(--sans);
+    color: var(--ink-2);
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+      transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .news-tabs a:hover { color: var(--ink); border-color: var(--ink-4); text-decoration: none; }
-  .news-tabs a[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .news-tabs a:hover {
+    color: var(--ink);
+    border-color: var(--ink-3);
+    background: var(--paper-2);
+    transform: translateY(-1px);
+    text-decoration: none;
+  }
+  .news-tabs a[aria-current='page'] {
+    background: var(--sunset);
+    color: #220914;
+    border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+    box-shadow: 2px 2px 0 var(--sticker);
+  }
 
-  /* 今日要闻：三栏，发丝分隔 */
+  /* 今日要闻：三栏，顶部落日条 */
   .lead-grid {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+  .lead-grid::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--sunset);
+    z-index: 1;
   }
   .lead {
     display: flex;
