@@ -225,6 +225,8 @@ export default function RankBoard(props: Props) {
   const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
   const [pins, setPins] = useState<string[]>([]);
   const [query, setQuery] = useState('');
+  /** 全部形态视图默认每组只展开前 5 行，避免一屏滚不到底 */
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const tokens = useMemo(() => query.trim().toLowerCase().split(/\s+/).filter(Boolean), [query]);
 
   // 并列名次：同 form × 同开闭源、同 rank_in_form 的条目 > 1 → 显示「=」，不制造假名次
@@ -498,7 +500,11 @@ export default function RankBoard(props: Props) {
       )}
 
       <div class="stack">
-        {groups.map((grp) => (
+        {groups.map((grp) => {
+          const collapsible = form === 'all' && !query && grp.rows.length > 5;
+          const isOpen = !collapsible || !!expanded[grp.form];
+          const rows = isOpen ? grp.rows : grp.rows.slice(0, 5);
+          return (
           <section class="box" key={grp.form}>
             <div class="box-header">
               <span class="row" style="gap:7px">
@@ -538,7 +544,7 @@ export default function RankBoard(props: Props) {
                   </tr>
                 </thead>
                 <tbody>
-                  {grp.rows.map((r) => (
+                  {rows.map((r) => (
                     <tr key={r.slug} class="rank-row" onClick={(e) => openRow(e, r.slug)}>
                       <td class="pos">{r.rank_in_form ?? '—'}{isTie(r) ? '=' : ''}{moveBadge(r)}</td>
                       <td>
@@ -607,7 +613,7 @@ export default function RankBoard(props: Props) {
             </div>
 
             <ul class="rank-cards">
-              {grp.rows.map((r) => (
+              {rows.map((r) => (
                 <li key={r.slug} class="rank-card">
                   <a class="rank-card-main" href={H(`/agent/${r.slug}/`)}>
                     <span class="pos">{r.rank_in_form ?? '—'}{isTie(r) ? '=' : ''}{moveBadge(r)}</span>
@@ -657,8 +663,21 @@ export default function RankBoard(props: Props) {
                 </li>
               ))}
             </ul>
+
+            {collapsible && (
+              <button
+                type="button"
+                class="group-toggle"
+                aria-expanded={isOpen}
+                onClick={() => setExpanded((e) => ({ ...e, [grp.form]: !e[grp.form] }))}
+              >
+                {isOpen ? t(lang, 'rank.collapse') : t(lang, 'rank.showAll', { n: grp.rows.length })}
+                <span aria-hidden="true">{isOpen ? '↑' : '↓'}</span>
+              </button>
+            )}
           </section>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

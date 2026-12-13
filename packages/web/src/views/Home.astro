@@ -1,13 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
-import HomePicker, { type PickRow } from '../components/HomePicker';
+import HomeConsole, { type ConsoleItem, type ConsoleJob } from '../components/HomeConsole';
 import Newsletter from '../components/Newsletter.astro';
 import {
   loadLatestScores,
   loadAgentsMeta,
   loadEvents,
-  loadBenchAgent,
   rankBaselines,
   type AgentEvent,
   fmtPct,
@@ -51,17 +50,36 @@ const hasGrowth = listedRows.some((r) => (r.growth_pct ?? r.growth_30d_pct) != n
 
 const rankedCount = listedRows.filter((r) => r.rank_in_form != null).length;
 
-/* ── 三个任务门：每个任务的首选 + 证据（实测 BETA 可选） ── */
-const jobPicks = JOB_IDS.map((id) => {
+/* ── 决策台数据：任务 + 全部公开条目 ── */
+const consoleItems: ConsoleItem[] = listedRows.map((r) => ({
+  slug: r.slug,
+  name: r.name ?? r.slug,
+  vendor: metaAll[r.slug]?.vendor ?? null,
+  form: r.form,
+  bucket: r.oss_bucket,
+  score: r.score,
+  growth: r.growth_pct ?? r.growth_30d_pct ?? null,
+  installs: r.metrics?.installs ?? null,
+  icon: metaAll[r.slug]?.icon ?? null,
+  iconFallback: metaAll[r.slug]?.iconFallback ?? null,
+}));
+
+const consoleJobs: ConsoleJob[] = JOB_IDS.map((id) => ({
+  id,
+  label: JOBS[id].label[lang],
+  forms: [...JOBS[id].forms],
+  ranked: jobRows(listedRows, id).length,
+}));
+
+/* ── 三个任务门：首选 + 证据 ── */
+const jobPicks = JOB_IDS.map((id, i) => {
   const forms = new Set(JOBS[id].forms);
   const list = jobRows(listedRows, id);
   const listed = listedRows.filter((r) => forms.has(r.form)).length;
-  const top = list[0];
-  const bench = top ? loadBenchAgent(top.slug)?.agent ?? null : null;
-  return { id, job: JOBS[id], list, listed, top, bench };
+  return { id, idx: String(i + 1).padStart(2, '0'), job: JOBS[id], list, listed, top: list[0] };
 });
 
-/* ── 本周排名变动（较 7 天前快照：可先计算再展示，无基线不显示） ── */
+/* ── 本周排名变动（较 7 天前快照） ── */
 const bl7 = rankBaselines(7);
 const base7 = bl7.date;
 const rankMove = (r: (typeof listedRows)[number]): { prev: number; cur: number; d: number } | null => {
@@ -70,19 +88,20 @@ const rankMove = (r: (typeof listedRows)[number]): { prev: number; cur: number; 
   if (cur == null || prev == null) return null;
   return { prev, cur, d: prev - cur }; // 正 = 上升
 };
-const moverRows = listedRows.map((r) => ({ r, m: rankMove(r) })).filter((x): x is { r: (typeof listedRows)[number]; m: { prev: number; cur: number; d: number } } => x.m != null);
-const moversUp = moverRows.filter((x) => x.m.d > 0).sort((a, b) => b.m.d - a.m.d).slice(0, 5);
-const moversDown = moverRows.filter((x) => x.m.d < 0).sort((a, b) => a.m.d - b.m.d).slice(0, 5);
-const hasMovers = base7 != null && (moversUp.length + moversDown.length) > 0;
-const moversCols = [
-  { title: t(lang, 'home.moversUp'), rows: moversUp },
-  { title: t(lang, 'home.moversDown'), rows: moversDown },
-];
-const SUGGEST_URL = 'https://github.com/pangxieju/AgentNews/issues/new?template=add-agent.yml';
+const moverRows = listedRows
+  .map((r) => ({ r, m: rankMove(r) }))
+  .filter(
+    (x): x is { r: (typeof listedRows)[number]; m: { prev: number; cur: number; d: number } } =>
+      x.m != null && x.m.d !== 0,
+  );
+const moversUp = moverRows.filter((x) => x.m.d > 0).sort((a, b) => b.m.d - a.m.d).slice(0, 4);
+const moversDown = moverRows.filter((x) => x.m.d < 0).sort((a, b) => a.m.d - b.m.d).slice(0, 4);
+const hasMovers = base7 != null && moversUp.length + moversDown.length > 0;
 
 const guides = FORM_GUIDES[lang];
 const formCards = FOCUS_FORMS.map((f, i) => {
   const list = listedRows.filter((r) => r.form === f);
+  const top = byScore(list)[0];
   return {
     form: f,
     idx: String(i + 1).padStart(2, '0'),
@@ -90,25 +109,13 @@ const formCards = FOCUS_FORMS.map((f, i) => {
     en: guides[f]?.en ?? '',
     fit: guides[f]?.tagline ?? '',
     count: list.length,
-    top: byScore(list).slice(0, 3).map((r) => ({ name: r.name ?? r.slug, score: r.score })),
+    top: top ? { name: top.name ?? top.slug, score: top.score } : null,
   };
 });
 
-const MARKERS = ['①', '②', '③'];
-
-const pick: PickRow[] = listedRows.map((r) => ({
-  slug: r.slug,
-  name: r.name ?? r.slug,
-  vendor: metaAll[r.slug]?.vendor ?? null,
-  form: r.form,
-  oss_bucket: r.oss_bucket,
-  score: r.score,
-  stars: r.metrics?.stars ?? null,
-}));
-
 const titleLines = t(lang, 'home.decisionTitle').split('\n');
 
-/* ── 首页「本周变化」：取自 events 流水（跨天去重，小幅排名波动忽略） ── */
+/* ── 本周变化：events 流水，跨天去重 ── */
 const recentEvents = (() => {
   const seen = new Set<string>();
   const out: AgentEvent[] = [];
@@ -119,30 +126,33 @@ const recentEvents = (() => {
     if (seen.has(e.slug)) continue;
     seen.add(e.slug);
     out.push(e);
-    if (out.length >= 4) break;
+    if (out.length >= 6) break;
   }
   return out;
 })();
-const eventText = (e: AgentEvent): string => {
+/** 事件短说明（不带名称，名称单独渲染） */
+const eventNote = (e: AgentEvent): string => {
   const tail = e.detail?.includes('→') ? e.detail.split('→').pop()?.trim() : e.detail;
   switch (e.kind) {
-    case 'version': return lang === 'en' ? `${e.name} updated to ${tail ?? ''}` : `${e.name} 更新到 ${tail ?? ''}`;
-    case 'release': return lang === 'en' ? `${e.name} released ${tail ?? ''}` : `${e.name} 发布 ${tail ?? ''}`;
-    case 'prompt': return lang === 'en' ? `${e.name} system prompt → ${tail ?? ''}` : `${e.name} 系统提示词更新到 ${tail ?? ''}`;
+    case 'version':
+      return lang === 'en' ? `updated to ${tail ?? ''}` : `更新到 ${tail ?? ''}`;
+    case 'release':
+      return lang === 'en' ? `released ${tail ?? ''}` : `发布 ${tail ?? ''}`;
+    case 'prompt':
+      return lang === 'en' ? `system prompt → ${tail ?? ''}` : `系统提示词更新到 ${tail ?? ''}`;
     case 'rank_jump': {
       const d = Math.abs((e.from ?? 0) - (e.to ?? 0));
-      const dir = (e.to ?? 0) > (e.from ?? 0);
+      const down = (e.to ?? 0) > (e.from ?? 0);
       return lang === 'en'
-        ? `${e.name} moved ${dir ? 'down' : 'up'} ${d} ${d === 1 ? 'spot' : 'spots'}`
-        : `${e.name} 排名${dir ? '下降' : '上升'} ${d} 位`;
+        ? `moved ${down ? 'down' : 'up'} ${d} ${d === 1 ? 'spot' : 'spots'}`
+        : `排名${down ? '下降' : '上升'} ${d} 位`;
     }
-    case 'listed': return lang === 'en' ? `${e.name} newly listed` : `${e.name} 新上榜`;
-    default: return e.title ?? e.name;
+    case 'listed':
+      return lang === 'en' ? 'newly listed' : '新上榜';
+    default:
+      return e.title ?? '';
   }
 };
-
-const passPct = (x: number | null | undefined) => (x == null ? '—' : `${(x * 100).toFixed(1)}%`);
-const usd = (x: number | null | undefined) => (x == null ? '—' : `$${x.toFixed(3)}`);
 
 /* ── SEO / 结构化数据 ── */
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
@@ -181,112 +191,131 @@ const jsonLd = [
 ---
 
 <Base lang={lang} pageTitle={t(lang, 'app.tagline')} description={description} jsonLd={jsonLd}>
-  <div class="measure-head">
+  <header class="masthead">
     <div>
       <span class="eyebrow">{t(lang, 'home.eyebrow', { date })}</span>
-      <h1 class="display">
+      <h1 class="masthead-title">
         {titleLines.map((line, i) => (
           <>{i > 0 && <br />}{line}</>
         ))}
       </h1>
-      <p class="lede">{t(lang, 'home.decisionLede', { n: listedRows.length })}</p>
+      <p class="masthead-lede">{t(lang, 'home.decisionLede', { n: listedRows.length })}</p>
     </div>
-    <div class="readout">
-      <div><span data-k>{t(lang, 'home.readout.listed')}</span><b>{listedRows.length}</b></div>
-      <div><span data-k>{t(lang, 'home.readout.ranked')}</span><b>{rankedCount}</b></div>
-      <div><span data-k>{t(lang, 'app.snapshot')}</span><b>{date}</b></div>
-    </div>
+    <dl class="snap-facts">
+      <div>
+        <dt>{t(lang, 'home.readout.listed')}</dt>
+        <dd>{listedRows.length}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'home.readout.ranked')}</dt>
+        <dd>{rankedCount}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'app.snapshot')}</dt>
+        <dd>{date.slice(5)}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <HomeConsole client:load items={consoleItems} jobs={consoleJobs} lang={lang} />
+
+  <div class="trust-strip">
+    <span><b>GitHub</b> stars · npm / PyPI downloads</span>
+    <span>{lang === 'en' ? 'Scores compared ' : '只在'}<b>{lang === 'en' ? 'within form' : '形态内'}</b>{lang === 'en' ? ' only' : '比较'}</span>
+    <span><b>0</b> {lang === 'en' ? 'sponsored placements' : '个付费位'}</span>
+    <span><b>BETA</b> {lang === 'en' ? 'pass rates, open method' : '实测通过率，方法公开'}</span>
   </div>
-  <div class="ruler" aria-hidden="true"></div>
+
+  <div class="split section">
+    <section class="panel" aria-labelledby="week-title">
+      <div class="panel-head">
+        <span id="week-title">{t(lang, 'home.changesTitle')}</span>
+        <span>{t(lang, 'home.changesHint')}</span>
+      </div>
+      <div class="panel-body">
+        {recentEvents.length === 0 && (
+          <p class="muted" style="padding:10px 6px;font-size:12px">{t(lang, 'home.noData')}</p>
+        )}
+        {recentEvents.map((e) => (
+          <a class="week-row" href={H(`/agent/${e.slug}/`)}>
+            <span>
+              <AgentIcon
+                slug={e.slug}
+                name={e.name}
+                icon={meta[e.slug]?.icon}
+                iconFallback={meta[e.slug]?.iconFallback}
+                size={18}
+              />
+              <span class="week-agent">{e.name}</span>
+              <span class="week-note">{eventNote(e)}</span>
+            </span>
+            <span class="week-date">{e.date.slice(5)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="movers-title">
+      <div class="panel-head">
+        <span id="movers-title">{t(lang, 'home.moversUp')} / {t(lang, 'home.moversDown')}</span>
+        <span>{base7 ? `${base7} → ${date}` : '7d'}</span>
+      </div>
+      <div class="panel-body">
+        {!hasMovers && (
+          <p class="muted" style="padding:10px 6px;font-size:12px">{t(lang, 'home.moversNone')}</p>
+        )}
+        {hasMovers && (
+          <div class="movers-grid">
+            {[...moversUp, ...moversDown].map(({ r, m }) => (
+              <a class="mover" href={H(`/agent/${r.slug}/`)}>
+                <span class={`mv-delta ${m.d > 0 ? 'is-up' : 'is-down'}`} aria-label={m.d > 0 ? `▲${m.d}` : `▼${-m.d}`}>
+                  {m.d > 0 ? '▲' : '▼'}
+                  {Math.abs(m.d)}
+                </span>
+                <AgentIcon
+                  slug={r.slug}
+                  name={r.name ?? r.slug}
+                  icon={meta[r.slug]?.icon}
+                  iconFallback={meta[r.slug]?.iconFallback}
+                  size={16}
+                />
+                <span class="mv-name">{r.name ?? r.slug}</span>
+                <span class="mono muted" style="font-size:9.5px">
+                  {m.prev}→{m.cur}
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
 
   <section class="section">
     <div class="section-title">
       <h2>{t(lang, 'home.jobs')}</h2>
       <span class="muted">{t(lang, 'home.jobsHint')}</span>
     </div>
-    <div class="job-grid">
-      {jobPicks.map(({ id, job, list, listed }) => (
-        <a class="job-card" href={H(`/best/${id}/`)}>
-          <span class="n">{job.label.en.toUpperCase()} · {list.length}</span>
-          <h3>{job.door[lang]}</h3>
-          <p>{job.doorDesc[lang]}</p>
-          <div class="foot">
-            <span>{t(lang, 'home.jobCount', { ranked: list.length, listed })}</span>
-            <span class="go">{t(lang, 'home.jobGo')}</span>
-          </div>
+    <div class="form-index">
+      {jobPicks.map(({ id, idx, job, list, listed, top }) => (
+        <a class="form-row" href={H(`/best/${id}/`)}>
+          <span class="form-idx">{idx}</span>
+          <span class="form-name">
+            <b>{job.door[lang]}</b>
+            <em>{job.label[lang]}</em>
+          </span>
+          <span class="form-count">
+            {list.length}
+            <i>/ {listed}</i>
+          </span>
+          <span class="form-top">
+            {top ? `${top.name ?? top.slug}` : t(lang, 'home.noData')}
+            {top && <b>{top.score}</b>}
+          </span>
+          <span class="form-arrow">→</span>
         </a>
       ))}
     </div>
-    <div class="row" style="margin-top:12px">
-      <a class="btn" href={H('/top/open/all/month/')}>{t(lang, 'home.jobAll', { n: listedRows.length })}</a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-title">
-      <h2>{t(lang, 'home.step2')}</h2>
-      <span class="muted">{t(lang, 'home.step2Hint')}</span>
-    </div>
-    <HomePicker client:load items={pick} meta={meta} lang={lang} />
-    <div class="row" style="margin-top:14px">
-      <a class="btn btn-primary" href={H('/compare/')}>{t(lang, 'home.compareCta')}</a>
-    </div>
-  </section>
-
-  {recentEvents.length > 0 && (
-    <section class="section">
-      <div class="section-title">
-        <h2>{t(lang, 'home.changesTitle')}</h2>
-        <span class="muted">{t(lang, 'home.changesHint')}</span>
-      </div>
-      <div class="week">
-        {recentEvents.map((e) => (
-          <div class="it">
-            <AgentIcon slug={e.slug} name={e.name} icon={meta[e.slug]?.icon} iconFallback={meta[e.slug]?.iconFallback} size={20} />
-            <a class="name" href={H(`/agent/${e.slug}/`)} style="font-weight:600;white-space:nowrap">{e.name}</a>
-            <span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{eventText(e)}</span>
-            <span class="when">{e.date}</span>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section class="section">
-    <div class="section-title">
-      <h2>{t(lang, 'home.picksTitle')}</h2>
-      <span class="muted">{t(lang, 'home.picksHint')}</span>
-    </div>
-    <div class="pick-grid">
-      {jobPicks.map(({ id, job, top, bench }) =>
-        top ? (
-          <a class="pick" href={H(`/best/${id}/`)}>
-            <span class="job">{job.label[lang]} · {t(lang, 'home.pickTop')}</span>
-            <span class="name">
-              <AgentIcon slug={top.slug} name={top.name ?? top.slug} icon={meta[top.slug]?.icon} iconFallback={meta[top.slug]?.iconFallback} size={22} />
-              {top.name ?? top.slug}
-              <b class="score">{top.score ?? '—'}</b>
-            </span>
-            <div class="ev">
-              <span>{t(lang, 'home.pickForm')} <b>{formLabel(lang, top.form)}</b></span>
-              {hasGrowth && <span>{t(lang, 'home.pickGrowth')} <b>{fmtPct(top.growth_pct ?? top.growth_30d_pct)}</b></span>}
-              {bench && <span>{t(lang, 'home.pickPass')} <b>{passPct(bench.passRate)}</b></span>}
-              {bench && <span>{t(lang, 'home.pickCost')} <b>{usd(bench.costPerPass)}</b></span>}
-            </div>
-            <span class="see">{t(lang, 'home.pickSee')} →</span>
-          </a>
-        ) : (
-          <div class="pick is-empty">
-            <span class="job">{job.label[lang]}</span>
-            <span class="name">{t(lang, 'home.noData')}</span>
-          </div>
-        ),
-      )}
-    </div>
-  </section>
-
-  <section class="section">
-    <Newsletter lang={lang} source="home" />
   </section>
 
   <section class="section">
@@ -294,19 +323,23 @@ const jsonLd = [
       <h2>{t(lang, 'home.browseForm')}</h2>
       <span class="muted">{t(lang, 'home.browseFormHint')}</span>
     </div>
-    <div class="form-grid">
+    <div class="form-index">
       {formCards.map((c) => (
-        <a class="form-card" href={H(`/forms/${c.form}/`)} data-idx={c.idx} data-form={c.form}>
-          <span class="idx">{t(lang, 'home.formMeta', { idx: c.idx, n: c.count })}</span>
-          <h3>{c.label}{c.en && c.en.toLowerCase() !== c.label.toLowerCase() && <em>{c.en}</em>}</h3>
-          <p class="fit">{c.fit}</p>
-          <div class="mini">
-            {c.top.length === 0 && <span>{t(lang, 'home.noData')}</span>}
-            {c.top.map((x, i) => (
-              <span>{MARKERS[i] ?? `${i + 1}.`} <b>{x.name}</b> {x.score}</span>
-            ))}
-          </div>
-          <span class="go">{t(lang, 'home.guide')}</span>
+        <a class="form-row" href={H(`/forms/${c.form}/`)}>
+          <span class="form-idx">{c.idx}</span>
+          <span class="form-name">
+            <b>{c.label}</b>
+            {c.en && c.en.toLowerCase() !== c.label.toLowerCase() && <em>{c.en}</em>}
+          </span>
+          <span class="form-count">
+            {c.count}
+            <i>{lang === 'en' ? 'listed' : '收录'}</i>
+          </span>
+          <span class="form-top">
+            {c.top ? c.top.name : t(lang, 'home.noData')}
+            {c.top && <b>{c.top.score}</b>}
+          </span>
+          <span class="form-arrow">→</span>
         </a>
       ))}
     </div>
@@ -317,18 +350,16 @@ const jsonLd = [
       <h2>{t(lang, 'home.board')}</h2>
       <span class="muted">{t(lang, 'home.boardHint', { date })}</span>
     </div>
-    <div class="board-2">
-      <div class="board-col">
-        <div class="board-head">
-          <span class="board-title">
-            {t(lang, 'home.boardOpen')} <span>Open · {open.length}</span>
-          </span>
-          <a class="btn btn-sm" href={H('/top/open/all/month/')}>{t(lang, 'app.more')}</a>
+    <div class="board-strip">
+      <div class="panel">
+        <div class="panel-head">
+          <span>{t(lang, 'home.boardOpen')} · {open.length}</span>
+          <a class="chip" href={H('/top/open/all/month/')}>{t(lang, 'app.more')}</a>
         </div>
-        {topOpen.map((r, i) => (
-          <div class="board-row">
-            <span class="board-rank">{String(i + 1).padStart(2, '0')}</span>
-            <span class="board-name">
+        <div class="panel-body">
+          {topOpen.map((r, i) => (
+            <a class="mini-row" href={H(`/agent/${r.slug}/`)}>
+              <span class="mini-pos">{String(i + 1).padStart(2, '0')}</span>
               <AgentIcon
                 slug={r.slug}
                 name={r.name ?? r.slug}
@@ -336,28 +367,29 @@ const jsonLd = [
                 iconFallback={meta[r.slug]?.iconFallback}
                 size={20}
               />
-              <a href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
-            </span>
-            <span class="board-val">
-              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</span>}
-              <b>{r.score ?? '—'}</b>
-            </span>
-          </div>
-        ))}
-        <div class="board-foot">{t(lang, 'home.boardOpenFoot')}</div>
+              <span class="mini-name">{r.name ?? r.slug}</span>
+              <span class="mini-val">
+                {hasGrowth && (
+                  <span class="muted mono" style="font-size:9.5px">
+                    {fmtPct(r.growth_pct ?? r.growth_30d_pct)}
+                  </span>
+                )}
+                <b>{r.score ?? '—'}</b>
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
 
-      <div class="board-col">
-        <div class="board-head">
-          <span class="board-title">
-            {t(lang, 'home.boardClosed')} <span>Closed · {closed.length}</span>
-          </span>
-          <a class="btn btn-sm" href={H('/top/closed/all/month/')}>{t(lang, 'app.more')}</a>
+      <div class="panel">
+        <div class="panel-head">
+          <span>{t(lang, 'home.boardClosed')} · {closed.length}</span>
+          <a class="chip" href={H('/top/closed/all/month/')}>{t(lang, 'app.more')}</a>
         </div>
-        {topClosed.map((r, i) => (
-          <div class="board-row">
-            <span class="board-rank">{String(i + 1).padStart(2, '0')}</span>
-            <span class="board-name">
+        <div class="panel-body">
+          {topClosed.map((r, i) => (
+            <a class="mini-row" href={H(`/agent/${r.slug}/`)}>
+              <span class="mini-pos">{String(i + 1).padStart(2, '0')}</span>
               <AgentIcon
                 slug={r.slug}
                 name={r.name ?? r.slug}
@@ -365,20 +397,29 @@ const jsonLd = [
                 iconFallback={meta[r.slug]?.iconFallback}
                 size={20}
               />
-              <a href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
-            </span>
-            <span class="board-val">
-              {hasGrowth && <span class="muted" style="font-size:10px">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</span>}
-              <b>{r.score ?? '—'}</b>
-            </span>
-          </div>
-        ))}
-        <div class="board-foot">
-          {t(lang, 'home.boardClosedFoot')}
-          {closedPending > 0 && <> · {t(lang, 'home.closedPending', { n: closedPending })}</>}
+              <span class="mini-name">{r.name ?? r.slug}</span>
+              <span class="mini-val">
+                {hasGrowth && (
+                  <span class="muted mono" style="font-size:9.5px">
+                    {fmtPct(r.growth_pct ?? r.growth_30d_pct)}
+                  </span>
+                )}
+                <b>{r.score ?? '—'}</b>
+              </span>
+            </a>
+          ))}
+          {closedPending > 0 && (
+            <p class="muted" style="padding:8px 6px 4px;font-size:11px">
+              {t(lang, 'home.closedPending', { n: closedPending })}
+            </p>
+          )}
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="section">
+    <Newsletter lang={lang} source="home" />
   </section>
 
   <div class="box" style="margin-top:24px">
@@ -387,106 +428,28 @@ const jsonLd = [
         <strong>{t(lang, 'home.suggestTitle')}</strong>
         <p class="muted" style="font-size:12.5px;margin-top:3px">{t(lang, 'home.suggestBody')}</p>
       </div>
-      <a class="btn btn-primary" href={SUGGEST_URL} rel="noreferrer" target="_blank">{t(lang, 'home.suggestCta')}</a>
+      <a
+        class="btn btn-primary"
+        href="https://github.com/pangxieju/AgentNews/issues/new?template=add-agent.yml"
+        rel="noreferrer"
+        target="_blank">{t(lang, 'home.suggestCta')}</a
+      >
     </div>
   </div>
-
-  {hasMovers && (
-    <section class="section">
-      <div class="section-title">
-        <h2>{t(lang, 'home.moversUp')} / {t(lang, 'home.moversDown')}</h2>
-        <span class="muted">{t(lang, 'home.moversHint', { date: base7 ?? '—' })}</span>
-      </div>
-      <div class="board-2">
-        {moversCols.map((col) => (
-          <div class="board-col">
-            <div class="board-head">
-              <span class="board-title">{col.title}</span>
-            </div>
-            {col.rows.length === 0 && (
-              <div class="board-foot">{t(lang, 'home.moversNone')}</div>
-            )}
-            {col.rows.map(({ r, m }) => (
-              <div class="board-row">
-                <span class={`board-rank ${m.d > 0 ? 'up' : 'down'}`} style="min-width:auto">
-                  {m.d > 0 ? '▲' : '▼'}{Math.abs(m.d)}
-                </span>
-                <span class="board-name">
-                  <AgentIcon
-                    slug={r.slug}
-                    name={r.name ?? r.slug}
-                    icon={meta[r.slug]?.icon}
-                    iconFallback={meta[r.slug]?.iconFallback}
-                    size={20}
-                  />
-                  <a href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
-                </span>
-                <span class="board-val">
-                  <span class="muted" style="font-size:10.5px">{m.prev} → {m.cur}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
 </Base>
 
 <style>
-  /* 任务门：3 列，窄屏堆叠 */
-  .job-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .job-card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    border: 1px solid var(--rule-2);
-    background: var(--paper-2);
-    padding: 18px;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-  .job-card:hover { border-color: var(--accent); background: var(--accent-soft); }
-  .job-card .n { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ink-4); }
-  .job-card h3 { font-size: 18px; letter-spacing: -0.01em; }
-  .job-card p { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
-  .job-card .foot { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
-  .job-card .go { color: var(--accent); }
-
-  /* 编辑推荐 */
-  .pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .pick {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    border: 1px solid var(--rule);
-    background: var(--paper-2);
-    padding: 16px;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.15s ease;
-  }
-  .pick:hover { border-color: var(--accent); }
-  .pick .job { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); }
-  .pick .name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; margin-top: 6px; }
-  .pick .score { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--accent); }
-  .pick .ev { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); }
-  .pick .ev b { color: var(--ink-2); }
-  .pick .see { margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--accent); }
-  .pick.is-empty { opacity: 0.7; }
-
-  /* 本周变化 */
-  .week { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-  .week .it { display: flex; align-items: center; gap: 9px; background: var(--paper-2); padding: 11px 14px; font-size: 13px; min-width: 0; }
-  .week .it .when { margin-left: auto; font-family: var(--mono); font-size: 10.5px; color: var(--ink-4); white-space: nowrap; }
-
-  .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  @media (max-width: 768px) {
-    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .job-grid, .pick-grid, .week { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .form-grid { grid-template-columns: 1fr; }
+  /* 本周变化 / 升降榜 */
+  .week-row .week-agent { display: inline-block; margin-left: 8px; vertical-align: middle; }
+  .week-row .week-note { margin-left: 0; }
+  .week-row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mv-delta { min-width: 26px; font: 10px var(--mono); }
+  .mv-delta.is-up { color: var(--ok); }
+  .mv-delta.is-down { color: var(--heat-3); }
+  .mini-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mini-val { display: inline-flex; align-items: baseline; gap: 8px; }
+  .panel-head .chip { height: 20px; font-size: 10px; }
+  @media (max-width: 640px) {
+    .movers-grid { grid-template-columns: 1fr; }
   }
 </style>
