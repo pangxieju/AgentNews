@@ -139,7 +139,7 @@ const zh: Dict = {
   'home.formMeta': 'Form {idx} · {n}',
   'home.guide': '形态指南 →',
   // ── 决策优先首页 ──
-  'home.decisionTitle': '你打算用 AI agent\n做什么？',
+  'home.decisionTitle': '你打算用 AI agent 做什么？',
   'home.decisionLede':
     '选一个任务，直接看结论和证据 —— 不用先懂 9 种形态。{n} 个 agent 已按形态内可比的方式排好。',
   'home.jobs': '选一个任务',
@@ -600,7 +600,7 @@ const en: Dict = {
   'home.step2Hint': 'Search / form / license · hit + in the board to compare',
   'home.formMeta': 'Form {idx} · {n}',
   'home.guide': 'Form guide →',
-  'home.decisionTitle': 'What do you want\nan AI agent to do?',
+  'home.decisionTitle': 'What do you want an AI agent to do?',
   'home.decisionLede':
     'Pick a task and get the verdict with evidence — no need to learn 9 forms first. {n} agents, compared within form.',
   'home.jobs': 'Pick a task',
