@@ -268,7 +268,7 @@ const jsonLd = a && b
         </div>
         <div class="box">
           <div class="table-wrap">
-            <table>
+            <table class="vs-table">
               <thead>
                 <tr>
                   <th>{en ? 'Metric' : '指标'}</th>
@@ -307,3 +307,10 @@ const jsonLd = a && b
     </>
   )}
 </Base>
+
+<style>
+  .vs-table th {
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+</style>

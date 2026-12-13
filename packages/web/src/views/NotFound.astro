@@ -1,15 +1,124 @@
 ---
 import Base from '../layouts/Base.astro';
 import { pathFor, t, type Lang } from '../i18n/dict';
-interface Props { lang: Lang }
+
+interface Props {
+  lang: Lang;
+}
 const { lang } = Astro.props;
+const en = lang === 'en';
 const H = (p: string) => pathFor(lang, p);
+
+const links = [
+  {
+    href: H('/top/open/all/month/'),
+    k: en ? 'Board' : '榜单',
+    title: en ? 'The full index' : '完整榜单',
+    desc: en ? 'Filter by form, sort every column, pin two to compare.' : '按形态筛选、逐列排序、钉选两个直接对比。',
+  },
+  {
+    href: H('/best/coding/'),
+    k: en ? 'Coding' : '编码',
+    title: en ? 'Best coding agents' : '编码 agent 推荐',
+    desc: en ? 'Terminal, IDE extensions and AI IDEs, ranked within form.' : '终端、IDE 插件与 AI IDE，形态内比较。',
+  },
+  {
+    href: H('/best/research/'),
+    k: en ? 'Research' : '研究',
+    title: en ? 'Best research agents' : '研究 agent 推荐',
+    desc: en ? 'Browser and desktop agents for gathering and reading.' : '浏览器与桌面 agent，用来检索和阅读。',
+  },
+  {
+    href: H('/best/automation/'),
+    k: en ? 'Automation' : '自动化',
+    title: en ? 'Best automation agents' : '自动化 agent 推荐',
+    desc: en ? 'Platform and framework agents for repeatable workflows.' : '平台与框架类 agent，跑可重复的流程。',
+  },
+  {
+    href: H('/compare/'),
+    k: en ? 'Compare' : '对比',
+    title: en ? 'Compare side by side' : '并排对比',
+    desc: en ? 'Pick 2–3 agents and read every metric in one table.' : '选 2–3 个 agent，一张表看完所有指标。',
+  },
+  {
+    href: H('/about/'),
+    k: en ? 'Method' : '口径',
+    title: en ? 'How the score works' : '综合分怎么算',
+    desc: en ? 'Weights, sources, anti-gaming rules and corrections.' : '权重、数据来源、反作弊规则与纠错。',
+  },
+];
 ---
+
 <Base lang={lang} pageTitle={t(lang, 'app.notFound')} description={t(lang, 'notfound.lede')} noindex>
   <div class="page-head">
     <span class="eyebrow">404</span>
     <h1>{t(lang, 'app.notFound')}</h1>
     <p class="lede">{t(lang, 'notfound.lede')}</p>
-    <p style="margin-top:18px"><a class="btn" href={H('/')}>← {t(lang, 'app.home')}</a></p>
+    <div class="row" style="margin-top:18px">
+      <a class="btn btn-primary" href={H('/')}>← {t(lang, 'app.home')}</a>
+      <button type="button" class="btn" data-command-open>{t(lang, 'search.open')}</button>
+    </div>
   </div>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>{en ? 'Or start from here' : '也可以从这些入口开始'}</h2>
+      <span class="muted">{en ? 'every path stays inside the index' : '所有入口都在索引内'}</span>
+    </div>
+    <div class="nf-grid">
+      {links.map((l) => (
+        <a class="nf-card" href={l.href}>
+          <span class="k">{l.k}</span>
+          <b>{l.title}</b>
+          <span class="d">{l.desc}</span>
+        </a>
+      ))}
+    </div>
+  </section>
 </Base>
+
+<style>
+  .nf-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    background: var(--rule);
+    overflow: hidden;
+  }
+  .nf-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px 18px;
+    background: var(--paper-2);
+    color: var(--ink);
+    min-width: 0;
+  }
+  .nf-card:hover {
+    background: var(--paper-3);
+    text-decoration: none;
+  }
+  .nf-card .k {
+    font: 9.5px var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+  }
+  .nf-card b {
+    font-size: 14px;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+  .nf-card .d {
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  @media (max-width: 760px) {
+    .nf-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

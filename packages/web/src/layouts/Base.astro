@@ -51,8 +51,11 @@ const ogImage = props.ogImage
     ? props.ogImage
     : new URL(props.ogImage, SITE).href
   : new URL('/icon-512.png', SITE).href;
-const zhHref = new URL(pathFor('zh', base), SITE).href;
-const enHref = new URL(pathFor('en', base), SITE).href;
+/* 静态 404 兜底页构建时路径固定为 /404：语言切换回到首页，避免 /zh/404/ 死链 */
+const isFallbackPage = base === '/404' || base === '/404/';
+const langHref = (target: Lang) => (isFallbackPage ? pathFor(target, '/') : swapLangPath(path, target));
+const zhHref = new URL(pathFor('zh', isFallbackPage ? '/' : base), SITE).href;
+const enHref = new URL(pathFor('en', isFallbackPage ? '/' : base), SITE).href;
 
 const NAV = [
   { key: 'index', href: '/' },
@@ -3485,92 +3488,92 @@ const NAV_ICONS = [
       }
 
       :root {
-        --paper: #f2f3ed;
-        --paper-2: #fbfcf7;
-        --paper-3: #e8eae1;
-        --rule: #d9dcd0;
-        --rule-2: #c2c7b7;
-        --ink: #15170f;
-        --ink-2: #3f4438;
-        --ink-3: #6b7064;
-        --ink-4: #989d8f;
-        --accent: #213fd6;
+        --paper: #f4f5f7;
+        --paper-2: #ffffff;
+        --paper-3: #eceef1;
+        --rule: #e0e3e8;
+        --rule-2: #c7ccd4;
+        --ink: #0c0f14;
+        --ink-2: #343a44;
+        --ink-3: #5f6672;
+        --ink-4: #959ca8;
+        --accent: #2b46ff;
         --accent-ink: #ffffff;
-        --accent-soft: color-mix(in srgb, var(--accent) 7%, transparent);
-        --accent-tint: color-mix(in srgb, var(--accent) 11%, var(--paper-2));
-        --accent-line: color-mix(in srgb, var(--accent) 30%, var(--rule));
-        --on-ink-accent: #a9b8ff;
-        --brand: #213fd6;
+        --accent-soft: color-mix(in srgb, var(--accent) 6%, transparent);
+        --accent-tint: color-mix(in srgb, var(--accent) 9%, var(--paper-2));
+        --accent-line: color-mix(in srgb, var(--accent) 26%, var(--rule));
+        --on-ink-accent: #c0c9ff;
+        --brand: #0c0f14;
         --brand-ink: #ffffff;
-        --heat-1: #0e6f7c;
-        --heat-2: #2a7a4e;
-        --heat-3: #8a6512;
-        --heat-4: #a94e1c;
-        --heat-5: #a02a26;
-        --ok: #1c6f47;
-        --bad: #a8322a;
+        --heat-1: #0b7285;
+        --heat-2: #1c7a4b;
+        --heat-3: #946200;
+        --heat-4: #b24616;
+        --heat-5: #b02a2a;
+        --ok: #16794a;
+        --bad: #b02a2a;
         --r-xs: 4px;
         --r-sm: 6px;
         --r: 8px;
         --r-lg: 10px;
         --shadow-1: none;
-        --shadow-2: 0 26px 70px -40px rgba(21, 23, 15, 0.3);
+        --shadow-2: 0 26px 70px -40px rgba(12, 15, 20, 0.28);
         --rail: 238px;
       }
       :root[data-theme='dark'] {
-        --paper: #0f120d;
-        --paper-2: #161a13;
-        --paper-3: #1f241a;
-        --rule: #2b3125;
-        --rule-2: #3c4334;
-        --ink: #e9ece1;
-        --ink-2: #b1b6a7;
-        --ink-3: #7f8577;
-        --ink-4: #5a6053;
-        --accent: #9caaff;
-        --accent-ink: #10142a;
-        --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-        --accent-tint: color-mix(in srgb, var(--accent) 14%, var(--paper-2));
-        --accent-line: color-mix(in srgb, var(--accent) 34%, var(--rule));
-        --on-ink-accent: #213fd6;
-        --brand: #9caaff;
-        --brand-ink: #10142a;
-        --heat-1: #5fc6d8;
-        --heat-2: #63d3a0;
-        --heat-3: #e5bd68;
-        --heat-4: #f0a071;
-        --heat-5: #ef8d84;
-        --ok: #5bd096;
-        --bad: #f09a92;
+        --paper: #0b0d11;
+        --paper-2: #12151b;
+        --paper-3: #1a1e25;
+        --rule: #252a33;
+        --rule-2: #353c48;
+        --ink: #edeff3;
+        --ink-2: #b2b8c2;
+        --ink-3: #7e8693;
+        --ink-4: #59616e;
+        --accent: #9aaeff;
+        --accent-ink: #0a0d14;
+        --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+        --accent-tint: color-mix(in srgb, var(--accent) 13%, var(--paper-2));
+        --accent-line: color-mix(in srgb, var(--accent) 30%, var(--rule));
+        --on-ink-accent: #2b46ff;
+        --brand: #edeff3;
+        --brand-ink: #0b0d11;
+        --heat-1: #5cc4d4;
+        --heat-2: #5fd09a;
+        --heat-3: #e3b75e;
+        --heat-4: #f09a68;
+        --heat-5: #f08a82;
+        --ok: #55cd8f;
+        --bad: #f08a82;
         --shadow-1: none;
         --shadow-2: 0 26px 70px -40px rgba(0, 0, 0, 0.8);
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme='light']) {
-          --paper: #0f120d;
-          --paper-2: #161a13;
-          --paper-3: #1f241a;
-          --rule: #2b3125;
-          --rule-2: #3c4334;
-          --ink: #e9ece1;
-          --ink-2: #b1b6a7;
-          --ink-3: #7f8577;
-          --ink-4: #5a6053;
-          --accent: #9caaff;
-          --accent-ink: #10142a;
-          --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
-          --accent-tint: color-mix(in srgb, var(--accent) 14%, var(--paper-2));
-          --accent-line: color-mix(in srgb, var(--accent) 34%, var(--rule));
-          --on-ink-accent: #213fd6;
-          --brand: #9caaff;
-          --brand-ink: #10142a;
-          --heat-1: #5fc6d8;
-          --heat-2: #63d3a0;
-          --heat-3: #e5bd68;
-          --heat-4: #f0a071;
-          --heat-5: #ef8d84;
-          --ok: #5bd096;
-          --bad: #f09a92;
+          --paper: #0b0d11;
+          --paper-2: #12151b;
+          --paper-3: #1a1e25;
+          --rule: #252a33;
+          --rule-2: #353c48;
+          --ink: #edeff3;
+          --ink-2: #b2b8c2;
+          --ink-3: #7e8693;
+          --ink-4: #59616e;
+          --accent: #9aaeff;
+          --accent-ink: #0a0d14;
+          --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+          --accent-tint: color-mix(in srgb, var(--accent) 13%, var(--paper-2));
+          --accent-line: color-mix(in srgb, var(--accent) 30%, var(--rule));
+          --on-ink-accent: #2b46ff;
+          --brand: #edeff3;
+          --brand-ink: #0b0d11;
+          --heat-1: #5cc4d4;
+          --heat-2: #5fd09a;
+          --heat-3: #e3b75e;
+          --heat-4: #f09a68;
+          --heat-5: #f08a82;
+          --ok: #55cd8f;
+          --bad: #f08a82;
           --shadow-1: none;
           --shadow-2: 0 26px 70px -40px rgba(0, 0, 0, 0.8);
         }
@@ -3603,7 +3606,7 @@ const NAV_ICONS = [
       .rail-brand:hover { text-decoration: none; }
       .rail-brand .brand-mark {
         width: 30px; height: 30px; border-radius: 6px;
-        background: var(--accent); color: var(--accent-ink);
+        background: var(--brand); color: var(--brand-ink);
         display: grid; place-items: center;
         font: 600 14px/1 var(--sans); letter-spacing: -0.02em;
       }
@@ -3636,7 +3639,7 @@ const NAV_ICONS = [
       .rail-nav a svg { color: var(--ink-4); flex: none; }
       .rail-nav a:hover { background: var(--paper-3); color: var(--ink); text-decoration: none; }
       .rail-nav a[aria-current='page'] {
-        background: var(--accent-soft); color: var(--accent);
+        background: var(--paper-3); color: var(--ink);
         box-shadow: inset 2px 0 0 var(--accent);
       }
       .rail-nav a[aria-current='page'] svg { color: var(--accent); }
@@ -3739,8 +3742,11 @@ const NAV_ICONS = [
         transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       }
       .btn:hover { background: var(--paper-3); border-color: var(--ink-4); color: var(--ink); text-decoration: none; }
-      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-      .btn-primary:hover { background: color-mix(in srgb, var(--accent) 84%, var(--ink)); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-primary { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+      .btn-primary:hover {
+        background: color-mix(in srgb, var(--ink) 88%, var(--accent));
+        border-color: var(--ink); color: var(--paper-2);
+      }
       .btn-sm { height: 26px; padding: 0 9px; font-size: 11.5px; border-radius: 4px; }
       .chip {
         display: inline-flex; align-items: center; gap: 5px;
@@ -3758,6 +3764,14 @@ const NAV_ICONS = [
       .badge.b-open { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 28%, var(--rule)); background: color-mix(in srgb, var(--ok) 7%, var(--paper-2)); }
       .badge.b-closed { color: var(--ink-3); }
       .badge.b-semi { color: var(--heat-3); border-color: color-mix(in srgb, var(--heat-3) 28%, var(--rule)); background: color-mix(in srgb, var(--heat-3) 7%, var(--paper-2)); }
+
+      /* 旧组件的圆角统一到新系统 */
+      .pin-btn, .link-row a, .cmp-presets a, .cmp-presets button { border-radius: 4px; }
+      .pin-tray-list li { border-radius: 4px; }
+      .mv { border-radius: 3px; padding: 0 5px; }
+      .tag { border-radius: 3px; }
+      /* 全局 button:active 的位移会覆盖绝对定位按钮的垂直居中，导致按下瞬间点击落空 */
+      .cmp-combo-x:active { transform: translateY(-50%); }
 
       .box, .card {
         border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2);
@@ -3789,7 +3803,7 @@ const NAV_ICONS = [
 
       .table-wrap { overflow: auto; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
       .table-wrap table { margin: 0; }
-      .cmp-table th.cmp-col { text-transform: none; letter-spacing: 0; }
+      .cmp-table th.cmp-col { text-transform: none; letter-spacing: 0; color: var(--ink); }
       .cmp-head .name { text-transform: none; letter-spacing: -0.01em; }
       .cmp-table .cmp-metric { text-transform: none; letter-spacing: 0.02em; }
       th {
@@ -3980,9 +3994,9 @@ const NAV_ICONS = [
       }
       .trust-strip b { color: var(--ink); font-weight: 500; }
 
-      /* 微条：低饱和，只作趋势提示 */
-      .micro-fill { background: color-mix(in srgb, var(--ink) 32%, var(--paper-3)); }
-      .micro-fill.heat { background: color-mix(in srgb, var(--accent) 52%, var(--rule)); }
+      /* 微条：中性灰度，只作趋势提示，不抢色彩 */
+      .micro-fill { background: color-mix(in srgb, var(--ink) 18%, var(--paper-3)); }
+      .micro-fill.heat { background: color-mix(in srgb, var(--ink) 30%, var(--paper-3)); }
 
       /* 键盘焦点 */
       :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -4023,7 +4037,7 @@ const NAV_ICONS = [
         .mobilebar .brand { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; }
         .mobilebar .brand-mark {
           width: 28px; height: 28px; border-radius: 5px;
-          background: var(--accent); color: var(--accent-ink);
+          background: var(--brand); color: var(--brand-ink);
           display: grid; place-items: center; font: 600 13px/1 var(--sans);
         }
         .mobilebar .brand-name { display: inline; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
@@ -4186,8 +4200,8 @@ const NAV_ICONS = [
           </div>
           <div class="rail-tools">
             <div class="segmented lang-switch" role="group" aria-label={t(lang, 'app.lang')}>
-              <a href={swapLangPath(path, 'en')} data-lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-              <a href={swapLangPath(path, 'zh')} data-lang="zh" aria-current={lang === 'zh' ? 'page' : undefined}>中</a>
+              <a href={langHref('en')} data-lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+              <a href={langHref('zh')} data-lang="zh" aria-current={lang === 'zh' ? 'page' : undefined}>中</a>
             </div>
             <button class="theme-btn" data-theme-toggle type="button" aria-label={t(lang, 'app.theme')}>
               <svg class="icon-moon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -4315,8 +4329,8 @@ const NAV_ICONS = [
         </div>
         <div class="mobile-menu-foot">
           <div class="segmented lang-switch" role="group" aria-label={t(lang, 'app.lang')}>
-            <a href={swapLangPath(path, 'en')} data-lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-            <a href={swapLangPath(path, 'zh')} data-lang="zh" aria-current={lang === 'zh' ? 'page' : undefined}>中</a>
+            <a href={langHref('en')} data-lang="en" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+            <a href={langHref('zh')} data-lang="zh" aria-current={lang === 'zh' ? 'page' : undefined}>中</a>
           </div>
           <span>{t(lang, 'app.snapshot')} {date}</span>
         </div>

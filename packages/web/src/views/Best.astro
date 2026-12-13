@@ -215,8 +215,10 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
 
 <style>
   .verdict {
-    border: 1px solid var(--accent-line);
-    background: var(--accent-soft);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--r);
+    background: var(--paper-2);
     padding: 16px 18px;
     margin-top: 18px;
   }

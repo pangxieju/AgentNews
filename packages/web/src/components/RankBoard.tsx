@@ -446,7 +446,11 @@ export default function RankBoard(props: Props) {
             </button>
           )}
           <span class="rank-search-count" aria-live="polite">
-            {query ? t(lang, 'rank.matches', { n: filtered.length }) : ''}
+            {query
+              ? filtered.length === 1
+                ? t(lang, 'rank.matchOne')
+                : t(lang, 'rank.matches', { n: filtered.length })
+              : ''}
           </span>
         </div>
       </div>

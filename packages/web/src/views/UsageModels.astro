@@ -254,14 +254,15 @@ const description = en
 
 <style>
   .usage-tabs {
-    display: flex; gap: 6px; margin: 4px 0 20px;
+    display: inline-flex; gap: 2px; margin: 4px 0 20px; padding: 2px;
+    border: 1px solid var(--rule-2); border-radius: 6px; background: var(--paper-2);
   }
   .usage-tabs a {
-    padding: 7px 15px; font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: 0;
-    color: var(--ink-2); border: 1px solid var(--rule); border-radius: var(--r-pill); background: var(--paper-2);
+    padding: 5px 12px; font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: 0;
+    color: var(--ink-3); border: 1px solid transparent; border-radius: 4px; background: none;
   }
-  .usage-tabs a:hover { color: var(--accent); background: var(--accent-tint); border-color: var(--accent-line); text-decoration: none; }
-  .usage-tabs a[aria-current='page'] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .usage-tabs a:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; text-decoration: none; }
+  .usage-tabs a[aria-current='page'] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
   .model-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -276,18 +277,21 @@ const description = en
   .model-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; }
   .wtabs { position: relative; }
   .wtabs > input { position: absolute; opacity: 0; pointer-events: none; }
-  .tabbar { display: flex; gap: 6px; margin: 10px 0 18px; }
+  .tabbar {
+    display: inline-flex; gap: 2px; margin: 10px 0 18px; padding: 2px;
+    border: 1px solid var(--rule-2); border-radius: 6px; background: var(--paper-2);
+  }
   .tabbar label {
-    padding: 6px 13px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0;
-    color: var(--ink-3); border: 1px solid transparent; border-radius: var(--r-pill);
+    padding: 5px 12px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0;
+    color: var(--ink-3); border: 1px solid transparent; border-radius: 4px;
     cursor: pointer; white-space: nowrap; transition: background .18s ease, border-color .18s ease, color .18s ease;
   }
-  .tabbar label:hover { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-line); }
+  .tabbar label:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; }
   .pane { display: none; }
   #mwin-day:checked ~ .tabbar label[for='mwin-day'],
   #mwin-week:checked ~ .tabbar label[for='mwin-week'],
   #mwin-month:checked ~ .tabbar label[for='mwin-month'] {
-    color: var(--accent-ink); background: var(--accent); border-color: var(--accent);
+    color: var(--paper); background: var(--ink); border-color: var(--ink);
   }
   #mwin-day:checked ~ .panes .pane-day,
   #mwin-week:checked ~ .panes .pane-week,
@@ -311,15 +315,15 @@ const description = en
     color: var(--ink-3);
   }
   .tag {
-    font-family: var(--sans); font-size: 9.5px; letter-spacing: .02em; padding: 2px 8px;
-    border: 0; border-radius: var(--r-pill); background: var(--paper-3); color: var(--ink-3); text-transform: uppercase;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; padding: 1px 5px;
+    border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-3); color: var(--ink-3); text-transform: none;
   }
-  .tag.open { color: var(--success, #1c7a4e); }
+  .tag.open { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 28%, var(--rule)); }
   .cat-box { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 28px; }
   .cat-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
   .cat-label b { font-family: var(--sans); font-weight: 600; }
-  .cat-track { height: 6px; background: var(--paper-3); margin-top: 5px; overflow: hidden; border-radius: var(--r-pill); }
-  .cat-track i { display: block; height: 100%; background: var(--accent); border-radius: var(--r-pill); }
+  .cat-track { height: 4px; background: var(--paper-3); margin-top: 5px; overflow: hidden; border-radius: 1px; }
+  .cat-track i { display: block; height: 100%; background: var(--accent); border-radius: 1px; }
   .prose-box { padding: 20px; }
   .prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
   @media (max-width: 820px) {

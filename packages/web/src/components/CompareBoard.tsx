@@ -597,6 +597,12 @@ export default function CompareBoard({ items, lang }: Props) {
           <span class="eyebrow">Compare</span>
           <h3>{t(lang, 'compare.emptyTitle')}</h3>
           <p class="muted">{t(lang, 'compare.empty')}</p>
+          <div class="row" style="justify-content:center;margin-top:12px">
+            <button type="button" class="btn btn-sm" data-command-open>
+              {t(lang, 'search.open')}
+            </button>
+            <a class="btn btn-sm" href={H('/top/open/all/month/')}>{t(lang, 'nav.board')}</a>
+          </div>
         </div>
       )}
 

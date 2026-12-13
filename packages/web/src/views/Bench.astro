@@ -6,7 +6,7 @@
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
 import LineChart from '../components/charts/LineChart.astro';
-import { loadAgentsMeta, loadBench, loadBenchHistory, loadBenchIcons, type BenchModel } from '../lib/data';
+import { loadAgentsMeta, loadBench, loadBenchHistory, loadBenchIcons, loadLatestScores, type BenchModel } from '../lib/data';
 import { type Lang, pathFor, t } from '../i18n/dict';
 import { fmt } from '../lib/shared';
 import { buildBenchIndex, type BenchAgentStat, type BenchBoard, type BenchIndexEntry } from '@agentnews/core';
@@ -40,6 +40,12 @@ const ICON_ALIAS: Record<string, string> = {
   'kimi-code': 'kimi-cli',
   'antigravity-cli': 'antigravity',
   hermes: 'hermes-agent',
+};
+/** 只有已收录的 agent 才有详情页；评测里多出来的名字只展示文本，不产生 404 链接 */
+const listedSlugs = new Set((loadLatestScores()?.rows ?? []).map((r) => r.slug));
+const agentHref = (id: string): string | null => {
+  const slug = ICON_ALIAS[id] ?? id;
+  return listedSlugs.has(slug) ? H(`/agent/${slug}/`) : null;
 };
 const iconFor = (id: string): string | null => {
   const benchIcon = benchIcons[id];
@@ -292,7 +298,7 @@ const indexFrontier = benchHistory
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 ---
 
-<Base lang={lang} pageTitle={`${title} · AgentNews`} description={desc}>
+<Base lang={lang} pageTitle={title} description={desc}>
   <div class="page-head">
     <div class="crumbs"><a href={H('/')}>AgentNews</a><span>/</span><span>{title}</span></div>
     <span class="eyebrow">{en ? 'Bench · beta' : '实测 · beta'}</span>
@@ -329,7 +335,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             class="btn btn-sm"
             aria-current={board.model === m.id ? 'page' : undefined}
             href={H(m.id === 'all' ? '/bench/' : `/bench/${m.id}/`)}
-            style={board.model === m.id ? 'background:var(--accent);border-color:var(--accent);color:var(--accent-ink)' : ''}
+            style={board.model === m.id ? 'background:var(--ink);border-color:var(--ink);color:var(--paper-2)' : ''}
           >
             {m.label}
           </a>
@@ -368,7 +374,16 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                       <td>
                         <div class="agent-cell">
                           <AgentIcon slug={e.agent} name={e.label ?? e.agent} icon={iconFor(e.agent)} size={22} />
-                          <a class="name" href={H(`/agent/${e.agent}/`)}>{e.label ?? e.agent}</a>
+                          {(() => {
+                            const href = agentHref(e.agent);
+                            return href ? (
+                              <a class="name" href={href}>{e.label ?? e.agent}</a>
+                            ) : (
+                              <span class="name" title={en ? 'Bench-only entry, not in the index yet' : '仅在实测榜出现，尚未收录到索引'}>
+                                {e.label ?? e.agent}
+                              </span>
+                            );
+                          })()}
                         </div>
                       </td>
                       <td class="num"><strong>{e.index.toFixed(1)}</strong></td>
@@ -526,7 +541,16 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                     <td>
                       <div class="agent-cell">
                         <AgentIcon slug={a.agent} name={a.label ?? a.agent} icon={iconFor(a.agent)} size={22} />
-                        <a class="name" href={H(`/agent/${a.agent}/`)}>{a.label ?? a.agent}</a>
+                        {(() => {
+                          const href = agentHref(a.agent);
+                          return href ? (
+                            <a class="name" href={href}>{a.label ?? a.agent}</a>
+                          ) : (
+                            <span class="name" title={en ? 'Bench-only entry, not in the index yet' : '仅在实测榜出现，尚未收录到索引'}>
+                              {a.label ?? a.agent}
+                            </span>
+                          );
+                        })()}
                       </div>
                     </td>
                     <td class="num">{indexByAgent.get(a.agent)?.index.toFixed(1) ?? '—'}</td>
