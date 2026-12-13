@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AgentNews">
   <title>AgentNews</title>
-  <!-- geometry matches .brand-mark: brand cobalt tile + white A -->
-  <rect width="32" height="32" fill="#2b4ad6" />
-  <g fill="#ffffff">
-    <circle cx="16" cy="7.2" r="1.224" />
-    <polygon points="14.864,6.813 8.012,24.122 11.988,25.478 17.136,7.587" />
-    <polygon points="14.864,7.587 20.012,25.478 23.988,24.122 17.136,6.813" />
-    <rect x="11.5" y="18.4" width="9" height="2.6" />
-  </g>
+  <defs>
+    <linearGradient id="sunset" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff2f7e" />
+      <stop offset="0.46" stop-color="#ff6a2a" />
+      <stop offset="1" stop-color="#ffc14a" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#sunset)" />
+  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="#1a0710" stroke-opacity="0.4" />
+  <path
+    fill-rule="evenodd"
+    fill="#1a0710"
+    d="M16 4.6 28.2 27.4h-6.1l-2-4.5h-8.2l-2 4.5H3.8L16 4.6Zm0 7.6 2.5 6.2h-5l2.5-6.2Z"
+  />
 </svg>

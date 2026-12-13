@@ -3542,6 +3542,9 @@ const NAV_ICONS = [
         --glow-3: rgba(40, 190, 210, 0.08);
         --sticker: color-mix(in srgb, var(--ink) 88%, transparent);
         --display: 'Anton', 'Geist', system-ui, sans-serif;
+        /* 印刷颗粒 + 半调网点：让纸面有质感 */
+        --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+        --dots: rgba(25, 16, 26, 0.055);
         --r-xs: 6px;
         --r-sm: 10px;
         --r: 14px;
@@ -3580,6 +3583,7 @@ const NAV_ICONS = [
         --glow-1: rgba(255, 50, 140, 0.17);
         --glow-2: rgba(255, 120, 40, 0.10);
         --glow-3: rgba(60, 230, 255, 0.07);
+        --dots: rgba(255, 241, 232, 0.06);
         --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3);
         --shadow-2: 0 28px 70px -40px rgba(0, 0, 0, 0.85);
       }
@@ -3613,6 +3617,7 @@ const NAV_ICONS = [
           --glow-1: rgba(255, 50, 140, 0.17);
           --glow-2: rgba(255, 120, 40, 0.10);
           --glow-3: rgba(60, 230, 255, 0.07);
+          --dots: rgba(255, 241, 232, 0.045);
           --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3);
           --shadow-2: 0 28px 70px -40px rgba(0, 0, 0, 0.85);
         }
@@ -4183,10 +4188,13 @@ const NAV_ICONS = [
          ══════════════════════════════════════════════════════════════ */
       body {
         background:
+          var(--noise) 0 0 / 180px 180px,
           radial-gradient(92rem 46rem at 108% -12%, var(--glow-1), transparent 62%),
           radial-gradient(70rem 40rem at -10% 4%, var(--glow-2), transparent 60%),
           radial-gradient(80rem 56rem at 46% 116%, var(--glow-3), transparent 66%),
+          radial-gradient(circle, var(--dots) 0.7px, transparent 0.9px) 0 0 / 7px 7px,
           var(--paper);
+        background-blend-mode: soft-light, normal, normal, normal, normal, normal;
       }
       ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
       .an-progress { background: var(--sunset); }
