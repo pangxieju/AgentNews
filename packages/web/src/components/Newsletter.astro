@@ -1,0 +1,137 @@
+---
+/**
+ * 订阅捕获：先拿到邮箱，账号后置。
+ * 提交到 /api/subscribe（Pages Function → D1 / 可选 webhook）。
+ * 文案中英一体，消息通过 data-* 传给内联脚本，避免在 JS 里写死语言。
+ */
+import { type Lang, t } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+  source?: string;
+}
+const { lang, source = 'home' } = Astro.props;
+const id = `nl-${source}-${lang}`;
+---
+
+<form
+  class="nl"
+  data-newsletter
+  data-source={source}
+  data-lang={lang}
+  data-ok={t(lang, 'nl.ok')}
+  data-err={t(lang, 'nl.err')}
+  data-fail={t(lang, 'nl.fail')}
+  novalidate
+>
+  <div class="nl-copy">
+    <strong>{t(lang, 'nl.title')}</strong>
+    <span>{t(lang, 'nl.body')}</span>
+  </div>
+  <div class="nl-fields">
+    <label class="sr-only" for={id}>{t(lang, 'nl.label')}</label>
+    <input id={id} name="email" type="email" inputmode="email" autocomplete="email" placeholder={t(lang, 'nl.ph')} required />
+    <button type="submit">{t(lang, 'nl.cta')}</button>
+  </div>
+  <p class="nl-msg" role="status" aria-live="polite"></p>
+</form>
+
+<script is:inline>
+  (function () {
+    if (window.__anNlInit) return;
+    window.__anNlInit = true;
+    document.addEventListener('submit', async function (ev) {
+      var form = ev.target && ev.target.closest ? ev.target.closest('[data-newsletter]') : null;
+      if (!form) return;
+      ev.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      var msg = form.querySelector('.nl-msg');
+      var btn = form.querySelector('button[type="submit"]');
+      if (!input || !msg || !btn) return;
+      var email = (input.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = form.dataset.err || 'Invalid email';
+        msg.className = 'nl-msg is-err';
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = '';
+      msg.className = 'nl-msg';
+      try {
+        var r = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: email, source: form.dataset.source || '', lang: form.dataset.lang || 'en' }),
+        });
+        if (r.ok) {
+          msg.textContent = form.dataset.ok || 'Subscribed';
+          msg.className = 'nl-msg is-ok';
+          input.value = '';
+          if (window.anTrack) window.anTrack('subscribe');
+        } else {
+          msg.textContent = form.dataset.fail || 'Try again later';
+          msg.className = 'nl-msg is-err';
+        }
+      } catch (e) {
+        msg.textContent = form.dataset.fail || 'Try again later';
+        msg.className = 'nl-msg is-err';
+      }
+      btn.disabled = false;
+    });
+  })();
+</script>
+
+<style>
+  .nl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    padding: 16px 18px;
+  }
+  .nl-copy { flex: 1; min-width: 240px; display: grid; gap: 3px; }
+  .nl-copy strong { font-size: 14px; color: var(--ink); }
+  .nl-copy span { font-size: 12.5px; color: var(--ink-3); }
+  .nl-fields { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nl-fields input {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1px solid var(--rule-2);
+    padding: 9px 12px;
+    min-width: 220px;
+  }
+  .nl-fields input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .nl-fields button {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+    padding: 9px 16px;
+    cursor: pointer;
+  }
+  .nl-fields button:disabled { opacity: 0.6; cursor: default; }
+  .nl-msg { flex-basis: 100%; margin: 0; font-family: var(--mono); font-size: 11px; min-height: 0; }
+  .nl-msg.is-ok { color: var(--good); }
+  .nl-msg.is-err { color: var(--bad); }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 560px) {
+    .nl-fields { width: 100%; }
+    .nl-fields input { flex: 1; min-width: 0; }
+  }
+</style>

@@ -79,6 +79,9 @@ const searchAgents = rows.filter(isListed).map((r) => ({
 
 const searchPages = [
   { h: pathFor(lang, '/'), l: t(lang, 'nav.index'), k: t(lang, 'app.tagline'), a: 'Index home' },
+  { h: pathFor(lang, '/best/coding/'), l: t(lang, 'nav.bestCoding'), k: t(lang, 'best.crumb'), a: 'Best coding agents' },
+  { h: pathFor(lang, '/best/research/'), l: t(lang, 'nav.bestResearch'), k: t(lang, 'best.crumb'), a: 'Best research agents' },
+  { h: pathFor(lang, '/best/automation/'), l: t(lang, 'nav.bestAutomation'), k: t(lang, 'best.crumb'), a: 'Best automation agents' },
   { h: pathFor(lang, rankUrl('open', 'all', 'month')), l: t(lang, 'rank.titleOpen'), k: t(lang, 'nav.board'), a: 'Open board' },
   { h: pathFor(lang, rankUrl('closed', 'all', 'month')), l: t(lang, 'rank.titleClosed'), k: t(lang, 'nav.board'), a: 'Closed board' },
   { h: pathFor(lang, '/bench/'), l: t(lang, 'nav.bench'), k: t(lang, 'search.bench'), a: 'Bench benchmark' },
@@ -1190,6 +1193,38 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
       }
       .cmp-dot { display: inline-block; width: 3px; height: 3px; background: var(--heat-4); margin-left: 5px; vertical-align: middle; }
       .cmp-foot { margin-top: 10px; font-family: var(--mono); font-size: 9.5px; color: var(--ink-3); }
+      .cmp-verdict {
+        margin: 18px 0 16px;
+        padding: 14px 16px;
+        border: 1px solid var(--rule);
+        border-radius: var(--r-lg);
+        background: var(--paper-2);
+      }
+      .cmp-verdict-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .cmp-verdict-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px 20px;
+        margin: 12px 0 0;
+      }
+      .cmp-verdict-list li {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-left: 10px;
+        border-left: 2px solid var(--accent);
+      }
+      .cmp-verdict-list span {
+        font-family: var(--mono);
+        font-size: 9.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-3);
+      }
+      .cmp-verdict-list b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+      .cmp-verdict-mixed { font-size: 12.5px; margin: 10px 0 0; }
+      .cmp-verdict-note { margin: 10px 0 0; font-size: 11px; color: var(--ink-3); }
       .cmp-empty { border: 1px dashed var(--rule-2); padding: 40px 20px; text-align: center; margin-top: 16px; }
       .cmp-empty h3 { margin: 10px 0 5px; font-size: 16px; }
       .cmp-empty .muted { font-size: 12.5px; max-width: 46ch; margin: 0 auto; }
@@ -3271,8 +3306,8 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
         content: '';
         position: absolute;
         z-index: 0;
-        left: -40px;
-        right: -40px;
+        left: 0;
+        right: 0;
         top: -70px;
         height: 360px;
         pointer-events: none;
@@ -3531,9 +3566,14 @@ const openCount = rows.filter((r) => isListed(r) && r.oss_bucket !== 'closed').l
 
         const text = el.getAttribute('data-copy') || '';
         const old = el.textContent;
+        const trackEvent = el.getAttribute('data-track');
+        const trackAgent = el.getAttribute('data-track-a') || '';
         const done = () => {
           el.textContent = el.getAttribute('data-copied') || 'Copied';
           setTimeout(() => (el.textContent = old), 1200);
+          if (trackEvent && typeof window.anTrack === 'function') {
+            window.anTrack(trackEvent, trackAgent ? { a: trackAgent } : undefined);
+          }
         };
         if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done).catch(() => {});
       });

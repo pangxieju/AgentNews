@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { bucketText, formLabel, type Lang, pathFor, t } from '../i18n/dict';
-import { visit } from '../lib/nav';
+import { track, visit } from '../lib/nav';
 import { FOCUS_FORMS, fmt } from '../lib/shared';
 import AgentIcon from './AgentIcon';
 import type { IconMeta } from './RankBoard';
@@ -58,6 +58,7 @@ export default function HomePicker({ items, meta, lang }: Props) {
   }, [items, q, form, altBucket]);
 
   const go = (slug: string) => {
+    track('pick', { a: slug });
     visit(H(`/agent/${slug}/`));
   };
 

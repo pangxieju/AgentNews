@@ -127,6 +127,7 @@ export default function CompareBoard({ items, lang }: Props) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [comboQ, setComboQ] = useState('');
   const [comboActive, setComboActive] = useState(0);
+  const [copied, setCopied] = useState(false);
   const comboInputRef = useRef<HTMLInputElement>(null);
   const H = (p: string) => pathFor(lang, p);
   const table = rows(lang);
@@ -184,6 +185,25 @@ export default function CompareBoard({ items, lang }: Props) {
 
   const setSlot = (idx: number, slug: string) =>
     setSlots((prev) => prev.map((v, i) => (i === idx ? slug : v)));
+
+  /* 复制当前对比链接（URL 已由上面的 effect 同步），并记一次 share */
+  const copyShare = () => {
+    const track = (window as unknown as { anTrack?: (e: string, extra?: Record<string, string>) => void })
+      .anTrack;
+    const done = () => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+      track?.('share', { a: activeKey });
+    };
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard
+        .writeText(window.location.href)
+        .then(done)
+        .catch(() => {
+          /* 剪贴板被拒时保持原样，不伪装成功 */
+        });
+    }
+  };
 
   /* ── 可搜索的 combobox：原生 select 在 150+ 选项时不可用 ── */
   const comboOptions = useMemo(() => {
@@ -258,6 +278,56 @@ export default function CompareBoard({ items, lang }: Props) {
     if (winners.length === vals.length) return new Set();
     return new Set(winners.map((x) => x.slug));
   };
+
+  /* 结论面板：只复述这一组的客观事实；跨形态 / 跨命名空间不选单一赢家 */
+  const verdict = (() => {
+    if (active.length < 2) return [] as { label: string; value: string }[];
+    const out: { label: string; value: string }[] = [];
+    const criteria = [
+      ...(mixedForms || mixedNamespaces
+        ? []
+        : [
+            {
+              key: 'score',
+              label: t(lang, 'compare.vScore'),
+              get: (i: CompareItem) => i.score,
+              better: 'high' as const,
+              fmt: (n: number) => String(n),
+            },
+          ]),
+      {
+        key: 'installs',
+        label: t(lang, 'compare.vInstalls'),
+        get: (i: CompareItem) => i.installs,
+        better: 'high' as const,
+        fmt: (n: number) => fmt(n),
+      },
+      {
+        key: 'growth',
+        label: t(lang, 'compare.vGrowth'),
+        get: (i: CompareItem) => i.growth_30d_pct,
+        better: 'high' as const,
+        fmt: (n: number) => fmtPct(n),
+      },
+      {
+        key: 'price',
+        label: t(lang, 'compare.vPrice'),
+        get: (i: CompareItem) => (i.plan?.confidence === 'verified' ? i.plan.price_monthly : null),
+        better: 'low' as const,
+        fmt: (n: number) => `$${n}/mo`,
+      },
+    ];
+    for (const c of criteria) {
+      const vals = active
+        .map((i) => ({ i, v: c.get(i) }))
+        .filter((x): x is { i: CompareItem; v: number } => x.v != null);
+      if (vals.length < 2 || new Set(vals.map((x) => x.v)).size < 2) continue;
+      const target = c.better === 'high' ? Math.max(...vals.map((x) => x.v)) : Math.min(...vals.map((x) => x.v));
+      const names = vals.filter((x) => x.v === target).map((x) => x.i.name);
+      out.push({ label: c.label, value: `${names.join(' / ')} · ${c.fmt(target)}` });
+    }
+    return out;
+  })();
 
   return (
     <div>
@@ -445,6 +515,30 @@ export default function CompareBoard({ items, lang }: Props) {
         <div class="notice" style="margin:16px 0">
           <strong>{t(lang, 'compare.mixedNsTitle')}</strong>{' '}
           {t(lang, 'compare.mixedNs')}
+        </div>
+      )}
+
+      {active.length >= 2 && (
+        <div class="cmp-verdict">
+          <div class="cmp-verdict-head">
+            <span class="eyebrow">{t(lang, 'compare.verdict')}</span>
+            <button type="button" class="btn btn-sm" onClick={copyShare} aria-live="polite">
+              {copied ? t(lang, 'compare.copied') : t(lang, 'compare.copyLink')}
+            </button>
+          </div>
+          {mixedForms || mixedNamespaces ? (
+            <p class="muted cmp-verdict-mixed">{t(lang, 'compare.verdictMixed')}</p>
+          ) : (
+            <ul class="cmp-verdict-list">
+              {verdict.map((v) => (
+                <li key={v.label}>
+                  <span>{v.label}</span>
+                  <b>{v.value}</b>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p class="cmp-verdict-note">{t(lang, 'compare.shareHint')}</p>
         </div>
       )}
 

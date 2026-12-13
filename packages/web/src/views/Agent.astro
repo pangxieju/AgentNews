@@ -9,6 +9,7 @@ import { buildGroupBoard, type HealthKey } from '../lib/group';
 import { installInfo, isListed } from '../lib/shared';
 import { buildPairs, pairSlug } from '../lib/pairs';
 import { planFor } from '../lib/plans';
+import { JOB_IDS, JOBS } from '../lib/jobs';
 import { type Lang, bucketText, channelLabel, formLabel, pathFor, t } from '../i18n/dict';
 
 interface Props {
@@ -23,6 +24,8 @@ const rows = data?.rows ?? [];
 const date = data?.date ?? '—';
 
 const row = rows.find((r) => r.slug === slug);
+/** 该形态所属的任务门（用于回链 /best 答案页） */
+const jobForForm = row ? JOB_IDS.find((j) => JOBS[j].forms.includes(row.form)) : undefined;
 /** 误分类条目：页面保留（不再出现在任何列表），但整页 noindex */
 const frozen = !!row && !isListed(row);
 const sec = loadSecurity()?.subjects?.[slug];
@@ -175,6 +178,13 @@ const versionLink = (() => {
 /** 引用格式：快照日期 + 本页 URL（域名优先取 Astro.site）*/
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 const citeUrl = row ? new URL(H(`/agent/${row.slug}/`), SITE).href : '';
+/** 可嵌入徽章：图片由 /badge/{slug}.svg 生成；预览用相对路径，复制片段用绝对地址 */
+const badgePath = row && row.score != null ? `/badge/${row.slug}.svg` : '';
+const badgeSvg = badgePath ? new URL(badgePath, SITE).href : '';
+const badgeHtml = badgeSvg
+  ? `<a href="${citeUrl}"><img src="${badgeSvg}" alt="AgentNews rank" height="34"></a>`
+  : '';
+const badgeMd = badgeSvg ? `[![AgentNews](${badgeSvg})](${citeUrl})` : '';
 
 /* ── SEO / 结构化数据 ──
  * 详情页是长尾入口：每页必须有独立 description、og:image 和 JSON-LD，
@@ -1034,6 +1044,11 @@ const jsonLd = row
             <a class="btn btn-sm" href={`${H('/compare/')}?a=${row.slug}&b=${siblings[0]!.slug}`}>
               {t(lang, 'agent.peersCompare')}
             </a>
+            {jobForForm && (
+              <a class="btn btn-sm" href={H(`/best/${jobForForm}/`)}>
+                {t(lang, 'agent.bestFor', { job: JOBS[jobForForm].label[lang] })}
+              </a>
+            )}
           </div>
         </section>
       )}
@@ -1073,6 +1088,45 @@ const jsonLd = row
             </p>
           </div>
         </div>
+        {badgeSvg && (
+          <div class="box" style="margin-top:10px">
+            <div class="box-header"><span>{t(lang, 'agent.embedTitle')}</span></div>
+            <div class="box-body">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <img src={badgePath} alt="AgentNews badge" height="34" loading="lazy" />
+                <span class="muted" style="font-size:12.5px;max-width:52ch">{t(lang, 'agent.embedHint')}</span>
+              </div>
+              <div class="cmd-row" style="margin-top:12px">
+                <span class="mono" style="font-size:10px;letter-spacing:.08em;color:var(--ink-3)">HTML</span>
+                <code>{badgeHtml}</code>
+                <button
+                  class="btn btn-sm"
+                  type="button"
+                  data-copy={badgeHtml}
+                  data-copied={t(lang, 'app.copied')}
+                  data-track="badge"
+                  data-track-a={row.slug}
+                >
+                  {t(lang, 'app.copy')}
+                </button>
+              </div>
+              <div class="cmd-row" style="margin-top:8px">
+                <span class="mono" style="font-size:10px;letter-spacing:.08em;color:var(--ink-3)">Markdown</span>
+                <code>{badgeMd}</code>
+                <button
+                  class="btn btn-sm"
+                  type="button"
+                  data-copy={badgeMd}
+                  data-copied={t(lang, 'app.copied')}
+                  data-track="badge"
+                  data-track-a={row.slug}
+                >
+                  {t(lang, 'app.copy')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       </section>
 
       <section class="section">

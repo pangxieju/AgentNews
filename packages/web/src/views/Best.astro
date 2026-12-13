@@ -1,0 +1,263 @@
+---
+/**
+ * 「最佳 X」答案页 —— 承接高意图搜索，先给结论，再给证据。
+ * 结论只在该任务对应的形态内比较，绝不跨形态合成总冠军。
+ */
+import Base from '../layouts/Base.astro';
+import AgentIcon from '../components/AgentIcon';
+import Newsletter from '../components/Newsletter.astro';
+import { loadLatestScores, loadAgentsMeta, loadBench } from '../lib/data';
+import { fmtPct, fmtSigned } from '../lib/shared';
+import { JOBS, type JobId, jobRows } from '../lib/jobs';
+import { type Lang, formLabel, pathFor, t } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+  job: JobId;
+}
+const { lang, job: jobId } = Astro.props;
+const job = JOBS[jobId];
+const H = (p: string) => pathFor(lang, p);
+
+const data = loadLatestScores();
+const rows = data?.rows ?? [];
+const date = data?.date ?? '—';
+const meta = loadAgentsMeta();
+
+const list = jobRows(rows, jobId);
+const ranked = list.slice(0, 10);
+const top3 = list.slice(0, 3);
+const hasInstallsDelta = ranked.some((r) => r.installs_delta_7d != null);
+const hasGrowth = ranked.some((r) => (r.growth_pct ?? r.growth_30d_pct) != null);
+
+/** 实测（BETA）：优先 All models 榜，其次任一含它的榜 */
+const bench = loadBench();
+const benchFor = (slug: string) => {
+  if (!bench) return null;
+  const boards = [...bench.boards].sort((a, b) =>
+    a.model === 'all' ? -1 : b.model === 'all' ? 1 : 0,
+  );
+  for (const b of boards) {
+    const hit = b.agents.find((a) => a.agent === slug);
+    if (hit) return hit;
+  }
+  return null;
+};
+const hasBench = ranked.some((r) => benchFor(r.slug) != null);
+const pct = (x: number | null | undefined) => (x == null ? '—' : `${(x * 100).toFixed(1)}%`);
+const usd = (x: number | null | undefined) => (x == null ? '—' : `$${x.toFixed(3)}`);
+
+const verdict = top3.map((r) => r.name ?? r.slug).join(' · ');
+
+/* ── SEO / 结构化数据 ── */
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const pageUrl = new URL(H(`/best/${jobId}/`), SITE).href;
+const description =
+  lang === 'en'
+    ? `${job.title.en} — verdict first, evidence second. ${list.length} listed agents compared within form, snapshot ${date}.`
+    : `${job.title.zh} —— 先给结论、再给证据。${list.length} 个已收录条目在形态内比较，快照 ${date}。`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: job.title[lang],
+    numberOfItems: ranked.length,
+    url: pageUrl,
+    itemListElement: ranked.map((r, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: new URL(H(`/agent/${r.slug}/`), SITE).href,
+      name: r.name ?? r.slug,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: job.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q[lang],
+      acceptedAnswer: { '@type': 'Answer', text: f.a[lang] },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'AgentNews', item: SITE.href },
+      { '@type': 'ListItem', position: 2, name: job.title[lang], item: pageUrl },
+    ],
+  },
+];
+
+const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-semi' : 'b-closed');
+---
+
+<Base lang={lang} pageTitle={job.title[lang]} description={description} jsonLd={jsonLd}>
+  <div class="page-head">
+    <div class="crumbs">
+      <a href={H('/')}>AgentNews</a><span>/</span><span>{t(lang, 'best.crumb')}</span>
+    </div>
+    <span class="eyebrow">{t(lang, 'best.eyebrow', { date })}</span>
+    <h1>{job.title[lang]}</h1>
+    <p class="lede">{job.lede[lang]}</p>
+  </div>
+
+  <div class="verdict">
+    <span class="verdict-tag">{t(lang, 'best.verdict')}</span>
+    <p class="verdict-line">{verdict}</p>
+    <p class="verdict-sub">
+      {t(lang, 'best.verdictSub', { n: list.length, date })}
+    </p>
+  </div>
+
+  <section class="section" style="padding-top:34px">
+    <div class="section-title">
+      <h2>{t(lang, 'best.howto')}</h2>
+      <span class="muted">{t(lang, 'best.howtoHint')}</span>
+    </div>
+    <div class="grid">
+      {job.scenarios.map((s) => (
+        <div class="card">
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0">{s[lang]}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>{t(lang, 'best.table')}</h2>
+      <span class="muted">{t(lang, 'best.tableHint', { n: list.length, date })}</span>
+    </div>
+    <div class="box">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="pos">#</th>
+              <th>Agent</th>
+              <th class="hide-sm">{t(lang, 'best.col.form')}</th>
+              <th class="num">{t(lang, 'metric.score')}</th>
+              {hasInstallsDelta && <th class="num hide-sm">{t(lang, 'metric.delta7dInstalls')}</th>}
+              {hasGrowth && <th class="num hide-sm">{t(lang, 'metric.growth30d')}</th>}
+              {hasBench && <th class="num hide-sm">{t(lang, 'best.col.pass')}</th>}
+              {hasBench && <th class="num hide-sm">{t(lang, 'best.col.cost')}</th>}
+              <th class="hide-sm">{t(lang, 'metric.license')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ranked.map((r, i) => {
+              const b = benchFor(r.slug);
+              return (
+                <tr>
+                  <td class="pos">{i + 1}</td>
+                  <td>
+                    <div class="agent-cell">
+                      <AgentIcon
+                        slug={r.slug}
+                        name={r.name ?? r.slug}
+                        icon={meta[r.slug]?.icon}
+                        iconFallback={meta[r.slug]?.iconFallback}
+                        size={26}
+                      />
+                      <a class="name" href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
+                      <span class={`badge ${bucketBadge(r.oss_bucket)}`}>{t(lang, `bucket.${r.oss_bucket}`)}</span>
+                    </div>
+                  </td>
+                  <td class="hide-sm mono muted" style="font-size:11px">{formLabel(lang, r.form)}</td>
+                  <td class="num"><strong>{r.score ?? '—'}</strong></td>
+                  {hasInstallsDelta && (
+                    <td class="num hide-sm">{fmtSigned(r.installs_delta_7d)}</td>
+                  )}
+                  {hasGrowth && <td class="num hide-sm">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</td>}
+                  {hasBench && <td class="num hide-sm">{pct(b?.passRate)}</td>}
+                  {hasBench && <td class="num hide-sm">{usd(b?.costPerPass)}</td>}
+                  <td class="hide-sm mono muted" style="font-size:11px">
+                    {meta[r.slug]?.license ?? '—'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {hasBench && (
+        <p class="disclosure">{t(lang, 'best.disclosure')}</p>
+      )}
+    </div>
+    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <a class="btn btn-primary" href={H('/top/open/all/month/')}>{t(lang, 'best.openBoard')}</a>
+      {list.length >= 2 && (
+        <a class="btn" href={`${H('/compare/')}?a=${list[0]!.slug}&b=${list[1]!.slug}`}>
+          {t(lang, 'best.compareTop')}
+        </a>
+      )}
+      <a class="btn" href={H('/about/')}>{t(lang, 'best.method')}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title"><h2>{t(lang, 'best.faq')}</h2></div>
+    <div class="faq">
+      {job.faq.map((f) => (
+        <details>
+          <summary>{f.q[lang]}</summary>
+          <p>{f.a[lang]}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <Newsletter lang={lang} source={`best-${jobId}`} />
+  </section>
+</Base>
+
+<style>
+  .verdict {
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    padding: 16px 18px;
+    margin-top: 18px;
+  }
+  .verdict-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .verdict-line {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-top: 6px;
+  }
+  .verdict-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 5px;
+  }
+  .disclosure {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-3);
+    padding: 10px 14px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.6;
+  }
+  .faq { display: grid; gap: 0; border: 1px solid var(--rule); background: var(--paper-2); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary {
+    cursor: pointer;
+    padding: 13px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before { content: '＋'; color: var(--accent); margin-right: 9px; font-family: var(--mono); }
+  .faq details[open] summary::before { content: '－'; }
+  .faq p { padding: 0 16px 14px 34px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin: 0; }
+</style>

@@ -10,8 +10,16 @@
  * - view      页面浏览（每页一次）
  * - compare   对比器里选满 ≥2 个候选
  * - out       外链点击（官网 / 安装 / 商店）
+ * - search    搜索选中（agent slug 记在 a）
+ * - pick      首页选型器完成一次跳转
+ * - watch     关注（加入技术栈）
+ * - subscribe 订阅成功（由前端在 /api/subscribe 成功后补记）
+ * - badge     复制徽章
+ * - share     复制对比链接（带上 A/B/C 候选）
+ * - download  数据下载
  *
- * 这些事件用于计算北极星「每周决策会话」= 有 compare 或 out 的独立 session。
+ * 这些事件用于计算北极星「每周决策会话」= 有 compare 或 out 的独立 session；
+ * 新事件先落库，口径扩展在 ops/stats.mjs 里逐步纳入。
  */
 interface Env {
   DB: D1Database;
@@ -23,7 +31,18 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-const ALLOWED = new Set(['view', 'compare', 'out']);
+const ALLOWED = new Set([
+  'view',
+  'compare',
+  'out',
+  'search',
+  'pick',
+  'watch',
+  'subscribe',
+  'badge',
+  'share',
+  'download',
+]);
 
 /** 单次请求体上限：正常事件 < 400B，超过直接丢弃（防刷） */
 const MAX_BODY_BYTES = 2048;

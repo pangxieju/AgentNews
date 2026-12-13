@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { bucketText, formLabel, type Lang, pathFor, t } from '../i18n/dict';
-import { visit } from '../lib/nav';
+import { track, visit } from '../lib/nav';
 import {
   readRecent,
   readSearchIndex,
@@ -182,6 +182,7 @@ export default function CommandPalette({ lang }: Props) {
   const choose = (result: Result | undefined) => {
     if (!result) return;
     const href = result.kind === 'agent' ? hrefOf(result.agent) : result.page.h;
+    track('search', { a: result.kind === 'agent' ? result.agent.s : '' });
     rememberVisit(href);
     setOpen(false);
     visit(href);
