@@ -1,6 +1,62 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "items": [
+    {
+      "source": "The Verge",
+      "date": "2026-12-14",
+      "url": "https://www.theverge.com/tech/1055733/google-gemini-ai-agent",
+      "title": "Gemini AI is getting a Muse-like agentic makeover",
+      "summary": "Google is giving Gemini a big revamp that makes it look and work more similarly to buzzy AI agents like Meta's Muse. Google is playing a little catch-up here. While Google arguably beat Meta to AI agents with the impressive Gemini Spark…",
+      "category": "agents"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-14",
+      "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning",
+      "title": "Publishers say Meta planned book-scanning operation to train AI on millions of titles",
+      "summary": "Meta aimed to avoid book piracy concerns when training its AI models by purchasing millions of physical copies and running them through industrial scanners - potentially destroying them in the process, according to a report from…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-14",
+      "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+      "title": "Google’s new Gemini agent takes on Muse and Instinct",
+      "summary": "Google is making the new Gemini agent available to users in the U.S., Canada, Australia, and South Korea.",
+      "category": "agents"
+    },
+    {
+      "source": "MIT Technology Review",
+      "date": "2026-12-14",
+      "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+      "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+      "summary": "Drug companies pay billions of dollars to doctors each year for market research, trying to understand why they prescribe the way they do, but a wave of startups is betting that they’ll try a cheaper and faster approach: paying to…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-14",
+      "url": "https://arxiv.org/abs/2612.17398",
+      "title": "Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic's Lean Mechanisation of Fermat's Last Theorem",
+      "summary": "arXiv:2612.17398v1 Announce Type: new Abstract: Large-scale autonomous formalisation raises an assurance question beyond proof correctness: whether intermediate formal objects represent the mathematics they are intended to capture. We…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-14",
+      "url": "https://arxiv.org/abs/2612.17405",
+      "title": "LLMs as Automated Trading Strategy Generators",
+      "summary": "arXiv:2612.17405v1 Announce Type: new Abstract: Many domains require transforming large datasets into solutions that are both executable and explainable, despite large design spaces and limited model context. Pure LLM prompting is often…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-14",
+      "url": "https://arxiv.org/abs/2612.17425",
+      "title": "Parasitic-Free Three-Frequency Laws for Positive Relaxation Ports",
+      "summary": "arXiv:2612.17425v1 Announce Type: new Abstract: Before a machine learning model can identify physical relaxation dynamics from frequency response measurements, it must separate intrinsic dissipation from boundary parasitics.…",
+      "category": "research"
+    },
     {
       "source": "TechCrunch",
       "date": "2026-12-13",
@@ -15,6 +71,14 @@
       "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
       "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
       "summary": "Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.",
+      "category": "research"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-13",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "title": "Claude users’ biggest request is AI safety",
+      "summary": "Anthropic asked 490,074 Claude and Claude Code users about how AI has affected their lives and what they want from the company.",
       "category": "research"
     },
     {

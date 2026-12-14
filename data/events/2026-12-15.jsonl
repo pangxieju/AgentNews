@@ -1,0 +1,12 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"prompt","date":"2026-12-15","title":"Codex CLI 系统提示词更新到 0.177.4","detail":"0.177.3 → 0.177.4"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-15","title":"Qwen Code 更新到 0.30.0","detail":"0.29.10 → 0.30.0"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-15","title":"Amp 更新到 0.0.1797264054-g4f961c","detail":"0.0.1797177637-gd129ff → 0.0.1797264054-g4f961c"}
+{"slug":"grok-build","name":"Grok Build","kind":"prompt","date":"2026-12-15","title":"Grok Build 系统提示词更新到 2.0.21","detail":"2.0.15 → 2.0.21"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-15","title":"Qoder 更新到 1.1.112","detail":"1.1.111 → 1.1.112"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-15","title":"Orca 更新到 v1.4.310","detail":"v1.4.309 → v1.4.310"}
+{"slug":"agno","name":"Agno","kind":"version","date":"2026-12-15","title":"Agno 更新到 3.3.4","detail":"3.3.3 → 3.3.4"}
+{"slug":"cloudflare-agents","name":"Cloudflare Agents","kind":"version","date":"2026-12-15","title":"Cloudflare Agents 更新到 0.36.2","detail":"0.36.0 → 0.36.2"}
+{"slug":"eino","name":"Eino","kind":"version","date":"2026-12-15","title":"Eino 更新到 v0.9.24","detail":"v0.9.23 → v0.9.24"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-15","title":"OpenHarness 更新到 v1.4.72_desktop","detail":"v1.4.66_desktop → v1.4.72_desktop"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-15","title":"Hermes Agent 更新到 v1.0.4","detail":"v1.0.3 → v1.0.4"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-15","title":"Feynman 更新到 v0.5.84","detail":"v0.5.83 → v0.5.84"}
