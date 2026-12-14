@@ -1025,6 +1025,7 @@ ${mapPanel}
     function mount(id, aria, config) {
       var host = document.getElementById(id);
       if (!host) return;
+      var fallback = host.innerHTML;
       host.classList.add('mounted');
       void host.offsetHeight;
       host.textContent = '';
@@ -1032,7 +1033,12 @@ ${mapPanel}
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', aria);
       host.appendChild(canvas);
-      new Chart(canvas, config);
+      try {
+        new Chart(canvas, config);
+      } catch (err) {
+        host.classList.remove('mounted');
+        host.innerHTML = fallback;
+      }
     }
     var daily = payload.daily || [];
     if (daily.length) {
