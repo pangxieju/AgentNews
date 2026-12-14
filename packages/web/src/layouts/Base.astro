@@ -4439,14 +4439,359 @@ const NAV_ICONS = [
           background: var(--sunset);
         }
       }
+      /* ══════════════════════════════════════════════════════════════
+         VICE MOTION 2026-12 — 更夸张的 GTA6 动效层
+         环境光漂移 / 霓虹光标 / 日落渐变流动 / 海报标题下砸 /
+         数字跳表 / 列表错峰 / 贴纸歪头 / 圆形主题擦除
+         ══════════════════════════════════════════════════════════════ */
+
+      /* 应用层浮在环境光之上 */
+      .app-shell { position: relative; z-index: 1; }
+
+      /* 环境光：缓慢漂移的落日云团 */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: -22vmax;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(34vmax 26vmax at 20% 16%, var(--glow-1), transparent 68%),
+          radial-gradient(30vmax 24vmax at 82% 74%, var(--glow-2), transparent 70%),
+          radial-gradient(26vmax 20vmax at 58% 28%, var(--glow-3), transparent 72%);
+        animation: an-ambient 28s ease-in-out infinite alternate;
+      }
+      @keyframes an-ambient {
+        0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+        50% { transform: translate3d(1.5%, 2%, 0) scale(1.07); }
+        100% { transform: translate3d(-1%, 2.5%, 0) scale(1.03); }
+      }
+
+      /* 霓虹光标：跟随指针的落日光斑（仅精确指针） */
+      .an-cursor-glow {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 560px;
+        height: 560px;
+        margin: -280px 0 0 -280px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--glow-1) 0%, var(--glow-2) 42%, transparent 70%);
+        pointer-events: none;
+        opacity: 0;
+        z-index: 1;
+        transform: translate3d(-999px, -999px, 0);
+        transition: opacity 0.4s ease;
+        will-change: transform;
+      }
+      body.an-cursor-on .an-cursor-glow { opacity: 0.85; }
+
+      /* 日落渐变：缓慢流动 */
+      @keyframes an-sunset-pan {
+        from { background-position: 0% 50%; }
+        to { background-position: 100% 50%; }
+      }
+      .rail-nav a[aria-current='page'],
+      .btn-primary,
+      .console-top,
+      .wire-tag,
+      .snap-facts > div:first-child,
+      .segmented a[aria-current='page'],
+      .segmented button[aria-current='page'],
+      .tab[aria-current='page'],
+      .chip[aria-pressed='true'],
+      .lead-grid::before,
+      .site-foot::before,
+      .tabbar [aria-current='page']::before,
+      .an-progress {
+        background-size: 220% 100%;
+        animation: an-sunset-pan 7s ease-in-out infinite alternate;
+      }
+      .rail-nav a[aria-current='page'] {
+        animation: an-neon-breathe 2.8s ease-in-out infinite,
+          an-sunset-pan 7s ease-in-out infinite alternate;
+      }
+      @keyframes an-neon-breathe {
+        0%,
+        100% {
+          box-shadow: 2px 2px 0 var(--sticker),
+            0 0 10px color-mix(in srgb, var(--accent) 24%, transparent);
+        }
+        50% {
+          box-shadow: 2px 2px 0 var(--sticker),
+            0 0 22px color-mix(in srgb, var(--accent) 52%, transparent);
+        }
+      }
+
+      /* 章节标尺：一小段流动的落日 */
+      .section-title { position: relative; }
+      .section-title::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 92px;
+        height: 2px;
+        border-radius: 2px;
+        background-image: var(--sunset);
+        background-size: 220% 100%;
+        animation: an-sunset-pan 6s ease-in-out infinite alternate;
+      }
+
+      /* eyebrow 灯管闪烁 */
+      @keyframes an-neon-flicker {
+        0%, 17%, 19%, 57%, 59%, 100% { opacity: 1; }
+        18%, 58% { opacity: 0.32; }
+      }
+      .masthead .eyebrow::before,
+      .page-head .eyebrow::before,
+      .news-head .eyebrow::before {
+        animation: an-neon-flicker 5.5s steps(1, end) infinite;
+      }
+
+      /* 海报标题下砸 + 贴纸横杠 */
+      @keyframes an-slam {
+        0% { opacity: 0; transform: translateY(20px) scale(1.04) rotate(-0.8deg); }
+        55% { opacity: 1; transform: translateY(-3px) scale(0.995) rotate(0.25deg); }
+        100% { opacity: 1; transform: none; }
+      }
+      .masthead-title,
+      .page-head h1,
+      .news-head h1 {
+        animation: an-slam 0.6s cubic-bezier(0.18, 0.9, 0.24, 1.08) backwards;
+        transform-origin: left bottom;
+      }
+      .masthead-title::after,
+      .page-head h1::after,
+      .news-head h1::after {
+        content: '';
+        display: block;
+        width: 92px;
+        height: 5px;
+        margin-top: 14px;
+        border-radius: 2px;
+        background-image: var(--sunset);
+        background-size: 220% 100%;
+        box-shadow: 2px 2px 0 var(--sticker);
+        transform: skewX(-16deg) rotate(-1deg);
+        animation: an-sunset-pan 5s ease-in-out infinite alternate;
+      }
+      .page-head h1::after,
+      .news-head h1::after { width: 64px; height: 4px; margin-top: 10px; }
+
+      /* 首页贴纸：斜置的 VICE INDEX */
+      .masthead::after {
+        content: 'VICE INDEX · 2026';
+        position: absolute;
+        right: -6px;
+        top: 2px;
+        padding: 6px 12px;
+        background: var(--ink);
+        color: var(--paper-2);
+        font: 600 9px/1 var(--mono);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        transform: rotate(3.5deg);
+        box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 62%, transparent);
+        pointer-events: none;
+        z-index: 2;
+      }
+      @media (max-width: 720px) { .masthead::after { display: none; } }
+
+      /* 入场错峰 */
+      @keyframes an-rise-in {
+        0% { opacity: 0; transform: translateY(14px); }
+        100% { opacity: 1; transform: none; }
+      }
+      @keyframes an-pop-up {
+        0% { opacity: 0; transform: translateY(12px) scale(0.96) rotate(-1.2deg); }
+        100% { opacity: 1; transform: none; }
+      }
+      .masthead-lede,
+      .page-head .lede,
+      .news-head .lede { animation: an-rise-in 0.5s ease 0.1s backwards; }
+      .snap-facts > div { animation: an-pop-up 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) backwards; }
+      .snap-facts > div:nth-child(2) { animation-delay: 0.06s; }
+      .snap-facts > div:nth-child(3) { animation-delay: 0.12s; }
+      .console { animation: an-rise-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards; }
+      .trust-strip { animation: an-rise-in 0.5s ease 0.2s backwards; }
+      .console-list > * { animation: an-rise-in 0.4s ease backwards; }
+      .console-list > :nth-child(2) { animation-delay: 0.03s; }
+      .console-list > :nth-child(3) { animation-delay: 0.06s; }
+      .console-list > :nth-child(4) { animation-delay: 0.09s; }
+      .console-list > :nth-child(5) { animation-delay: 0.12s; }
+      .console-list > :nth-child(6) { animation-delay: 0.15s; }
+      .console-list > :nth-child(7) { animation-delay: 0.18s; }
+      .console-list > :nth-child(8) { animation-delay: 0.21s; }
+      .verdict-row { animation: an-rise-in 0.4s ease backwards; }
+      .verdict-row:nth-of-type(2) { animation-delay: 0.05s; }
+      .verdict-row:nth-of-type(3) { animation-delay: 0.1s; }
+
+      /* 悬停：贴纸歪头 / 图标转头 / 行位移 */
+      @keyframes an-sticker-jig {
+        0% { transform: rotate(-4deg); }
+        26% { transform: rotate(6deg) scale(1.08); }
+        52% { transform: rotate(-2deg) scale(1.02); }
+        76% { transform: rotate(4deg) scale(1.06); }
+        100% { transform: rotate(3deg) scale(1.05); }
+      }
+      a:hover > .brand-mark,
+      .rail-brand:hover .brand-mark,
+      .brand:hover .brand-mark {
+        animation: an-sticker-jig 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+      }
+
+      .agent-icon { transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      a:hover .agent-icon { transform: rotate(-4deg) scale(1.09); }
+
+      .console-row,
+      .verdict-row,
+      .week-row,
+      .mini-row,
+      .news-row,
+      .form-row {
+        transition: background-color 0.16s ease, box-shadow 0.16s ease,
+          transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .console-row:hover,
+      .verdict-row:hover,
+      .week-row:hover,
+      .mini-row:hover,
+      .news-row:hover,
+      .form-row:hover { transform: translateX(3px); }
+
+      .rail-brand:hover .rail-brand-text b,
+      .brand:hover .brand-name {
+        background-image: var(--sunset);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      .btn {
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease,
+          transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .btn-primary { position: relative; overflow: hidden; }
+      .btn-primary::after {
+        content: '';
+        position: absolute;
+        top: -60%;
+        bottom: -60%;
+        left: -60%;
+        width: 38%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+        transform: skewX(-18deg);
+        transition: left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        pointer-events: none;
+      }
+      .btn-primary:hover::after { left: 130%; }
+
+      .chip {
+        transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+          background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .chip:hover { transform: rotate(-2deg) translateY(-1px); }
+      .theme-btn svg { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+      .theme-btn:hover svg { transform: rotate(18deg) scale(1.1); }
+
+      /* 控制台顶栏：周期性掠过的光 */
+      .console { position: relative; }
+      .console::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 42px;
+        width: 42%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+        pointer-events: none;
+        z-index: 1;
+        transform: translateX(-140%) skewX(-16deg);
+        animation: an-top-shine 7.5s ease-in-out infinite;
+      }
+      @keyframes an-top-shine {
+        0%, 58% { transform: translateX(-140%) skewX(-16deg); }
+        82%, 100% { transform: translateX(280%) skewX(-16deg); }
+      }
+
+      /* 浮层 / 托盘 / 移动菜单：弹入 */
+      @keyframes an-pop-in {
+        from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes an-toast-pop {
+        from { opacity: 0; transform: translateY(12px) scale(0.94); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes an-tray-up {
+        from { opacity: 0; transform: translateY(100%); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes an-menu-in {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: none; }
+      }
+      .pal-dialog {
+        animation: an-pop-in 0.3s cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+        transform-origin: 50% 8%;
+      }
+      .cmp-combo-pop {
+        animation: an-pop-in 0.22s cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+        transform-origin: top center;
+      }
+      .an-toast { animation: an-toast-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+      .pin-tray { animation: an-tray-up 0.32s cubic-bezier(0.2, 0.9, 0.2, 1) backwards; }
+      .mobile-menu:not([hidden]) {
+        animation: an-menu-in 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) backwards;
+      }
+
+      /* 页面转场：更有俯冲感 */
+      @keyframes an-vt-in {
+        from { opacity: 0; transform: translateY(14px) scale(0.994); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes an-vt-out { to { opacity: 0; transform: scale(0.996); } }
+      ::view-transition-new(root) { animation-duration: 0.26s; }
+      ::view-transition-old(root) { animation-duration: 0.14s; }
+
+      /* 主题切换：从按钮位置扩散的圆形擦除 */
+      @keyframes an-theme-reveal {
+        from { clip-path: circle(0 at var(--an-vt-x, 50%) var(--an-vt-y, 50%)); }
+        to { clip-path: circle(150vmax at var(--an-vt-x, 50%) var(--an-vt-y, 50%)); }
+      }
+      html.an-theme-vt::view-transition-group(root) { animation-duration: 0.62s; }
+      html.an-theme-vt::view-transition-old(root) { animation: none; }
+      html.an-theme-vt::view-transition-new(root) {
+        animation: an-theme-reveal 0.62s cubic-bezier(0.6, 0, 0.25, 1) both;
+      }
+
+      /* 滚动入场：章节随滚动升起（Chromium 滚动时间线） */
+      @keyframes an-scroll-rise {
+        from { opacity: 0; transform: translateY(32px) scale(0.992); }
+        to { opacity: 1; transform: none; }
+      }
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .section {
+            animation: an-scroll-rise linear backwards;
+            animation-timeline: view();
+            animation-range: entry 0% entry 45%;
+          }
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .an-cursor-glow { display: none !important; }
       }
     </style>
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, 'app.skip')}</a>
     <div id="an-progress" class="an-progress" aria-hidden="true"></div>
+    <div class="an-cursor-glow" aria-hidden="true"></div>
 
     <div class="app-shell">
       <aside class="rail" aria-label="AgentNews">
@@ -4663,10 +5008,27 @@ const NAV_ICONS = [
             root.dataset.theme ||
             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           const next = current === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = next;
-          try {
-            localStorage.setItem('an-theme', next);
-          } catch {}
+          const apply = () => {
+            root.dataset.theme = next;
+            try {
+              localStorage.setItem('an-theme', next);
+            } catch {}
+          };
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (document.startViewTransition && !reduce) {
+            const rect = el.getBoundingClientRect();
+            root.style.setProperty('--an-vt-x', `${Math.round(rect.left + rect.width / 2)}px`);
+            root.style.setProperty('--an-vt-y', `${Math.round(rect.top + rect.height / 2)}px`);
+            root.classList.add('an-theme-vt');
+            const vt = document.startViewTransition(apply);
+            vt.finished.finally(() => {
+              root.classList.remove('an-theme-vt');
+              root.style.removeProperty('--an-vt-x');
+              root.style.removeProperty('--an-vt-y');
+            });
+          } else {
+            apply();
+          }
           return;
         }
 
@@ -4767,6 +5129,85 @@ const NAV_ICONS = [
         }
         fixKbd();
         document.addEventListener('astro:page-load', fixKbd);
+      })();
+    </script>
+    <script is:inline>
+      /* 霓虹光标：落日光斑跟随指针（仅在精确指针 + 允许动效时启用） */
+      (function () {
+        if (window.__anCursorInit) return;
+        try {
+          if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        } catch (_) {
+          return;
+        }
+        window.__anCursorInit = true;
+        var glow = null;
+        var tx = -999;
+        var ty = -999;
+        var cx = -999;
+        var cy = -999;
+        var raf = 0;
+
+        function ensure() {
+          glow = document.querySelector('.an-cursor-glow');
+          if (glow) document.body.classList.add('an-cursor-on');
+        }
+        function tick() {
+          raf = 0;
+          cx += (tx - cx) * 0.16;
+          cy += (ty - cy) * 0.16;
+          if (glow && glow.isConnected) {
+            glow.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+          }
+          if (Math.abs(tx - cx) > 0.6 || Math.abs(ty - cy) > 0.6) {
+            raf = requestAnimationFrame(tick);
+          }
+        }
+        window.addEventListener(
+          'pointermove',
+          function (e) {
+            tx = e.clientX;
+            ty = e.clientY;
+            if (!glow || !glow.isConnected) ensure();
+            if (!raf) raf = requestAnimationFrame(tick);
+          },
+          { passive: true },
+        );
+        ensure();
+        document.addEventListener('astro:page-load', ensure);
+      })();
+    </script>
+    <script is:inline>
+      /* 数字跳表：data-count 的读数从 0 滚到目标值 */
+      (function () {
+        function run() {
+          try {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var els = document.querySelectorAll('[data-count]');
+            for (var i = 0; i < els.length; i++) {
+              (function (el) {
+                if (el.getAttribute('data-count-done')) return;
+                var target = parseInt(el.getAttribute('data-count'), 10);
+                if (!isFinite(target)) return;
+                el.setAttribute('data-count-done', '1');
+                var start = 0;
+                var dur = 900;
+                function step(now) {
+                  if (!start) start = now;
+                  var p = Math.min(1, (now - start) / dur);
+                  var eased = 1 - Math.pow(1 - p, 3);
+                  el.textContent = String(Math.round(target * eased));
+                  if (p < 1) requestAnimationFrame(step);
+                }
+                el.textContent = '0';
+                requestAnimationFrame(step);
+              })(els[i]);
+            }
+          } catch (_) {}
+        }
+        run();
+        document.addEventListener('astro:page-load', run);
       })();
     </script>
     <script is:inline>

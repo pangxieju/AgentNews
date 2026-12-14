@@ -230,11 +230,11 @@ const jsonLd = [
     <dl class="snap-facts">
       <div>
         <dt>{t(lang, 'home.readout.listed')}</dt>
-        <dd>{listedRows.length}</dd>
+        <dd data-count={String(listedRows.length)}>{listedRows.length}</dd>
       </div>
       <div>
         <dt>{t(lang, 'home.readout.ranked')}</dt>
-        <dd>{rankedCount}</dd>
+        <dd data-count={String(rankedCount)}>{rankedCount}</dd>
       </div>
       <div>
         <dt>{t(lang, 'app.snapshot')}</dt>
@@ -529,7 +529,7 @@ const jsonLd = [
     display: flex;
     align-items: center;
     width: max-content;
-    animation: wire-scroll 72s linear infinite;
+    animation: wire-scroll 52s linear infinite;
     will-change: transform;
   }
   .wire:hover .wire-run,
@@ -631,7 +631,8 @@ const jsonLd = [
   }
   @media (prefers-reduced-motion: reduce) {
     .wire-run { animation: none !important; }
-    .wire-track { overflow-x: auto; }
+    .wire-track { overflow-x: auto; scrollbar-width: none; }
+    .wire-track::-webkit-scrollbar { display: none; }
     .wire-run[aria-hidden='true'] { display: none; }
     .wire-tag i { animation: none; }
   }

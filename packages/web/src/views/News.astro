@@ -73,11 +73,11 @@ const itemCount = category ? categoryNews(feed.items, category).length : feed.it
       </div>
       <div>
         <dt>{t(lang, 'news.storiesLabel')}</dt>
-        <dd>{itemCount}</dd>
+        <dd data-count={String(itemCount)}>{itemCount}</dd>
       </div>
       <div>
         <dt>{t(lang, 'news.sourcesLabel')}</dt>
-        <dd>{sourceCount}</dd>
+        <dd data-count={String(sourceCount)}>{sourceCount}</dd>
       </div>
     </dl>
   </header>
