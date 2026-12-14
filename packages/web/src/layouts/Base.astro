@@ -1764,6 +1764,36 @@ main { padding-top: 26px; }
       .agent-hero h1 { font-size: 26px; }
     }
 
+    /* ============ FRAME BUDGET PASS · 2026-12-14 ============ */
+    /* These loops animated background-position / box-shadow / opacity on large
+       or numerous surfaces, forcing a full repaint every frame — on a 60Hz
+       display that eats most of the 16.6ms budget before a scroll even starts.
+       The sunset look is identical when static, so motion now lives on hover
+       and one-shot entrances, which the compositor can run off the main thread. */
+    .rail-nav a[aria-current='page'],
+    .btn-primary,
+    .console-top,
+    .wire-tag,
+    .snap-facts > div:first-child,
+    .segmented a[aria-current='page'],
+    .segmented button[aria-current='page'],
+    .tab[aria-current='page'],
+    .chip[aria-pressed='true'],
+    .lead-grid::before,
+    .site-foot::before,
+    .tabbar [aria-current='page']::before,
+    .an-progress,
+    .section-title::after,
+    .masthead-title::after,
+    .page-head h1::after,
+    .news-head h1::after,
+    .masthead .eyebrow::before,
+    .page-head .eyebrow::before,
+    .news-head .eyebrow::before,
+    .rail-nav a[aria-current='page'] { animation: none !important; }
+    body::before { animation: none !important; }
+    .console::after { display: none !important; }
+
     </style>
   </head>
   <body>

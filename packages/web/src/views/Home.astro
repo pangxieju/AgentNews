@@ -17,6 +17,7 @@ import { JOBS, JOB_IDS, jobRows } from '../lib/jobs';
 import { featuredNews, loadNews, newsTitle } from '../lib/news';
 import { blogCategoryLabel, postExcerpt, postTitle, sortPosts } from '../lib/blog';
 import { PODCASTS } from '../lib/podcasts';
+import { formatMinutes, loadPodcastMedia, loadVideoMedia } from '../lib/media';
 import { type Lang, formLabel, pathFor, t } from '../i18n/dict';
 interface Props {
   lang: Lang;
@@ -103,6 +104,14 @@ const feed = loadNews();
 const homeNews = featuredNews(feed.items, 6);
 const wireNews = featuredNews(feed.items, 10);
 const homePosts = sortPosts().slice(0, 3);
+const videoMedia = loadVideoMedia();
+const latestVideos = [...videoMedia.items].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const podMedia = loadPodcastMedia();
+const latestEpisodes = PODCASTS.flatMap((show) =>
+  (podMedia.shows[show.slug]?.episodes ?? []).slice(0, 2).map((ep) => ({ show, ep })),
+)
+  .sort((a, b) => b.ep.date.localeCompare(a.ep.date))
+  .slice(0, 3);
 const recentEvents = (() => {
   const seen = new Set<string>();
   const out: AgentEvent[] = [];
@@ -220,6 +229,50 @@ const jsonLd = [
       </div>
     </dl>
   </header>
+  <section class="section home-media" aria-label={lang === 'en' ? 'Video and podcast' : '视频与播客'}>
+    <div class="media-grid">
+      <div class="media-panel">
+        <div class="section-title">
+          <h2><a href={H('/video/')}>{t(lang, 'video.latest')}</a></h2>
+          <a class="news-all" href={H('/video/')}>{t(lang, 'app.more')}</a>
+        </div>
+        <div class="vid-mini-list">
+          {latestVideos.map((v) => (
+            <a class="vid-mini" href={H('/video/')}>
+              <img src={v.thumb} alt="" width="128" height="72" loading="lazy" decoding="async" />
+              <span class="vid-mini-body">
+                <span class="vid-mini-title">{v.title}</span>
+                <span class="vid-mini-meta mono">{v.channel} · {v.date.slice(5)}</span>
+              </span>
+            </a>
+          ))}
+          {latestVideos.length === 0 && <p class="muted" style="padding:10px 0;font-size:12px">{t(lang, 'video.empty')}</p>}
+        </div>
+      </div>
+      <div class="media-panel">
+        <div class="section-title">
+          <h2><a href={H('/podcast/')}>{t(lang, 'podcast.latest')}</a></h2>
+          <a class="news-all" href={H('/podcast/')}>{t(lang, 'app.more')}</a>
+        </div>
+        <div class="pod-mini-list">
+          {latestEpisodes.map(({ show, ep }) => (
+            <a class="pod-mini" href={H(`/podcast/${show.slug}/`)}>
+              <span class="pod-art pod-mini-art" aria-hidden="true">{show.mark}</span>
+              <span class="pod-mini-body">
+                <span class="pod-mini-title">{ep.title}</span>
+                <span class="pod-mini-meta mono">
+                  {show.name} · {ep.date.slice(5)}
+                  {ep.duration ? ` · ${formatMinutes(ep.duration)}` : ''}
+                </span>
+              </span>
+              <span class="pod-mini-play" aria-hidden="true">▶</span>
+            </a>
+          ))}
+          {latestEpisodes.length === 0 && <p class="muted" style="padding:10px 0;font-size:12px">{t(lang, 'podcast.noEpisodes')}</p>}
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="section">
     <div class="section-title">
       <h2><a href={H('/news/')}>{t(lang, 'home.watchTitle')}</a></h2>
@@ -558,5 +611,30 @@ const jsonLd = [
       .wire-track::-webkit-scrollbar { display: none; }
       .wire-run[aria-hidden='true'] { display: none; }
       .wire-tag i { animation: none; }
+}
+/* 首页视频 / 播客模块（新增，排在新闻之前） */
+.home-media { margin-top: 30px; }
+.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.media-panel { padding: 14px 14px 8px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); min-width: 0; }
+.media-panel .section-title { margin-bottom: 9px; padding-bottom: 8px; }
+.media-panel .section-title h2 { font-size: 16px; }
+.vid-mini-list, .pod-mini-list { display: flex; flex-direction: column; }
+.vid-mini { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--rule); color: var(--ink); }
+.vid-mini:first-child, .pod-mini:first-child { border-top: 0; }
+.vid-mini img { width: 120px; height: 68px; object-fit: cover; border-radius: var(--r-xs); border: 1px solid var(--rule-2); display: block; background: var(--paper-3); }
+.vid-mini-title, .pod-mini-title { font-size: 13px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vid-mini-meta, .pod-mini-meta { display: block; margin-top: 4px; font-size: 10px; color: var(--ink-3); }
+.vid-mini:hover .vid-mini-title, .pod-mini:hover .pod-mini-title { text-decoration: underline; text-underline-offset: 2px; }
+.pod-mini { display: grid; grid-template-columns: 34px minmax(0, 1fr) 24px; gap: 11px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); color: var(--ink); }
+.pod-mini-art { width: 34px; height: 34px; font-size: 13px; border-radius: var(--r-xs); transform: none; box-shadow: 1.5px 1.5px 0 var(--sticker); }
+.pod-mini-play { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-3); color: var(--accent); font-size: 9px; }
+.pod-mini:hover .pod-mini-play { background: var(--sunset); color: #220914; }
+@media (max-width: 860px) {
+      .media-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+      .home-media { margin-top: 24px; }
+      .vid-mini { grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
+      .vid-mini img { width: 104px; height: 59px; }
 }
     </style>

@@ -22,7 +22,7 @@ const DICT: Dict = {
   'data.title': ['数据下载', 'Data'],
   'data.lede': ['快照、指标与引用格式。榜单数据可下载、可复现、可追溯。', 'Snapshots, metrics and citation formats. Ranked data is downloadable, reproducible and auditable.'],
   'home.closedPending': ['另有 {n} 个闭源条目待接入数据', 'Another {n} closed entries are awaiting data'],
-  'nav.index': ['总览', 'Index'],
+  'nav.index': ['首页', 'Home'],
   'nav.news': ['新闻', 'News'],
   'nav.board': ['榜单', 'Board'],
   'nav.compare': ['对比', 'Compare'],
