@@ -162,6 +162,7 @@ const NAV_ICONS = [
     <meta name="theme-color" content="#f7eee3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0716" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     {base.startsWith('/video') && (
       <>
         <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
@@ -1614,6 +1615,34 @@ main { padding-top: 26px; }
 .pod-cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .pod-note { margin-top: 26px; font: 10px/1.6 var(--mono); letter-spacing: 0.05em; color: var(--ink-4); }
 
+/* ============ PERF PASS · 2026-12-14 ============ */
+/* Footer is below the fold on every page: skip its layout/paint until it scrolls near. */
+.site-foot { content-visibility: auto; contain-intrinsic-size: auto 360px; }
+@media (max-width: 1024px) {
+  /* Blurred fixed bars are the most expensive paint on phones; solid paper is visually equivalent here. */
+  .topbar, .mobilebar, .tabbar, .rank-toolbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .topbar, .mobilebar { background: var(--paper); }
+  .tabbar { background: var(--paper-2); }
+  .rank-toolbar { background: var(--paper); }
+  /* The full-viewport ambient layer never needs to animate on a small screen. */
+  body::before { animation: none; }
+  /* Stop continuous paint animations once the first-screen entrance is over. */
+  .rail-nav a[aria-current='page'],
+  .btn-primary,
+  .console-top,
+  .wire-tag,
+  .snap-facts > div:first-child,
+  .segmented a[aria-current='page'],
+  .segmented button[aria-current='page'],
+  .tab[aria-current='page'],
+  .chip[aria-pressed='true'],
+  .tabbar [aria-current='page']::before,
+  .section-title::after,
+  .masthead-title::after,
+  .page-head h1::after,
+  .news-head h1::after { animation: none; }
+}
+
     
     </style>
   </head>
@@ -1825,7 +1854,7 @@ main { padding-top: 26px; }
 
     <script type="application/json" id="an-index" set:html={searchIndexJson}></script>
 
-    <CommandPalette client:load lang={lang} />
+    <CommandPalette client:idle lang={lang} />
     <PinTray client:idle lang={lang} />
 
     <script is:inline>
@@ -2059,7 +2088,35 @@ main { padding-top: 26px; }
           }
           function track(e, extra) {
             try {
-              var payload = JSON.stringify(Object.assign({ e: e, p: location.pathname, s: sid }, extra || {}));
+              var ref = '';
+              try {
+                if (document.referrer) {
+                  var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+                  if (host && host !== location.hostname) ref = host;
+                }
+              } catch (_) {}
+              var device = 'd';
+              try {
+                if (window.matchMedia('(max-width: 640px)').matches) device = 'm';
+                else if (window.matchMedia('(max-width: 1024px)').matches) device = 't';
+              } catch (_) {}
+              var utm = '';
+              try {
+                var sp = new URLSearchParams(location.search);
+                var src = sp.get('utm_source') || '';
+                var med = sp.get('utm_medium') || '';
+                if (src || med) utm = (src + '/' + med).replace(/\/$/, '').slice(0, 60);
+              } catch (_) {}
+              var base = {
+                e: e,
+                p: location.pathname,
+                s: sid,
+                l: (document.documentElement.lang || 'en').slice(0, 2).toLowerCase() === 'zh' ? 'zh' : 'en',
+                r: ref,
+                d: device,
+                u: utm,
+              };
+              var payload = JSON.stringify(Object.assign(base, extra || {}));
               if (navigator.sendBeacon) {
                 navigator.sendBeacon('/api/e', new Blob([payload], { type: 'application/json' }));
               }

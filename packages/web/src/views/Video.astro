@@ -74,7 +74,7 @@ const jsonLd = [
       <h2>{t(lang, 'video.latest')}</h2>
       <span class="muted">{t(lang, 'video.latestHint')}</span>
     </div>
-    <VideoGrid client:load lang={lang} items={media.items} channels={media.channels} />
+    <VideoGrid client:visible lang={lang} items={media.items} channels={media.channels} />
   </section>
 
   <div class="vid-cta">

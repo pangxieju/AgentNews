@@ -26,7 +26,8 @@
     "bench:icons": "pnpm --filter @agentnews/pipeline bench:icons",
     "collect:external": "node ops/collect-external.mjs",
     "candidates:external": "node ops/candidates-from-external.mjs",
-    "merge:yaml": "pnpm --filter @agentnews/pipeline merge:yaml"
+    "merge:yaml": "pnpm --filter @agentnews/pipeline merge:yaml",
+    "analytics:migrate": "node ops/migrate-analytics.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",

@@ -155,7 +155,10 @@ export default function CommandPalette({ lang }: Props) {
   const choose = (result: Result | undefined) => {
     if (!result) return;
     const href = result.kind === 'agent' ? hrefOf(result.agent) : result.page.h;
-    track('search', { a: result.kind === 'agent' ? result.agent.s : '' });
+    track('search', {
+      a: result.kind === 'agent' ? result.agent.s : '',
+      q: query.trim().slice(0, 80),
+    });
     rememberVisit(href);
     setOpen(false);
     visit(href);

@@ -238,7 +238,7 @@ const jsonLd = [
       ))}
     </div>
   </section>
-  <HomeConsole client:load items={consoleItems} jobs={consoleJobs} lang={lang} />
+  <HomeConsole client:visible items={consoleItems} jobs={consoleJobs} lang={lang} />
   <div class="trust-strip">
     <span><b>GitHub</b> stars · npm / PyPI downloads</span>
     <span>{lang === 'en' ? 'Scores compared ' : '只在'}<b>{lang === 'en' ? 'within form' : '形态内'}</b>{lang === 'en' ? ' only' : '比较'}</span>

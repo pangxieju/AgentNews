@@ -118,7 +118,7 @@ const linkCount = episodes.length;
       <span class="muted">{t(lang, 'podcast.latestHint')}</span>
     </div>
     {episodes.length > 0 ? (
-      <PodcastPlayer client:load lang={lang} showName={show.name} episodes={episodes} />
+      <PodcastPlayer client:visible lang={lang} showName={show.name} episodes={episodes} />
     ) : (
       <div class="show-sync">
         <p>{t(lang, 'podcast.noEpisodes')}</p>

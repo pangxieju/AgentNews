@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { type Lang, t } from '../i18n/dict';
 import type { VideoChannel, VideoItem } from '../lib/media';
+import { track } from '../lib/nav';
 import './VideoGrid.css';
 
 interface Props {
@@ -72,7 +73,10 @@ export default function VideoGrid({ lang, items, channels }: Props) {
                   <button
                     type="button"
                     class="vid-thumb"
-                    onClick={() => setActive(item.id)}
+                    onClick={() => {
+                      track('play', { a: `video:${item.channelSlug}` });
+                      setActive(item.id);
+                    }}
                     aria-label={`${t(lang, 'video.play')} — ${item.title}`}
                   >
                     <img

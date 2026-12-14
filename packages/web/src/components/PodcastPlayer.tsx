@@ -2,6 +2,7 @@ import { useRef, useState } from 'preact/hooks';
 import type { Lang } from '../i18n/dict';
 import { t } from '../i18n/dict';
 import type { PodcastEpisode } from '../lib/media';
+import { track } from '../lib/nav';
 import './PodcastPlayer.css';
 
 const minutes = (seconds: number, lang: Lang): string => {
@@ -32,10 +33,15 @@ export default function PodcastPlayer({ lang, showName, episodes }: Props) {
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState(false);
+  const played = useRef<Set<string>>(new Set());
 
   const toggle = (episode: PodcastEpisode) => {
     const audio = audioRef.current;
     if (!audio) return;
+    if (!played.current.has(episode.id)) {
+      played.current.add(episode.id);
+      track('play', { a: 'podcast' });
+    }
     if (active === episode.id) {
       if (audio.paused) audio.play().catch(() => setError(true));
       else audio.pause();

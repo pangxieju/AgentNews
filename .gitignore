@@ -18,3 +18,4 @@ ops/dispatch-worker/.trigger-key.local
 
 # wrangler 本地缓存/临时产物
 ops/dispatch-worker/.wrangler/
+.wrangler/

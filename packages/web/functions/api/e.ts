@@ -17,6 +17,14 @@
  * - badge     复制徽章
  * - share     复制对比链接（带上 A/B/C 候选）
  * - download  数据下载
+ * - play      站内播放（播客单集 / 视频，agent 记 show slug 或 video id）
+ *
+ * 流量维度（2026-12-14 起）：
+ * - lang 页面语言（zh/en）
+ * - ref  外部来源域名（只看 host，不含完整 URL）
+ * - dev  设备档位（m 手机 / t 平板 / d 桌面，按视口宽度）
+ * - utm  活动来源（utm_source/utm_medium）
+ * - q    搜索词（仅 search 事件）
  *
  * 这些事件用于计算北极星「每周决策会话」= 有 compare 或 out 的独立 session；
  * 新事件先落库，口径扩展在 ops/stats.mjs 里逐步纳入。
@@ -42,6 +50,7 @@ const ALLOWED = new Set([
   'badge',
   'share',
   'download',
+  'play',
 ]);
 
 /** 单次请求体上限：正常事件 < 400B，超过直接丢弃（防刷） */
@@ -65,6 +74,11 @@ export const onRequestPost = async (ctx: { request: Request; env: Env }): Promis
       p?: string;
       a?: string;
       s?: string;
+      l?: string;
+      r?: string;
+      d?: string;
+      u?: string;
+      q?: string;
     };
     const event = clip(body.e, 20);
     if (!ALLOWED.has(event)) {
@@ -75,6 +89,11 @@ export const onRequestPost = async (ctx: { request: Request; env: Env }): Promis
     const session = clip(body.s, 40);
     const path = clip(body.p, 160);
     const agent = clip(body.a, 60);
+    const lang = body.l === 'zh' ? 'zh' : body.l === 'en' ? 'en' : '';
+    const ref = clip(body.r, 80);
+    const device = ['m', 't', 'd'].includes(body.d ?? '') ? (body.d as string) : '';
+    const utm = clip(body.u, 60);
+    const q = clip(body.q, 80);
 
     if (!session) {
       // 没有 session 就不写（无法去重、也无法限流）
@@ -83,9 +102,9 @@ export const onRequestPost = async (ctx: { request: Request; env: Env }): Promis
 
     // 单条 SQL 完成限流 + 写入：窗口内超过上限时 SELECT 不产出行，INSERT 自然跳过
     await ctx.env.DB.prepare(
-      `INSERT INTO events (ts, event, path, agent, session, country)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6
-       WHERE (SELECT COUNT(*) FROM events WHERE session = ?5 AND ts >= ?7) < ?8`,
+      `INSERT INTO events (ts, event, path, agent, session, country, lang, ref, dev, utm, q)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11
+       WHERE (SELECT COUNT(*) FROM events WHERE session = ?5 AND ts >= ?12) < ?13`,
     )
       .bind(
         now,
@@ -94,6 +113,11 @@ export const onRequestPost = async (ctx: { request: Request; env: Env }): Promis
         agent,
         session,
         country,
+        lang,
+        ref,
+        device,
+        utm,
+        q,
         now - 60_000,
         MAX_EVENTS_PER_MINUTE,
       )
