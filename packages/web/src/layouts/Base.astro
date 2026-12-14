@@ -1661,7 +1661,109 @@ main { padding-top: 26px; }
   .news-head h1::after { animation: none; }
 }
 
-    
+    /* ============ UI CONSISTENCY PASS · 2026-12-14 ============ */
+    /* Single source of truth for radii, lines, control geometry, title roles and
+       hover/focus states. Every primitive below maps to one radius step:
+         xs 6px    buttons, inputs, chips, badges, tags
+         thumb 8px small media / icon tiles / list rows
+         sm 10px   menus, popovers, code wells
+         r 14px    cards, panels, tables
+         lg 20px   large bands, dialogs, sheets
+         pill      nav pills, segmented switches, status chips            */
+    :root {
+      --rc-xs: 6px;
+      --rc-thumb: 8px;
+      --rc-sm: 10px;
+      --rc: 14px;
+      --rc-lg: 20px;
+      --line: 1px solid var(--rule);
+      --line-strong: 1px solid var(--rule-2);
+      --control-h: 34px;
+      --control-h-sm: 28px;
+    }
+
+    /* ---- controls: one geometry across every page ---- */
+    button, input, select, textarea, kbd { font-family: inherit; }
+    .btn, .btn-sm, .chip, .badge, .tag, .mv, .pin-btn, .link-row a,
+    .cmp-presets a, .cmp-presets button, .console-tab, .rank-search,
+    .rail-task, .rail-forms a, .blog-tag, .news-tag, .search-trigger-kbd,
+    .rail-search kbd, .console-search kbd, code { border-radius: var(--rc-xs); }
+
+    .btn { height: var(--control-h); padding: 0 14px; gap: 6px; font: 550 12.5px/1 var(--sans); }
+    .btn-sm { height: var(--control-h-sm); padding: 0 10px; font-size: 11.5px; }
+    .chip { height: 24px; padding: 0 10px; font: 500 11.5px/1 var(--sans); }
+    .badge { height: 18px; padding: 0 6px; font: 500 10px/18px var(--mono); letter-spacing: 0.02em; }
+    .tag, .mv { padding: 0 6px; font-size: 10px; line-height: 18px; }
+    .console-tab { padding: 6px 10px; font: 500 12px/1.2 var(--sans); }
+
+    /* ---- menus, popovers, wells, media tiles ---- */
+    .cmp-combo-pop, .cmp-combo-opt, .cmd-row, .pal-item, .pal-page-mark,
+    .bench-tip, .pod-open, .pod-why, .show-related-item, .agent-icon,
+    .pod-art, .console-row { border-radius: var(--rc-sm); }
+
+    /* ---- cards, panels, tables ---- */
+    .card, .box, .panel, .table-wrap, .form-index, .blog-card, .pod-card,
+    .pod-goal, .pod-cta, .cmp-wrap, .grid > *, .warn, .notice { border-radius: var(--rc); }
+
+    /* ---- large bands, dialogs, sheets ---- */
+    .cta-band, .agent-hero, .cmp-verdict, .readout, .pal-dialog { border-radius: var(--rc-lg); }
+
+    /* ---- pills ---- */
+    .segmented, .segmented a, .segmented button,
+    .pin-tray-list li { border-radius: var(--r-pill); }
+
+    /* keep small circular/dot affordances circular */
+    .cr-add, .rail-task i, .eyebrow::before,
+    .masthead .eyebrow::before, .page-head .eyebrow::before,
+    .news-head .eyebrow::before { border-radius: 50%; }
+
+    /* ---- page titles: two sanctioned roles ---- */
+    /* Poster role (index + tool pages): Anton uppercase on EN, locked size. */
+    .blog-head h1, .pod-head h1, .vid-head h1 { font-size: clamp(30px, 3.4vw, 44px); }
+    :lang(en) .blog-head h1, :lang(en) .pod-head h1, :lang(en) .vid-head h1 {
+      font-family: var(--display); font-weight: 400; text-transform: uppercase;
+      letter-spacing: 0.005em; line-height: 1.08;
+    }
+    /* Editorial role (article + entity detail): body face, one size family, for readability. */
+    .post-head h1, .show-title-copy h1 { font: 700 clamp(29px, 3.6vw, 42px)/1.1 var(--sans); letter-spacing: -0.03em; text-wrap: balance; }
+    .agent-hero h1 { font: 700 clamp(26px, 3vw, 38px)/1.1 var(--sans); letter-spacing: -0.03em; }
+    .section-title h2 { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; }
+    .box-body { padding: 20px; }
+
+    /* ---- type floor for chrome labels (was 8–9.5px) ---- */
+    .masthead .eyebrow, .page-head .eyebrow, .news-head .eyebrow,
+    .blog-cat, .search-trigger-kbd, .snap-facts dt, .rail-links { font-size: 10px; }
+
+    /* ---- lines: hairlines are always rule / rule-2 ---- */
+    .card, .box, .panel, .table-wrap, .form-index, .readout, .snap-facts,
+    .rank-search, .rank-toolbar, .pod-card, .pod-goal, .blog-card { border-color: var(--rule); }
+    .rank-search, .rail-search, .theme-btn, .mobilebar-icon, .mobilebar-menu,
+    .btn, .chip { border-color: var(--rule-2); }
+
+    /* ---- hover / focus: same language per control type ---- */
+    .btn:hover { border-color: var(--ink); box-shadow: 3px 3px 0 var(--sticker); transform: translate(-1px, -1px); }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--sticker); }
+    .chip:hover { border-color: var(--rule-2); background: var(--paper-3); color: var(--ink); }
+    .segmented a:hover, .segmented button:hover { background: var(--paper-3); }
+    .theme-btn:hover, .mobilebar-icon:hover, .mobilebar-menu:hover,
+    .rail-search:hover { border-color: var(--ink-4); background: var(--paper-3); color: var(--ink); }
+    .rank-search:focus-within { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 1px;
+    }
+
+    /* keep touch targets on tablet/phone after the geometry reset above */
+    @media (max-width: 1024px) {
+      .btn { height: auto; min-height: 40px; padding-top: 9px; padding-bottom: 9px; }
+      .btn-sm { min-height: 34px; }
+      .chip { height: auto; min-height: 36px; padding: 7px 10px; }
+    }
+    @media (max-width: 640px) {
+      .blog-head h1, .pod-head h1, .vid-head h1 { font-size: 29px; }
+      .post-head h1, .show-title-copy h1 { font-size: 28px; }
+      .agent-hero h1 { font-size: 26px; }
+    }
+
     </style>
   </head>
   <body>
