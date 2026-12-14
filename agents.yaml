@@ -1877,3 +1877,17 @@
   note: Muse Code 官方 SDK / 文档仓库；Terminal-Bench 有提交（Muse Wonder）
   sources:
     - { kind: github, identifier: meta-models/muse-code-sdk, is_primary: true }
+
+# 用户提交收录（GitHub Issues 核对，2026-12-14）
+# Issue #5 · 官方站点核过：ZCode 桌面应用 v4.2.0（macOS / Windows），
+# 浏览器与终端为附加入口；按本站分类归 desktop（提交时误填 platform）。
+- slug: zcode
+  name: ZCode
+  vendor: Zhipu AI (智谱)
+  form: desktop
+  oss_bucket: open
+  license_id: Apache-2.0
+  homepage: https://zcode.z.ai/
+  note: AI 编程工作台：桌面 / 浏览器 / 终端多端；Z.ai 官方 GLM Agent Harness
+  sources:
+    - { kind: github, identifier: zai-org/ZCode, is_primary: true }
