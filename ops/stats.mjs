@@ -80,7 +80,7 @@ const run = async () => {
   const byEvent = Object.fromEntries(totals.map((t) => [t.event, { n: Number(t.n), sessions: Number(t.sessions) }]));
 
   const daily = await d1(
-    "SELECT date(ts / 1000, 'unixepoch') AS d, COUNT(*) AS views, COUNT(DISTINCT session) AS sessions FROM events WHERE ts >= ? AND event = 'view' GROUP BY d ORDER BY d",
+    "SELECT date(ts / 1000, 'unixepoch', '+8 hours') AS d, COUNT(*) AS views, COUNT(DISTINCT session) AS sessions FROM events WHERE ts >= ? AND event = 'view' GROUP BY d ORDER BY d",
     [since],
   );
   const decisionSessions = await one(
@@ -188,7 +188,7 @@ const run = async () => {
   const trendLabel = trend === null ? '—' : `${trend >= 0 ? '+' : ''}${trend.toFixed(0)}%`;
   const devName = { m: '手机', t: '平板', d: '桌面', '??': '未知' };
 
-  console.log(`\nAgentNews · 最近 ${days} 天（${report.range.since.slice(0, 10)} → ${report.range.until.slice(0, 10)}）\n`);
+  console.log(`\nAgentNews · 最近 ${days} 天（${report.range.since.slice(0, 10)} → ${report.range.until.slice(0, 10)}，按北京时间分日）\n`);
   console.log('  总览');
   console.log(`    页面浏览        ${fmt(totalViews)} 次 / ${fmt(viewedSessions)} sessions`);
   console.log(`    人均浏览        ${report.totals.pagesPerSession.toFixed(2)} 页`);

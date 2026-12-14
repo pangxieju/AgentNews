@@ -1618,6 +1618,10 @@ main { padding-top: 26px; }
 /* ============ PERF PASS · 2026-12-14 ============ */
 /* Footer is below the fold on every page: skip its layout/paint until it scrolls near. */
 .site-foot { content-visibility: auto; contain-intrinsic-size: auto 360px; }
+/* Sticky surfaces re-blur the scrolling page every frame; keep the look, cut the radius. */
+.topbar { backdrop-filter: blur(10px) saturate(1.06); -webkit-backdrop-filter: blur(10px) saturate(1.06); }
+.rank-toolbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
+.pin-tray { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper-2); }
 @media (max-width: 1024px) {
   /* Blurred fixed bars are the most expensive paint on phones; solid paper is visually equivalent here. */
   .topbar, .mobilebar, .tabbar, .rank-toolbar { backdrop-filter: none; -webkit-backdrop-filter: none; }

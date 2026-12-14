@@ -57,8 +57,8 @@ export default function CommandPalette({ lang }: Props) {
   const hrefOf = (a: SearchAgent) => pathFor(lang, `/agent/${a.s}/`);
   const tokens = useMemo(() => tokensOf(query), [query]);
   useEffect(() => {
-    setIndex(readSearchIndex());
-  }, []);
+    if (open) setIndex(readSearchIndex());
+  }, [open]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey;
