@@ -14,6 +14,10 @@
 /icons/*
   Cache-Control: public, max-age=31536000, immutable
 
+# 自托管的前端依赖（文件名带版本号 / 内容 hash）
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # 站点自身的图标：文件名不带 hash，换 logo 后需要尽快失效，只缓一天
 /favicon.ico
   Cache-Control: public, max-age=86400

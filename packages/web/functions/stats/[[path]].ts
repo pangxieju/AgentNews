@@ -792,6 +792,11 @@ const renderHtml = (report: Report): string => {
     })
     .join('');
 
+  const chartPayload = JSON.stringify({
+    daily: daily.map((d) => ({ date: d.date, views: d.views, sessions: d.sessions })),
+    hours: report.hours.map((h) => ({ hour: Number(h.hour), views: h.views })),
+  }).replace(/</g, '\\u003c');
+
   const refs = listRows(report.referrers.map((r) => ({ label: r.host, value: `${fmt(r.sessions)} 会话 · ${fmt(r.views)} 浏览` })));
   const languages = listRows(
     report.languages.map((r) => ({
@@ -897,9 +902,13 @@ table.dt { width:100%; border-collapse:collapse; font-size:12.5px; }
 .hbar { width:74%; background:var(--rule-2); border-radius:3px 3px 0 0; }
 .hbar.peak { background:var(--accent); }
 .hlabel { font:8.5px var(--mono); color:var(--ink-4); height:12px; margin-top:3px; }
+.chart.mounted, .hours.mounted { display:block; padding:12px 14px 8px; }
+.chart.mounted { height:210px; }
+.hours.mounted { height:160px; padding-top:6px; }
+.chart.mounted canvas, .hours.mounted canvas { display:block; width:100% !important; height:100% !important; }
 footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--rule); font:10px/1.7 var(--mono); color:var(--ink-4); }
 @media (max-width:760px){ .mapgrid{grid-template-columns:1fr} .dt td,.dt th{padding-left:3px;padding-right:3px} }
-@media (max-width:560px){ body{padding:18px 12px 36px} h1{font-size:23px} h1 b{width:32px;height:32px;font-size:16px} .chart{height:120px;gap:1px} .date{display:none} .cards{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ body{padding:18px 12px 36px} h1{font-size:23px} h1 b{width:32px;height:32px;font-size:16px} .chart{height:120px;gap:1px} .chart.mounted{height:175px} .hours.mounted{height:140px} .date{display:none} .cards{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
@@ -925,11 +934,11 @@ footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--rule); fo
     )
     .join('')}
 </div>
-<div class="chart">${chart}</div>
+<div class="chart" id="daily-chart">${chart}</div>
 ${mapPanel}
 <div class="grid">
   ${devicePanel}
-  ${table('访问时段（北京时间）', `<div class="hours">${hourBars}</div>`, '暂无数据')}
+  ${table('访问时段（北京时间）', `<div class="hours" id="hour-chart">${hourBars}</div>`, '暂无数据')}
 </div>
 <div class="grid">
   ${table('内容类型表现', kinds, '暂无内容数据')}
@@ -950,6 +959,223 @@ ${mapPanel}
 </div>
 <footer>数据源：Cloudflare D1 · events 表，保留 90 天。此页面不缓存、不索引，仅限 Basic Auth 账号访问。<br />停留时长在页面离开或切换时上报（仅统计可见时间），设备型号由浏览器 UA 归类后只保存型号名；修改密码运行 node ops/set-stats-password.mjs。</footer>
 </div>
+<script src="/vendor/chart-4.4.7.umd.min.js" defer></script>
+<script>
+(function () {
+  var payload = ${chartPayload};
+  function boot() {
+    if (!window.Chart) return;
+    var cs = getComputedStyle(document.documentElement);
+    function token(name, fallback) {
+      var value = cs.getPropertyValue(name).trim();
+      return value || fallback;
+    }
+    var accent = token('--accent', '#c90f57');
+    var ink = token('--ink', '#19101a');
+    var ink2 = token('--ink-2', '#453348');
+    var ink3 = token('--ink-3', '#6d5870');
+    var ink4 = token('--ink-4', '#9d86a0');
+    var rule2 = token('--rule-2', '#cbb19b');
+    var paper2 = token('--paper-2', '#fffaf4');
+    var mono = "'Geist Mono', ui-monospace, SFMono-Regular, Consolas, monospace";
+    Chart.defaults.font.family = mono;
+    Chart.defaults.font.size = 10;
+    Chart.defaults.color = ink3;
+    Chart.defaults.animation = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 450 };
+    function scales(options) {
+      return {
+        x: Object.assign(
+          {
+            grid: { display: false },
+            border: { display: false },
+            ticks: { color: ink4, font: { family: mono, size: 9 }, maxRotation: 0, autoSkip: true, padding: 6 },
+          },
+          options && options.x ? options.x : {},
+        ),
+        y: Object.assign(
+          {
+            beginAtZero: true,
+            grid: { color: 'color-mix(in srgb, ' + rule2 + ' 34%, transparent)', drawTicks: false },
+            border: { display: false },
+            ticks: { color: ink4, font: { family: mono, size: 9 }, padding: 6, precision: 0, maxTicksLimit: 5 },
+          },
+          options && options.y ? options.y : {},
+        ),
+      };
+    }
+    function tooltip(extra) {
+      return Object.assign(
+        {
+          backgroundColor: paper2,
+          titleColor: ink,
+          bodyColor: ink2,
+          borderColor: rule2,
+          borderWidth: 1,
+          padding: 10,
+          cornerRadius: 8,
+          displayColors: true,
+          boxWidth: 8,
+          boxHeight: 8,
+          titleFont: { family: mono, size: 11 },
+          bodyFont: { family: mono, size: 11 },
+        },
+        extra || {},
+      );
+    }
+    function mount(id, aria, config) {
+      var host = document.getElementById(id);
+      if (!host) return;
+      host.classList.add('mounted');
+      void host.offsetHeight;
+      host.textContent = '';
+      var canvas = document.createElement('canvas');
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', aria);
+      host.appendChild(canvas);
+      new Chart(canvas, config);
+    }
+    var daily = payload.daily || [];
+    if (daily.length) {
+      mount('daily-chart', '每日浏览与会话趋势', {
+        type: 'bar',
+        data: {
+          labels: daily.map(function (d) {
+            return d.date.slice(5);
+          }),
+          datasets: [
+            {
+              label: '浏览',
+              data: daily.map(function (d) {
+                return d.views;
+              }),
+              backgroundColor: accent,
+              hoverBackgroundColor: accent,
+              borderRadius: 3,
+              borderSkipped: false,
+              maxBarThickness: 24,
+              order: 1,
+            },
+            {
+              type: 'line',
+              label: '会话',
+              data: daily.map(function (d) {
+                return d.sessions;
+              }),
+              borderColor: ink,
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 3,
+              pointBackgroundColor: paper2,
+              pointBorderColor: ink,
+              tension: 0.3,
+              order: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          layout: { padding: { top: 4, right: 2, left: 0, bottom: 0 } },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: {
+                boxWidth: 8,
+                boxHeight: 8,
+                usePointStyle: true,
+                pointStyle: 'rectRounded',
+                color: ink3,
+                padding: 14,
+                font: { family: mono, size: 10 },
+              },
+            },
+            tooltip: tooltip({
+              callbacks: {
+                title: function (items) {
+                  return daily[items[0].dataIndex].date;
+                },
+                label: function (item) {
+                  return item.dataset.label + ' · ' + item.formattedValue;
+                },
+              },
+            }),
+          },
+          scales: scales(),
+        },
+      });
+    }
+    var hours = payload.hours || [];
+    if (hours.length) {
+      var maxHour = Math.max.apply(
+        null,
+        hours.map(function (h) {
+          return h.views;
+        }),
+      );
+      mount('hour-chart', '访问时段分布（北京时间）', {
+        type: 'bar',
+        data: {
+          labels: hours.map(function (h) {
+            return String(h.hour).padStart(2, '0');
+          }),
+          datasets: [
+            {
+              label: '浏览',
+              data: hours.map(function (h) {
+                return h.views;
+              }),
+              backgroundColor: hours.map(function (h) {
+                return maxHour > 0 && h.views === maxHour ? accent : rule2;
+              }),
+              hoverBackgroundColor: accent,
+              borderRadius: 3,
+              borderSkipped: false,
+              maxBarThickness: 18,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          layout: { padding: { top: 4, right: 2, left: 0, bottom: 0 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: tooltip({
+              callbacks: {
+                title: function (items) {
+                  return items[0].label + ':00–' + items[0].label + ':59（北京时间）';
+                },
+                label: function (item) {
+                  return item.formattedValue + ' 次浏览';
+                },
+              },
+            }),
+          },
+          scales: scales({
+            x: {
+              ticks: {
+                color: ink4,
+                font: { family: mono, size: 9 },
+                maxRotation: 0,
+                autoSkip: false,
+                padding: 6,
+                callback: function (value, index) {
+                  return index % 3 === 0 ? this.getLabelForValue(value) : '';
+                },
+              },
+            },
+          }),
+        },
+      });
+    }
+  }
+  if (document.readyState === 'complete') boot();
+  else window.addEventListener('load', boot);
+})();
+</script>
 </body>
 </html>`;
 };
