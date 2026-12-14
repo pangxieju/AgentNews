@@ -1,0 +1,212 @@
+---
+import Base from '../layouts/Base.astro';
+import { type Lang, pathFor } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const en = lang === 'en';
+const h = (p: string) => pathFor(lang, p);
+const SITE = Astro.site?.toString().replace(/\/$/, '') ?? 'https://agentnews-c5h.pages.dev';
+const sponsorIssue = 'https://github.com/pangxieju/AgentNews/issues/new?template=sponsor.yml';
+const description = en
+  ? 'Sponsor AgentNews: reach builders and teams choosing an AI agent. Homepage, board, newsletter, podcast and monthly report placements. Rankings are never for sale.'
+  : '赞助 AgentNews：触达正在选型 AI agent 的开发者与团队。首页、榜单、newsletter、播客与月报版位。排名与评分不出售。';
+
+const surfaces = [
+  {
+    k: '01',
+    t: en ? '693 pages, two languages' : '693 个页面，中英双语',
+    d: en
+      ? 'Agent detail pages, form boards, comparisons, Bench, Usage, daily news, blog, podcast and video — every surface links back to the index.'
+      : 'Agent 详情、形态榜单、对比器、Bench、Usage、每日新闻、博客、播客与视频，每个页面都能回到索引与决策工具。',
+  },
+  {
+    k: '02',
+    t: en ? 'High-intent decision paths' : '高意图决策路径',
+    d: en
+      ? 'Visitors arrive to compare agents, check pricing and usage, or read a benchmark — not to scroll a generic feed.'
+      : '访问者来这里对比 agent、查价格与用量、看 benchmark，而不是刷一个泛资讯流。',
+  },
+  {
+    k: '03',
+    t: en ? 'Daily content rhythm' : '每天更新的内容节奏',
+    d: en
+      ? 'Curated AI news, field notes, podcast episodes and videos keep the index in front of repeat visitors.'
+      : '每日 AI 新闻、Field Notes、播客与视频，让回访用户每天都有理由回来。',
+  },
+  {
+    k: '04',
+    t: en ? 'Owned distribution' : '自有分发',
+    d: en
+      ? 'Search landing pages, RSS, a weekly email list, and social data cards all point back to the same decision pages.'
+      : '搜索落地页、RSS、每周邮件与社交数据卡片，最终都回到同一组决策页面。',
+  },
+];
+
+const inventory = [
+  {
+    t: en ? 'Homepage featured card' : '首页 Featured 卡片',
+    f: en ? 'One card under the hero, one sponsor per month' : '首屏下方一张卡片，每月一位',
+    n: en ? 'Labeled Sponsored. Does not change scores, ranks or editorial picks.' : '明确标注赞助，不影响分数、排名与编辑推荐。',
+  },
+  {
+    t: en ? 'Board / detail sponsor slot' : '榜单 / 详情页赞助位',
+    f: en ? 'Side or top slot on a form board or agent page' : '形态榜单或 agent 详情页的侧栏/顶部版位',
+    n: en ? 'Visually separated from rank rows. No pay-for-rank, ever.' : '与排名行视觉分离，任何情况下都不卖排名。',
+  },
+  {
+    t: en ? 'Newsletter sponsor' : 'Newsletter 赞助',
+    f: en ? 'One block in the weekly email' : '每周邮件中的一个赞助段落',
+    n: en ? 'Plain text, one link, no tracking pixels.' : '纯文本、一个链接，不放追踪像素。',
+  },
+  {
+    t: en ? 'Podcast / video read' : '播客 / 视频口播',
+    f: en ? 'Host read or a short lower-third mention' : '主播口播或短时间角标',
+    n: en ? 'Only products relevant to AI builders.' : '只接与 AI 开发者相关的产品。',
+  },
+  {
+    t: en ? 'Monthly report title' : '月报冠名',
+    f: en ? 'Title sponsor of the monthly State of AI Agents brief' : '《State of AI Agents》月报冠名',
+    n: en ? 'Data and conclusions stay independent; the sponsor gets attribution.' : '数据与结论保持独立，赞助方获得署名露出。',
+  },
+  {
+    t: en ? 'Data page credit' : '数据页署名',
+    f: en ? 'A sponsor line beside the downloadable datasets' : '开放数据下载页旁的赞助署名',
+    n: en ? 'No change to data, license or access.' : '不改变数据内容、许可与访问方式。',
+  },
+];
+
+const principles = en
+  ? [
+      'Rankings, scores and benchmarks are never for sale.',
+      'Every paid placement is labeled “Sponsored” in the same visual language as the site.',
+      'No pop-ups, no auto-play, no layout-shifting ad units.',
+      'Sponsors receive aggregate audience data only — never personal data.',
+      'We can decline categories that do not fit builders evaluating agents.',
+    ]
+  : [
+      '排名、评分与 benchmark 永不出售。',
+      '所有付费版位都用与站点一致的视觉语言标注「赞助 / Sponsored」。',
+      '不做弹窗、不自动播放、不放造成布局位移的广告位。',
+      '只向赞助方提供聚合受众数据，不提供任何个人信息。',
+      '与 agent 选型无关的品类可以拒绝。',
+    ];
+---
+
+<Base lang={lang} pageTitle={en ? 'Sponsor' : '赞助合作'} description={description}>
+  <div class="page-head sp-head">
+    <div class="crumbs"><a href={h('/')}>AgentNews</a><span>/</span><span>{en ? 'Sponsor' : '赞助合作'}</span></div>
+    <span class="eyebrow">{en ? 'Sponsor · Media kit' : '赞助 · 媒体包'}</span>
+    <h1>{en ? 'Reach people choosing an AI agent.' : '触达正在选 AI agent 的人。'}</h1>
+    <p class="lede">
+      {en
+        ? 'AgentNews is where builders compare agents across forms, check real usage and read the daily signal. Sponsorships are clearly labeled — rankings and scores stay independent.'
+        : 'AgentNews 是开发者跨形态比较 agent、查看真实用量、阅读每日信号的地方。赞助版位明确标注，排名与评分保持独立。'}
+    </p>
+    <div class="sp-actions">
+      <a class="btn btn-primary" href="#inventory">{en ? 'See placements' : '查看版位'}</a>
+      <a class="btn" href={sponsorIssue} target="_blank" rel="noopener noreferrer">{en ? 'Start a conversation ↗' : '提交合作咨询 ↗'}</a>
+    </div>
+  </div>
+
+  <section class="section sp-section">
+    <div class="section-title">
+      <h2>{en ? 'Why this audience' : '为什么是这个受众'}</h2>
+      <span class="muted">{en ? 'Index · tools · daily content' : '索引 · 工具 · 每日内容'}</span>
+    </div>
+    <div class="sp-grid">
+      {surfaces.map((s) => (
+        <article class="sp-card">
+          <span class="sp-num">{s.k}</span>
+          <h3>{s.t}</h3>
+          <p>{s.d}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section sp-section" id="inventory">
+    <div class="section-title">
+      <h2>{en ? 'Placements' : '合作版位'}</h2>
+      <span class="muted">{en ? 'Custom packages available' : '可定制组合'}</span>
+    </div>
+    <div class="sp-inv">
+      {inventory.map((row) => (
+        <div class="sp-row">
+          <div class="sp-row-main">
+            <h3>{row.t}</h3>
+            <p class="sp-format">{row.f}</p>
+          </div>
+          <p class="sp-note">{row.n}</p>
+        </div>
+      ))}
+    </div>
+    <p class="sp-fine">
+      {en
+        ? 'Pricing is based on the latest 30 days of traffic and subscriber data. Early partnerships can start with a trial rate. Ask for the current media kit when you reach out.'
+        : '报价按最近 30 天流量与订阅数据计算；早期合作可以从试用价开始。联系时索取最新媒体包。'}
+    </p>
+  </section>
+
+  <section class="section sp-section">
+    <div class="section-title">
+      <h2>{en ? 'What we will not do' : '我们不做什么'}</h2>
+      <span class="muted">{en ? 'Editorial independence' : '编辑独立'}</span>
+    </div>
+    <ul class="sp-rules">
+      {principles.map((p) => (
+        <li>{p}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section sp-section sp-contact">
+    <div>
+      <span class="eyebrow">{en ? 'Next step' : '下一步'}</span>
+      <h2>{en ? 'Tell us what you want to reach.' : '告诉我们你想触达谁。'}</h2>
+      <p>
+        {en
+          ? 'Open a sponsorship inquiry with your product, target audience and preferred placement. We reply on GitHub; a private channel can be arranged after the first exchange.'
+          : '在 GitHub 提交赞助咨询，说明产品、目标受众与意向版位。我们会通过 GitHub 回复；首次沟通后可再交换私下联系方式。'}
+      </p>
+    </div>
+    <div class="sp-contact-actions">
+      <a class="btn btn-primary" href={sponsorIssue} target="_blank" rel="noopener noreferrer">{en ? 'Sponsorship inquiry ↗' : '赞助咨询 ↗'}</a>
+      <a class="btn" href="https://github.com/pangxieju/AgentNews" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="sp-site">{SITE.replace(/^https?:\/\//, '')}</span>
+    </div>
+  </section>
+</Base>
+
+<style>
+.sp-head { padding-bottom: 30px; }
+.sp-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.sp-section { margin-top: 40px; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.sp-card { position: relative; border: 1px solid var(--rule); background: var(--paper-2); padding: 18px 18px 16px; min-height: 150px; }
+.sp-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--sunset); opacity: .85; }
+.sp-num { font: 10px var(--mono); letter-spacing: .12em; color: var(--accent); }
+.sp-card h3 { margin: 8px 0 7px; font-size: 15px; line-height: 1.35; }
+.sp-card p { font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+.sp-inv { border: 1px solid var(--rule); background: var(--paper-2); }
+.sp-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; padding: 14px 16px; border-bottom: 1px solid var(--rule); align-items: center; }
+.sp-row:last-child { border-bottom: 0; }
+.sp-row-main h3 { font-size: 14px; line-height: 1.35; }
+.sp-format { margin-top: 3px; font: 10.5px var(--mono); color: var(--ink-3); letter-spacing: .02em; }
+.sp-note { font-size: 12px; line-height: 1.55; color: var(--ink-3); }
+.sp-fine { margin-top: 10px; font: 10.5px/1.6 var(--mono); color: var(--ink-4); }
+.sp-rules { list-style: none; border-top: 1px solid var(--rule); }
+.sp-rules li { padding: 11px 2px 11px 22px; border-bottom: 1px solid var(--rule); font-size: 13.5px; line-height: 1.55; position: relative; }
+.sp-rules li::before { content: '—'; position: absolute; left: 2px; color: var(--accent); }
+.sp-contact { border: 1px solid var(--ink); background: var(--paper-3); padding: 22px 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+.sp-contact h2 { margin: 9px 0 8px; font-size: 22px; letter-spacing: -.01em; }
+.sp-contact p { max-width: 62ch; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.sp-contact-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sp-site { font: 10px var(--mono); color: var(--ink-4); }
+@media (max-width: 640px) {
+  .sp-row { grid-template-columns: 1fr; gap: 6px; }
+  .sp-contact { padding: 18px 16px; }
+}
+</style>

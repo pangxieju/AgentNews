@@ -52,6 +52,7 @@ const DICT: Dict = {
   'footer.principles': ['可比的才排名 · 综合分是观点，非客观事实', 'Only comparable things get ranked · Score is an opinion, not a fact'],
   'footer.method': ['方法与口径', 'Method'],
   'footer.data': ['数据下载', 'Data'],
+  'footer.sponsor': ['赞助合作', 'Sponsor'],
   'footer.rss': ['RSS', 'RSS'],
   'footer.suggest': ['提交收录申请', 'Suggest an agent'],
   'form.cli': ['CLI', 'CLI'],

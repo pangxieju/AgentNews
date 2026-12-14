@@ -4,6 +4,7 @@ import { loadLatestScores, loadAgentsMeta } from '../lib/data';
 import { FOCUS_FORMS, isListed, rankUrl } from '../lib/shared';
 import PinTray from '../components/PinTray';
 import CommandPalette from '../components/CommandPalette';
+import Newsletter from '../components/Newsletter.astro';
 import { PODCASTS } from '../lib/podcasts';
 import {
   HTML_LANG,
@@ -108,6 +109,12 @@ const searchPages = [
   { h: pathFor(lang, '/compare/'), l: t(lang, 'compare.title'), k: t(lang, 'nav.compare'), a: 'Compare diff' },
   { h: pathFor(lang, '/about/'), l: t(lang, 'about.title'), k: t(lang, 'nav.method'), a: 'Method about' },
   { h: pathFor(lang, '/data/'), l: t(lang, 'data.title'), k: t(lang, 'footer.data'), a: 'Data download' },
+  {
+    h: pathFor(lang, '/sponsor/'),
+    l: lang === 'en' ? 'Sponsor' : '赞助合作',
+    k: lang === 'en' ? 'Media kit and placements' : '媒体包与版位',
+    a: 'Sponsor media kit advertising placements',
+  },
   ...FOCUS_FORMS.map((f) => ({
     h: pathFor(lang, `/forms/${f}/`),
     l: formLabel(lang, f),
@@ -1078,6 +1085,8 @@ main { flex: 1; padding: 34px 0 40px; }
 .mobile-menu { display: none; }
 .site-foot { border-top: 1px solid var(--rule); margin-top: 40px; }
 .site-foot-inner { max-width: 1240px; margin: 0 auto; padding: 16px 40px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-3); }
+.site-foot-nl { width: 100%; max-width: 1240px; margin: 0 auto; padding: 18px 40px 0; }
+.site-foot-nl .nl { padding: 13px 16px; }
 .site-foot-brand { font-weight: 600; color: var(--ink-2); }
 .site-foot nav { display: flex; gap: 16px; }
 .site-foot nav a:hover { color: var(--ink); }
@@ -1261,6 +1270,7 @@ body:has(.pin-tray) .app-main { padding-bottom: 64px; }
       main { padding: 22px 0 26px; }
       .site-foot { padding-bottom: 64px; }
       .site-foot-inner { padding: 14px 18px; gap: 12px; }
+      .site-foot-nl { padding: 14px 18px 0; }
       .site-foot-meta { margin-left: 0; }
       .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; border-top: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-2) 95%, transparent); backdrop-filter: blur(12px); padding-bottom: env(safe-area-inset-bottom, 0px); }
       .tabbar a, .tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 0 8px; border: 0; background: none; font: 500 9.5px var(--sans); letter-spacing: 0.02em; color: var(--ink-3); }
@@ -1781,6 +1791,9 @@ main { padding-top: 26px; }
         </main>
 
         <footer class="site-foot">
+          <div class="site-foot-nl">
+            <Newsletter lang={lang} source="footer" />
+          </div>
           <div class="site-foot-inner">
             <span class="site-foot-brand">AgentNews · {t(lang, 'app.tagline')}</span>
             <nav aria-label={t(lang, 'footer.method')}>
@@ -1790,6 +1803,7 @@ main { padding-top: 26px; }
               <a href={pathFor(lang, '/video/')}>{t(lang, 'nav.video')}</a>
               <a href={pathFor(lang, '/about/')}>{t(lang, 'footer.method')}</a>
               <a href={pathFor(lang, '/data/')}>{t(lang, 'footer.data')}</a>
+              <a href={pathFor(lang, '/sponsor/')}>{t(lang, 'footer.sponsor')}</a>
               <a href="/feed.xml">{t(lang, 'footer.rss')}</a>
               <a href={SUGGEST_URL} rel="noreferrer" target="_blank">{t(lang, 'footer.suggest')}</a>
             </nav>

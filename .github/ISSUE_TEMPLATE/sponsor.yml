@@ -1,0 +1,61 @@
+name: 💼 赞助 / 广告合作 (Sponsorship)
+description: 咨询首页、榜单、newsletter、播客/视频或月报赞助版位。
+title: "[赞助] "
+labels: [sponsor]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢关注 AgentNews。请说明产品与目标，我们会按最近 30 天的流量与订阅数据回复可用版位和报价。
+        排名、评分与 benchmark 不出售；所有付费内容都会明确标注。
+
+  - type: input
+    id: product
+    attributes:
+      label: 产品 / 公司
+      placeholder: e.g. Acme Agent Platform
+    validations:
+      required: true
+
+  - type: input
+    id: website
+    attributes:
+      label: 官网
+      placeholder: https://
+    validations:
+      required: true
+
+  - type: dropdown
+    id: placement
+    attributes:
+      label: 意向版位
+      multiple: true
+      options:
+        - 首页 Featured 卡片
+        - 榜单 / 详情页赞助位
+        - Newsletter 赞助
+        - 播客 / 视频口播
+        - 月报冠名
+        - 数据页署名
+        - 还不确定，想看媒体包
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: 目标受众与希望达成的效果
+      placeholder: 例如：面向使用 Claude Code / Cursor 的开发者，推广我们的 agent 评测服务。
+    validations:
+      required: true
+
+  - type: input
+    id: budget
+    attributes:
+      label: 预算范围（可选）
+      placeholder: e.g. $500–1,500 / 月
+
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式（可选）
+      description: 如果不方便公开邮箱，可以先留 GitHub 用户名；首次沟通后再交换私下渠道。
+      placeholder: GitHub handle 或邮箱
