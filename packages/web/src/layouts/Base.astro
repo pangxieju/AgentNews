@@ -1470,6 +1470,81 @@ html.an-theme-vt::view-transition-new(root) { animation: an-theme-reveal 0.62s c
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .an-cursor-glow { display: none !important; }
 }
+
+/* ============ REFINE PASS · 2026-12-14 ============ */
+/* one content width + safe-area gutters for every horizontal band */
+:root { --gx: clamp(16px, 3.2vw, 40px); }
+.container,
+.site-foot-inner {
+      width: 100%;
+      max-width: 1200px;
+      padding-left: max(var(--gx), env(safe-area-inset-left, 0px));
+      padding-right: max(var(--gx), env(safe-area-inset-right, 0px));
+}
+
+/* even vertical rhythm */
+main { padding-top: 26px; }
+.section { margin-top: 34px; }
+.section-title { margin-bottom: 14px; }
+.masthead { padding-bottom: 20px; }
+.masthead::after { top: 8px; right: 6px; }
+
+/* panels hug their own content instead of stretching to a taller neighbour */
+.split, .board-strip { align-items: start; }
+.split > *, .board-strip > * { min-width: 0; }
+.panel-head { flex-wrap: wrap; row-gap: 4px; align-items: baseline; }
+.panel[aria-labelledby='movers-title'] .panel-head > span:last-child { white-space: nowrap; }
+
+/* wide tables scroll inside their own frame, never the page */
+.table-wrap, .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* agent health cards: real responsive columns (inline 2-col broke small screens) */
+.health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* comfortable touch targets + clearer focus on tablet/phone */
+@media (max-width: 1024px) {
+      .btn { height: auto; min-height: 40px; padding-top: 9px; padding-bottom: 9px; }
+      .btn-sm { min-height: 34px; }
+      .chip { height: auto; min-height: 36px; padding-top: 7px; padding-bottom: 7px; }
+      .tab { display: inline-flex; align-items: center; min-height: 42px; }
+      .segmented a, .segmented button { display: inline-flex; align-items: center; min-height: 34px; }
+      .console-tab { min-height: 38px; }
+      .cr-add { width: 32px; height: 32px; }
+      .cmp-combo-btn { min-height: 50px; }
+      .rank-search { min-height: 40px; height: auto; }
+      .mobilebar-icon, .theme-btn { width: 36px; height: 36px; }
+      .mobilebar-menu { height: 36px; }
+      .site-foot nav { flex-wrap: wrap; row-gap: 6px; }
+      .site-foot nav a { padding: 6px 0; }
+      .rank-toolbar { position: static; }
+      .table-hint { display: block; }
+
+      /* pull the summary tiles up to their tab switcher instead of floating in dead space */
+      .usage-tabs { margin-bottom: 10px; }
+      .usage-tabs + .section { margin-top: 12px; }
+
+      /* fixed dock: dock the compare tray exactly above the tabbar, and let the
+         footer (not app-main) hold the clearance so there is no dead gap */
+      .app-main, body:has(.pin-tray) .app-main { padding-bottom: 0; }
+      .site-foot { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+      body:has(.pin-tray) .site-foot { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+      .pin-tray { left: 0; right: 0; bottom: calc(48px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -16px 34px -24px rgba(0, 0, 0, 0.5); }
+      .pin-tray-inner { padding-top: 6px; padding-bottom: 6px; }
+}
+
+@media (max-width: 640px) {
+      .container { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+      .section { margin-top: 28px; }
+      .masthead { padding-bottom: 16px; }
+      .health-grid { grid-template-columns: 1fr; }
+      .health-pos { flex-wrap: wrap; row-gap: 4px; }
+      .health-pos > span:last-child { white-space: normal; overflow: visible; text-overflow: clip; }
+      .board-strip, .split { gap: 12px; }
+      .form-row { grid-template-columns: 26px minmax(0, 1fr) auto 16px; }
+      .form-count { white-space: nowrap; }
+}
+
+.chip:focus-visible, .tab:focus-visible, .segmented a:focus-visible, .segmented button:focus-visible, .console-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     
     </style>
   </head>

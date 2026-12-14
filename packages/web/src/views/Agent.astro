@@ -515,7 +515,7 @@ const jsonLd = row
           <h2>{t(lang, 'agent.health')}</h2>
           <span class="muted">{t(lang, 'agent.healthHint', { n: board?.n ?? 0 })}</span>
         </div>
-        <div class="grid grid-4" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="grid health-grid">
           <div class="card health-card">
             <h2>{t(lang, 'agent.healthRelease')}</h2>
             <div class="num">{rel(row.metrics?.last_release)}</div>

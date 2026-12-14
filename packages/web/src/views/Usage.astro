@@ -459,7 +459,8 @@ const description = en
   )}
 </Base>
 <style>
-.usage-tabs { display: inline-flex; gap: 2px; margin: 4px 0 20px; padding: 2px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2); }
+.usage-tabs { display: inline-flex; gap: 2px; margin: 4px 0 12px; padding: 2px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2); }
+.usage-tabs + .section { margin-top: 12px; }
 .usage-tabs a { padding: 5px 14px; font-family: var(--sans); font-size: 12.5px; font-weight: 550; letter-spacing: 0; color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); background: none; }
 .usage-tabs a:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; text-decoration: none; }
 .usage-tabs a[aria-current='page'] { color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
@@ -509,6 +510,7 @@ const description = en
       .usage-table .tag { display: none; }
       .table-hint { display: block; }
       .trend-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .usage-tabs a, .usage-tabbar label { min-height: 38px; display: inline-flex; align-items: center; }
 }
 @media (max-width: 360px) {
       .usage-summary { grid-template-columns: 1fr; }
