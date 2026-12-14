@@ -57,6 +57,22 @@ node ops/stats.mjs --purge          # 清理 90 天前事件
 4. 搜索词有稳定重复 → 补索引条目或新建聚合页。
 5. 手机占比高 → 先在 390px 宽度验证首屏和站内播放。
 
+## 私有看板
+
+`/stats/` 是一个 Basic Auth 保护的私有页面，直接读 D1，支持 24h / 7d / 30d / 90d 和 `?format=json`。
+
+首次设置或重置密码：
+
+```bash
+node ops/set-stats-password.mjs
+# 或指定用户名
+node ops/set-stats-password.mjs --user=me
+```
+
+脚本把 PBKDF2 哈希写入 D1 的 `stats_auth` 表，不保存明文；自动生成的密码只打印一次。之后打开 `https://agentnews-c5h.pages.dev/stats/`，浏览器会弹出登录框。
+
+如果更想用 Pages 环境变量，也可以设置 `STATS_USER` / `STATS_PASS`，环境变量优先于 D1 账号。
+
 ## 迁移
 
 新维度通过幂等脚本添加：

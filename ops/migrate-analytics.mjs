@@ -50,4 +50,13 @@ for (const [name, type] of wanted) {
 }
 await d1('CREATE INDEX IF NOT EXISTS idx_events_event_ts ON events(event, ts)');
 await d1('CREATE INDEX IF NOT EXISTS idx_events_session_ts ON events(session, ts)');
+await d1(
+  `CREATE TABLE IF NOT EXISTS stats_auth (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    user TEXT NOT NULL,
+    salt TEXT NOT NULL,
+    hash TEXT NOT NULL,
+    updated INTEGER NOT NULL
+  )`,
+);
 console.log('done');
