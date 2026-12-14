@@ -7,12 +7,9 @@ import AgentIcon from './AgentIcon';
 interface Props {
   lang: Lang;
 }
-
-/** 全局对比托盘：钉选 1–3 个 agent 后出现，随时可跳到 /compare/ */
 export default function PinTray({ lang }: Props) {
   const [pins, setPins] = useState<string[]>([]);
   const [meta, setMeta] = useState<Record<string, SearchAgent>>({});
-
   useEffect(() => {
     setPins(readPins());
     const index = readSearchIndex();
@@ -21,9 +18,7 @@ export default function PinTray({ lang }: Props) {
     window.addEventListener(PIN_EVENT, onPins);
     return () => window.removeEventListener(PIN_EVENT, onPins);
   }, []);
-
   if (pins.length === 0) return null;
-
   const items = pins.map((s) => {
     const a = meta[s];
     return {
@@ -36,7 +31,6 @@ export default function PinTray({ lang }: Props) {
   const href =
     pathFor(lang, '/compare/') +
     `?${pins.map((s, i) => `${['a', 'b', 'c'][i]}=${s}`).join('&')}`;
-
   return (
     <div class="pin-tray" role="region" aria-label={t(lang, 'tray.aria')}>
       <div class="pin-tray-inner">

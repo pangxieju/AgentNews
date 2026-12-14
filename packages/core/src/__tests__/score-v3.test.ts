@@ -15,7 +15,6 @@ const item = (slug: string, stars: number, extra: Record<string, unknown> = {}) 
   oss_bucket: 'open' as const,
   metrics: { stars, ...extra },
 });
-
 describe('percentileAgainst（固定参考分布）', () => {
   it('空参考 → 0.5', () => {
     expect(percentileAgainst(10, [])).toBe(0.5);
@@ -31,19 +30,15 @@ describe('percentileAgainst（固定参考分布）', () => {
     for (let i = 1; i < vals.length; i++) expect(vals[i]!).toBeGreaterThanOrEqual(vals[i - 1]!);
   });
 });
-
 describe('scoreGroupAgainst（冻结分母）', () => {
   it('同一项目，cohort 增删不改变其分数', () => {
     const base = [item('a', 1_000), item('b', 10_000), item('c', 100_000)];
     const ref = buildReference(base);
     const scoreAlone = scoreGroupAgainst(base, ref).find((x) => x.slug === 'b')!.score;
-
-    // 新增两个项目后再打分，b 的分数必须不变（分母冻结）
     const grown = [...base, item('d', 5_000), item('e', 2_000_000)];
     const scoreGrown = scoreGroupAgainst(grown, ref).find((x) => x.slug === 'b')!.score;
     expect(scoreGrown).toBe(scoreAlone);
   });
-
   it('activity 直接用值，不因 0.98→1.00 的名次跳变而剧烈波动', () => {
     const items = [
       item('x', 1_000, { last_commit: '2026-11-01T00:00:00Z', last_release: '2026-11-01T00:00:00Z' }),
@@ -57,7 +52,6 @@ describe('scoreGroupAgainst（冻结分母）', () => {
     }
   });
 });
-
 describe('scoreFromValues / buildReferenceFromValues', () => {
   it('与 buildReference 口径一致（同样输入同样输出）', () => {
     const rows = [
@@ -70,7 +64,6 @@ describe('scoreFromValues / buildReferenceFromValues', () => {
     expect(scoreFromValues(rows[2]!, ref)).toBeGreaterThan(scoreFromValues(rows[1]!, ref));
   });
 });
-
 describe('rankWithTies', () => {
   it('同分并列，后续跳号（1,1,3）', () => {
     const ranks = rankWithTies([
@@ -85,7 +78,6 @@ describe('rankWithTies', () => {
     expect(ranks.has('d')).toBe(false);
   });
 });
-
 describe('growthWithWindow（窗口回退）', () => {
   it('30d 优先，其次 14d，再次 7d', () => {
     expect(growthWithWindow({ now: 1_100, d30: 1_000, d14: 1_000, d7: 1_000 }).window).toBe('30d');

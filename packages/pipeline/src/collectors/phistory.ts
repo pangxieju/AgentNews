@@ -1,16 +1,3 @@
-/**
- * Phistory 系统提示词档案（https://phistory.cc）
- *
- * Phistory 每天归档 coding-agent CLI 的系统提示词 / 请求 trace，并提供
- * 机器可读目录 `captures/index.json`（1.3 MB 左右）。我们不复制提示词正文，
- * 只索引「哪个 agent 的最新提示词版本是什么、累计多少个版本、差异页在哪」，
- * 把正文留在 Phistory 原站 —— 口径与版权风险都更干净。
- *
- * 用途：
- * - 详情页「提示词档案」卡片：最新版本 / 更新时间 / 版本数 / 打开 diff
- * - 每日事件：提示词版本变化（prompt）
- * - 数据导出：/data/prompts.json
- */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Agent, Metrics } from '@agentnews/core';
@@ -18,7 +5,6 @@ import type { Agent, Metrics } from '@agentnews/core';
 const INDEX_URL = 'https://phistory.cc/captures/index.json';
 const SITE = 'https://phistory.cc';
 const TTL_MS = 60 * 60 * 1000;
-
 type Capture = {
   agent_id: string;
   agent: string;
@@ -31,7 +17,6 @@ type Capture = {
   trace?: string;
   meta?: string;
 };
-
 type IndexAgent = {
   agent_id: string;
   agent: string;
@@ -41,26 +26,21 @@ type IndexAgent = {
   versions: number;
   snapshots: number;
 };
-
 type PhistoryIndex = {
   updated_at?: string;
   agents?: IndexAgent[];
   captures?: Capture[];
 };
-
 export type PromptVersion = {
   version: string;
   publishedAt: string | null;
-  /** 与上一版本的 diff；第一个版本为 null */
   diffUrl: string | null;
 };
-
 export type PromptDiffCategory = {
   key: string;
   added: number;
   removed: number;
 };
-
 export type PromptDiffSummary = {
   fromVersion: string;
   toVersion: string;
@@ -73,7 +53,6 @@ export type PromptDiffSummary = {
   categories: PromptDiffCategory[];
   identical: boolean;
 };
-
 export type PromptEntry = {
   phistoryId: string;
   name: string;
@@ -84,26 +63,21 @@ export type PromptEntry = {
   versions: number;
   snapshots: number;
   variants: string[];
-  /** 最近几个 default 变体版本（新→旧），供详情页时间线 */
   recentVersions: PromptVersion[];
-  /** 结构级 diff 摘要（不存正文）：行数、小节、能力关键词 */
   diffSummary: PromptDiffSummary | null;
   promptUrl: string | null;
   traceUrl: string | null;
   diffUrl: string | null;
 };
-
 export type PromptCatalog = {
   generated_at: string;
   source: { name: string; url: string; licenseNote: string };
   updated_at: string | null;
   agents: Record<string, PromptEntry>;
 };
-
 let cache: { at: number; index: PhistoryIndex } | null = null;
 const entryCache = new Map<string, { at: number; entry: PromptEntry | null }>();
 const promptTextCache = new Map<string, string | null>();
-
 const DIFF_CATEGORIES: Record<string, string[]> = {
   tools: ['tool', 'tools', 'tool call', 'tool calls', 'function call', 'function calls'],
   planning: ['plan', 'planning', 'todo', 'checklist', 'step', 'steps'],
@@ -114,14 +88,11 @@ const DIFF_CATEGORIES: Record<string, string[]> = {
   delegation: ['subagent', 'subagents', 'delegate', 'delegation', 'parallel'],
   permissions: ['permission', 'permissions', 'approve', 'approval', 'deny', 'denied'],
 };
-
 const countTerm = (text: string, term: string): number => {
   const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(`\\b${escaped}\\b`, 'gi');
   return text.match(re)?.length ?? 0;
 };
-
-/** 结构级摘要：只保留计数、小节标题和能力关键词，不保存正文 */
 function summarizeDiff(
   oldText: string,
   newText: string,
@@ -199,7 +170,6 @@ function summarizeDiff(
     identical: d.addedLines === 0 && d.removedLines === 0,
   };
 }
-
 async function fetchPromptText(url: string): Promise<string | null> {
   if (promptTextCache.has(url)) return promptTextCache.get(url) ?? null;
   try {
@@ -219,7 +189,6 @@ async function fetchPromptText(url: string): Promise<string | null> {
     return null;
   }
 }
-
 async function loadIndex(): Promise<PhistoryIndex> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.index;
   const res = await fetch(INDEX_URL, {
@@ -234,8 +203,6 @@ async function loadIndex(): Promise<PhistoryIndex> {
   cache = { at: Date.now(), index };
   return index;
 }
-
-/** 某个 phistory agent 的档案条目（用于每日指标 + 页面） */
 export async function getPromptEntry(phistoryId: string): Promise<PromptEntry | null> {
   const cached = entryCache.get(phistoryId);
   if (cached && Date.now() - cached.at < TTL_MS) return cached.entry;
@@ -243,15 +210,11 @@ export async function getPromptEntry(phistoryId: string): Promise<PromptEntry | 
   const agent = index.agents?.find((a) => a.agent_id === phistoryId);
   if (!agent) return null;
   const caps = (index.captures ?? []).filter((c) => c.agent_id === phistoryId);
-
-  // default 变体是基线；没有 default 时退回该 agent 最新的一条
   const defaults = caps
     .filter((c) => c.variant_id === 'default')
     .sort((a, b) => String(a.published_at ?? '').localeCompare(String(b.published_at ?? '')));
   const latest = defaults[defaults.length - 1] ?? caps[caps.length - 1] ?? null;
   const prev = defaults.length >= 2 ? defaults[defaults.length - 2] : null;
-
-  // 版本时间线：同一版本可能有多次抓取，按版本去重（保留最后一次）
   const byVersion = new Map<string, Capture>();
   for (const c of defaults) byVersion.set(c.version, c);
   const ordered = [...byVersion.values()].sort((a, b) =>
@@ -267,7 +230,6 @@ export async function getPromptEntry(phistoryId: string): Promise<PromptEntry | 
         : null,
     };
   });
-
   const abs = (p: string | undefined | null): string | null => (p ? `${SITE}/${p}` : null);
   const diffUrl =
     latest?.version && prev?.version
@@ -275,8 +237,6 @@ export async function getPromptEntry(phistoryId: string): Promise<PromptEntry | 
       : latest?.version
         ? `${SITE}/?agent=${encodeURIComponent(phistoryId)}&range=latest`
         : null;
-
-  // 只抓「最近两个 default 版本」的正文做结构摘要；正文不落盘
   let diffSummary: PromptDiffSummary | null = null;
   if (latest?.prompt && prev?.prompt) {
     const [newText, oldText] = await Promise.all([
@@ -287,7 +247,6 @@ export async function getPromptEntry(phistoryId: string): Promise<PromptEntry | 
       diffSummary = summarizeDiff(oldText, newText, prev.version, latest.version);
     }
   }
-
   const entry: PromptEntry = {
     phistoryId,
     name: agent.agent,
@@ -307,11 +266,6 @@ export async function getPromptEntry(phistoryId: string): Promise<PromptEntry | 
   entryCache.set(phistoryId, { at: Date.now(), entry });
   return entry;
 }
-
-/**
- * 单个 agent 的提示词指标。
- * identifier 是 Phistory 的 agent_id（如 claude-code / codex / pi）。
- */
 export async function collectPhistory(identifier: string): Promise<Partial<Metrics> | null> {
   const entry = await getPromptEntry(identifier);
   if (!entry) return null;
@@ -322,8 +276,6 @@ export async function collectPhistory(identifier: string): Promise<Partial<Metri
     prompt_snapshots: entry.snapshots,
   };
 }
-
-/** 把 agents.yaml 里带 phistory 渠道的条目汇总成一份目录 */
 export async function buildPromptCatalog(
   agents: Agent[],
   date: string,
@@ -348,8 +300,6 @@ export async function buildPromptCatalog(
     agents: out,
   };
 }
-
-/** 写当日目录（幂等） */
 export async function writePromptCatalog(
   dir: string,
   date: string,

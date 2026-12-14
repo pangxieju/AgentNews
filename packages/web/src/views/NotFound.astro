@@ -1,14 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { pathFor, t, type Lang } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const H = (p: string) => pathFor(lang, p);
-
 const links = [
   {
     href: H('/top/open/all/month/'),
@@ -48,7 +46,6 @@ const links = [
   },
 ];
 ---
-
 <Base lang={lang} pageTitle={t(lang, 'app.notFound')} description={t(lang, 'notfound.lede')} noindex>
   <div class="page-head">
     <span class="eyebrow">404</span>
@@ -59,7 +56,6 @@ const links = [
       <button type="button" class="btn" data-command-open>{t(lang, 'search.open')}</button>
     </div>
   </div>
-
   <section class="section">
     <div class="section-title">
       <h2>{en ? 'Or start from here' : '也可以从这些入口开始'}</h2>
@@ -76,49 +72,14 @@ const links = [
     </div>
   </section>
 </Base>
-
 <style>
-  .nf-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    border: 1px solid var(--rule);
-    border-radius: var(--r);
-    background: var(--rule);
-    overflow: hidden;
-  }
-  .nf-card {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 16px 18px;
-    background: var(--paper-2);
-    color: var(--ink);
-    min-width: 0;
-  }
-  .nf-card:hover {
-    background: var(--paper-3);
-    text-decoration: none;
-  }
-  .nf-card .k {
-    font: 9.5px var(--mono);
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--ink-4);
-  }
-  .nf-card b {
-    font-size: 14px;
-    font-weight: 550;
-    letter-spacing: -0.01em;
-  }
-  .nf-card .d {
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--ink-3);
-  }
-  @media (max-width: 760px) {
-    .nf-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+.nf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--rule); overflow: hidden; }
+.nf-card { display: flex; flex-direction: column; gap: 5px; padding: 16px 18px; background: var(--paper-2); color: var(--ink); min-width: 0; }
+.nf-card:hover { background: var(--paper-3); text-decoration: none; }
+.nf-card .k { font: 9.5px var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-4); }
+.nf-card b { font-size: 14px; font-weight: 550; letter-spacing: -0.01em; }
+.nf-card .d { font-size: 12px; line-height: 1.5; color: var(--ink-3); }
+@media (max-width: 760px) {
+      .nf-grid { grid-template-columns: 1fr; }
+}
+    </style>

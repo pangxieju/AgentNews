@@ -12,7 +12,6 @@ function agent(slug: string, sources: Agent['sources']): Agent {
     sources,
   };
 }
-
 describe('pickSecurityTargets', () => {
   it('只挑可查询 OSV 的包管理渠道', () => {
     const targets = pickSecurityTargets([
@@ -23,7 +22,6 @@ describe('pickSecurityTargets', () => {
     ]);
     expect(targets).toEqual([{ slug: 'a', name: '@x/a', ecosystem: 'npm' }]);
   });
-
   it('生态映射正确（PyPI / crates.io）', () => {
     const t = pickSecurityTargets([
       agent('p', [{ kind: 'pypi', identifier: 'pkg', is_primary: true }]),
@@ -31,7 +29,6 @@ describe('pickSecurityTargets', () => {
     ]);
     expect(t.map((x) => x.ecosystem)).toEqual(['PyPI', 'crates.io']);
   });
-
   it('纯 github / manual 渠道的 agent 被跳过', () => {
     const t = pickSecurityTargets([
       agent('g', [{ kind: 'github', identifier: 'x/g', is_primary: true }]),
@@ -39,7 +36,6 @@ describe('pickSecurityTargets', () => {
     ]);
     expect(t).toEqual([]);
   });
-
   it('多渠道时取第一个可查询的（避免重复计数）', () => {
     const t = pickSecurityTargets([
       agent('multi', [

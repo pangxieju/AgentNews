@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { bucketText, formLabel, type Lang, pathFor, t } from '../i18n/dict';
 import { FOCUS_FORMS, fmt, fmtPct } from '../lib/shared';
 import AgentIcon from './AgentIcon';
-
 export type CompareItem = {
   slug: string;
   name: string;
@@ -24,7 +23,6 @@ export type CompareItem = {
   data_level: string;
   icon: string | null;
   iconFallback: string | null;
-  /** 定价与约束（来自 data/plans.yml 或 license 推导） */
   plan: {
     free: string;
     price_monthly: number | null;
@@ -35,12 +33,10 @@ export type CompareItem = {
     checked_at: string | null;
   } | null;
 };
-
 interface Props {
   items: CompareItem[];
   lang: Lang;
 }
-
 type NumRow = {
   kind: 'num';
   key: string;
@@ -56,7 +52,6 @@ type TextRow = {
   get: (i: CompareItem) => string;
 };
 type Row = NumRow | TextRow;
-
 function rows(lang: Lang): Row[] {
   return [
     { kind: 'num', key: 'score', label: t(lang, 'metric.score'), get: (i) => i.score, better: 'high', fmt: (n) => String(n) },
@@ -108,11 +103,7 @@ function rows(lang: Lang): Row[] {
     },
   ];
 }
-
-/** 三个对比位：URL query 用 a/b/c，槽位数量与 key 一一对应 */
 const SLOT_KEYS = ['a', 'b', 'c'] as const;
-
-/** 单元格是否为空（空值统一渲染为 —，用于隐藏全空指标行） */
 function blank(row: Row, item: CompareItem): boolean {
   if (row.kind === 'num') {
     const v = row.get(item);
@@ -121,7 +112,6 @@ function blank(row: Row, item: CompareItem): boolean {
   const s = (row.get(item) ?? '').trim();
   return s === '' || s === '—';
 }
-
 export default function CompareBoard({ items, lang }: Props) {
   const [slots, setSlots] = useState<string[]>(() => SLOT_KEYS.map(() => ''));
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -131,7 +121,6 @@ export default function CompareBoard({ items, lang }: Props) {
   const comboInputRef = useRef<HTMLInputElement>(null);
   const H = (p: string) => pathFor(lang, p);
   const table = rows(lang);
-
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const seen = new Set<string>();
@@ -144,7 +133,6 @@ export default function CompareBoard({ items, lang }: Props) {
       }),
     );
   }, []);
-
   useEffect(() => {
     const p = new URLSearchParams();
     slots.forEach((s, i) => {
@@ -157,19 +145,14 @@ export default function CompareBoard({ items, lang }: Props) {
       window.history.replaceState(window.history.state, '', url);
     }
   }, [slots]);
-
   const bySlug = useMemo(() => new Map(items.map((i) => [i.slug, i])), [items]);
   const picked = slots.map((s) => (s ? bySlug.get(s) ?? null : null));
   const active = picked.filter((x): x is CompareItem => x != null);
   const forms = new Set(active.map((x) => x.form));
   const mixedForms = forms.size > 1;
-  /** 开源 / 闭源是两套分位命名空间：混比时 score / rank 不可比，不标「最优」 */
   const nsOf = (i: CompareItem) => (i.oss_bucket === 'closed' ? 'closed' : 'open');
   const mixedNamespaces = new Set(active.map(nsOf)).size > 1;
-
-  /* 决策事件：选满 ≥2 个候选计一次 compare（同一组只计一次） */
   const tracked = useRef<Set<string>>(new Set());
-  // 用「排序后的 slug 串」当依赖：active 每次渲染都是新数组，直接依赖会每帧都跑 effect
   const activeKey = active
     .map((x) => x.slug)
     .sort()
@@ -179,14 +162,10 @@ export default function CompareBoard({ items, lang }: Props) {
     tracked.current.add(activeKey);
     (window as unknown as { anTrack?: (e: string, extra?: Record<string, string>) => void })
       .anTrack?.('compare', { a: activeKey });
-    // active 由 slots 派生，activeKey 变化时 active 必然同步变化
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeKey]);
-
   const setSlot = (idx: number, slug: string) =>
     setSlots((prev) => prev.map((v, i) => (i === idx ? slug : v)));
-
-  /* 复制当前对比链接（URL 已由上面的 effect 同步），并记一次 share */
   const copyShare = () => {
     const track = (window as unknown as { anTrack?: (e: string, extra?: Record<string, string>) => void })
       .anTrack;
@@ -200,12 +179,9 @@ export default function CompareBoard({ items, lang }: Props) {
         .writeText(window.location.href)
         .then(done)
         .catch(() => {
-          /* 剪贴板被拒时保持原样，不伪装成功 */
         });
     }
   };
-
-  /* ── 可搜索的 combobox：原生 select 在 150+ 选项时不可用 ── */
   const comboOptions = useMemo(() => {
     const needle = comboQ.trim().toLowerCase();
     return items
@@ -217,12 +193,10 @@ export default function CompareBoard({ items, lang }: Props) {
       })
       .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
   }, [items, comboQ, lang]);
-
   useEffect(() => {
     if (openIdx == null) return;
     comboInputRef.current?.focus();
   }, [openIdx]);
-
   useEffect(() => {
     if (openIdx == null) return;
     const onDown = (e: MouseEvent) => {
@@ -231,12 +205,10 @@ export default function CompareBoard({ items, lang }: Props) {
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [openIdx]);
-
   useEffect(() => {
     if (openIdx == null) return;
     document.getElementById(`cmp-opt-${openIdx}-${comboActive}`)?.scrollIntoView({ block: 'nearest' });
   }, [openIdx, comboActive, comboQ]);
-
   const openCombo = (idx: number) => {
     if (openIdx === idx) {
       setOpenIdx(null);
@@ -246,13 +218,10 @@ export default function CompareBoard({ items, lang }: Props) {
     setComboQ('');
     setComboActive(0);
   };
-
   const chooseCombo = (idx: number, slug: string) => {
     setSlot(idx, slug);
     setOpenIdx(null);
   };
-
-  /** 快速开始：预填该形态前二（第三位留空，最多可再加 1 个） */
   const preset = (form: string) => {
     const top = items
       .filter((i) => i.form === form && i.score != null)
@@ -261,11 +230,7 @@ export default function CompareBoard({ items, lang }: Props) {
       .map((i) => i.slug);
     setSlots(SLOT_KEYS.map((_, i) => top[i] ?? ''));
   };
-
-  /** 除最优点亮外，全空指标行（含 growth_30d、排名等无数据项）整行隐藏 */
   const visibleRows = table.filter((row) => active.some((i) => !blank(row, i)));
-
-  /** 最佳值：只在有 ≥2 个不同数值时标注 */
   const best = (row: NumRow): Set<string> => {
     if (mixedNamespaces && (row.key === 'score' || row.key === 'rank')) return new Set();
     const vals = active
@@ -278,8 +243,6 @@ export default function CompareBoard({ items, lang }: Props) {
     if (winners.length === vals.length) return new Set();
     return new Set(winners.map((x) => x.slug));
   };
-
-  /* 结论面板：只复述这一组的客观事实；跨形态 / 跨命名空间不选单一赢家 */
   const verdict = (() => {
     if (active.length < 2) return [] as { label: string; value: string }[];
     const out: { label: string; value: string }[] = [];
@@ -328,7 +291,6 @@ export default function CompareBoard({ items, lang }: Props) {
     }
     return out;
   })();
-
   return (
     <div>
       <div class="cmp-pickers">
@@ -377,7 +339,6 @@ export default function CompareBoard({ items, lang }: Props) {
               if (!disabled(candidate.slug)) chooseCombo(idx, candidate.slug);
             }
           };
-
           return (
             <div key={SLOT_KEYS[idx]} class="cmp-pick">
               <span class="cmp-pick-label">
@@ -423,7 +384,6 @@ export default function CompareBoard({ items, lang }: Props) {
                     ×
                   </button>
                 )}
-
                 {isOpen && (
                   <div class="cmp-combo-pop">
                     <div class="cmp-combo-search">
@@ -492,7 +452,6 @@ export default function CompareBoard({ items, lang }: Props) {
           );
         })}
       </div>
-
       {active.length < 2 && (
         <div class="cmp-presets">
           <span>{t(lang, 'compare.quick')}</span>
@@ -503,21 +462,18 @@ export default function CompareBoard({ items, lang }: Props) {
           ))}
         </div>
       )}
-
       {mixedForms && (
         <div class="notice" style="margin:16px 0">
           <strong>{t(lang, 'compare.mixedTitle')}</strong>{' '}
           {t(lang, 'compare.mixed')}
         </div>
       )}
-
       {mixedNamespaces && (
         <div class="notice" style="margin:16px 0">
           <strong>{t(lang, 'compare.mixedNsTitle')}</strong>{' '}
           {t(lang, 'compare.mixedNs')}
         </div>
       )}
-
       {active.length >= 2 && (
         <div class="cmp-verdict">
           <div class="cmp-verdict-head">
@@ -541,7 +497,6 @@ export default function CompareBoard({ items, lang }: Props) {
           <p class="cmp-verdict-note">{t(lang, 'compare.shareHint')}</p>
         </div>
       )}
-
       {active.length >= 2 ? (
         <div class="table-wrap cmp-wrap">
           <table class="cmp-table">
@@ -605,7 +560,6 @@ export default function CompareBoard({ items, lang }: Props) {
           </div>
         </div>
       )}
-
       <p class="cmp-foot">
         <i class="cmp-dot" /> {t(lang, 'compare.bestNote')} <a href={H('/about/')}>{t(lang, 'rank.method')}</a>.
       </p>

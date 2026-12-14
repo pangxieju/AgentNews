@@ -1,8 +1,4 @@
 ---
-/**
- * 单一路由分发器：/ 与 /zh/ 两套语言共用同一份视图。
- * 英文在根路径（默认），中文在 /zh/ 前缀。
- */
 import Home from '../views/Home.astro';
 import Rank from '../components/RankView.astro';
 import Agent from '../views/Agent.astro';
@@ -23,7 +19,6 @@ import { FOCUS_FORMS, GRANS_UI, isListed } from '../lib/shared';
 import { JOB_IDS, isJobId } from '../lib/jobs';
 import { buildPairs, pairSlug, parsePair } from '../lib/pairs';
 import type { Lang } from '../i18n/dict';
-
 export function getStaticPaths() {
   const BUCKETS = ['open', 'closed'];
   const FORMS = ['all', ...FOCUS_FORMS];

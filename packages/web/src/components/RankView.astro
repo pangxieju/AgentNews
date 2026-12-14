@@ -1,33 +1,23 @@
 ---
-/**
- * 榜单容器（服务端壳）。数据在构建期内联进 HTML，交互交给 RankBoard island。
- */
 import Base from '../layouts/Base.astro';
 import RankBoard, { type RankRow, type IconMeta } from './RankBoard';
 import { loadLatestScores, loadAgentsMeta, rankBaselines } from '../lib/data';
 import { isListed, rankUrl } from '../lib/shared';
 import { type Lang, bucketText, formLabel, granLabel, pathFor, t } from '../i18n/dict';
-
 interface Props {
   bucket: string;
   form: string;
   g: string;
   lang: Lang;
 }
-
 const { bucket, form, g, lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
-
 const data = loadLatestScores();
 const date = data?.date ?? '—';
 const metaAll = loadAgentsMeta();
-/** 排名变动基线（周 / 月口径），供榜单箭头与排序用 */
 const bl7 = rankBaselines(7);
 const bl30 = rankBaselines(30);
-/** 只保留非误分类的条目（全部 9 种形态都进榜单） */
 const rows = (data?.rows ?? []).filter(isListed);
-
-/** 只把榜单需要的字段送进 island —— 减小 HTML 体积 */
 const slim: RankRow[] = rows.map((r) => ({
   slug: r.slug,
   name: r.name ?? r.slug,
@@ -54,22 +44,16 @@ const slim: RankRow[] = rows.map((r) => ({
   last_release: r.metrics?.last_release ? String(r.metrics.last_release).slice(0, 10) : null,
   license: metaAll[r.slug]?.license ?? null,
 }));
-
 const meta: Record<string, IconMeta> = {};
 for (const r of rows) {
   const m = metaAll[r.slug];
   if (m) meta[r.slug] = { icon: m.icon, iconFallback: m.iconFallback };
 }
-
 const titleKey = bucket === 'open' ? 'rank.titleOpen' : 'rank.titleClosed';
 const bucketLabel = bucketText(lang, bucket);
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
-/** /top/ 是 /top/open/all/month/ 的别名页：重复内容不进索引 */
 const isAlias = /^(?:\/zh)?\/top\/?$/.test(Astro.url.pathname);
-
-/* ── SEO / 结构化数据：榜单是主入口，每张榜必须有自己的描述与 ItemList ── */
 const formText = form === 'all' ? (lang === 'en' ? 'all forms' : '全部形态') : formLabel(lang, form);
-/** 当前榜单的条目范围：先按开/闭源与形态收窄，再做排名与描述 */
 const boardRows = rows.filter(
   (r) =>
     (bucket === 'open' ? r.oss_bucket !== 'closed' : r.oss_bucket === 'closed') &&
@@ -104,7 +88,6 @@ const jsonLd = [
   },
 ];
 ---
-
 <Base lang={lang} pageTitle={t(lang, titleKey)} description={description} jsonLd={jsonLd} noindex={isAlias}>
 <div class="page-head">
   <div class="crumbs">
@@ -116,15 +99,12 @@ const jsonLd = [
     {t(lang, 'rank.lede')} <a href={H('/about/')}>{t(lang, 'rank.method')}</a>
   </p>
 </div>
-
 <RankBoard client:load rows={slim} meta={meta} bucket={bucket} form={form} g={g} lang={lang} baseline7={bl7.date} baseline30={bl30.date} />
-
 {rows.length === 0 && (
   <div class="warn" style="margin-top:16px">
     {lang === 'en' ? 'No data yet. Run ' : '暂无数据：请先运行 '}<code>pnpm collect</code>.
   </div>
 )}
-
 <noscript>
   <div class="warn" style="margin-top:16px">
     {t(lang, 'rank.noscript')}

@@ -17,7 +17,6 @@ describe('absoluteDelta', () => {
     expect(absoluteDelta(200, undefined)).toBeNull();
   });
 });
-
 describe('growthPct', () => {  it('相对增速', () => {
     expect(growthPct(200, 100, 50)).toBe(1);
   });
@@ -31,7 +30,6 @@ describe('growthPct', () => {  it('相对增速', () => {
     expect(growthPct(null, 100, 50)).toBeNull();
   });
 });
-
 describe('activityScore', () => {
   const now = new Date('2025-10-19T00:00:00Z');
   it('今天有提交 + 90 天内发版 → 接近满分', () => {
@@ -47,7 +45,6 @@ describe('activityScore', () => {
     expect(s).toBeLessThan(0.8);
   });
 });
-
 describe('dataLevel', () => {
   it('有 star + 有安装 → L1', () => {
     expect(dataLevel(10_000, 50_000)).toBe('L1');
@@ -59,7 +56,6 @@ describe('dataLevel', () => {
     expect(dataLevel(null, null)).toBe('L3');
   });
 });
-
 describe('isDormant（PRD §4.4 活跃闸门）', () => {
   const now = new Date('2026-11-12T00:00:00Z');
   it('近 180 天有提交 → 清醒', () => {

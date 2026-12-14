@@ -1,13 +1,4 @@
-/**
- * 增量与增速（PRD §5.5）
- * - 增量榜（日/周/月）用绝对增量：谁在真正变大
- * - 综合分 / 趋势榜用相对增速 %：谁势头更好，FLOOR 抑制小基数暴涨
- */
-
-/** 小基数抑制下限：低于此基准的增速不可信（如 5→50 star 是 900% 的抖动） */
 export const FLOOR = { day: 50, week: 50, month: 200 } as const;
-
-/** 绝对增量 */
 export function absoluteDelta(
   now: number | null | undefined,
   then: number | null | undefined,
@@ -15,8 +6,6 @@ export function absoluteDelta(
   if (now == null || then == null) return null;
   return now - then;
 }
-
-/** 相对增速 %；基准低于 FLOOR 或不可得 → null（不参与增速榜） */
 export function growthPct(
   now: number | null | undefined,
   then: number | null | undefined,
@@ -27,14 +16,7 @@ export function growthPct(
   if (then <= 0) return null;
   return (now - then) / then;
 }
-
-/**
- * 按可信度优先级选增速窗口：30d > 14d > 7d。
- * 历史不足 30 天时，与其在页面上留一个「—」，不如后退到 14d / 7d 并明确标出窗口。
- * 返回的窗口即展示文案（如「14d 增速」），保证页面上的数字永远有口径。
- */
 export type GrowthWindow = '30d' | '14d' | '7d';
-
 export function growthWithWindow(opts: {
   now: number | null | undefined;
   d30: number | null | undefined;
@@ -52,12 +34,6 @@ export function growthWithWindow(opts: {
   if (g7 != null) return { pct: g7, window: '7d' };
   return { pct: null, window: null };
 }
-
-/**
- * 活跃度分 ∈ [0,1]（PRD §5.2）
- * 近 90 天有提交的周数权重 60% + 近 90 天发版次数权重 40%
- * last_commit / last_release 由 pipeline 以 ISO 日期字符串传入
- */
 export function activityScore(
   lastCommit: string | null | undefined,
   lastRelease: string | null | undefined,
@@ -70,8 +46,6 @@ export function activityScore(
   const commitPart = commitWeeks === Infinity
     ? 0
     : Math.min(1, Math.max(0, 1 - commitWeeks / 13)); // 90 天内活跃→1，超过 90 天线性衰减
-
-  // release 部分：pipeline 传最近发版日期，90 天内发过版→1，否则 0.5 衰减
   let releasePart = 0;
   if (lastRelease) {
     const releaseDays = (now.getTime() - new Date(lastRelease).getTime()) / day;
@@ -79,13 +53,7 @@ export function activityScore(
   }
   return Number((0.6 * commitPart + 0.4 * releasePart).toFixed(3));
 }
-
-/**
- * 休眠门槛：近 180 天既无提交也无发版 → 视为停更（PRD §4.4 活跃必要条件）。
- * 停更项目移出主榜（不排名），详情页保留并标记 dormant。
- */
 export const DORMANT_DAYS = 180;
-
 export function isDormant(
   lastCommit: string | null | undefined,
   lastRelease: string | null | undefined,
@@ -98,8 +66,6 @@ export function isDormant(
   if (!Number.isFinite(newest)) return false;
   return now.getTime() - newest > days * 86_400_000;
 }
-
-/** 数据完整度等级（PRD §5.7）：有 star + 任一安装/商店指标 → L1，只有部分 → L2，几乎全缺 → L3 */
 export function dataLevel(
   stars: number | null | undefined,
   installs: number | null | undefined,

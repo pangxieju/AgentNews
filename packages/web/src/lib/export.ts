@@ -1,18 +1,8 @@
-/**
- * 公开数据导出（供 /data/* 与 /api/v1/* 复用）。
- * 口径：
- * - 只导出非误分类的条目（isListed）
- * - 开源 / 闭源是两套命名空间，score 只在本命名空间内可比
- * - 导出字段是公开契约，内部推断字段不进导出
- */
 import { loadAgentsMeta, loadAllScores, loadArchives, loadLatestScores } from './data';
 import { type PlanInfo, planFor } from './plans';
 import { isListed } from './shared';
-
-/** 站点地址：与 astro.config 的 site 一致（SITE_URL 可覆盖），不要写死域名 */
 export const SITE =
   (import.meta.env.SITE as string | undefined) ?? 'https://agentnews-c5h.pages.dev';
-
 export type PublicRow = {
   slug: string;
   name: string;
@@ -34,10 +24,8 @@ export type PublicRow = {
   flags: string[];
   license: string | null;
   homepage: string | null;
-  /** 首次收录日 / 出道天数（新秀口径） */
   first_listed: string | null;
   age_days: number | null;
-  /** 定价与约束：未核验不包含价格数字 */
   plan: PlanInfo;
   metrics: {
     stars: number | null;
@@ -49,18 +37,15 @@ export type PublicRow = {
     last_commit: string | null;
     version: string | null;
     version_at: string | null;
-    /** OpenRouter 用量（可选，历史归档可能缺） */
     openrouter_tokens_day?: number | null;
     openrouter_tokens_week?: number | null;
     openrouter_tokens_month?: number | null;
     openrouter_rank_month?: number | null;
     openrouter_category?: string | null;
-    /** Phistory 提示词版本（可选） */
     prompt_version?: string | null;
     prompt_versions?: number | null;
   };
 };
-
 export function buildScoresExport(date?: string) {
   const all = loadAllScores();
   const data = date ? (all.find((d) => d.date === date) ?? null) : loadLatestScores();
@@ -111,11 +96,9 @@ export function buildScoresExport(date?: string) {
   return {
     meta: {
       site: SITE,
-      /** 公开字段契约版本：新增字段不改此值，删字段/改语义才加 */
       schema_version: 1,
       date: data?.date ?? null,
       score_version: data?.version ?? null,
-      /** 历史里出现过的打分口径（v1 早期日期、v2 当前） */
       score_versions: [...new Set(all.map((d) => d.version))].sort(),
       per_date_version: Object.fromEntries(all.map((d) => [d.date, d.version])),
       coverage: {
@@ -132,7 +115,6 @@ export function buildScoresExport(date?: string) {
     rows,
   };
 }
-
 export function buildDatesExport() {
   const all = loadAllScores();
   return {
@@ -151,8 +133,6 @@ export function buildDatesExport() {
     })),
   };
 }
-
-/** 周档 / 月档归档（pipeline 每周日 / 每月末冻结） */
 export function buildArchivesExport() {
   const all = loadArchives();
   return {
@@ -173,13 +153,11 @@ export function buildArchivesExport() {
     })),
   };
 }
-
 const esc = (v: unknown): string => {
   if (v == null) return '';
   const s = String(v);
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
-
 export function buildScoresCsv(): string {
   const { rows } = buildScoresExport();
   const head = [
@@ -246,11 +224,9 @@ export function buildScoresCsv(): string {
   );
   return `${[head.join(','), ...lines].join('\n')}\n`;
 }
-
 const jsonHeaders = {
   'content-type': 'application/json; charset=utf-8',
   'access-control-allow-origin': '*',
   'cache-control': 'public, max-age=600, must-revalidate',
 };
-
 export const JSON_HEADERS = jsonHeaders;

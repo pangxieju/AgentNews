@@ -4,7 +4,6 @@ import { visit } from '../lib/nav';
 import { PIN_EVENT, readPins, togglePin } from '../lib/pins';
 import { defaultSortFor, FOCUS_FORMS, fmt, fmtSigned, GRANS_UI, isListed, rankUrl } from '../lib/shared';
 import AgentIcon from './AgentIcon';
-
 export type RankRow = {
   slug: string;
   name: string;
@@ -15,31 +14,23 @@ export type RankRow = {
   rank_in_form: number | null;
   delta_1d: number | null;
   delta_7d: number | null;
-  /** 排名变动基线（构建期从历史快照算出）：窗口前（约 7/30 天）的组内排名，无基线为 null */
   rank_prev_d7: number | null;
   rank_prev_d30: number | null;
-  /** 近 7 天安装量增量（快照不足时由 npm/PyPI 历史回填） */
   installs_delta_7d?: number | null;
-  /** 近 30 天安装量增量（同样口径） */
   installs_delta_30d?: number | null;
   growth_30d_pct: number | null;
   metrics: {
     stars: number | null;
     installs: number | null;
     activity: number | null;
-    /** OpenRouter 月 token 用量（仅收录在该榜的 agent 有值） */
     openrouter_tokens_month?: number | null;
   };
   flags: string[];
   data_level: string;
-  /** 最近发版时间（ISO 字符串，展示时截前 10 位） */
   last_release?: string | null;
-  /** 许可证 id（来自 agents.yaml，缺失为 null） */
   license?: string | null;
 };
-
 export type IconMeta = { icon: string | null; iconFallback: string | null };
-
 interface Props {
   rows: RankRow[];
   meta: Record<string, IconMeta>;
@@ -47,11 +38,9 @@ interface Props {
   form: string;
   g: string;
   lang: Lang;
-  /** 周 / 月变动基线的实际快照日期（历史不足时为 null） */
   baseline7: string | null;
   baseline30: string | null;
 }
-
 type SortKey =
   | 'score'
   | 'installs'
@@ -65,31 +54,23 @@ type SortKey =
   | 'installs_delta_7d'
   | 'installs_delta_30d'
   | 'move';
-
 type Col = {
   key: SortKey;
   label: string;
-  /** 排序值（数值列同时用于条形宽度）；纯文本列返回 null */
   get: (r: RankRow) => number | null;
   show: (rows: RankRow[]) => boolean;
   format: (r: RankRow) => string;
   bar?: boolean;
-  /** 默认 true；纯文本列设为 false，表头不渲染排序按钮 */
   sortable?: boolean;
 };
-
-/** 带符号的增量文本 → 上/下色值（只给 +/− 开头的数字上色，「—」不受影响） */
 function signedTone(text: string): string | undefined {
   if (text.startsWith('+')) return 'up';
   if (text.startsWith('-')) return 'down';
   return undefined;
 }
-
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
-
-/** 搜索命中高亮 */
 function hit(text: string, tokens: string[]) {
   if (!tokens.length) return text;
   const re = new RegExp(`(${tokens.map(escapeRe).join('|')})`, 'ig');
@@ -97,20 +78,13 @@ function hit(text: string, tokens: string[]) {
     tokens.includes(part.toLowerCase()) ? <mark key={i} class="q-hit">{part}</mark> : part,
   );
 }
-
-/** 发版时间 → 可比较的时间戳（缺失或非法为 null，排序时排最后） */
 function releaseTs(v: string | null | undefined): number | null {
   if (!v) return null;
   const ts = Date.parse(v);
   return Number.isNaN(ts) ? null : ts;
 }
-
-/* ── 排名变动：跟随周/月粒度，基线来自构建期历史快照 ── */
-
 type MoveState = 'up' | 'down' | 'same' | 'new' | 'none';
 type Move = { state: MoveState; delta: number | null; prev: number | null };
-
-/** delta = 基线排名 − 当前排名，正数 = 上升。无基线或无当前排名 → 'none'。 */
 function moveOf(r: RankRow, gran: string, hasBase: boolean): Move {
   if (!hasBase || r.rank_in_form == null) return { state: 'none', delta: null, prev: null };
   const prev = gran === 'month' ? r.rank_prev_d30 : r.rank_prev_d7;
@@ -119,14 +93,12 @@ function moveOf(r: RankRow, gran: string, hasBase: boolean): Move {
   if (delta === 0) return { state: 'same', delta: 0, prev };
   return { state: delta > 0 ? 'up' : 'down', delta, prev };
 }
-
 function moveArrow(m: Move, lang: Lang): string {
   if (m.state === 'none') return '—';
   if (m.state === 'new') return t(lang, 'rank.moveNew');
   if (m.state === 'same') return '–';
   return `${m.state === 'up' ? '▲' : '▼'}${Math.abs(m.delta ?? 0)}`;
 }
-
 function moveTitle(m: Move, gran: string, base: string | null, lang: Lang): string {
   if (m.state === 'none' || base == null) return '';
   const days = gran === 'month' ? 30 : 7;
@@ -136,7 +108,6 @@ function moveTitle(m: Move, gran: string, base: string | null, lang: Lang): stri
   const n = Math.abs(m.delta ?? 0);
   return `${vs} · ${t(lang, m.state === 'up' ? 'rank.moveUpWord' : 'rank.moveDownWord', { n, from: m.prev ?? '', to: m.state === 'up' ? (m.prev ?? 0) - n : (m.prev ?? 0) + n })}`;
 }
-
 function columns(lang: Lang, bucket: string): Col[] {
   const score: Col = {
     key: 'score',
@@ -206,18 +177,14 @@ function columns(lang: Lang, bucket: string): Col[] {
     format: (r) => (r.data_level ? String(r.data_level) : '—'),
     sortable: false,
   };
-
-  // 开闭源看不同指标：闭源看 OpenRouter 用量与数据置信度，开源看活跃度与许可证
   return bucket === 'closed'
     ? [score, installs, deltaInstalls, deltaInstalls30, tokens, release, level]
     : [score, installs, deltaInstalls, deltaInstalls30, activity, release, license];
 }
-
 export default function RankBoard(props: Props) {
   const { lang } = props;
   const allRows = props.rows;
   const H = (p: string) => pathFor(lang, p);
-
   const [bucket, setBucket] = useState(props.bucket);
   const [form, setForm] = useState(props.form);
   const [gran, setGran] = useState(props.g);
@@ -225,11 +192,8 @@ export default function RankBoard(props: Props) {
   const [sortDir, setSortDir] = useState<'desc' | 'asc'>('desc');
   const [pins, setPins] = useState<string[]>([]);
   const [query, setQuery] = useState('');
-  /** 全部形态视图默认每组只展开前 5 行，避免一屏滚不到底 */
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const tokens = useMemo(() => query.trim().toLowerCase().split(/\s+/).filter(Boolean), [query]);
-
-  // 并列名次：同 form × 同开闭源、同 rank_in_form 的条目 > 1 → 显示「=」，不制造假名次
   const tieKeys = useMemo(() => {
     const m = new Map<string, number>();
     for (const r of allRows) {
@@ -242,10 +206,7 @@ export default function RankBoard(props: Props) {
   const isTie = (r: RankRow) =>
     r.rank_in_form != null &&
     (tieKeys.get(`${r.form}|${r.oss_bucket === 'closed' ? 'closed' : 'open'}|${r.rank_in_form}`) ?? 0) > 1;
-
-  // 列随 bucket 变化（开源/闭源指标不同）
   const BASE_COLS = useMemo(() => columns(lang, bucket), [lang, bucket]);
-  // 排名变动列：跟随周/月口径，基线日期来自构建期快照（历史不足时不展示）
   const hasMoveBase = (gran === 'month' ? props.baseline30 : props.baseline7) != null;
   const moveCol: Col = useMemo(
     () => ({
@@ -259,16 +220,13 @@ export default function RankBoard(props: Props) {
     [lang, gran, props.baseline7, props.baseline30, hasMoveBase],
   );
   const COLS = useMemo(() => [...BASE_COLS, moveCol], [BASE_COLS, moveCol]);
-
   useEffect(() => {
     setPins(readPins());
     const onPins = (e: Event) => setPins((e as CustomEvent<string[]>).detail ?? readPins());
     window.addEventListener(PIN_EVENT, onPins);
     return () => window.removeEventListener(PIN_EVENT, onPins);
   }, []);
-
   const cols = useMemo(() => COLS.filter((c) => c.show(allRows)), [COLS, allRows]);
-
   const maxOf = useMemo(() => {
     const m: Partial<Record<SortKey, number>> = {};
     for (const c of COLS) {
@@ -277,7 +235,6 @@ export default function RankBoard(props: Props) {
     }
     return m;
   }, [COLS, allRows]);
-
   const filtered = useMemo(() => {
     let list = allRows.filter(isListed);
     if (bucket === 'open') list = list.filter((r) => r.oss_bucket !== 'closed');
@@ -292,7 +249,6 @@ export default function RankBoard(props: Props) {
     }
     return list;
   }, [allRows, bucket, form, tokens, lang]);
-
   const groups = useMemo(() => {
     const col = COLS.find((c) => c.key === sortKey);
     return FOCUS_FORMS.map((f) => {
@@ -310,7 +266,6 @@ export default function RankBoard(props: Props) {
       return { form: f, rows };
     }).filter((g) => g.rows.length > 0);
   }, [COLS, filtered, sortKey, sortDir]);
-
   useEffect(() => {
     const url = H(rankUrl(bucket, form, gran));
     if (window.location.pathname !== url) window.history.replaceState(window.history.state, '', url);
@@ -319,22 +274,18 @@ export default function RankBoard(props: Props) {
     const h1 = document.getElementById('rank-title');
     if (h1) h1.textContent = title;
   }, [bucket, form, gran, lang]);
-
   const changeGran = (next: string) => {
     setGran(next);
     setSortKey(defaultSortFor(next) as SortKey);
     setSortDir('desc');
   };
-
   const changeBucket = (next: string) => {
     setBucket(next);
-    // 新 bucket 没有当前排序列时回到默认排序
     if (!columns(lang, next).some((c) => c.key === sortKey && c.sortable !== false)) {
       setSortKey(defaultSortFor(gran) as SortKey);
       setSortDir('desc');
     }
   };
-
   const clickHeader = (key: SortKey) => {
     if (key === sortKey) setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
     else {
@@ -342,8 +293,6 @@ export default function RankBoard(props: Props) {
       setSortDir('desc');
     }
   };
-
-  /** 钉选即反馈：toast 里带「去对比」，不打断当前浏览 */
   const onPin = (slug: string, name: string) => {
     const wasPinned = pins.includes(slug);
     const next = togglePin(slug);
@@ -363,16 +312,12 @@ export default function RankBoard(props: Props) {
       next.length >= 2 ? { label: t(lang, 'rank.pinnedCta'), href: `${H('/compare/')}?${qs}` } : undefined,
     );
   };
-
-  /** 整行可点：只拦截空白区域，名称链接 / 钉选按钮保持原生行为 */
   const openRow = (e: Event, slug: string) => {
     const target = e.target as Element | null;
     if (target?.closest('a, button')) return;
     if (window.getSelection()?.toString()) return;
     visit(H(`/agent/${slug}/`));
   };
-
-  /** 排名变动徽标（# 与「变动」列共用）；无基线或不参与排名时返回 null */
   const baseDate = gran === 'month' ? props.baseline30 : props.baseline7;
   const moveBadge = (r: RankRow) => {
     const m = moveOf(r, gran, hasMoveBase);
@@ -385,11 +330,9 @@ export default function RankBoard(props: Props) {
       </span>
     );
   };
-
   const rankedCount = groups.reduce((n, g) => n + g.rows.filter((r) => r.rank_in_form != null).length, 0);
   const hasDeltas = allRows.some((r) => r.delta_1d != null || r.delta_7d != null);
   const sortLabel = COLS.find((c) => c.key === sortKey)?.label ?? t(lang, 'metric.score');
-
   return (
     <div>
       <div class="rank-toolbar">
@@ -454,7 +397,6 @@ export default function RankBoard(props: Props) {
           </span>
         </div>
       </div>
-
       <nav class="tabs" aria-label={t(lang, 'picker.form')}>
         {(['all', ...FOCUS_FORMS] as string[]).map((f) => (
           <a
@@ -471,9 +413,7 @@ export default function RankBoard(props: Props) {
           </a>
         ))}
       </nav>
-
       {!hasDeltas && <p class="rank-hint">{t(lang, 'rank.hint')}</p>}
-
       {groups.length === 0 && query && (
         <div class="rank-empty-search" role="status">
           <h3>{t(lang, 'rank.noMatch', { q: query })}</h3>
@@ -483,7 +423,6 @@ export default function RankBoard(props: Props) {
           </button>
         </div>
       )}
-
       {groups.length === 0 && !query && (
         <div class="box rank-empty">
           <div class="box-body">
@@ -502,7 +441,6 @@ export default function RankBoard(props: Props) {
           </div>
         </div>
       )}
-
       <div class="stack">
         {groups.map((grp) => {
           const collapsible = form === 'all' && !query && grp.rows.length > 5;
@@ -519,7 +457,6 @@ export default function RankBoard(props: Props) {
                 {t(lang, 'rank.sortBy', { label: sortLabel })} {sortDir === 'desc' ? '↓' : '↑'} · {t(lang, 'rank.sameForm')}
               </span>
             </div>
-
             <div class="table-wrap">
               <table class="rank-table">
                 <thead>
@@ -615,7 +552,6 @@ export default function RankBoard(props: Props) {
                 </tbody>
               </table>
             </div>
-
             <ul class="rank-cards">
               {rows.map((r) => (
                 <li key={r.slug} class="rank-card">
@@ -667,7 +603,6 @@ export default function RankBoard(props: Props) {
                 </li>
               ))}
             </ul>
-
             {collapsible && (
               <button
                 type="button"

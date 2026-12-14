@@ -1,11 +1,3 @@
-/**
- * Bench 指数历史（每日一份）。
- *
- * 为什么需要：AA 的「前沿随时间」依赖同一口径的连续快照。我们的 bench 数据
- * 只在跑 `pnpm bench` 时变，但每日仍应留一条指数记录，才能画出时间线。
- *
- * 文件：data/bench/history/YYYY-MM-DD.json
- */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
@@ -20,7 +12,6 @@ type BenchFile = {
   boards: BenchBoard[];
   index?: BenchIndex;
 };
-
 export async function writeBenchHistory(
   dataDir: string,
   date: string,
@@ -34,7 +25,6 @@ export async function writeBenchHistory(
   const bench = JSON.parse(raw) as BenchFile;
   if (!bench.boards?.length) return null;
   const index = bench.index ?? buildBenchIndex(bench.boards);
-  // 只留前沿需要的字段：28 个 agent × 5 组件全量落盘会让仓库每天多 40KB
   const entries = index.entries.map((e) => ({
     agent: e.agent,
     label: e.label ?? e.agent,

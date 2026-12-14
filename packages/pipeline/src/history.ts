@@ -1,41 +1,20 @@
-/**
- * 安装量历史回填（npm / PyPI 公开 API）。
- *
- * 为什么只回填安装量：GitHub star 没有官方的历史查询接口（拉 stargazers 时间戳
- * 在上万 star 规模下不可行），所以「周增量」用安装量口径，星标增量只能等快照自然积累。
- *
- * 输出与语义：
- * - installs_1d_ago  = 以 t-1  为结束的 7 日窗口下载总和
- * - installs_7d_ago  = 以 t-7  为结束的 7 日窗口下载总和
- * - installs_30d_ago = 以 t-30 为结束的 7 日窗口下载总和
- * 三者都是「每周下载量」口径，与 effectiveInstalls 的 npm_weekly_dl 同单位。
- */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
 const DAY = 86_400_000;
 const iso = (t: number): string => new Date(t).toISOString().slice(0, 10);
-
 type SourceLite = { kind: string; identifier: string; is_primary?: boolean };
 type AgentLite = { slug: string; sources: SourceLite[] };
-
 export type InstallHistoryRow = {
   installs_1d_ago: number | null;
   installs_7d_ago: number | null;
   installs_30d_ago: number | null;
-  /** 数据来自哪个渠道，便于审计 */
   channel: 'npm' | 'pypi';
 };
-
 export type InstallHistory = {
   date: string;
   agents: Record<string, InstallHistoryRow>;
 };
-
-/**
- * 以 endDate 为结束的 7 日窗口总和。
- * 7 天里至少要有 5 天数据，否则返回 null —— 缺口太大时不臆造历史。
- */
 export function weeklyWindowEnding(series: Map<string, number>, endDate: string): number | null {
   const end = new Date(`${endDate}T00:00:00Z`).getTime();
   if (!Number.isFinite(end)) return null;
@@ -49,7 +28,6 @@ export function weeklyWindowEnding(series: Map<string, number>, endDate: string)
   }
   return seen >= 5 ? sum : null;
 }
-
 async function fetchNpmSeries(pkg: string, start: string, end: string): Promise<Map<string, number>> {
   const res = await fetch(
     `https://api.npmjs.org/downloads/range/${start}:${end}/${encodeURIComponent(pkg)}`,
@@ -63,7 +41,6 @@ async function fetchNpmSeries(pkg: string, start: string, end: string): Promise<
   }
   return out;
 }
-
 async function fetchPypiSeries(pkg: string): Promise<Map<string, number>> {
   const res = await fetch(
     `https://pypistats.org/api/packages/${encodeURIComponent(pkg)}/overall?mirrors=false`,
@@ -77,8 +54,6 @@ async function fetchPypiSeries(pkg: string): Promise<Map<string, number>> {
   }
   return out;
 }
-
-/** 并发上限：公开 API 不宜打太猛 */
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
   let cursor = 0;
@@ -91,17 +66,11 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   await Promise.all(workers);
   return out;
 }
-
-/**
- * 采集所有有 npm / PyPI 渠道的 agent 的安装历史。
- * date 用北京时间当天；窗口结束日取 t-1（当天数据不完整）。
- */
 export async function collectInstallHistory(agents: AgentLite[], date: string): Promise<InstallHistory> {
   const now = new Date(`${date}T00:00:00Z`).getTime();
   if (!Number.isFinite(now)) throw new Error(`invalid date: ${date}`);
   const start = iso(now - 40 * DAY);
   const end = iso(now - DAY);
-
   const targets = agents
     .map((a) => {
       const npm = a.sources.find((s) => s.kind === 'npm');
@@ -111,7 +80,6 @@ export async function collectInstallHistory(agents: AgentLite[], date: string): 
       return null;
     })
     .filter((x): x is { slug: string; kind: 'npm' | 'pypi'; identifier: string } => x !== null);
-
   const rows = await mapLimit(targets, 6, async (t) => {
     try {
       const series =
@@ -131,14 +99,12 @@ export async function collectInstallHistory(agents: AgentLite[], date: string): 
       return null;
     }
   });
-
   const out: InstallHistory = { date, agents: {} };
   for (const r of rows) {
     if (r) out.agents[r.slug] = r.row;
   }
   return out;
 }
-
 export async function writeInstallHistory(path: string, history: InstallHistory): Promise<void> {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, `${JSON.stringify(history, null, 2)}\n`);

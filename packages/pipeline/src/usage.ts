@@ -1,20 +1,9 @@
-/**
- * OpenRouter 用量快照（每日一份，跟主快照同一天）。
- *
- * 为什么单独存一份：
- * - agent 级指标只保留「我们收录的 agent」，但「Top Apps / 分类份额 / 新晋」需要全量榜单；
- * - 趋势图需要历史序列，不能只靠当天快照里的一个数字；
- * - 页面要能区分「OpenRouter 全站榜单」与「我们收录的 agent」，口径不能混。
- *
- * 文件：data/usage/YYYY-MM-DD.json（每天一份，不重复写 latest，控制仓库体积）
- */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Agent, Form, OssBucket } from '@agentnews/core';
 import { loadOpenRouterMarket, type OpenRouterAppUsage, type OpenRouterWindow } from './collectors/openrouter.js';
 
 const WINDOWS: OpenRouterWindow[] = ['day', 'week', 'month'];
-
 export type UsageApp = {
   rank: number | null;
   appId: number;
@@ -23,11 +12,9 @@ export type UsageApp = {
   categories: string[];
   tokens: number;
   requests: number;
-  /** Top-N 内 token 份额（0~1），不是全站份额 */
   share: number | null;
   change: number | null;
 };
-
 export type UsageAgent = {
   slug: string;
   name: string;
@@ -42,7 +29,6 @@ export type UsageAgent = {
   rank: Record<OpenRouterWindow, number | null>;
   share: Record<OpenRouterWindow, number | null>;
 };
-
 export type UsageSnapshot = {
   generated_at: string;
   source: {
@@ -53,19 +39,14 @@ export type UsageSnapshot = {
   windows: Record<
     OpenRouterWindow,
     {
-      /** Top-N token 总量（share 的分母） */
       total_tokens: number;
-      /** 榜单收录条数（OpenRouter 当前返回 Top 200） */
       count: number;
       top: UsageApp[];
     }
   >;
-  /** 我们收录的 agent → OpenRouter app */
   agents: Record<string, UsageAgent>;
 };
-
 const TOP_N = 20;
-
 const toApp = (a: OpenRouterAppUsage, win: OpenRouterWindow): UsageApp => ({
   rank: a.rank[win],
   appId: a.appId,
@@ -77,14 +58,12 @@ const toApp = (a: OpenRouterAppUsage, win: OpenRouterWindow): UsageApp => ({
   share: a.share[win],
   change: a.change[win],
 });
-
 export async function buildUsageSnapshot(
   agents: Agent[],
   date: string,
 ): Promise<UsageSnapshot> {
   const market = await loadOpenRouterMarket();
   const windows = {} as UsageSnapshot['windows'];
-
   for (const win of WINDOWS) {
     const list = market.windows[win].slice(0, TOP_N).map((a) => toApp(a, win));
     windows[win] = {
@@ -93,7 +72,6 @@ export async function buildUsageSnapshot(
       top: list,
     };
   }
-
   const catalog: Record<string, UsageAgent> = {};
   for (const agent of agents) {
     const src = agent.sources.find((s) => s.kind === 'openrouter');
@@ -117,7 +95,6 @@ export async function buildUsageSnapshot(
       share: hit.share,
     };
   }
-
   return {
     generated_at: date,
     source: {
@@ -129,8 +106,6 @@ export async function buildUsageSnapshot(
     agents: catalog,
   };
 }
-
-/** 写当日快照（幂等，同日重跑覆盖） */
 export async function writeUsageSnapshot(
   dir: string,
   date: string,

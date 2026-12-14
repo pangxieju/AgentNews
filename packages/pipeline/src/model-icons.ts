@@ -1,13 +1,3 @@
-/**
- * 模型厂商图标：从 GitHub 组织头像拉取，落到站内静态目录。
- *
- * 为什么用 GitHub 头像：
- * - OpenRouter 的模型元信息只给 author slug / 名称，不给 logo；
- * - 各家官网 favicon / logo CDN 在 CI 里不稳定，GitHub org 头像是稳定的可缓存资源；
- * - 拉不到就由 AgentIcon 的首字母色块兜底，不影响页面。
- *
- * 只处理已知厂商（AUTHOR_GITHUB），新增厂商时在这里补一行映射即可。
- */
 import { access, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,8 +7,6 @@ const DATA_DIR = join(ROOT, 'data');
 const MODELS_DIR = join(DATA_DIR, 'models');
 const ICON_DIR = join(ROOT, 'packages', 'web', 'public', 'icons', 'models');
 const MANIFEST_PATH = join(DATA_DIR, 'model-icons.json');
-
-/** OpenRouter author slug → GitHub org / user */
 const AUTHOR_GITHUB: Record<string, string> = {
   deepseek: 'deepseek-ai',
   'z-ai': 'zai-org',
@@ -50,17 +38,13 @@ const AUTHOR_GITHUB: Record<string, string> = {
   upstage: 'upstage',
   krutrim: 'krutrim-ai',
 };
-
 export type ModelIconEntry = {
   file: string;
   source: string;
   login: string;
 };
-
 export type ModelIconsFile = Record<string, ModelIconEntry>;
-
 type Logger = (message: string) => void;
-
 async function fileExists(path: string): Promise<boolean> {
   try {
     await access(path);
@@ -69,7 +53,6 @@ async function fileExists(path: string): Promise<boolean> {
     return false;
   }
 }
-
 async function readManifest(): Promise<ModelIconsFile> {
   try {
     return JSON.parse(await readFile(MANIFEST_PATH, 'utf8')) as ModelIconsFile;
@@ -77,7 +60,6 @@ async function readManifest(): Promise<ModelIconsFile> {
     return {};
   }
 }
-
 function headers(token?: string): Record<string, string> {
   return {
     Accept: 'application/vnd.github+json',
@@ -85,7 +67,6 @@ function headers(token?: string): Record<string, string> {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }
-
 async function avatarUrl(login: string, token?: string): Promise<string | null> {
   const res = await fetch(`https://api.github.com/users/${encodeURIComponent(login)}`, {
     headers: headers(token),
@@ -95,7 +76,6 @@ async function avatarUrl(login: string, token?: string): Promise<string | null> 
   const json = (await res.json()) as { avatar_url?: string };
   return json.avatar_url ?? null;
 }
-
 async function downloadImage(url: string, dest: string): Promise<void> {
   const res = await fetch(url, {
     headers: { 'User-Agent': 'agentnews-model-icons' },
@@ -108,15 +88,9 @@ async function downloadImage(url: string, dest: string): Promise<void> {
   if (buf.length < 200) throw new Error('image too small');
   await writeFile(dest, buf);
 }
-
 function sortManifest(m: ModelIconsFile): ModelIconsFile {
   return Object.fromEntries(Object.entries(m).sort(([a], [b]) => a.localeCompare(b)));
 }
-
-/**
- * 补齐指定作者的图标；只下载缺失项，不覆盖已有文件。
- * 返回新增数量和当前 manifest。
- */
 export async function syncModelIcons(
   authors: string[],
   opts: { log?: Logger } = {},
@@ -128,7 +102,6 @@ export async function syncModelIcons(
   const token = process.env.GITHUB_TOKEN?.trim();
   const manifest = await readManifest();
   await mkdir(ICON_DIR, { recursive: true });
-
   let fetched = 0;
   for (const author of [...new Set(authors)].sort()) {
     const login = AUTHOR_GITHUB[author];
@@ -154,13 +127,10 @@ export async function syncModelIcons(
       log(`[model-icons] ${author}: ${e instanceof Error ? e.message : e}`);
     }
   }
-
   await mkdir(dirname(MANIFEST_PATH), { recursive: true });
   await writeFile(MANIFEST_PATH, `${JSON.stringify(sortManifest(manifest), null, 2)}\n`);
   return { fetched, manifest };
 }
-
-/** 从最新模型快照里收集所有出现过的 author */
 export async function authorsFromLatestSnapshot(): Promise<string[]> {
   const files = (await readdir(MODELS_DIR).catch(() => []))
     .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
@@ -180,7 +150,6 @@ export async function authorsFromLatestSnapshot(): Promise<string[]> {
   }
   return [...authors];
 }
-
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'))) {
   for (const file of ['.env.local', '.env']) {
     try {

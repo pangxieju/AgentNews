@@ -1,7 +1,5 @@
 import type { APIRoute } from 'astro';
 import { buildScoresCsv } from '../../lib/export';
-
-/** /data/scores.csv —— 给媒体/表格工具用的扁平导出 */
 export const GET: APIRoute = () =>
   new Response(buildScoresCsv(), {
     headers: {

@@ -1,8 +1,4 @@
 ---
-/**
- * 实测能力榜（Phase 1 · beta）：质量 × 成本散点 + 带置信区间的排名。
- * 数据来自 data/bench/latest.json（由 pnpm bench 生成）。
- */
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
 import LineChart from '../components/charts/LineChart.astro';
@@ -10,18 +6,15 @@ import { loadAgentsMeta, loadBench, loadBenchHistory, loadBenchIcons, loadLatest
 import { type Lang, pathFor, t } from '../i18n/dict';
 import { fmt } from '../lib/shared';
 import { buildBenchIndex, type BenchAgentStat, type BenchBoard, type BenchIndexEntry } from '@agentnews/core';
-
 interface Props {
   lang: Lang;
   model?: string;
 }
 const { lang, model } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
-
 const bench = loadBench();
 const metaAll = loadAgentsMeta();
 const benchIcons = loadBenchIcons();
-// 评测 harness 的官方展示名（lite 数据里是 id；只在标签仍是 id 时替换，不覆盖目录里的正式名）
 for (const b of bench?.boards ?? []) {
   for (const a of b.agents) {
     const meta = benchIcons[a.agent];
@@ -32,7 +25,6 @@ for (const e of bench?.index?.entries ?? []) {
   const meta = benchIcons[e.agent];
   if (meta?.label && (!e.label || e.label === e.agent)) e.label = meta.label;
 }
-/** 评测 id → 我们目录里的 slug（只用于取图标；不影响数据口径） */
 const ICON_ALIAS: Record<string, string> = {
   codex: 'codex-cli',
   'cline-cli': 'cline',
@@ -41,7 +33,6 @@ const ICON_ALIAS: Record<string, string> = {
   'antigravity-cli': 'antigravity',
   hermes: 'hermes-agent',
 };
-/** 只有已收录的 agent 才有详情页；评测里多出来的名字只展示文本，不产生 404 链接 */
 const listedSlugs = new Set((loadLatestScores()?.rows ?? []).map((r) => r.slug));
 const agentHref = (id: string): string | null => {
   const slug = ICON_ALIAS[id] ?? id;
@@ -59,7 +50,6 @@ const initialOf = (id: string, label?: string): string => {
 };
 const board: BenchBoard | null =
   bench ? (bench.boards.find((b) => b.model === (model ?? 'all')) ?? bench.boards[0] ?? null) : null;
-
 const en = lang === 'en';
 const fmtPct = (v: number | null | undefined, d = 1): string =>
   v == null ? '—' : `${(v * 100).toFixed(d)}%`;
@@ -69,8 +59,6 @@ const fmtMin = (s: number | null | undefined): string => {
   if (s == null) return '—';
   return s < 90 ? `${Math.round(s)}s` : `${(s / 60).toFixed(1)}m`;
 };
-
-/** 图表 tooltip：完整名称 + 该图对应的全部数值 */
 const scatterTip = (a: BenchAgentStat): string =>
   [
     a.label ?? a.agent,
@@ -79,12 +67,8 @@ const scatterTip = (a: BenchAgentStat): string =>
     `${en ? 'Time per pass' : '单次通过耗时'}: ${fmtMin(a.timePerPass)}`,
     `${en ? 'Rank' : '名次'}: ${a.rank ?? '—'}${a.tied ? (en ? ' (tied)' : '（并列）') : ''} · ${fmt(a.scored)} ${en ? 'trials' : '次试验'}`,
   ].join(String.fromCharCode(10));
-
-/** 敏感性图 tooltip：该 agent 在每个模型上的通过率与成本 */
 const sensTip = (ln: { label: string; points: Array<{ model: string; pass: number; cost: number }> }): string =>
   [ln.label, ...ln.points.map((p) => `${p.model}: ${fmtPct(p.pass)} · ${fmtUsd(p.cost)}`)].join(String.fromCharCode(10));
-
-/** 热力图单元格 tooltip：该 agent 在该任务上的明细 */
 const cellTip = (a: BenchAgentStat, task: string): string => {
   const st = a.tasks.find((t) => t.task === task);
   return [
@@ -94,9 +78,6 @@ const cellTip = (a: BenchAgentStat, task: string): string => {
     `${en ? 'Time' : '耗时'}: ${fmtMin(st?.seconds ?? null)}`,
   ].join(String.fromCharCode(10));
 };
-
-
-/* ── 散点：x = cost per pass（log），y = pass rate，CI 竖线 ── */
 const PALETTE = ['#0f7288', '#25784f', '#976a13', '#b0531d', '#a32b2b', '#5c58a8', '#6d7986', '#bf6a45', '#a3862f', '#4c7f63'];
 const pts = (board?.agents ?? []).filter(
   (a): a is BenchAgentStat & { costPerPass: number } => typeof a.costPerPass === 'number' && a.costPerPass > 0,
@@ -106,7 +87,6 @@ const HT = 500;
 const PAD = { l: 58, r: 18, t: 26, b: 48 };
 const plotW = W - PAD.l - PAD.r;
 const plotH = HT - PAD.t - PAD.b;
-
 let scatters: Array<{
   i: number;
   x: number;
@@ -125,7 +105,6 @@ const frontier: Array<{
   y: number;
   a: BenchAgentStat;
 }> = [];
-
 if (pts.length) {
   const xs = pts.map((a) => a.costPerPass);
   const xmin = Math.min(...xs) * 0.9;
@@ -135,7 +114,6 @@ if (pts.length) {
   const ymax = Math.min(1, Math.max(...ys) + 0.03);
   const sx = (v: number) => PAD.l + ((Math.log(v) - Math.log(xmin)) / (Math.log(xmax) - Math.log(xmin))) * plotW;
   const sy = (v: number) => PAD.t + (1 - (v - ymin) / (ymax - ymin)) * plotH;
-
   scatters = pts.map((a, i) => ({
     i,
     x: sx(a.costPerPass),
@@ -147,8 +125,6 @@ if (pts.length) {
     icon: iconFor(a.agent),
     letter: initialOf(a.agent, a.label),
   }));
-
-  // Pareto 前沿：成本从低到高，只有通过率创新高才留在前沿上
   let bestPass = -1;
   for (const s of [...scatters].sort((x, y) => x.a.costPerPass - y.a.costPerPass)) {
     if (s.a.passRate > bestPass + 1e-9) {
@@ -156,7 +132,6 @@ if (pts.length) {
       bestPass = s.a.passRate;
     }
   }
-
   const nice = [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5];
   xTicks = nice.filter((v) => v >= xmin && v <= xmax).map((v) => ({ x: sx(v), label: `$${v}` }));
   const steps = 4;
@@ -165,7 +140,6 @@ if (pts.length) {
     return { y: sy(v), label: `${(v * 100).toFixed(1)}%` };
   });
 }
-/* 只标注前 6 名，并做简单纵向避让（密集区标签不重叠） */
 const labelTargets = [...scatters].sort((a, b) => b.a.passRate - a.a.passRate).slice(0, 6);
 const labelPos = new Map<string, { x: number; y: number }>();
 {
@@ -181,20 +155,15 @@ const labelPos = new Map<string, { x: number; y: number }>();
   }
 }
 const topLabels = new Set(labelTargets.map((s) => s.a.agent));
-
-/* ── 任务热力图：agent × task，颜色=通过率 ── */
 const heatAgents = (board?.agents ?? []).slice(0, 18);
 const heatTasks = board?.tasks ?? [];
 const heatColor = (v: number | null): string => {
   if (v == null) return 'var(--paper-3, #e3e9ee)';
-  // 低通过率 → 热力红，高通过率 → 数据绿；中点回到中性纸色，深浅主题都成立
   if (v <= 0.5) return `color-mix(in srgb, var(--heat-5) ${(v * 200).toFixed(0)}%, var(--paper-3))`;
   return `color-mix(in srgb, var(--heat-2) ${((v - 0.5) * 200).toFixed(0)}%, var(--paper-3))`;
 };
 const heatOf = (a: BenchAgentStat, task: string): number | null =>
   a.tasks.find((t) => t.task === task)?.passRate ?? null;
-
-/* ── 模型敏感性：同一 agent 跨模型的 (cost/pass, pass rate) 连线 ── */
 type SensPoint = { agent: string; label: string; model: string; cost: number; pass: number };
 const sensPts: SensPoint[] = [];
 if (bench) {
@@ -269,13 +238,10 @@ if (sensPts.length && lineAgents.length) {
     return { y: sy(v), label: `${(v * 100).toFixed(1)}%` };
   });
 }
-
 const title = en ? 'Bench · measured' : '实测榜';
 const desc = en
   ? 'Measured pass rate vs cost per pass for AI agent harnesses: same tasks, same models, with 95% confidence intervals.'
   : 'AI agent harness 的实测通过率 × 单次通过成本：同任务、同模型，带 95% 置信区间。';
-
-/* ── Bench Index（AA 风格）：组件是各模型榜，等权平均 ── */
 const benchIndex = bench?.index ?? (bench ? buildBenchIndex(bench.boards) : null);
 const indexTop = benchIndex?.entries.slice(0, 12) ?? [];
 const indexByAgent = new Map<string, BenchIndexEntry>(
@@ -297,7 +263,6 @@ const indexFrontier = benchHistory
   .filter((x): x is NonNullable<typeof x> => x != null);
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 ---
-
 <Base lang={lang} pageTitle={title} description={desc}>
   <div class="page-head">
     <div class="crumbs"><a href={H('/')}>AgentNews</a><span>/</span><span>{title}</span></div>
@@ -309,7 +274,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         : '这里测能力，不测热度。同任务集、同模型、每题多次尝试。左上角最优：通过率高、单次通过成本低。'}
     </p>
   </div>
-
   {!bench || !board || board.agents.length === 0 ? (
     <div class="warn" style="margin-top:16px">
       {en ? 'No benchmark data yet. Run ' : '暂无实测数据。运行 '}<code>pnpm bench &lt;trials.jsonl&gt;</code>{' '}
@@ -327,7 +291,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             : '仅用于验证图表；上线前用自有评测替换。'}
         </div>
       )}
-
       {/* 模型选择 */}
       <div class="row" style="gap:8px;flex-wrap:wrap;margin:14px 0">
         {bench.models.map((m: BenchModel) => (
@@ -341,7 +304,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
           </a>
         ))}
       </div>
-
       {/* Bench Index v1：AA 风格的综合指数 */}
       {benchIndex && indexTop.length > 0 && (
         <section class="section">
@@ -404,7 +366,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
           </p>
         </section>
       )}
-
       {/* 英雄散点 */}
       <div class="box" style="overflow-x:auto">
         <div class="box-header">{en ? 'Pass rate vs cost per pass' : '通过率 × 单次通过成本'}</div>
@@ -510,7 +471,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             </div>
         </div>
       </div>
-
       {/* 排名表 */}
       <section class="section">
         <div class="section-title">
@@ -574,7 +534,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             : '口径：通过数 ÷ 计分尝试数；infra 错误不计分；timeout 仍按判分结果；reward hacking 记为失败。成本 = 标价 × 上报 token。同分并列（显示「=」）。CI 重叠表示差异在统计上不显著。'}
         </p>
       </section>
-
       {indexFrontier.length >= 2 ? (
         <section class="section">
           <div class="section-title">
@@ -605,7 +564,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
           </div>
         </section>
       )}
-
       {sensLines.length > 0 && (
       <section class="section">
         <div class="section-title">
@@ -666,7 +624,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         </div>
       </section>
       )}
-
       <section class="section">
         <div class="section-title">
           <h2>{en ? 'Task heatmap' : '任务热力图'}</h2>
@@ -714,7 +671,6 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
           </div>
         </div>
       </section>
-
       <p class="muted" style="font-size:11.5px">
         {en ? 'Raw data: ' : '原始数据：'}<a href={H('/data/bench.json')}>/data/bench.json</a>
         {' · '}
@@ -724,31 +680,14 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
     </>
   )}
   <div id="bench-tip" class="bench-tip" role="tooltip" hidden></div>
-
   <style is:inline>
-    .heat-scroll { scrollbar-width: none; -ms-overflow-style: none; }
-    .heat-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
-    .heat-scroll .box-body { padding-left: 14px; padding-right: 14px; }
-
-    .bench-tip {
-      position: fixed;
-      z-index: 9999;
-      max-width: 300px;
-      padding: 9px 11px;
-      background: var(--paper-2, #fff);
-      color: var(--ink, #10151a);
-      border: 1px solid var(--rule, #d5dde5);
-      border-radius: 8px;
-      box-shadow: var(--shadow-2, 0 10px 28px rgba(0, 0, 0, 0.16));
-      font-size: 11.5px;
-      line-height: 1.55;
-      white-space: pre-line;
-      pointer-events: none;
-    }
-    .bench-tip[hidden] { display: none; }
-    .bench-hit { cursor: pointer; }
-  </style>
-
+.heat-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.heat-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.heat-scroll .box-body { padding-left: 14px; padding-right: 14px; }
+.bench-tip { position: fixed; z-index: 9999; max-width: 300px; padding: 9px 11px; background: var(--paper-2, #fff); color: var(--ink, #10151a); border: 1px solid var(--rule, #d5dde5); border-radius: 8px; box-shadow: var(--shadow-2, 0 10px 28px rgba(0, 0, 0, 0.16)); font-size: 11.5px; line-height: 1.55; white-space: pre-line; pointer-events: none; }
+.bench-tip[hidden] { display: none; }
+.bench-hit { cursor: pointer; }
+    </style>
   <script is:inline>
     (() => {
       const tip = document.getElementById('bench-tip');
@@ -792,11 +731,9 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
       document.addEventListener('click', (e) => {
         const el = e.target.closest && e.target.closest('[data-tip]');
         if (!el) { hide(); return; }
-        // 点击一律显示（移动端 tap 不依赖 hover；关闭靠点空白/滚动）
         show(el, e.clientX, e.clientY);
       });
       window.addEventListener('scroll', hide, { passive: true });
     })();
   </script>
-
 </Base>

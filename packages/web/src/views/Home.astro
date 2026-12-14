@@ -16,42 +16,31 @@ import { FORM_GUIDES } from '../i18n/guides';
 import { JOBS, JOB_IDS, jobRows } from '../lib/jobs';
 import { featuredNews, loadNews, newsTitle } from '../lib/news';
 import { type Lang, formLabel, pathFor, t } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
-
 const data = loadLatestScores();
 const rows = data?.rows ?? [];
-/** 列表范围：首页所有统计都只基于公开列表内的条目 */
 const listedRows = rows.filter(isListed);
 const date = data?.date ?? '—';
 const metaAll = loadAgentsMeta();
-
 const meta: Record<string, { icon: string | null; iconFallback: string | null }> = {};
 for (const r of listedRows) {
   const m = metaAll[r.slug];
   if (m) meta[r.slug] = { icon: m.icon, iconFallback: m.iconFallback };
 }
-
-/** 只保留有分的条目，按综合分降序 */
 function byScore<T extends { score: number | null }>(list: T[]): T[] {
   return list.filter((r) => r.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
 }
-
 const open = listedRows.filter((r) => r.oss_bucket !== 'closed');
 const closed = listedRows.filter((r) => r.oss_bucket === 'closed');
 const topOpen = byScore(open).slice(0, 5);
 const topClosed = byScore(closed).slice(0, 5);
-/** 闭源条目里暂无综合分（数据未接入）的数量 */
 const closedPending = closed.filter((r) => r.score == null).length;
 const hasGrowth = listedRows.some((r) => (r.growth_pct ?? r.growth_30d_pct) != null);
-
 const rankedCount = listedRows.filter((r) => r.rank_in_form != null).length;
-
-/* ── 决策台数据：任务 + 全部公开条目 ── */
 const consoleItems: ConsoleItem[] = listedRows.map((r) => ({
   slug: r.slug,
   name: r.name ?? r.slug,
@@ -64,23 +53,18 @@ const consoleItems: ConsoleItem[] = listedRows.map((r) => ({
   icon: metaAll[r.slug]?.icon ?? null,
   iconFallback: metaAll[r.slug]?.iconFallback ?? null,
 }));
-
 const consoleJobs: ConsoleJob[] = JOB_IDS.map((id) => ({
   id,
   label: JOBS[id].label[lang],
   forms: [...JOBS[id].forms],
   ranked: jobRows(listedRows, id).length,
 }));
-
-/* ── 三个任务门：首选 + 证据 ── */
 const jobPicks = JOB_IDS.map((id, i) => {
   const forms = new Set(JOBS[id].forms);
   const list = jobRows(listedRows, id);
   const listed = listedRows.filter((r) => forms.has(r.form)).length;
   return { id, idx: String(i + 1).padStart(2, '0'), job: JOBS[id], list, listed, top: list[0] };
 });
-
-/* ── 本周排名变动（较 7 天前快照） ── */
 const bl7 = rankBaselines(7);
 const base7 = bl7.date;
 const rankMove = (r: (typeof listedRows)[number]): { prev: number; cur: number; d: number } | null => {
@@ -98,7 +82,6 @@ const moverRows = listedRows
 const moversUp = moverRows.filter((x) => x.m.d > 0).sort((a, b) => b.m.d - a.m.d).slice(0, 4);
 const moversDown = moverRows.filter((x) => x.m.d < 0).sort((a, b) => a.m.d - b.m.d).slice(0, 4);
 const hasMovers = base7 != null && moversUp.length + moversDown.length > 0;
-
 const guides = FORM_GUIDES[lang];
 const formCards = FOCUS_FORMS.map((f, i) => {
   const list = listedRows.filter((r) => r.form === f);
@@ -113,13 +96,10 @@ const formCards = FOCUS_FORMS.map((f, i) => {
     top: top ? { name: top.name ?? top.slug, score: top.score } : null,
   };
 });
-
 const titleLines = t(lang, 'home.decisionTitle').split('\n');
 const feed = loadNews();
 const homeNews = featuredNews(feed.items, 6);
 const wireNews = featuredNews(feed.items, 10);
-
-/* ── 本周变化：events 流水，跨天去重 ── */
 const recentEvents = (() => {
   const seen = new Set<string>();
   const out: AgentEvent[] = [];
@@ -134,7 +114,6 @@ const recentEvents = (() => {
   }
   return out;
 })();
-/** 事件短说明（不带名称，名称单独渲染） */
 const eventNote = (e: AgentEvent): string => {
   const tail = e.detail?.includes('→') ? e.detail.split('→').pop()?.trim() : e.detail;
   switch (e.kind) {
@@ -157,8 +136,6 @@ const eventNote = (e: AgentEvent): string => {
       return e.title ?? '';
   }
 };
-
-/* ── SEO / 结构化数据 ── */
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 const description =
   lang === 'en'
@@ -193,7 +170,6 @@ const jsonLd = [
   },
 ];
 ---
-
 <Base lang={lang} pageTitle={t(lang, 'app.tagline')} description={description} jsonLd={jsonLd}>
   <aside class="wire" aria-label={t(lang, 'home.wireLabel')}>
     <span class="wire-tag"><i aria-hidden="true" />{t(lang, 'home.wireTag')}</span>
@@ -216,7 +192,6 @@ const jsonLd = [
       ))}
     </div>
   </aside>
-
   <header class="masthead">
     <div>
       <span class="eyebrow">{t(lang, 'home.eyebrow', { date })}</span>
@@ -242,16 +217,13 @@ const jsonLd = [
       </div>
     </dl>
   </header>
-
   <HomeConsole client:load items={consoleItems} jobs={consoleJobs} lang={lang} />
-
   <div class="trust-strip">
     <span><b>GitHub</b> stars · npm / PyPI downloads</span>
     <span>{lang === 'en' ? 'Scores compared ' : '只在'}<b>{lang === 'en' ? 'within form' : '形态内'}</b>{lang === 'en' ? ' only' : '比较'}</span>
     <span><b>0</b> {lang === 'en' ? 'sponsored placements' : '个付费位'}</span>
     <span><b>BETA</b> {lang === 'en' ? 'pass rates, open method' : '实测通过率，方法公开'}</span>
   </div>
-
   <section class="section">
     <div class="section-title">
       <h2><a href={H('/news/')}>{t(lang, 'home.watchTitle')}</a></h2>
@@ -270,7 +242,6 @@ const jsonLd = [
       ))}
     </div>
   </section>
-
   <div class="split section">
     <section class="panel" aria-labelledby="week-title">
       <div class="panel-head">
@@ -299,7 +270,6 @@ const jsonLd = [
         ))}
       </div>
     </section>
-
     <section class="panel" aria-labelledby="movers-title">
       <div class="panel-head">
         <span id="movers-title">{t(lang, 'home.moversUp')} / {t(lang, 'home.moversDown')}</span>
@@ -335,7 +305,6 @@ const jsonLd = [
       </div>
     </section>
   </div>
-
   <section class="section">
     <div class="section-title">
       <h2>{t(lang, 'home.jobs')}</h2>
@@ -362,7 +331,6 @@ const jsonLd = [
       ))}
     </div>
   </section>
-
   <section class="section">
     <div class="section-title">
       <h2>{t(lang, 'home.browseForm')}</h2>
@@ -389,7 +357,6 @@ const jsonLd = [
       ))}
     </div>
   </section>
-
   <section class="section">
     <div class="section-title">
       <h2>{t(lang, 'home.board')}</h2>
@@ -425,7 +392,6 @@ const jsonLd = [
           ))}
         </div>
       </div>
-
       <div class="panel">
         <div class="panel-head">
           <span>{t(lang, 'home.boardClosed')} · {closed.length}</span>
@@ -462,11 +428,9 @@ const jsonLd = [
       </div>
     </div>
   </section>
-
   <section class="section">
     <Newsletter lang={lang} source="home" />
   </section>
-
   <div class="box" style="margin-top:24px">
     <div class="box-body" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <div style="flex:1;min-width:240px">
@@ -482,158 +446,64 @@ const jsonLd = [
     </div>
   </div>
 </Base>
-
 <style>
-  /* 头条跑马灯：GTA 式下三分之一条 */
-  .wire {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: stretch;
-    margin: 2px 0 18px;
-    border: 1px solid var(--rule-2);
-    border-radius: var(--r);
-    background: var(--paper-2);
-    overflow: hidden;
-  }
-  .wire-tag {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 0 14px;
-    background: var(--sunset);
-    color: #220914;
-    font: 600 9.5px/1 var(--mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .wire-tag i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #220914;
-    animation: wire-pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes wire-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.65); }
-  }
-  .wire-track {
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 32px), transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 32px), transparent);
-  }
-  .wire-run {
-    display: flex;
-    align-items: center;
-    width: max-content;
-    animation: wire-scroll 52s linear infinite;
-    will-change: transform;
-  }
-  .wire:hover .wire-run,
-  .wire:focus-within .wire-run { animation-play-state: paused; }
-  @keyframes wire-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  .wire-item {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    padding: 9px 0;
-    font-size: 12.5px;
-    white-space: nowrap;
-    color: var(--ink);
-  }
-  .wire-item::after {
-    content: '◆';
-    margin: 0 22px;
-    font-size: 7px;
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .wire-item b {
-    font: 600 9px var(--mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .wire-item:hover { color: var(--accent); text-decoration: none; }
-  .wire-item:hover span { text-decoration: underline; text-underline-offset: 2px; }
-
-  /* 本周变化 / 升降榜 */
-  .week-row .week-agent { display: inline-block; margin-left: 8px; vertical-align: middle; }
-  .week-row .week-note { margin-left: 0; }
-  .week-row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mv-delta { min-width: 26px; font: 10px var(--mono); }
-  .mv-delta.is-up { color: var(--ok); }
-  .mv-delta.is-down { color: var(--heat-3); }
-  .mini-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mini-val { display: inline-flex; align-items: baseline; gap: 8px; }
-  .panel-head .chip { height: 20px; font-size: 10px; }
-
-  /* AI 行业动态：每日采集的外部阅读清单 */
-  .section-title h2 a { color: inherit; }
-  .section-title h2 a:hover { text-decoration: none; }
-  .news-all {
-    margin-left: auto;
-    font: 500 11.5px var(--mono);
-    letter-spacing: 0.04em;
-    color: var(--accent);
-  }
-  .news-all:hover { text-decoration: underline; }
-  .news-list { border-top: 1px solid var(--rule); }
-  .news-row {
-    display: grid;
-    grid-template-columns: 88px 46px minmax(0, 1fr) auto 14px;
-    align-items: baseline;
-    gap: 14px;
-    padding: 12px 2px;
-    border-bottom: 1px solid var(--rule);
-    color: var(--ink);
-  }
-  .news-row:hover { background: var(--paper-3); text-decoration: none; }
-  .news-row:hover .news-title { text-decoration: underline; }
-  .news-source {
-    font: 600 9.5px var(--mono);
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .news-date { font-size: 10.5px; color: var(--ink-4); }
-  .news-title { font-size: 13.5px; font-weight: 500; line-height: 1.45; }
-  .news-tag {
-    padding: 2px 6px;
-    border: 1px solid var(--rule);
-    border-radius: 3px;
-    font: 9.5px var(--mono);
-    letter-spacing: 0.04em;
-    color: var(--ink-3);
-    white-space: nowrap;
-  }
-  .news-ext { text-align: right; font-size: 12px; color: var(--ink-4); }
-  @media (max-width: 640px) {
-    .movers-grid { grid-template-columns: 1fr; }
-    .news-row { grid-template-columns: 1fr auto; gap: 3px 10px; padding: 11px 0; }
-    .news-source { grid-column: 1; }
-    .news-date { grid-column: 2; text-align: right; }
-    .news-title { grid-column: 1 / -1; grid-row: 2; }
-    .news-tag, .news-ext { display: none; }
-    .wire { margin-bottom: 14px; }
-    .wire-tag { padding: 0 10px; font-size: 8.5px; }
-    .wire-item { font-size: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .wire-run { animation: none !important; }
-    .wire-track { overflow-x: auto; scrollbar-width: none; }
-    .wire-track::-webkit-scrollbar { display: none; }
-    .wire-run[aria-hidden='true'] { display: none; }
-    .wire-tag i { animation: none; }
-  }
-</style>
+.wire { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; margin: 2px 0 18px; border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--paper-2); overflow: hidden; }
+.wire-tag { display: flex; align-items: center; gap: 7px; padding: 0 14px; background: var(--sunset); color: #220914; font: 600 9.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+.wire-tag i { width: 6px; height: 6px; border-radius: 50%; background: #220914; animation: wire-pulse 1.6s ease-in-out infinite; }
+@keyframes wire-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.65); }
+}
+.wire-track { display: flex; align-items: center; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 32px), transparent); }
+.wire-run { display: flex; align-items: center; width: max-content; animation: wire-scroll 52s linear infinite; will-change: transform; }
+.wire:hover .wire-run, .wire:focus-within .wire-run { animation-play-state: paused; }
+@keyframes wire-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+}
+.wire-item { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 0; font-size: 12.5px; white-space: nowrap; color: var(--ink); }
+.wire-item::after { content: '◆'; margin: 0 22px; font-size: 7px; color: var(--accent); transform: translateY(-1px); }
+.wire-item b { font: 600 9px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.wire-item:hover { color: var(--accent); text-decoration: none; }
+.wire-item:hover span { text-decoration: underline; text-underline-offset: 2px; }
+.week-row .week-agent { display: inline-block; margin-left: 8px; vertical-align: middle; }
+.week-row .week-note { margin-left: 0; }
+.week-row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mv-delta { min-width: 26px; font: 10px var(--mono); }
+.mv-delta.is-up { color: var(--ok); }
+.mv-delta.is-down { color: var(--heat-3); }
+.mini-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-val { display: inline-flex; align-items: baseline; gap: 8px; }
+.panel-head .chip { height: 20px; font-size: 10px; }
+.section-title h2 a { color: inherit; }
+.section-title h2 a:hover { text-decoration: none; }
+.news-all { margin-left: auto; font: 500 11.5px var(--mono); letter-spacing: 0.04em; color: var(--accent); }
+.news-all:hover { text-decoration: underline; }
+.news-list { border-top: 1px solid var(--rule); }
+.news-row { display: grid; grid-template-columns: 88px 46px minmax(0, 1fr) auto 14px; align-items: baseline; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.news-row:hover { background: var(--paper-3); text-decoration: none; }
+.news-row:hover .news-title { text-decoration: underline; }
+.news-source { font: 600 9.5px var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.news-date { font-size: 10.5px; color: var(--ink-4); }
+.news-title { font-size: 13.5px; font-weight: 500; line-height: 1.45; }
+.news-tag { padding: 2px 6px; border: 1px solid var(--rule); border-radius: 3px; font: 9.5px var(--mono); letter-spacing: 0.04em; color: var(--ink-3); white-space: nowrap; }
+.news-ext { text-align: right; font-size: 12px; color: var(--ink-4); }
+@media (max-width: 640px) {
+      .movers-grid { grid-template-columns: 1fr; }
+      .news-row { grid-template-columns: 1fr auto; gap: 3px 10px; padding: 11px 0; }
+      .news-source { grid-column: 1; }
+      .news-date { grid-column: 2; text-align: right; }
+      .news-title { grid-column: 1 / -1; grid-row: 2; }
+      .news-tag, .news-ext { display: none; }
+      .wire { margin-bottom: 14px; }
+      .wire-tag { padding: 0 10px; font-size: 8.5px; }
+      .wire-item { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+      .wire-run { animation: none !important; }
+      .wire-track { overflow-x: auto; scrollbar-width: none; }
+      .wire-track::-webkit-scrollbar { display: none; }
+      .wire-run[aria-hidden='true'] { display: none; }
+      .wire-tag i { animation: none; }
+}
+    </style>

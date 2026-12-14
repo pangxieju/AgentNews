@@ -1,7 +1,3 @@
-/**
- * 把 agents.yaml 里「尚未出现在最新评分文件」的条目补成 L3 行（无分、无排名）。
- * 只改最新一个 score 文件，不碰原始指标 / 快照 / 历史。
- */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,14 +7,12 @@ import { parse } from 'yaml';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const SCORES = join(ROOT, 'data', 'scores');
 const YAML = join(ROOT, 'agents.yaml');
-
 type AgentLite = {
   slug: string;
   name: string;
   form: ScoreRow['form'];
   oss_bucket: ScoreRow['oss_bucket'];
 };
-
 const files = (await readdir(SCORES)).filter((f) => f.endsWith('.json')).sort();
 const latest = files.at(-1);
 if (!latest) {
@@ -28,7 +22,6 @@ if (!latest) {
 const path = join(SCORES, latest);
 const file = JSON.parse(await readFile(path, 'utf8')) as { date: string; version: string; rows: ScoreRow[] };
 const agents = parse(await readFile(YAML, 'utf8')) as AgentLite[];
-
 const blank = (a: AgentLite): ScoreRow => ({
   slug: a.slug,
   name: a.name,
@@ -64,7 +57,6 @@ const blank = (a: AgentLite): ScoreRow => ({
   flags: ['no_data'],
   score_version: SCORE_VERSION,
 });
-
 const have = new Set(file.rows.map((r) => r.slug));
 let added = 0;
 for (const a of agents) {

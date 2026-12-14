@@ -1,15 +1,3 @@
-/**
- * 能力评测数据接入（bench）——把 trial 级结果聚合成前端可渲染的榜单。
- *
- * 用法：
- *   pnpm bench <trials.jsonl> [--source-name 自有评测] [--source-url ...]
- *   pnpm bench --from-arena-lite <lite.json>   # 导入公开 lite 数据集（同题可比/交叉校验）
- *
- * 输出的 data/bench/latest.json 含：models、boards（all + 每模型一张）、任务级明细。
- * trial 字段（JSONL 每行一个对象）：
- *   task, agent, model, attempt, outcome(pass|fail|timeout|infra 或 0|1|2|3),
- *   cost_usd, run_seconds, input_tokens, cached_tokens, flag
- */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,21 +13,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DATA_DIR = join(ROOT, 'data');
 const OUT_DIR = join(DATA_DIR, 'bench');
 const AGENTS_YAML = join(ROOT, 'agents.yaml');
-
 const OUTCOME_BY_CODE: Record<number, Outcome> = { 0: 'pass', 1: 'fail', 2: 'timeout', 3: 'infra' };
-
 function toOutcome(v: unknown): Outcome {
   if (typeof v === 'number' && OUTCOME_BY_CODE[v]) return OUTCOME_BY_CODE[v];
   if (v === 'pass' || v === 'fail' || v === 'timeout' || v === 'infra') return v;
   return 'fail';
 }
-
 const numOrNull = (v: unknown): number | null =>
   typeof v === 'number' && Number.isFinite(v) ? v : null;
-
 type RawTrial = Record<string, unknown>;
-
-/** 把我们自定义的 JSONL 行规整成 BenchTrial */
 function fromRow(r: RawTrial): BenchTrial {
   return {
     task: String(r.task ?? ''),
@@ -54,8 +36,6 @@ function fromRow(r: RawTrial): BenchTrial {
     cachedTokens: numOrNull(r.cached_tokens ?? r.cachedTokens),
   };
 }
-
-/** 导入 Arena / Harbor 的 lite.json（trials 是数组的数组） */
 function fromArenaLite(d: {
   tasks: string[];
   models: Array<{ id: string; label: string; pooled?: boolean }>;
@@ -81,7 +61,6 @@ function fromArenaLite(d: {
   });
   return { trials, models: d.models.map((m) => ({ id: m.id, label: m.label, pooled: m.pooled })) };
 }
-
 async function readAgentLabels(): Promise<Record<string, string>> {
   try {
     const list = parse(await readFile(AGENTS_YAML, 'utf8')) as Array<{ slug?: string; name?: string }>;
@@ -92,18 +71,15 @@ async function readAgentLabels(): Promise<Record<string, string>> {
     return {};
   }
 }
-
 function argValue(argv: string[], flag: string): string | undefined {
   const i = argv.indexOf(flag);
   return i >= 0 ? argv[i + 1] : undefined;
 }
-
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
   let trials: BenchTrial[] = [];
   let models: Array<{ id: string; label: string; pooled?: boolean }> = [];
   let source = { kind: 'own', name: '自有评测', url: '' };
-
   const litePath = argValue(argv, '--from-arena-lite');
   if (litePath) {
     const raw = JSON.parse(await readFile(litePath, 'utf8')) as Parameters<typeof fromArenaLite>[0];
@@ -142,13 +118,11 @@ async function main(): Promise<void> {
     };
     console.log(`[bench] 读入 ${trials.length} trials · ${models.length} 模型`);
   }
-
   const boards = computeBoards(trials, models);
   const labels = await readAgentLabels();
   for (const b of boards) {
     for (const a of b.agents) a.label = labels[a.agent] ?? a.label ?? a.agent;
   }
-
   const out = {
     generated_at: new Date().toISOString().slice(0, 10),
     source,
@@ -165,7 +139,6 @@ async function main(): Promise<void> {
   }
   console.log(`[bench] → ${path}`);
 }
-
 main().catch((e: unknown) => {
   console.error(e);
   process.exit(1);

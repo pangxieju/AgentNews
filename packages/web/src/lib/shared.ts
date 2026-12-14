@@ -1,10 +1,4 @@
-/**
- * 纯展示工具 —— 无任何 Node 依赖。
- * 客户端 island（Preact）与服务端 Astro 页面共用这一份，
- * 保证榜单在 SSR 与 hydrate 后渲染结果一致（否则会闪烁）。
- */
 import excludedSlugs from './excluded-slugs.json';
-
 export const FORM_ORDER = [
   'cli',
   'ide-plugin',
@@ -16,27 +10,11 @@ export const FORM_ORDER = [
   'autonomous',
   'assistant',
 ] as const;
-
-/**
- * 列表展示的形态范围 = 全部 9 种形态。
- * 定义在 shared 而不是数据层：island（Preact）与服务端共用，
- * 保证榜单、首页、对比、搜索在 SSR 与 hydrate 后结果一致。
- */
 export const FOCUS_FORMS = FORM_ORDER;
-
-/** 误分类条目：从主榜剔除，详情页保留（noindex）。与 astro.config 共用同一份清单 */
 export const EXCLUDED_SLUGS = new Set<string>(excludedSlugs);
-
-/**
- * 是否在公开列表（榜单 / 首页 / 搜索 / 对比）中展示。
- * 只有误分类条目被剔除，其余已收录条目全部参与列表。
- */
 export const isListed = (r: { slug: string } | null | undefined): boolean =>
   !!r && !EXCLUDED_SLUGS.has(r.slug);
-
 export const GRANS_UI = ['week', 'month'] as const;
-
-/** 格式化数字（T/B/k 缩写，小于 1k 保留原值） */
 export function fmt(n: number | null | undefined): string {
   if (n == null) return '—';
   if (Math.abs(n) >= 1_000_000_000_000) return `${(n / 1_000_000_000_000).toFixed(1)}T`;
@@ -46,31 +24,20 @@ export function fmt(n: number | null | undefined): string {
   if (Math.abs(n) >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
   return String(Math.round(n));
 }
-
-/** 格式化增速（+12.3%） */
 export function fmtPct(n: number | null | undefined): string {
   if (n == null) return '—';
   const v = n * 100;
   return `${(v > 0 ? '+' : '') + v.toFixed(1)}%`;
 }
-
-/** 带符号的增量（+1.2k / -34） */
 export function fmtSigned(n: number | null | undefined): string {
   if (n == null) return '—';
   return (n > 0 ? '+' : '') + fmt(n);
 }
-
 export const defaultSortFor = (g: string): string =>
   g === 'week' ? 'installs_delta_7d' : 'score';
-
 export const rankUrl = (bucket: string, form: string, g: string): string =>
   `/top/${bucket}/${form}/${g}/`;
-
-
-/* ───────────── 安装渠道 / 入口链接 ───────────── */
-
 export type SourceLite = { kind: string; identifier: string; is_primary?: boolean };
-/** 安装渠道 key：展示时用 dict 的 channel.* 本地化，不在数据层拼中文 */
 export type InstallChannel =
   | 'npm'
   | 'pypi'
@@ -81,18 +48,10 @@ export type InstallChannel =
   | 'github'
   | 'site';
 export type InstallInfo = {
-  /** 可直接复制执行的安装命令；没有包管理渠道时为 null */
   command: string | null;
-  /** 渠道 key（npm / pypi / vscode / …） */
   channel: InstallChannel;
-  /** 外链（GitHub / 包页 / 官网） */
   links: Array<{ label: string; href: string }>;
 };
-
-/**
- * 从 agents.yaml 的 sources 推导「怎么装、去哪找」。
- * 只做事实性映射，不猜价格、不猜功能。
- */
 export function installInfo(sources: SourceLite[], homepage?: string | null): InstallInfo {
   const by = (k: string) => sources.find((s) => s.kind === k);
   const links: Array<{ label: string; href: string }> = [];
@@ -103,7 +62,6 @@ export function installInfo(sources: SourceLite[], homepage?: string | null): In
   const crates = by('crates');
   const vscode = by('vscode');
   const chrome = by('chrome');
-
   if (github) links.push({ label: 'GitHub', href: `https://github.com/${github.identifier}` });
   if (npm) links.push({ label: 'npm', href: `https://www.npmjs.com/package/${npm.identifier}` });
   if (pypi) links.push({ label: 'PyPI', href: `https://pypi.org/project/${pypi.identifier}/` });
@@ -114,7 +72,6 @@ export function installInfo(sources: SourceLite[], homepage?: string | null): In
     });
   if (chrome) links.push({ label: 'Chrome Web Store', href: `https://chromewebstore.google.com/detail/${chrome.identifier}` });
   if (homepage) links.push({ label: 'Homepage', href: homepage });
-
   if (npm) return { command: `npm i -g ${npm.identifier}`, channel: 'npm', links };
   if (pypi) return { command: `pip install ${pypi.identifier}`, channel: 'pypi', links };
   if (brew) return { command: `brew install ${brew.identifier}`, channel: 'brew', links };

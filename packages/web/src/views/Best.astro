@@ -1,8 +1,4 @@
 ---
-/**
- * 「最佳 X」答案页 —— 承接高意图搜索，先给结论，再给证据。
- * 结论只在该任务对应的形态内比较，绝不跨形态合成总冠军。
- */
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
 import Newsletter from '../components/Newsletter.astro';
@@ -10,7 +6,6 @@ import { loadLatestScores, loadAgentsMeta, loadBench } from '../lib/data';
 import { fmtPct, fmtSigned } from '../lib/shared';
 import { JOBS, type JobId, jobRows } from '../lib/jobs';
 import { type Lang, formLabel, pathFor, t } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
   job: JobId;
@@ -18,19 +13,15 @@ interface Props {
 const { lang, job: jobId } = Astro.props;
 const job = JOBS[jobId];
 const H = (p: string) => pathFor(lang, p);
-
 const data = loadLatestScores();
 const rows = data?.rows ?? [];
 const date = data?.date ?? '—';
 const meta = loadAgentsMeta();
-
 const list = jobRows(rows, jobId);
 const ranked = list.slice(0, 10);
 const top3 = list.slice(0, 3);
 const hasInstallsDelta = ranked.some((r) => r.installs_delta_7d != null);
 const hasGrowth = ranked.some((r) => (r.growth_pct ?? r.growth_30d_pct) != null);
-
-/** 实测（BETA）：优先 All models 榜，其次任一含它的榜 */
 const bench = loadBench();
 const benchFor = (slug: string) => {
   if (!bench) return null;
@@ -46,10 +37,7 @@ const benchFor = (slug: string) => {
 const hasBench = ranked.some((r) => benchFor(r.slug) != null);
 const pct = (x: number | null | undefined) => (x == null ? '—' : `${(x * 100).toFixed(1)}%`);
 const usd = (x: number | null | undefined) => (x == null ? '—' : `$${x.toFixed(3)}`);
-
 const verdict = top3.map((r) => r.name ?? r.slug).join(' · ');
-
-/* ── SEO / 结构化数据 ── */
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 const pageUrl = new URL(H(`/best/${jobId}/`), SITE).href;
 const description =
@@ -88,10 +76,8 @@ const jsonLd = [
     ],
   },
 ];
-
 const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-semi' : 'b-closed');
 ---
-
 <Base lang={lang} pageTitle={job.title[lang]} description={description} jsonLd={jsonLd}>
   <div class="page-head">
     <div class="crumbs">
@@ -101,7 +87,6 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
     <h1>{job.title[lang]}</h1>
     <p class="lede">{job.lede[lang]}</p>
   </div>
-
   <div class="verdict">
     <span class="verdict-tag">{t(lang, 'best.verdict')}</span>
     <p class="verdict-line">{verdict}</p>
@@ -109,7 +94,6 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
       {t(lang, 'best.verdictSub', { n: list.length, date })}
     </p>
   </div>
-
   <section class="section" style="padding-top:34px">
     <div class="section-title">
       <h2>{t(lang, 'best.howto')}</h2>
@@ -123,7 +107,6 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
       ))}
     </div>
   </section>
-
   <section class="section">
     <div class="section-title">
       <h2>{t(lang, 'best.table')}</h2>
@@ -195,7 +178,6 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
       <a class="btn" href={H('/about/')}>{t(lang, 'best.method')}</a>
     </div>
   </section>
-
   <section class="section">
     <div class="section-title"><h2>{t(lang, 'best.faq')}</h2></div>
     <div class="faq">
@@ -207,59 +189,22 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
       ))}
     </div>
   </section>
-
   <section class="section">
     <Newsletter lang={lang} source={`best-${jobId}`} />
   </section>
 </Base>
-
 <style>
-  .verdict {
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--r);
-    background: var(--paper-2);
-    padding: 16px 18px;
-    margin-top: 18px;
-  }
-  .verdict-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .verdict-line {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-top: 6px;
-  }
-  .verdict-sub {
-    font-size: 12.5px;
-    color: var(--ink-3);
-    margin-top: 5px;
-  }
-  .disclosure {
-    font-family: var(--mono);
-    font-size: 10.5px;
-    color: var(--ink-3);
-    padding: 10px 14px;
-    border-top: 1px solid var(--rule);
-    line-height: 1.6;
-  }
-  .faq { display: grid; gap: 0; border: 1px solid var(--rule); background: var(--paper-2); }
-  .faq details { border-bottom: 1px solid var(--rule); }
-  .faq details:last-child { border-bottom: 0; }
-  .faq summary {
-    cursor: pointer;
-    padding: 13px 16px;
-    font-weight: 600;
-    font-size: 14px;
-    list-style: none;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::before { content: '＋'; color: var(--accent); margin-right: 9px; font-family: var(--mono); }
-  .faq details[open] summary::before { content: '－'; }
-  .faq p { padding: 0 16px 14px 34px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin: 0; }
-</style>
+.verdict { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--r); background: var(--paper-2); padding: 16px 18px; margin-top: 18px; }
+.verdict-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.verdict-line { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; }
+.verdict-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 5px; }
+.disclosure { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); padding: 10px 14px; border-top: 1px solid var(--rule); line-height: 1.6; }
+.faq { display: grid; gap: 0; border: 1px solid var(--rule); background: var(--paper-2); }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq details:last-child { border-bottom: 0; }
+.faq summary { cursor: pointer; padding: 13px 16px; font-weight: 600; font-size: 14px; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: '＋'; color: var(--accent); margin-right: 9px; font-family: var(--mono); }
+.faq details[open] summary::before { content: '－'; }
+.faq p { padding: 0 16px 14px 34px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; margin: 0; }
+    </style>

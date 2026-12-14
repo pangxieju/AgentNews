@@ -4,7 +4,6 @@ import { track, visit } from '../lib/nav';
 import { PIN_EVENT, readPins, togglePin } from '../lib/pins';
 import { fmt, fmtPct } from '../lib/shared';
 import AgentIcon from './AgentIcon';
-
 export type ConsoleItem = {
   slug: string;
   name: string;
@@ -17,21 +16,17 @@ export type ConsoleItem = {
   icon: string | null;
   iconFallback: string | null;
 };
-
 export type ConsoleJob = {
   id: string;
   label: string;
   forms: string[];
   ranked: number;
 };
-
 interface Props {
   items: ConsoleItem[];
   jobs: ConsoleJob[];
   lang: Lang;
 }
-
-/** 首页决策台：任务切换 + 即时检索 + 前三结论，一个组件完成。 */
 export default function HomeConsole({ items, jobs, lang }: Props) {
   const [job, setJob] = useState(jobs[0]?.id ?? 'coding');
   const [q, setQ] = useState('');
@@ -39,18 +34,15 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
   const [pins, setPins] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const H = (p: string) => pathFor(lang, p);
-
   useEffect(() => {
     setPins(readPins());
     const onPins = (e: Event) => setPins((e as CustomEvent<string[]>).detail ?? readPins());
     window.addEventListener(PIN_EVENT, onPins);
     return () => window.removeEventListener(PIN_EVENT, onPins);
   }, []);
-
   const jobDef = jobs.find((j) => j.id === job) ?? jobs[0];
   const needle = q.trim().toLowerCase();
   const searching = needle.length > 0;
-
   const results = useMemo(() => {
     const base = searching
       ? items.filter((i) =>
@@ -62,7 +54,6 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
       .sort((a, b) => (b.score ?? -1) - (a.score ?? -1))
       .slice(0, searching ? 12 : 8);
   }, [items, jobDef, searching, needle, lang]);
-
   const verdict = useMemo(() => {
     const forms = new Set(jobDef?.forms ?? []);
     return items
@@ -71,21 +62,17 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
       .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
       .slice(0, 3);
   }, [items, jobDef]);
-
   useEffect(() => setActive(0), [needle, job]);
-
   const go = (slug: string, source: string) => {
     track(searching ? 'search' : 'pick', { a: slug });
     visit(H(`/agent/${slug}/`));
     void source;
   };
-
   const toast = (message: string, action?: { label: string; href: string }) => {
     (
       window as unknown as { anToast?: (m: string, a?: { label: string; href: string }) => void }
     ).anToast?.(message, action);
   };
-
   const addCompare = (e: Event, item: ConsoleItem) => {
     e.preventDefault();
     e.stopPropagation();
@@ -99,7 +86,6 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
       next.length >= 2 ? { label: t(lang, 'rank.pinnedCta'), href: `${H('/compare/')}?${qs}` } : undefined,
     );
   };
-
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -128,9 +114,7 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
       }
     }
   };
-
   const compareTop = verdict.map((r, i) => `${['a', 'b', 'c'][i]}=${r.slug}`).join('&');
-
   return (
     <section class="console" aria-label={lang === 'en' ? 'Find an agent' : '查找 agent'}>
       <div class="console-top">
@@ -158,7 +142,6 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
               : `${jobDef?.label ?? ''}前 ${results.length} 名 · ↑↓ 选择 · ↵ 打开`}
         </span>
       </div>
-
       <div class="console-main">
         <div class="console-search">
           <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -182,7 +165,6 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
           )}
           <kbd>↵</kbd>
         </div>
-
         <div class="console-list" role="listbox" aria-label={searching ? t(lang, 'home.results') : jobDef?.label}>
           {results.map((r, i) => {
             const on = pins.includes(r.slug);
@@ -231,7 +213,6 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
             </p>
           )}
         </div>
-
         <aside class="console-side">
           <div class="console-side-head">
             <span class="eyebrow">

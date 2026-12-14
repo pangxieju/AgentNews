@@ -5,7 +5,6 @@ import { loadLatestScores, loadAgentsMeta, fmt, fmtPct } from '../lib/data';
 import { FOCUS_FORMS, isListed } from '../lib/shared';
 import { FORM_GUIDES } from '../i18n/guides';
 import { type Lang, bucketText, formLabel, pathFor, t } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
   form: string;
@@ -14,22 +13,17 @@ const { lang, form } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
 const isFocusForm = (FOCUS_FORMS as readonly string[]).includes(form);
 const guide = isFocusForm ? FORM_GUIDES[lang][form] : undefined;
-
 const data = loadLatestScores();
 const rows = data?.rows ?? [];
 const date = data?.date ?? '—';
 const meta = loadAgentsMeta();
-
 const list = rows
   .filter((r) => isListed(r) && r.form === form)
   .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
 const openCount = list.filter((r) => r.oss_bucket !== 'closed').length;
 const hasGrowth = list.some((r) => r.growth_30d_pct != null);
 const top2 = list.filter((r) => r.score != null).slice(0, 2);
-
 const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-semi' : 'b-closed');
-
-/* ── SEO / 结构化数据 ── */
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 const formText = formLabel(lang, form);
 const ranked = list.filter((r) => r.score != null).slice(0, 10);
@@ -62,7 +56,6 @@ const jsonLd = guide
     ]
   : undefined;
 ---
-
 <Base lang={lang} noindex={!guide} pageTitle={formLabel(lang, form)} description={description} jsonLd={jsonLd}>
   {!guide ? (
     <div class="page-head"><h1>{t(lang, 'agent.notFound')}</h1></div>
@@ -76,7 +69,6 @@ const jsonLd = guide
         <h1>{formLabel(lang, form)}</h1>
         <p class="lede">{guide.tagline}</p>
       </div>
-
       <div class="grid" style="margin-top:0">
         <div class="card">
           <h2>{t(lang, 'forms.fit')}</h2>
@@ -91,7 +83,6 @@ const jsonLd = guide
           <div class="detail" style="font-size:13.5px;color:var(--ink-2);margin-top:10px">{guide.watch}</div>
         </div>
       </div>
-
       <section class="section">
         <div class="section-title">
           <h2>{t(lang, 'forms.board')}</h2>
@@ -145,7 +136,6 @@ const jsonLd = guide
           </div>
         </div>
       </section>
-
       {top2.length >= 2 && (
         <section class="section">
           <div class="cta-band">

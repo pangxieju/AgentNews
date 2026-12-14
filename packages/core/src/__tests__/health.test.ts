@@ -11,7 +11,6 @@ import {
 } from '../health.js';
 
 const NOW = new Date('2026-11-10T12:00:00Z');
-
 describe('parseTime', () => {
   it('接受 ISO 字符串', () => {
     expect(parseTime('2026-11-10T00:00:00Z')).toBe(Date.parse('2026-11-10T00:00:00Z'));
@@ -23,7 +22,6 @@ describe('parseTime', () => {
     expect(parseTime('不是日期')).toBeNull();
   });
 });
-
 describe('elapsedHours / elapsedDays', () => {
   it('向下取整', () => {
     expect(elapsedHours('2026-11-10T10:30:00Z', NOW)).toBe(1);
@@ -38,7 +36,6 @@ describe('elapsedHours / elapsedDays', () => {
     expect(elapsedHours(undefined, NOW)).toBeNull();
   });
 });
-
 describe('median', () => {
   it('奇数取中位', () => {
     expect(median([3, 1, 2])).toBe(2);
@@ -51,10 +48,8 @@ describe('median', () => {
     expect(median([NaN, Infinity])).toBeNull();
   });
 });
-
 describe('medianReleaseGapDays', () => {
   it('三次发版 → 两个间隔的中位', () => {
-    // 间隔 10 天、20 天 → 中位 15
     expect(
       medianReleaseGapDays(['2026-10-01T00:00:00Z', '2026-10-11T00:00:00Z', '2026-10-31T00:00:00Z']),
     ).toBe(15);
@@ -70,7 +65,6 @@ describe('medianReleaseGapDays', () => {
     expect(medianReleaseGapDays([null, '2026-10-01T00:00:00Z', 'bad', '2026-10-21T00:00:00Z'])).toBe(20);
   });
 });
-
 describe('releasesWithinDays', () => {
   it('只数窗口内（含边界），同一版本只算一次', () => {
     const times = [
@@ -86,7 +80,6 @@ describe('releasesWithinDays', () => {
     expect(releasesWithinDays([null], 30, NOW)).toBeNull();
   });
 });
-
 describe('backlogPer1kStars', () => {
   it('每千 star 的 open issue 数', () => {
     expect(backlogPer1kStars(4230, 225739)).toBe(18.7);
@@ -100,7 +93,6 @@ describe('backlogPer1kStars', () => {
     expect(backlogPer1kStars(10, null)).toBeNull();
   });
 });
-
 describe('forkStarPct', () => {
   it('百分比一位小数', () => {
     expect(forkStarPct(30475, 225739)).toBe(13.5);

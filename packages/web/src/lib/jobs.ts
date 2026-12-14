@@ -1,43 +1,22 @@
-/**
- * 任务门（job）配置 —— 首页入口与 /best 答案页共用的唯一事实源。
- *
- * 设计原则：
- * - 只按「用户要做什么」分组，不按内部形态命名；
- * - 形态只用于限定可比的条目范围，绝不跨形态合成一个总冠军；
- * - 文案中英一体，页面不各自硬编码。
- */
-
 import type { ScoreRow } from '@agentnews/core';
 import type { Lang } from '../i18n/dict';
 import { isListed } from './shared';
-
 export type JobId = 'coding' | 'research' | 'automation';
 export const JOB_IDS: readonly JobId[] = ['coding', 'research', 'automation'] as const;
-
 export function isJobId(v: string | undefined): v is JobId {
   return v === 'coding' || v === 'research' || v === 'automation';
 }
-
 type Bi = { zh: string; en: string };
-
 export type Job = {
-  /** 参与该任务的形态（内部键） */
   forms: readonly string[];
   label: Bi;
-  /** 任务门上的短标题 */
   door: Bi;
-  /** 任务门描述 */
   doorDesc: Bi;
-  /** 答案页标题 */
   title: Bi;
-  /** 答案页导语 */
   lede: Bi;
-  /** “怎么选”三条 */
   scenarios: Bi[];
-  /** FAQ 三条 */
   faq: { q: Bi; a: Bi }[];
 };
-
 export const JOBS: Record<JobId, Job> = {
   coding: {
     forms: ['cli', 'ide-plugin', 'ide-app'],
@@ -166,8 +145,6 @@ export const JOBS: Record<JobId, Job> = {
     ],
   },
 };
-
-/** 某任务下、参与排名的条目（已剔除误分类、无分条目），按综合分降序 */
 export function jobRows<T extends Pick<ScoreRow, 'slug' | 'form' | 'score'>>(
   rows: readonly T[],
   job: JobId,
@@ -177,5 +154,4 @@ export function jobRows<T extends Pick<ScoreRow, 'slug' | 'form' | 'score'>>(
     .filter((r) => isListed(r) && forms.has(r.form) && r.score != null)
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
 }
-
 export const jobLabel = (lang: Lang, job: JobId) => JOBS[job].label[lang];

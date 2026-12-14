@@ -1,17 +1,12 @@
 import type { Agent, Metrics, Source } from '@agentnews/core';
 import { collectOpenRouter } from './openrouter.js';
 import { collectPhistory } from './phistory.js';
-
 export type CollectorResult = {
   agent: Agent;
   metrics: Metrics;
-  /** 采集失败的数据源，用于 partial_data flag */
   errors: string[];
 };
-
 export type GitHubMode = 'api' | 'ungh';
-
-/** ungh.cc（unjs 提供的 GitHub 只读代理，无鉴权、无限流），作为 API 限流时的降级通道 */
 async function collectGitHubViaUngh(repo: string): Promise<{
   stars: number; forks: number; open_issues: number | null;
   last_commit: string; last_release: string | null; repo_created: string | null;
@@ -32,27 +27,22 @@ async function collectGitHubViaUngh(repo: string): Promise<{
     repo_created: r.createdAt ?? null,
   };
 }
-
-/** GitHub REST：单 repo 基础指标（1 次请求/repo） */
 async function collectGitHub(repo: string, token?: string, mode: GitHubMode = 'api'): Promise<{
   stars: number; forks: number; open_issues: number | null;
   last_commit: string; last_release: string | null; repo_created: string | null;
 }> {
   if (mode === 'ungh') return collectGitHubViaUngh(repo);
-
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'agentnews-m0',
   };
   if (token) headers.Authorization = `Bearer ${token}`;
-
   let repoRes: Response;
   try {
     repoRes = await fetch(`https://api.github.com/repos/${repo}`, { headers });
   } catch {
     return collectGitHubViaUngh(repo);
   }
-  // 限流 → 自动降级，不丢数据
   if (repoRes.status === 403) {
     console.warn(`  ↳ ${repo}: API 限流，降级 ungh`);
     return collectGitHubViaUngh(repo);
@@ -67,22 +57,15 @@ async function collectGitHub(repo: string, token?: string, mode: GitHubMode = 'a
     created_at: string;
     license?: { spdx_id: string } | null;
   };
-
   return {
     stars: repoData.stargazers_count,
     forks: repoData.forks_count,
     open_issues: repoData.open_issues_count,
     last_commit: repoData.pushed_at,
-    // M0：不发 releases 请求（限流）。last_release 待 T1 有 token 后补
     last_release: null,
     repo_created: repoData.created_at ?? null,
   };
 }
-
-/**
- * 贡献者数：per_page=1 + Link header 的 rel="last" 页号（1 次请求拿总数）
- * 需 API 通道（ungh 不提供），仅在 mode='api' 且额度充足时调用
- */
 async function collectContributors(repo: string, token?: string): Promise<number | null> {
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
@@ -94,7 +77,6 @@ async function collectContributors(repo: string, token?: string): Promise<number
     if (!res.ok) return null;
     const link = res.headers.get('link');
     if (!link) {
-      // 无 Link 头 → 单页，直接数
       const arr = (await res.json()) as unknown[];
       return Array.isArray(arr) ? arr.length : null;
     }
@@ -104,12 +86,6 @@ async function collectContributors(repo: string, token?: string): Promise<number
     return null;
   }
 }
-
-/**
- * 探测 GitHub 剩余额度。
- * 无 token 时每小时只有 60 次，而每个 repo 需 3 次（repo+contributors+release），
- * 所以门槛必须按待采集 repo 数动态计算；额度不够就整轮走 ungh（只需 1 次/repo，且不占额度）。
- */
 async function githubRemaining(token?: string): Promise<number> {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json', 'User-Agent': 'agentnews-m0' };
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -122,15 +98,11 @@ async function githubRemaining(token?: string): Promise<number> {
     return 0;
   }
 }
-
-/** 是否足够采完 needRepos 个 repo（每个 3 次请求：repo + contributors + releases/latest） */
 export async function githubHasQuota(token?: string, needRepos = 0): Promise<boolean> {
   const remaining = await githubRemaining(token);
   if (needRepos <= 0) return remaining >= 3;
   return remaining >= needRepos * 3;
 }
-
-/** npm：周/月下载量（无鉴权） */
 async function collectNpm(pkg: string): Promise<{
   npm_weekly_dl: number;
   npm_monthly_dl: number;
@@ -146,8 +118,6 @@ async function collectNpm(pkg: string): Promise<{
   const m = (await monthly.json()) as { downloads: number };
   return { npm_weekly_dl: w.downloads, npm_monthly_dl: m.downloads };
 }
-
-/** PyPI：月下载量（pypistats 经常 429，带重试退避） */
 async function collectPypi(pkg: string, retries = 3): Promise<{ pypi_monthly_dl: number }> {
   let lastErr = '';
   for (let attempt = 0; attempt < retries; attempt++) {
@@ -171,11 +141,6 @@ async function collectPypi(pkg: string, retries = 3): Promise<{ pypi_monthly_dl:
   }
   throw new Error(lastErr || `pypi ${pkg}: failed`);
 }
-
-/**
- * VS Code Marketplace：安装量 + 当前版本（同一个 extensionquery 请求，非官方 API、低频）。
- * installs 拿不到时抛错（不写 0：0 会被当成真实安装量参与分位与排名）。
- */
 async function collectVscode(extensionId: string): Promise<{
   vscode_installs: number;
   version: string | null;
@@ -208,11 +173,6 @@ async function collectVscode(extensionId: string): Promise<{
     version_at: v?.lastUpdated ?? null,
   };
 }
-
-/**
- * JetBrains Marketplace downloads（官方公开 API）。
- * identifier 用插件数字 id（如 Junie = 26104）；下载量是累计值，口径与商店 install 同类。
- */
 async function collectJetbrains(pluginId: string): Promise<{ jetbrains_downloads: number }> {
   const res = await fetch(`https://plugins.jetbrains.com/api/plugins/${encodeURIComponent(pluginId)}`, {
     headers: { 'User-Agent': 'agentnews-m0 (github.com/pangxieju/AgentNews)' },
@@ -222,8 +182,6 @@ async function collectJetbrains(pluginId: string): Promise<{ jetbrains_downloads
   const downloads = typeof data.downloads === 'number' ? data.downloads : 0;
   return { jetbrains_downloads: downloads };
 }
-
-/** npm：当前版本（dist-tags.latest）+ 发布时间（time[version]） */
 async function collectNpmVersion(pkg: string): Promise<{
   version: string | null;
   version_at: string | null;
@@ -244,8 +202,6 @@ async function collectNpmVersion(pkg: string): Promise<{
     return { version: null, version_at: null };
   }
 }
-
-/** PyPI：latest version（info.version） */
 async function collectPypiVersion(pkg: string): Promise<{
   version: string | null;
   version_at: string | null;
@@ -260,19 +216,15 @@ async function collectPypiVersion(pkg: string): Promise<{
       urls?: Array<{ upload_time?: string }>;
     };
     const v = d.info?.version ?? null;
-    // 没有单版本发布时间，用最新上传文件时间近似（PyPI 不提供 release 时间）
     const at = d.urls?.find((u) => u.upload_time)?.upload_time ?? null;
     return { version: v, version_at: at ?? null };
   } catch {
     return { version: null, version_at: null };
   }
 }
-
-/** GitHub release：tag_name + published_at（release 时间与版本信息同一个请求） */
 async function collectGithubVersion(repo: string, token?: string): Promise<{
   version: string | null;
   version_at: string | null;
-  /** 真实 release 的发布时间；只有 tag 没有 release 时为 null（tag 不等于发版） */
   release_at: string | null;
   name: string | null;
   notes: string | null;
@@ -286,7 +238,6 @@ async function collectGithubVersion(repo: string, token?: string): Promise<{
   try {
     const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers });
     if (res.status === 404) {
-      // 没有 release 但可能有 tag（例如 Void / BabyAGI）：退回 tag + 该 tag 的提交时间
       const tagRes = await fetch(`https://api.github.com/repos/${repo}/tags?per_page=1`, { headers });
       if (!tagRes.ok) return { version: null, version_at: null, release_at: null, name: null, notes: null, url: null };
       const tags = (await tagRes.json()) as Array<{ name?: string; commit?: { sha?: string; url?: string } }>;
@@ -322,7 +273,6 @@ async function collectGithubVersion(repo: string, token?: string): Promise<{
       version_at: d.published_at ?? null,
       release_at: d.published_at ?? null,
       name: d.name?.trim() || null,
-      // 截断：只保留摘要，完整内容走 release 链接
       notes: d.body ? d.body.slice(0, 1600) : null,
       url: d.html_url ?? null,
     };
@@ -330,8 +280,6 @@ async function collectGithubVersion(repo: string, token?: string): Promise<{
     return { version: null, version_at: null, release_at: null, name: null, notes: null, url: null };
   }
 }
-
-/** 按 source.kind 分发采集 */
 export async function collectAgent(
   agent: Agent,
   token?: string,
@@ -339,30 +287,24 @@ export async function collectAgent(
 ): Promise<CollectorResult> {
   const metrics: Metrics = {};
   const errors: string[] = [];
-
-  // GitHub 只采主渠道（或唯一的 github source）
   const ghSources = agent.sources.filter((s) => s.kind === 'github');
   const ghPrimary = ghSources.find((s) => s.is_primary) ?? ghSources[0];
   if (ghPrimary) {
     try {
       const g = await collectGitHub(ghPrimary.identifier, token, ghMode);
       Object.assign(metrics, g);
-
-      // API 通道才补 contributors / release + version（repo 之外再 2 次请求，不浪费额度）
       if (ghMode === 'api') {
         const [contrib, ver] = await Promise.all([
           collectContributors(ghPrimary.identifier, token),
           collectGithubVersion(ghPrimary.identifier, token),
         ]);
         if (contrib != null) metrics.contributors = contrib;
-        // last_release 只认真实 release 的发布时间（tag 的 commit 日期不是发版）
         if (ver.release_at != null) metrics.last_release = ver.release_at;
         if (ver.version != null) {
           metrics.version = ver.version;
           metrics.version_at = ver.version_at;
           metrics.version_source = 'github';
         }
-        // 有 release 链接就带上 tag / 说明；不能靠 notes 是否存在（空 body 的 release 也是 release）
         if (ver.url != null) {
           metrics.release_tag = ver.version;
           metrics.release_name = ver.name;
@@ -374,13 +316,10 @@ export async function collectAgent(
       errors.push(String(e instanceof Error ? e.message : e));
     }
   }
-
   const npmSources = agent.sources.filter((s) => s.kind === 'npm');
   const pypiSources = agent.sources.filter((s) => s.kind === 'pypi');
   const vscodeSources = agent.sources.filter((s) => s.kind === 'vscode');
   const jetbrainsSources = agent.sources.filter((s) => s.kind === 'jetbrains');
-
-  // npm：主渠道优先，否则第一个（不叠加，避免重复计数 PRD §4.5）
   const npmSrc: Source | undefined = npmSources.find((s) => s.is_primary) ?? npmSources[0];
   if (npmSrc) {
     try {
@@ -429,7 +368,6 @@ export async function collectAgent(
       errors.push(String(e instanceof Error ? e.message : e));
     }
   }
-
   const jbSrc = jetbrainsSources.find((s) => s.is_primary) ?? jetbrainsSources[0];
   if (jbSrc) {
     try {
@@ -438,8 +376,6 @@ export async function collectAgent(
       errors.push(String(e instanceof Error ? e.message : e));
     }
   }
-
-  // OpenRouter 应用榜单用量（一次请求取全量榜单，进程内缓存，不按 agent 重复拉）
   const orSrc = agent.sources.find((s) => s.kind === 'openrouter');
   if (orSrc) {
     try {
@@ -449,8 +385,6 @@ export async function collectAgent(
       errors.push(String(e instanceof Error ? e.message : e));
     }
   }
-
-  // Phistory 系统提示词档案（只取元数据，正文留在原站）
   const phSrc = agent.sources.find((s) => s.kind === 'phistory');
   if (phSrc) {
     try {
@@ -460,6 +394,5 @@ export async function collectAgent(
       errors.push(String(e instanceof Error ? e.message : e));
     }
   }
-
   return { agent, metrics, errors };
 }

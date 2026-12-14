@@ -5,13 +5,11 @@ import { loadLatestScores, loadAgentsMeta } from '../lib/data';
 import { isListed } from '../lib/shared';
 import { planFor } from '../lib/plans';
 import { type Lang, pathFor, t } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
-
 const data = loadLatestScores();
 const meta = loadAgentsMeta();
 const items: CompareItem[] = (data?.rows ?? []).filter(isListed).map((r) => ({
@@ -50,7 +48,6 @@ const jsonLd = {
   isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href },
 };
 ---
-
 <Base lang={lang} pageTitle={t(lang, 'compare.title')} description={description} jsonLd={jsonLd}>
   <div class="page-head">
     <div class="crumbs"><a href={H('/')}>AgentNews</a><span>/</span><span>{t(lang, 'compare.crumb')}</span></div>
@@ -58,9 +55,7 @@ const jsonLd = {
     <h1>{t(lang, 'compare.title')}</h1>
     <p class="lede">{t(lang, 'compare.lede')}</p>
   </div>
-
   <CompareBoard client:load items={items} lang={lang} />
-
   <noscript>
     <div class="notice" style="margin-top:16px">
       {t(lang, 'compare.noscript')}

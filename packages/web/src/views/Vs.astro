@@ -5,7 +5,6 @@ import { loadLatestScores, loadAgentsMeta, fmt } from '../lib/data';
 import { planFor } from '../lib/plans';
 import { isListed } from '../lib/shared';
 import { type Lang, bucketText, formLabel, pathFor, t } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
   aSlug: string;
@@ -14,7 +13,6 @@ interface Props {
 const { lang, aSlug, bSlug } = Astro.props;
 const en = lang === 'en';
 const H = (p: string) => pathFor(lang, p);
-
 const data = loadLatestScores();
 const date = data?.date ?? '—';
 const rows = (data?.rows ?? []).filter(isListed);
@@ -22,16 +20,12 @@ const meta = loadAgentsMeta();
 const a = rows.find((r) => r.slug === aSlug);
 const b = rows.find((r) => r.slug === bSlug);
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
-
 const label = (r: typeof a) => r?.name ?? r?.slug ?? '—';
 const planA = a ? planFor(a.slug, meta[a.slug]?.license, meta[a.slug]?.homepage) : null;
 const planB = b ? planFor(b.slug, meta[b.slug]?.license, meta[b.slug]?.homepage) : null;
-
 const sameForm = !!a && !!b && a.form === b.form;
-/** 开源 / 闭源是两套分位命名空间：score / rank 跨命名空间不可比 */
 const sameNamespace = !!a && !!b && (a.oss_bucket === 'closed') === (b.oss_bucket === 'closed');
 const form = a?.form ?? b?.form ?? '';
-
 type Row = { key: string; label: string; a: string; b: string; better?: 'a' | 'b' | null };
 const betterHigh = (x: number | null | undefined, y: number | null | undefined): 'a' | 'b' | null => {
   if (x == null || y == null || x === y) return null;
@@ -41,10 +35,8 @@ const betterLow = (x: number | null | undefined, y: number | null | undefined): 
   if (x == null || y == null || x === y) return null;
   return x < y ? 'a' : 'b';
 };
-
 const installNote = (r: typeof a) =>
   r?.flags?.includes('store_installs') ? (en ? ' (store total)' : '（商店累计）') : '';
-
 const rowsTable: Row[] = [];
 if (a && b) {
   rowsTable.push({
@@ -135,8 +127,6 @@ if (a && b) {
     b: b.metrics?.last_release ? String(b.metrics.last_release).slice(0, 10) : '—',
   });
 }
-
-/* 事实型结论：只陈述数据，不给能力评价 */
 const facts: string[] = [];
 if (a && b) {
   if (a.score != null && b.score != null && a.score !== b.score && sameNamespace) {
@@ -182,7 +172,6 @@ if (a && b) {
     );
   }
 }
-
 const title = a && b ? `${label(a)} vs ${label(b)}` : en ? 'Comparison' : '对比';
 const description =
   a && b
@@ -190,7 +179,6 @@ const description =
       ? `${label(a)} vs ${label(b)} — ${formLabel(lang, a.form)} comparison: score, stars, installs, 7-day install growth, activity, license, free tier, price and self-hosting. Snapshot ${date}.`
       : `${label(a)} vs ${label(b)}：${formLabel(lang, a.form)} 内对比综合分、Star、安装量、7 天安装增量、活跃度、License、免费版、价格与自托管。快照 ${date}。`
     : title;
-
 const jsonLd = a && b
   ? [
       {
@@ -215,7 +203,6 @@ const jsonLd = a && b
     ]
   : undefined;
 ---
-
 <Base lang={lang} pageTitle={title} description={description} jsonLd={jsonLd} noindex={!a || !b || !sameForm}>
   {!a || !b || !sameForm ? (
     <div class="page-head"><h1>{t(lang, 'app.notFound')}</h1></div>
@@ -247,7 +234,6 @@ const jsonLd = a && b
           <a class="btn" href={H(`/agent/${b.slug}/`)}>{label(b)} →</a>
         </p>
       </div>
-
       {facts.length > 0 && (
         <section class="section">
           <div class="section-title"><h2>{en ? 'What the data says' : '数据怎么说'}</h2></div>
@@ -260,7 +246,6 @@ const jsonLd = a && b
           </div>
         </section>
       )}
-
       <section class="section">
         <div class="section-title">
           <h2>{en ? 'Side by side' : '逐项对比'}</h2>
@@ -294,7 +279,6 @@ const jsonLd = a && b
             : '▲ 表示该行更优。安装量可能为商店累计口径（VS Code / JetBrains），详见 Method 的标记图例。'}
         </p>
       </section>
-
       <section class="section">
         <div class="section-title"><h2>{en ? 'Keep going' : '继续看'}</h2></div>
         <p style="display:flex;gap:10px;flex-wrap:wrap">
@@ -307,10 +291,6 @@ const jsonLd = a && b
     </>
   )}
 </Base>
-
 <style>
-  .vs-table th {
-    text-transform: none;
-    letter-spacing: 0.02em;
-  }
-</style>
+.vs-table th { text-transform: none; letter-spacing: 0.02em; }
+    </style>

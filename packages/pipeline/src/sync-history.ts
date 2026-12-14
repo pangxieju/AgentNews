@@ -1,17 +1,3 @@
-/**
- * 历史数据补齐（只补缺，不覆盖）。
- *
- * 为什么需要它：
- * - 图表依赖连续的 data/scores 日快照；本地/分支落后时会出现 10+ 天断档，
- *   详情页的 Star / 综合分趋势因此「有数据点但不够画线」。
- * - 远端仓库是采集结果的审计日志。这里在采集前把远端已有、本地缺失的
- *   日文件拉到本地，再参与当天的打分与构建。
- *
- * 安全边界：
- * - 只处理 `YYYY-MM-DD.json / .jsonl`，不碰 latest / 配置 / agents.yaml；
- * - 已存在的文件绝不覆盖；
- * - 任何失败只 warn，不阻断采集。
- */
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,28 +8,23 @@ const REPO = process.env.GITHUB_REPOSITORY?.trim() || 'pangxieju/AgentNews';
 const BRANCH = process.env.GITHUB_REF_NAME?.trim() || 'main';
 const MAX_FILES = 120;
 const DATE_FILE = /^\d{4}-\d{2}-\d{2}\.(json|jsonl)$/;
-
 const DIRS = [
   { key: 'scores', ext: '.json' },
   { key: 'snapshots', ext: '.jsonl' },
   { key: 'history', ext: '.json' },
   { key: 'usage', ext: '.json' },
 ] as const;
-
 type Logger = (message: string) => void;
-
 type GitHubEntry = {
   name: string;
   type: string;
   download_url: string | null;
 };
-
 export type HistorySyncResult = {
   fetched: number;
   files: string[];
   missingDates: string[];
 };
-
 function ghHeaders(token?: string): Record<string, string> {
   return {
     Accept: 'application/vnd.github+json',
@@ -51,7 +32,6 @@ function ghHeaders(token?: string): Record<string, string> {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 }
-
 async function listRemote(dir: string, token?: string): Promise<GitHubEntry[] | null> {
   const url = `https://api.github.com/repos/${REPO}/contents/data/${dir}?ref=${encodeURIComponent(BRANCH)}&per_page=100`;
   const res = await fetch(url, { headers: ghHeaders(token) });
@@ -59,7 +39,6 @@ async function listRemote(dir: string, token?: string): Promise<GitHubEntry[] | 
   const json = (await res.json()) as unknown;
   return Array.isArray(json) ? (json as GitHubEntry[]) : null;
 }
-
 function validate(name: string, text: string): void {
   if (name.endsWith('.jsonl')) {
     for (const line of text.split('\n')) if (line.trim()) JSON.parse(line);
@@ -68,7 +47,6 @@ function validate(name: string, text: string): void {
   const parsed = JSON.parse(text) as unknown;
   if (!parsed || typeof parsed !== 'object') throw new Error('not an object');
 }
-
 function dateRangeMissing(dates: string[]): string[] {
   if (dates.length < 2) return [];
   const known = new Set(dates);
@@ -81,10 +59,6 @@ function dateRangeMissing(dates: string[]): string[] {
   }
   return out;
 }
-
-/**
- * 从远端仓库补齐缺失的日文件；无 token 时使用匿名请求（注意 60 次/小时限额）。
- */
 export async function syncRemoteHistory(
   opts: { dataDir?: string; token?: string; log?: Logger } = {},
 ): Promise<HistorySyncResult> {
@@ -93,7 +67,6 @@ export async function syncRemoteHistory(
   if (process.env.SKIP_HISTORY_SYNC === '1' || process.env.VITEST) {
     return { fetched: 0, files: [], missingDates: [] };
   }
-
   const fetched: string[] = [];
   for (const dir of DIRS) {
     const localDir = join(dataDir, dir.key);
@@ -130,7 +103,6 @@ export async function syncRemoteHistory(
       }
     }
   }
-
   let missingDates: string[] = [];
   try {
     const scores = (await readdir(join(dataDir, 'scores')))
@@ -139,10 +111,8 @@ export async function syncRemoteHistory(
       .sort();
     missingDates = dateRangeMissing(scores);
   } catch {}
-
   return { fetched: fetched.length, files: fetched, missingDates };
 }
-
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'))) {
   for (const file of ['.env.local', '.env']) {
     try {

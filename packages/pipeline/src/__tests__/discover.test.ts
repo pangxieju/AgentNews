@@ -10,7 +10,6 @@ describe('normRepoUrl', () => {
     expect(normRepoUrl('github:owner/repo')).toBe('owner/repo');
     expect(normRepoUrl('https://github.com/owner/repo/tree/main/packages/cli')).toBe('owner/repo');
   });
-
   it('非 GitHub / 空值 → 空串（不制造假 repo）', () => {
     expect(normRepoUrl('')).toBe('');
     expect(normRepoUrl(null)).toBe('');
@@ -19,7 +18,6 @@ describe('normRepoUrl', () => {
     expect(normRepoUrl('https://example.com/repo')).toBe('');
   });
 });
-
 describe('marketplaceUrl', () => {
   it('按 publisher.extension 生成商店页面（PRD §4.4 闭源落地页）', () => {
     expect(marketplaceUrl('GitHub.copilot')).toBe(
@@ -27,7 +25,6 @@ describe('marketplaceUrl', () => {
     );
   });
 });
-
 describe('parseMarketplace', () => {
   it('拍平 results[].extensions[]，缺失结构不崩', () => {
     const body = {
@@ -45,7 +42,6 @@ describe('parseMarketplace', () => {
     expect(out[0]?.displayName).toBe('GitHub Copilot');
     expect(out[1]?.extensionName).toBe('roo-code');
   });
-
   it('结构异常 → 空数组', () => {
     expect(parseMarketplace(null)).toEqual([]);
     expect(parseMarketplace({})).toEqual([]);
@@ -53,7 +49,6 @@ describe('parseMarketplace', () => {
     expect(parseMarketplace({ results: [{}] })).toEqual([]);
   });
 });
-
 describe('guessFormText', () => {
   it('按描述关键词给出形态猜测（兜底 ? 不猜）', () => {
     expect(guessFormText('multi-agent orchestrator framework for python')).toBe('framework');

@@ -1,14 +1,11 @@
 import type { Lang } from './dict';
-
 export type FormGuide = {
-  /** 形态的英文短名（两种语言都显示它） */
   en: string;
   tagline: string;
   fit: string[];
   tradeoff: string[];
   watch: string;
 };
-
 export const FORM_GUIDES: Record<Lang, Record<string, FormGuide>> = {
   zh: {
     cli: {

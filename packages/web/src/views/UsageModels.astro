@@ -1,27 +1,19 @@
 ---
-/**
- * 用量榜 · 模型（OpenRouter 第二个 tab）。
- *
- * 回答「这些 agent 在烧哪些模型」，与应用榜互补；不参与综合分。
- */
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
 import { loadModels, loadModelIcons, type ModelUsage, type UsageWindow } from '../lib/data';
 import { type Lang, pathFor } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
 const en = lang === 'en';
-
 const models = loadModels();
 const date = models?.generated_at ?? '—';
 const modelIcons = loadModelIcons();
 const iconFor = (author: string): string | null =>
   modelIcons[author] ? `/icons/models/${modelIcons[author]!.file}` : null;
-
 const WINDOWS: Array<{ key: UsageWindow; label: string; blurb: string }> = [
   {
     key: 'day',
@@ -39,7 +31,6 @@ const WINDOWS: Array<{ key: UsageWindow; label: string; blurb: string }> = [
     blurb: en ? 'Trailing 30 days.' : '滚动 30 天。',
   },
 ];
-
 const fmtTokens = (n: number | null | undefined): string => {
   if (n == null) return '—';
   if (n >= 1e12) return `${(n / 1e12).toFixed(n >= 1e13 ? 0 : 1)}T`;
@@ -58,10 +49,8 @@ const fmtCtx = (v: number | null | undefined): string => {
   if (v >= 1_000) return `${Math.round(v / 1_000)}K`;
   return String(v);
 };
-
 const topModels = (window: UsageWindow): ModelUsage[] => models?.windows[window].top.slice(0, 25) ?? [];
 const authors = (window: UsageWindow) => models?.authors[window] ?? [];
-
 const openShare = (window: UsageWindow): number | null => {
   const list = models?.windows[window].top ?? [];
   const total = list.reduce((s, m) => s + m.tokens, 0);
@@ -70,13 +59,11 @@ const openShare = (window: UsageWindow): number | null => {
 };
 const topAuthor = (window: UsageWindow) => authors(window)[0] ?? null;
 const topModel = (window: UsageWindow) => topModels(window)[0] ?? null;
-
 const title = en ? 'Model usage rankings' : '模型用量榜';
 const description = en
   ? `Which models AI agents actually burn tokens on, via OpenRouter. Day, week and month windows, author share and open-weight share. Data through ${date}.`
   : `AI agent 实际在烧哪些模型的 token：基于 OpenRouter 的日/周/月窗口、厂商份额与开源权重占比。数据截至 ${date}。`;
 ---
-
 <Base lang={lang} pageTitle={title} description={description}>
   <div class="page-head">
     <div class="crumbs">
@@ -91,18 +78,15 @@ const description = en
       <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">{en ? 'Source' : '数据来源'}</a>
     </p>
   </div>
-
   <nav class="usage-tabs" aria-label={en ? 'Usage views' : '用量视图'}>
     <a href={H('/usage/')}>{en ? 'Agents' : 'Agent'}</a>
     <a href={H('/usage/models/')} aria-current="page">{en ? 'Models' : '模型'}</a>
   </nav>
-
   {!models && (
     <div class="warn">
       {en ? 'No model snapshot yet. Run ' : '暂无模型快照，请先运行 '}<code>pnpm collect</code>.
     </div>
   )}
-
   {models && (
     <>
       <section class="section">
@@ -125,7 +109,6 @@ const description = en
           </div>
         </div>
       </section>
-
       <div class="wtabs">
         {WINDOWS.map((w, i) => (
           <input type="radio" name="model-window" id={`mwin-${w.key}`} checked={i === 2} />
@@ -135,12 +118,10 @@ const description = en
             <label for={`mwin-${w.key}`} role="tab">{w.label}</label>
           ))}
         </div>
-
         <div class="panes">
           {WINDOWS.map((w) => (
             <div class={`pane pane-${w.key}`}>
               <p class="muted window-note">{w.blurb}</p>
-
               <section class="section two-col">
                 <div>
                   <div class="section-title">
@@ -197,7 +178,6 @@ const description = en
                     </div>
                   </div>
                 </div>
-
                 <div>
                   <div class="section-title">
                     <h2>{en ? 'Author share' : '厂商份额'}</h2>
@@ -223,7 +203,6 @@ const description = en
           ))}
         </div>
       </div>
-
       <section class="section">
         <div class="section-title">
           <h2>{en ? 'How to read this' : '口径说明'}</h2>
@@ -251,97 +230,52 @@ const description = en
     </>
   )}
 </Base>
-
 <style>
-  .usage-tabs {
-    display: inline-flex; gap: 2px; margin: 4px 0 20px; padding: 2px;
-    border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2);
-  }
-  .usage-tabs a {
-    padding: 5px 14px; font-family: var(--sans); font-size: 12.5px; font-weight: 550; letter-spacing: 0;
-    color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); background: none;
-  }
-  .usage-tabs a:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; text-decoration: none; }
-  .usage-tabs a[aria-current='page'] {
-    color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent);
-    box-shadow: 2px 2px 0 var(--sticker);
-  }
-  .model-summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    border: 0;
-    background: transparent;
-  }
-  .model-summary > div {
-    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
-    padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2);
-  }
-  .model-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; }
-  .wtabs { position: relative; }
-  .wtabs > input { position: absolute; opacity: 0; pointer-events: none; }
-  .tabbar {
-    position: static; display: inline-flex; gap: 2px; margin: 10px 0 18px; padding: 2px;
-    border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2);
-  }
-  .tabbar label {
-    padding: 5px 14px; font-family: var(--sans); font-size: 12px; font-weight: 550; letter-spacing: 0;
-    color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill);
-    cursor: pointer; white-space: nowrap; transition: background .18s ease, border-color .18s ease, color .18s ease;
-  }
-  .tabbar label:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; }
-  .pane { display: none; }
-  #mwin-day:checked ~ .tabbar label[for='mwin-day'],
-  #mwin-week:checked ~ .tabbar label[for='mwin-week'],
-  #mwin-month:checked ~ .tabbar label[for='mwin-month'] {
-    color: #220914; background: var(--sunset);
-    border-color: color-mix(in srgb, var(--ink) 45%, transparent);
-    box-shadow: 2px 2px 0 var(--sticker);
-  }
-  #mwin-day:checked ~ .panes .pane-day,
-  #mwin-week:checked ~ .panes .pane-week,
-  #mwin-month:checked ~ .panes .pane-month { display: block; }
-  .window-note { margin: 0 0 12px; font-size: 12px; }
-  .two-col { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  .two-col > div { min-width: 0; }
-  .model-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-  .model-cell a { font-weight: 500; }
-  .model-cell :global(.agent-icon), .author-label :global(.agent-icon) { border-color: var(--rule); }
-  .author { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
-  .author-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
-  .model-table { min-width: 680px; }
-  .table-hint {
-    display: none;
-    padding: 6px 12px;
-    border-bottom: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .03em;
-    color: var(--ink-3);
-  }
-  .tag {
-    font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; padding: 1px 5px;
-    border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-3); color: var(--ink-3); text-transform: none;
-  }
-  .tag.open { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 28%, var(--rule)); }
-  .cat-box { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 28px; }
-  .cat-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
-  .cat-label b { font-family: var(--sans); font-weight: 600; }
-  .cat-track { height: 4px; background: var(--paper-3); margin-top: 5px; overflow: hidden; border-radius: 1px; }
-  .cat-track i { display: block; height: 100%; background: var(--accent); border-radius: 1px; }
-  .prose-box { padding: 20px; }
-  .prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
-  @media (max-width: 820px) {
-    .two-col { grid-template-columns: 1fr; }
-    .model-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .model-summary b { font-size: 15px; white-space: normal; }
-    .model-table { min-width: 560px; }
-    .model-cell .author { display: none; }
-    .table-hint { display: block; }
-  }
-  @media (max-width: 360px) {
-    .model-summary { grid-template-columns: 1fr; }
-    .model-summary b { font-size: 14px; }
-    .model-table { min-width: 480px; }
-  }
-</style>
+.usage-tabs { display: inline-flex; gap: 2px; margin: 4px 0 20px; padding: 2px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2); }
+.usage-tabs a { padding: 5px 14px; font-family: var(--sans); font-size: 12.5px; font-weight: 550; letter-spacing: 0; color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); background: none; }
+.usage-tabs a:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; text-decoration: none; }
+.usage-tabs a[aria-current='page'] { color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
+.model-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; border: 0; background: transparent; }
+.model-summary > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
+.model-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; }
+.wtabs { position: relative; }
+.wtabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.tabbar { position: static; display: inline-flex; gap: 2px; margin: 10px 0 18px; padding: 2px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2); }
+.tabbar label { padding: 5px 14px; font-family: var(--sans); font-size: 12px; font-weight: 550; letter-spacing: 0; color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.tabbar label:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; }
+.pane { display: none; }
+#mwin-day:checked ~ .tabbar label[for='mwin-day'], #mwin-week:checked ~ .tabbar label[for='mwin-week'], #mwin-month:checked ~ .tabbar label[for='mwin-month'] { color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
+#mwin-day:checked ~ .panes .pane-day, #mwin-week:checked ~ .panes .pane-week, #mwin-month:checked ~ .panes .pane-month { display: block; }
+.window-note { margin: 0 0 12px; font-size: 12px; }
+.two-col { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.two-col > div { min-width: 0; }
+.model-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.model-cell a { font-weight: 500; }
+.model-cell :global(.agent-icon), .author-label :global(.agent-icon) { border-color: var(--rule); }
+.author { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+.author-label { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.model-table { min-width: 680px; }
+.table-hint { display: none; padding: 6px 12px; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--ink-3); }
+.tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; padding: 1px 5px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-3); color: var(--ink-3); text-transform: none; }
+.tag.open { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 28%, var(--rule)); }
+.cat-box { padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 28px; }
+.cat-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.cat-label b { font-family: var(--sans); font-weight: 600; }
+.cat-track { height: 4px; background: var(--paper-3); margin-top: 5px; overflow: hidden; border-radius: 1px; }
+.cat-track i { display: block; height: 100%; background: var(--accent); border-radius: 1px; }
+.prose-box { padding: 20px; }
+.prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
+@media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+      .model-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .model-summary b { font-size: 15px; white-space: normal; }
+      .model-table { min-width: 560px; }
+      .model-cell .author { display: none; }
+      .table-hint { display: block; }
+}
+@media (max-width: 360px) {
+      .model-summary { grid-template-columns: 1fr; }
+      .model-summary b { font-size: 14px; }
+      .model-table { min-width: 480px; }
+}
+    </style>

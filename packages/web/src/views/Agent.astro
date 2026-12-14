@@ -11,22 +11,17 @@ import { buildPairs, pairSlug } from '../lib/pairs';
 import { planFor } from '../lib/plans';
 import { JOB_IDS, JOBS } from '../lib/jobs';
 import { type Lang, bucketText, channelLabel, formLabel, pathFor, t } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
   slug: string;
 }
 const { lang, slug } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
-
 const data = loadLatestScores();
 const rows = data?.rows ?? [];
 const date = data?.date ?? '—';
-
 const row = rows.find((r) => r.slug === slug);
-/** 该形态所属的任务门（用于回链 /best 答案页） */
 const jobForForm = row ? JOB_IDS.find((j) => JOBS[j].forms.includes(row.form)) : undefined;
-/** 误分类条目：页面保留（不再出现在任何列表），但整页 noindex */
 const frozen = !!row && !isListed(row);
 const sec = loadSecurity()?.subjects?.[slug];
 const agentsMeta = loadAgentsMeta();
@@ -34,16 +29,13 @@ const meta = agentsMeta[slug];
 const history = loadHistory(slug);
 const starPts = history.filter((h) => h.stars != null).map((h) => ({ x: h.date, y: h.stars! }));
 const scorePts = history.filter((h) => h.score != null).map((h) => ({ x: h.date, y: h.score! }));
-/** 折线要 ≥2 个点才画；Star / 综合分分开展示——闭源条目没有 Star，但综合分仍有趋势。 */
 const starReady = starPts.length >= 2;
 const scoreReady = scorePts.length >= 2;
 const trendReady = starReady || scoreReady;
 const trendPoints = new Set([...starPts, ...scorePts].map((p) => p.x)).size;
-/** 统一增速：优先 30d，不足回退 14d/7d；窗口随值一起展示 */
 const growthVal = row?.growth_pct ?? row?.growth_30d_pct ?? null;
 const growthWin = row?.growth_window ?? (row?.growth_30d_pct != null ? '30d' : null);
 const scoreBasisCount = (row?.score_basis ?? []).length;
-/** 实测能力（Phase 1）：若该 agent 在 bench 数据里，展示能力面板 */
 const benchHit = loadBenchAgent(slug);
 const benchIndex = loadBenchIndexEntry(slug);
 const extFile = loadExternal();
@@ -54,7 +46,6 @@ const bDur = (s: number | null | undefined): string =>
   s == null ? '—' : s < 90 ? `${Math.round(s)}s` : `${(s / 60).toFixed(1)}m`;
 const bPct = (v: number | null | undefined): string => (v == null ? '—' : `${(v * 100).toFixed(1)}%`);
 const versions = loadVersionHistory(slug);
-/** Phistory 系统提示词档案（只展示元数据，正文留在原站） */
 const promptMeta = loadPrompts()?.agents?.[slug] ?? null;
 const DIFF_CAT: Record<string, { zh: string; en: string }> = {
   tools: { zh: '工具调用', en: 'Tool use' },
@@ -66,7 +57,6 @@ const DIFF_CAT: Record<string, { zh: string; en: string }> = {
   delegation: { zh: '子代理/委派', en: 'Delegation' },
   permissions: { zh: '权限/审批', en: 'Permissions' },
 };
-/** OpenRouter 用量趋势（来自每日评分快照，旧归档缺字段则跳过） */
 const usagePts = history
   .filter((h) => h.tokens_month != null)
   .map((h) => ({ x: h.date, y: h.tokens_month! }));
@@ -76,30 +66,19 @@ const siblings = rows
   .filter((r) => isListed(r) && r.form === row?.form && r.slug !== slug && r.score != null)
   .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
   .slice(0, 4);
-
-/** 高意图对比页：这个产品参与的常见「X vs Y」 */
 const popularPairs = buildPairs(rows.filter(isListed))
   .filter((p) => p.a === slug || p.b === slug)
   .slice(0, 4);
 const nameBySlug = new Map(rows.map((r) => [r.slug, r.name ?? r.slug]));
-
-/* ── 维护健康（PRD §7.2）──
- * 「现在」用数据快照日，不用构建时刻：同一份数据每次部署说法一致，
- * 否则「3 小时前」第二天会变成「27 小时前」，看着像数据在动。 */
-/** 「现在」= 快照日的北京时间结束（业务日期是 UTC+8，不能用 UTC 23:59，否则「N 小时前」差 8h） */
 const asOf = new Date(`${date}T23:59:59+08:00`);
 const board = row ? buildGroupBoard(rows, row.form, asOf) : null;
 const pos = (k: HealthKey) => (row && board ? board.position(k, row.slug) : null);
 const med = (k: HealthKey) => (board ? board.medianOf(k) : null);
-
-/** 「N 天前」文案：组内中位数是原始天数，和相对时间共用一个格式化器 */
 const daysText = (d: number | null | undefined): string => {
   if (d == null) return '—';
   if (d < 1) return t(lang, 'agent.relToday');
   return t(lang, 'agent.relDays', { n: Math.round(d) });
 };
-
-/** ISO → 「N 小时前 / N 天前」，缺数据 → — */
 const rel = (iso: string | null | undefined): string => {
   const h = elapsedHours(iso, asOf);
   if (h == null) return '—';
@@ -107,34 +86,23 @@ const rel = (iso: string | null | undefined): string => {
   if (h < 24) return t(lang, 'agent.relHours', { n: h });
   return t(lang, 'agent.relDays', { n: Math.floor(h / 24) });
 };
-
-/** 组内位置条的 tooltip：统一口径「分位 % ，n = 参与比较的组内对象数」 */
 const posTitle = (k: HealthKey): string => {
   const x = pos(k);
   return x ? t(lang, 'agent.posTitle', { p: Math.round(x.p * 100), n: x.n }) : '';
 };
-
-/** 组内中位文案 */
 const medText = (k: HealthKey, format: (v: number | null) => string): string =>
   t(lang, 'agent.healthMedian', { v: format(med(k)) });
-
-/** 活跃度分只有在存在提交/发版证据时才可信（否则是「未知」而不是 0） */
 const activityEvidence = !!(row?.metrics?.last_commit || row?.metrics?.last_release);
-/** 一个指标都没有：只有收录信息，页面上没什么可算的 */
 const noMetrics = ![
   row?.metrics?.stars,
   row?.metrics?.forks,
   row?.metrics?.contributors,
   row?.metrics?.installs,
-  // activity 是派生值（无证据时为 0），不能用来判断「有没有指标」
   row?.metrics?.last_release,
   row?.metrics?.last_commit,
   row?.metrics?.open_issues,
 ].some((v) => v != null);
-/** L3 或整行无指标 → 退化成「事实页」：不排名、不画趋势、不做维护健康 */
 const factsOnly = !!row && (row.data_level === 'L3' || noMetrics);
-
-/* ── 定价与约束（未核验不显示数字） ── */
 const plan = row ? planFor(row.slug, meta?.license, meta?.homepage) : null;
 const planText = (() => {
   if (!plan) return null;
@@ -153,16 +121,10 @@ const planText = (() => {
         : '未核验';
   return { free, self, price };
 })();
-/** 发版节奏：只认版本的发布时刻（version_at）；快照日期只是我们哪一天看到的，不是发版日 */
 const cadence = medianReleaseGapDays(versions.map((v) => v.version_at));
-
-/** 下载增量：t-1 / t-7 / t-30 快照对比；参考值缺失 → — */
 const dlDelta = (then: number | null | undefined): string =>
   row?.metrics?.installs != null && then != null ? fmtSigned(row.metrics.installs - then) : '—';
-
 const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-semi' : 'b-closed');
-
-/** 没有 GitHub release notes 时，给一个能看版本记录的外链 */
 const versionLink = (() => {
   const v = row?.metrics?.version;
   if (!v) return null;
@@ -174,21 +136,14 @@ const versionLink = (() => {
   if (pypi) return `https://pypi.org/project/${pypi.identifier}/${v}/`;
   return null;
 })();
-
-/** 引用格式：快照日期 + 本页 URL（域名优先取 Astro.site）*/
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 const citeUrl = row ? new URL(H(`/agent/${row.slug}/`), SITE).href : '';
-/** 可嵌入徽章：图片由 /badge/{slug}.svg 生成；预览用相对路径，复制片段用绝对地址 */
 const badgePath = row && row.score != null ? `/badge/${row.slug}.svg` : '';
 const badgeSvg = badgePath ? new URL(badgePath, SITE).href : '';
 const badgeHtml = badgeSvg
   ? `<a href="${citeUrl}"><img src="${badgeSvg}" alt="AgentNews rank" height="34"></a>`
   : '';
 const badgeMd = badgeSvg ? `[![AgentNews](${badgeSvg})](${citeUrl})` : '';
-
-/* ── SEO / 结构化数据 ──
- * 详情页是长尾入口：每页必须有独立 description、og:image 和 JSON-LD，
- * 否则 40+ 个详情页在搜索结果里共用一句模板，等于没有索引价值。 */
 const agentName = row?.name ?? slug;
 const agentForm = row ? formLabel(lang, row.form) : '';
 const agentBucket = row ? bucketText(lang, row.oss_bucket) : '';
@@ -222,7 +177,6 @@ const jsonLd = row
     }
   : undefined;
 ---
-
 <Base
   lang={lang}
   noindex={frozen}
@@ -240,7 +194,6 @@ const jsonLd = row
         <a href={H(`/top/${row.oss_bucket === 'closed' ? 'closed' : 'open'}/all/month/`)}>{t(lang, 'agent.crumb')}</a>
         <span>/</span><span>{formLabel(lang, row.form)}</span>
       </div>
-
       <section class="agent-hero">
         <AgentIcon
           slug={row.slug}
@@ -284,7 +237,6 @@ const jsonLd = row
           </div>
         </aside>
       </section>
-
       {frozen && (
         <div class="warn" style="margin-top:16px">
           {lang === 'en'
@@ -292,7 +244,6 @@ const jsonLd = row
             : '已移出主榜 · 形态归类待核，暂不进入任何列表'}
         </div>
       )}
-
       <section class="section">
         <div class="section-title">
           <h2>{t(lang, 'agent.getStarted')}</h2>
@@ -405,7 +356,6 @@ const jsonLd = row
           </div>
         </div>
       </section>
-
       {plan && planText && (
         <section class="section">
           <div class="section-title">
@@ -469,7 +419,6 @@ const jsonLd = row
           </div>
         </section>
       )}
-
       {factsOnly ? (
         <section class="section">
           <div class="section-title">
@@ -560,7 +509,6 @@ const jsonLd = row
         )}
       </section>
       )}
-
       {!factsOnly && (
       <section class="section">
         <div class="section-title">
@@ -594,7 +542,6 @@ const jsonLd = row
         <p class="muted" style="font-size:11.5px;margin-top:10px">{t(lang, 'agent.healthNote')}</p>
       </section>
       )}
-
       {!factsOnly && (
       <section class="section">
         <div class="section-title">
@@ -629,7 +576,6 @@ const jsonLd = row
         )}
       </section>
       )}
-
       {!factsOnly && benchHit && (
       <section class="section">
         <div class="section-title">
@@ -675,7 +621,6 @@ const jsonLd = row
         </div>
       </section>
       )}
-
       {extHits.length > 0 && (
       <section class="section">
         <div class="section-title">
@@ -723,7 +668,6 @@ const jsonLd = row
         </div>
       </section>
       )}
-
       {!factsOnly && (
       <section class="section">
         <details class="box">
@@ -813,7 +757,6 @@ const jsonLd = row
         </details>
       </section>
       )}
-
       {row.metrics?.openrouter_tokens_month != null && (
         <section class="section">
           <div class="section-title">
@@ -866,7 +809,6 @@ const jsonLd = row
           </p>
         </section>
       )}
-
       {promptMeta && (
         <section class="section">
           <div class="section-title">
@@ -987,7 +929,6 @@ const jsonLd = row
           </p>
         </section>
       )}
-
       {row.flags.includes('partial_data') && <div class="warn" style="margin-top:16px">{t(lang, 'agent.partial')}</div>}
       {row.flags.includes('dormant') && (
         <div class="warn" style="margin-top:16px">
@@ -997,7 +938,6 @@ const jsonLd = row
         </div>
       )}
       {row.data_level === 'L3' && <div class="warn" style="margin-top:16px">{t(lang, 'agent.l3')}</div>}
-
       {siblings.length > 0 && (
         <section class="section">
           <div class="section-title">
@@ -1062,7 +1002,6 @@ const jsonLd = row
           </div>
         </section>
       )}
-
       {popularPairs.length > 0 && (
         <section class="section">
           <div class="section-title">
@@ -1078,7 +1017,6 @@ const jsonLd = row
           </p>
         </section>
       )}
-
       <section class="section">
         <div class="box">
           <div class="box-body" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
@@ -1138,7 +1076,6 @@ const jsonLd = row
           </div>
         )}
       </section>
-
       <section class="section">
         <div class="section-title"><h2>{t(lang, 'agent.security')}</h2></div>
         {sec ? (
@@ -1168,27 +1105,9 @@ const jsonLd = row
   )}
 </Base>
 <style>
-  .metric-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    border-top: 1px solid var(--rule);
-  }
-  .metric-grid > div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--rule);
-    border-right: 1px solid var(--rule);
-  }
-  .metric-grid > div:last-child { border-right: 0; }
-  .metric-grid span[data-k] {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-  }
-  .metric-grid b { font-family: var(--mono); font-size: 16px; font-weight: 500; }
-</style>
+.metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--rule); }
+.metric-grid > div { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px 14px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+.metric-grid > div:last-child { border-right: 0; }
+.metric-grid span[data-k] { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.metric-grid b { font-family: var(--mono); font-size: 16px; font-weight: 500; }
+    </style>

@@ -1,9 +1,6 @@
 ---
 import NotFound from '../views/NotFound.astro';
 import { langOf } from '../i18n/dict';
-
-/** Cloudflare Pages 的 404 兜底页：与站内未知路径共用同一个视图 */
 const lang = langOf(Astro.url.pathname);
 ---
-
 <NotFound lang={lang} />

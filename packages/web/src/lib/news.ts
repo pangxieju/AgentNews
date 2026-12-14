@@ -5,33 +5,23 @@ import type { Lang } from '../i18n/dict';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 const NEWS_FILE = join(ROOT, 'data', 'news', 'latest.json');
-
 export const NEWS_CATEGORIES = ['models', 'agents', 'industry', 'research'] as const;
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
-
 export type NewsItem = {
   source: string;
-  /** ISO 日期，展示时只取月-日 */
   date: string;
   url: string;
   title: string;
-  /** 人工翻译的中文标题；自动条目没有 */
   titleZh?: string;
   summary?: string;
   summaryZh?: string;
   category: NewsCategory;
   curated?: boolean;
 };
-
 export type NewsFeed = {
   updated: string;
   items: NewsItem[];
 };
-
-/**
- * 兜底清单：data/news/latest.json 缺失时保证构建成功。
- * 与 data/news/latest.json 中的种子条目保持一致。
- */
 const FALLBACK: NewsFeed = {
   updated: '2026-12-13',
   items: [
@@ -70,14 +60,11 @@ const FALLBACK: NewsFeed = {
     },
   ],
 };
-
 function isValidFeed(x: unknown): x is NewsFeed {
   if (!x || typeof x !== 'object') return false;
   const f = x as NewsFeed;
   return typeof f.updated === 'string' && Array.isArray(f.items);
 }
-
-/** 构建时读取每日采集的新闻；文件缺失 / 损坏 → 兜底清单 */
 export function loadNews(): NewsFeed {
   try {
     if (!existsSync(NEWS_FILE)) return FALLBACK;
@@ -99,31 +86,24 @@ export function loadNews(): NewsFeed {
     return FALLBACK;
   }
 }
-
 export function newsTitle(item: NewsItem, lang: Lang): string {
   return lang === 'zh' ? item.titleZh ?? item.title : item.title;
 }
-
 export function newsSummary(item: NewsItem, lang: Lang): string {
   return lang === 'zh' ? item.summaryZh ?? item.summary ?? '' : item.summary ?? '';
 }
-
-/** 日期倒序；同一天把模型 / agent / 研究排在行业前面，首页更像新闻而不是财报 */
 const CATEGORY_WEIGHT: Record<NewsCategory, number> = {
   models: 0,
   agents: 1,
   research: 2,
   industry: 3,
 };
-
 export function sortNews(items: NewsItem[]): NewsItem[] {
   return [...items].sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     return CATEGORY_WEIGHT[a.category] - CATEGORY_WEIGHT[b.category];
   });
 }
-
-/** 首页精选：先每个模块取最新一条，再按时间补足，避免首页被单一模块刷屏 */
 export function featuredNews(items: NewsItem[], limit = 6): NewsItem[] {
   const sorted = sortNews(items);
   const picked: NewsItem[] = [];
@@ -134,19 +114,16 @@ export function featuredNews(items: NewsItem[], limit = 6): NewsItem[] {
     seenCategory.add(item.category);
     picked.push(item);
   }
-  // 第二轮：同一模块最多再补一条，避免尾部被单一模块占满
   for (const item of sorted) {
     if (picked.length >= limit) break;
     if (picked.includes(item)) continue;
     if (picked.filter((p) => p.category === item.category).length >= 2) continue;
     picked.push(item);
   }
-  // 兜底：仍不满时按时间补
   for (const item of sorted) {
     if (picked.length >= limit) break;
     if (!picked.includes(item)) picked.push(item);
   }
-  // 展示顺序按模块价值：模型 → agent → 研究 → 行业
   return picked
     .sort(
       (a, b) =>
@@ -155,12 +132,10 @@ export function featuredNews(items: NewsItem[], limit = 6): NewsItem[] {
     )
     .slice(0, limit);
 }
-
 export function categoryNews(items: NewsItem[], category: NewsCategory, limit?: number): NewsItem[] {
   const list = sortNews(items.filter((i) => i.category === category));
   return limit ? list.slice(0, limit) : list;
 }
-
 export function newsSources(items: NewsItem[]): string[] {
   return [...new Set(items.map((i) => i.source))];
 }

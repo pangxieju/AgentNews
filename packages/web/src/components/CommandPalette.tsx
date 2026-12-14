@@ -14,22 +14,16 @@ import AgentIcon from './AgentIcon';
 interface Props {
   lang: Lang;
 }
-
 type Result =
   | { kind: 'agent'; agent: SearchAgent }
   | { kind: 'page'; page: SearchPage };
-
 const EMPTY: SearchIndex = { agents: [], pages: [] };
-
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
-
 function tokensOf(q: string): string[] {
   return q.trim().toLowerCase().split(/\s+/).filter(Boolean);
 }
-
-/** 高亮所有命中 token（大小写不敏感），没有 token 时原样返回 */
 function highlight(text: string, tokens: string[]) {
   if (!tokens.length) return text;
   const re = new RegExp(`(${tokens.map(escapeRe).join('|')})`, 'ig');
@@ -45,18 +39,12 @@ function highlight(text: string, tokens: string[]) {
       ),
     );
 }
-
 function isTypingTarget(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el) return false;
   const tag = el.tagName;
   return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
 }
-
-/**
- * 全站命令面板：⌘K / Ctrl K / 「/」打开。
- * 数据来自构建期内联的 #an-index，不走网络请求。
- */
 export default function CommandPalette({ lang }: Props) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -66,15 +54,11 @@ export default function CommandPalette({ lang }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<HTMLElement | null>(null);
-
   const hrefOf = (a: SearchAgent) => pathFor(lang, `/agent/${a.s}/`);
   const tokens = useMemo(() => tokensOf(query), [query]);
-
   useEffect(() => {
     setIndex(readSearchIndex());
   }, []);
-
-  /* ── 全局快捷键：⌘K / Ctrl K，以及不在输入框时的「/」 ── */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const mod = e.metaKey || e.ctrlKey;
@@ -101,8 +85,6 @@ export default function CommandPalette({ lang }: Props) {
       document.removeEventListener('click', onClick);
     };
   }, [open]);
-
-  /* ── 打开时：锁滚动、聚焦、记录最近访问 ── */
   useEffect(() => {
     if (!open) return;
     prevFocus.current = document.activeElement as HTMLElement | null;
@@ -116,7 +98,6 @@ export default function CommandPalette({ lang }: Props) {
       prevFocus.current?.focus?.();
     };
   }, [open]);
-
   const agentResults = useMemo(() => {
     if (!tokens.length) {
       if (recent.length) {
@@ -145,10 +126,8 @@ export default function CommandPalette({ lang }: Props) {
       })
       .sort((a, b) => rank(b) - rank(a))
       .slice(0, 8);
-    // hrefOf/lang 随 lang 变化；索引与查询是主要依赖
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index.agents, tokens, query, recent, lang]);
-
   const pageResults = useMemo(() => {
     if (!tokens.length) return index.pages.slice(0, 5);
     return index.pages
@@ -158,7 +137,6 @@ export default function CommandPalette({ lang }: Props) {
       })
       .slice(0, 5);
   }, [index.pages, tokens]);
-
   const flat = useMemo<Result[]>(
     () => [
       ...agentResults.map((agent) => ({ kind: 'agent' as const, agent })),
@@ -166,19 +144,14 @@ export default function CommandPalette({ lang }: Props) {
     ],
     [agentResults, pageResults],
   );
-
   useEffect(() => {
     setActive((i) => Math.max(0, Math.min(i, flat.length - 1)));
   }, [flat.length]);
-
-  /* 选中项始终保持在可视区域内 */
   useEffect(() => {
     if (!open) return;
     document.getElementById(`pal-opt-${active}`)?.scrollIntoView({ block: 'nearest' });
   }, [active, open]);
-
   const close = () => setOpen(false);
-
   const choose = (result: Result | undefined) => {
     if (!result) return;
     const href = result.kind === 'agent' ? hrefOf(result.agent) : result.page.h;
@@ -187,7 +160,6 @@ export default function CommandPalette({ lang }: Props) {
     setOpen(false);
     visit(href);
   };
-
   const onInputKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -212,17 +184,13 @@ export default function CommandPalette({ lang }: Props) {
       choose(flat[active]);
     }
   };
-
   if (!open) return null;
-
   const agentHeading = tokens.length
     ? t(lang, 'search.agents')
     : recent.length && agentResults.length
       ? t(lang, 'search.recent')
       : t(lang, 'search.top');
-
   let optionIndex = -1;
-
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: overlay handles click-outside and Escape
     <div
@@ -236,7 +204,6 @@ export default function CommandPalette({ lang }: Props) {
           close();
           return;
         }
-        // 焦点留在面板内（aria-modal）；结果导航使用 ↑↓ + Enter
         if (e.key === 'Tab') {
           e.preventDefault();
           inputRef.current?.focus();
@@ -272,7 +239,6 @@ export default function CommandPalette({ lang }: Props) {
             Esc
           </button>
         </div>
-
         <div class="pal-body" ref={listRef} id="pal-list" role="listbox" aria-label={t(lang, 'search.open')}>
           {flat.length === 0 && (
             <div class="pal-empty">
@@ -280,7 +246,6 @@ export default function CommandPalette({ lang }: Props) {
               <p>{t(lang, 'search.empty')}</p>
             </div>
           )}
-
           {agentResults.length > 0 && (
             <div class="pal-section" role="group" aria-label={agentHeading}>
               <div class="pal-section-head">
@@ -321,7 +286,6 @@ export default function CommandPalette({ lang }: Props) {
               })}
             </div>
           )}
-
           {pageResults.length > 0 && (
             <div class="pal-section" role="group" aria-label={t(lang, 'search.pages')}>
               <div class="pal-section-head">
@@ -356,7 +320,6 @@ export default function CommandPalette({ lang }: Props) {
             </div>
           )}
         </div>
-
         <div class="pal-foot">
           <span>{t(lang, 'search.hint')}</span>
           <span class="pal-foot-count" role="status">{t(lang, 'search.results', { n: flat.length })}</span>

@@ -1,12 +1,4 @@
 ---
-/**
- * 用量榜（OpenRouter）：日 / 周 / 月三个窗口 + Top Apps + 分类份额。
- *
- * 口径纪律：
- * - 只统计经 OpenRouter 转发的请求，BYOK / 直连不计入；
- * - share 是「Top 榜内份额」，不是全站份额；
- * - 变化率优先用「同窗口、N 天前的快照」计算，历史不足显示「—」。
- */
 import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
 import LineChart from '../components/charts/LineChart.astro';
@@ -20,18 +12,15 @@ import {
   type UsageWindow,
 } from '../lib/data';
 import { type Lang, formLabel, pathFor } from '../i18n/dict';
-
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
 const en = lang === 'en';
-
 const usage = loadUsage();
 const history = loadUsageHistory(40);
 const metaAll = loadAgentsMeta();
-
 const WINDOWS: Array<{ key: UsageWindow; label: string; days: number; blurb: string }> = [
   {
     key: 'day',
@@ -58,12 +47,9 @@ const WINDOWS: Array<{ key: UsageWindow; label: string; days: number; blurb: str
       : '滚动 30 天，对比前 30 天。',
   },
 ];
-
 const date = usage?.generated_at ?? '—';
 const agents = usage ? Object.values(usage.agents) : [];
-/** 每日评分快照：趋势与环比的第一层回退（与 OpenRouter 用量同口径） */
 const allScores = loadAllScores();
-
 const fmtTokens = (n: number | null | undefined): string => {
   if (n == null) return '—';
   if (n >= 1e12) return `${(n / 1e12).toFixed(n >= 1e13 ? 0 : 1)}T`;
@@ -74,8 +60,6 @@ const fmtTokens = (n: number | null | undefined): string => {
 };
 const fmtShare = (v: number | null | undefined): string =>
   v == null ? '—' : `${(v * 100).toFixed(v < 0.01 ? 2 : 1)}%`;
-
-/** 找到「不晚于 date - N 天」的最近一份用量快照 */
 function baselineSnapshot(days: number) {
   if (!history.length) return null;
   const latest = history[history.length - 1]!;
@@ -86,10 +70,7 @@ function baselineSnapshot(days: number) {
   for (const s of history) if (s.generated_at <= iso) hit = s;
   return hit;
 }
-
 const appIdFor = (a: UsageAgent) => a.appId;
-
-/** 用量快照不足时，用每日评分快照里的同口径窗口值算环比 */
 function scoreChangeFor(window: UsageWindow, slug: string): number | null {
   if (allScores.length < 2) return null;
   const days = WINDOWS.find((w) => w.key === window)?.days ?? 1;
@@ -99,7 +80,6 @@ function scoreChangeFor(window: UsageWindow, slug: string): number | null {
   const iso = target.toISOString().slice(0, 10);
   let base = allScores.find((f) => f.date <= iso) ?? null;
   if (!base && window === 'month') {
-    // 历史只有 29 天左右时，用最早一份快照做「近 30 天」近似；少于 20 天则不用，避免误导。
     const first = allScores[allScores.length - 1]!;
     const spanDays =
       (new Date(`${latest.date}T00:00:00Z`).getTime() - new Date(`${first.date}T00:00:00Z`).getTime()) /
@@ -118,11 +98,8 @@ function scoreChangeFor(window: UsageWindow, slug: string): number | null {
   if (typeof cur !== 'number' || typeof prev !== 'number' || prev <= 0) return null;
   return (cur - prev) / prev;
 }
-
-/** 优先用量快照，缺失时回退评分快照；两者同口径 */
 const changeForAgent = (window: UsageWindow, a: UsageAgent): number | null =>
   changeFor(window, appIdFor(a)) ?? scoreChangeFor(window, a.slug);
-
 function changeFor(window: UsageWindow, appId: number): number | null {
   const days = WINDOWS.find((w) => w.key === window)?.days ?? 1;
   const base = baselineSnapshot(days);
@@ -138,13 +115,9 @@ function changeFor(window: UsageWindow, appId: number): number | null {
   const cur = curFromTop ?? curFromAgent;
   return cur == null ? null : (cur - prev) / prev;
 }
-
 const topApps = (window: UsageWindow): UsageApp[] => usage?.windows[window].top.slice(0, 12) ?? [];
-
 const sortedAgents = (window: UsageWindow): UsageAgent[] =>
   [...agents].sort((a, b) => b.tokens[window] - a.tokens[window]);
-
-/** 分类份额：按 Top 榜的第一个分类聚合（多分类不重复计数，避免分母膨胀） */
 function categoryShares(window: UsageWindow): Array<{ name: string; tokens: number; share: number }> {
   const list = usage?.windows[window].top ?? [];
   const total = list.reduce((s, a) => s + a.tokens, 0);
@@ -158,7 +131,6 @@ function categoryShares(window: UsageWindow): Array<{ name: string; tokens: numb
     .sort((a, b) => b.tokens - a.tokens)
     .slice(0, 7);
 }
-
 const bucketShare = (window: UsageWindow) => {
   const open = agents
     .filter((a) => a.oss_bucket !== 'closed')
@@ -174,8 +146,6 @@ const bucketShare = (window: UsageWindow) => {
     closedShare: total ? closed / total : null,
   };
 };
-
-/** 收录 agent 的月度趋势（取 Top 8，最多 40 个点） */
 const trendSlugs = sortedAgents('month').slice(0, 8).map((a) => a.slug);
 const usageTrendSeries = trendSlugs
   .map((slug, i) => {
@@ -196,11 +166,6 @@ const usageTrendSeries = trendSlugs
       : null;
   })
   .filter((x): x is NonNullable<typeof x> => x != null);
-
-/**
- * 用量快照只有 1 份时，退回每日评分快照里的 openrouter_tokens_month：
- * 同一指标、同一口径，只是存储位置不同——保证趋势区不会因为采集刚起步而空白。
- */
 const scoreHistory = allScores.slice().reverse();
 const scoreTrendSeries = scoreHistory.length >= 2
   ? trendSlugs
@@ -226,38 +191,32 @@ const scoreTrendSeries = scoreHistory.length >= 2
   : [];
 const trendSeries = usageTrendSeries.length ? usageTrendSeries : scoreTrendSeries;
 const trendFromScores = usageTrendSeries.length === 0 && scoreTrendSeries.length > 0;
-
 const totalOurShare = (window: UsageWindow): number | null => {
   if (!usage) return null;
   const total = usage.windows[window].total_tokens;
   if (!total) return null;
   return agents.reduce((s, a) => s + a.tokens[window], 0) / total;
 };
-
 const movers = (window: UsageWindow) =>
   sortedAgents(window)
     .map((a) => ({ a, change: changeForAgent(window, a) }))
     .filter((x): x is { a: UsageAgent; change: number } => x.change != null)
     .sort((a, b) => b.change - a.change)
     .slice(0, 5);
-
 const topMover = movers('week')[0] ?? null;
 const weekMovers = movers('week');
 const monthMovers = movers('month');
 const topMonthMover = monthMovers[0] ?? null;
-/** 周环比缺数据时用月环比（默认窗口也是本月），避免首屏出现空趋势带 */
 const heroMover = topMover ?? topMonthMover;
 const heroWindow = topMover ? 'week' : 'month';
 const trendMovers = weekMovers.length ? weekMovers : monthMovers;
 const trendIsMonth = weekMovers.length === 0 && monthMovers.length > 0;
 const openShareMonth = bucketShare('month');
-
 const title = en ? 'AI agent usage rankings' : 'AI Agent 用量榜';
 const description = en
   ? `Real-world agent usage via OpenRouter. Day, week and month windows, top apps, category share, and week-over-week change. Data through ${date}.`
   : `基于 OpenRouter 真实调用量的 Agent 用量榜：日/周/月窗口、Top Apps、分类份额与环比变化。数据截至 ${date}。`;
 ---
-
 <Base lang={lang} pageTitle={title} description={description}>
   <div class="page-head">
     <div class="crumbs">
@@ -272,18 +231,15 @@ const description = en
       <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">{en ? 'Source' : '数据来源'}</a>
     </p>
   </div>
-
   <nav class="usage-tabs" aria-label={en ? 'Usage views' : '用量视图'}>
     <a href={H('/usage/')} aria-current="page">{en ? 'Agents' : 'Agent'}</a>
     <a href={H('/usage/models/')}>{en ? 'Models' : '模型'}</a>
   </nav>
-
   {!usage && (
     <div class="warn">
       {en ? 'No usage snapshot yet. Run ' : '暂无用量快照，请先运行 '}<code>pnpm collect</code>.
     </div>
   )}
-
   {usage && (
     <>
       <section class="section">
@@ -310,7 +266,6 @@ const description = en
           </div>
         </div>
       </section>
-
       {trendMovers.length > 0 && (
         <section class="section">
           <div class="section-title">
@@ -337,7 +292,6 @@ const description = en
           </div>
         </section>
       )}
-
       <div class="usage-windows">
         {WINDOWS.map((w, i) => (
           <input type="radio" name="usage-window" id={`win-${w.key}`} checked={i === 2} />
@@ -347,12 +301,10 @@ const description = en
             <label for={`win-${w.key}`} role="tab">{w.label}</label>
           ))}
         </div>
-
         <div class="usage-panes">
           {WINDOWS.map((w) => (
             <div class={`usage-pane usage-pane-${w.key}`}>
               <p class="muted window-note">{w.blurb}</p>
-
               <section class="section">
                 <div class="section-title">
                   <h2>{en ? 'Tracked agents' : '已收录 Agent'}</h2>
@@ -411,7 +363,6 @@ const description = en
                   </div>
                 </div>
               </section>
-
               <section class="section two-col">
                 <div>
                   <div class="section-title">
@@ -448,7 +399,6 @@ const description = en
                     </div>
                   </div>
                 </div>
-
                 <div>
                   <div class="section-title">
                     <h2>{en ? 'Category share' : '分类份额'}</h2>
@@ -468,7 +418,6 @@ const description = en
           ))}
         </div>
       </div>
-
       {trendSeries.length > 0 && (
         <section class="section">
           <div class="section-title">
@@ -484,7 +433,6 @@ const description = en
           </div>
         </section>
       )}
-
       <section class="section">
         <div class="section-title">
           <h2>{en ? 'How to read this' : '口径说明'}</h2>
@@ -510,132 +458,63 @@ const description = en
     </>
   )}
 </Base>
-
 <style>
-  .usage-tabs {
-    display: inline-flex; gap: 2px; margin: 4px 0 20px; padding: 2px;
-    border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2);
-  }
-  .usage-tabs a {
-    padding: 5px 14px; font-family: var(--sans); font-size: 12.5px; font-weight: 550; letter-spacing: 0;
-    color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); background: none;
-  }
-  .usage-tabs a:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; text-decoration: none; }
-  .usage-tabs a[aria-current='page'] {
-    color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent);
-    box-shadow: 2px 2px 0 var(--sticker);
-  }
-  .usage-summary {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 12px;
-    border: 0;
-    background: transparent;
-  }
-  .usage-summary > div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 6px;
-    padding: 16px 18px;
-    border: 1px solid var(--rule);
-    border-radius: var(--r);
-    background: var(--paper-2);
-  }
-  .usage-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; }
-  .trend-strip {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-    border: 0;
-    background: transparent;
-  }
-  .trend-card {
-    display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; align-items: baseline;
-    padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r);
-    background: var(--paper-2); color: var(--ink);
-    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-  }
-  .trend-card:hover { border-color: var(--accent-line); background: var(--paper-3); text-decoration: none; }
-  .trend-rank { font-family: var(--sans); font-size: 10.5px; color: var(--ink-3); }
-  .trend-name { font-weight: 500; }
-  .trend-card b { font-family: var(--sans); font-size: 13.5px; grid-column: 2; font-weight: 600; }
-  .trend-card .muted { grid-column: 2; font-size: 11px; }
-  .usage-windows { position: relative; }
-  .usage-windows > input { position: absolute; opacity: 0; pointer-events: none; }
-  .usage-tabbar {
-    display: inline-flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
-    margin: 10px 0 18px; padding: 2px;
-    border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2);
-  }
-  .usage-tabbar::-webkit-scrollbar { display: none; }
-  .usage-tabbar label {
-    padding: 5px 14px; font-family: var(--sans); font-size: 12px; font-weight: 550; letter-spacing: 0;
-    color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill);
-    cursor: pointer; white-space: nowrap; transition: background .18s ease, border-color .18s ease, color .18s ease;
-  }
-  .usage-tabbar label:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; }
-  .usage-pane { display: none; }
-  #win-day:checked ~ .usage-tabbar label[for='win-day'],
-  #win-week:checked ~ .usage-tabbar label[for='win-week'],
-  #win-month:checked ~ .usage-tabbar label[for='win-month'] {
-    color: #220914; background: var(--sunset);
-    border-color: color-mix(in srgb, var(--ink) 45%, transparent);
-    box-shadow: 2px 2px 0 var(--sticker);
-  }
-  #win-day:checked ~ .usage-panes .usage-pane-day,
-  #win-week:checked ~ .usage-panes .usage-pane-week,
-  #win-month:checked ~ .usage-panes .usage-pane-month { display: block; }
-  .window-note { margin: 0 0 12px; font-size: 12px; }
-  .two-col {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: 18px;
-    align-items: start;
-  }
-  .two-col > div { min-width: 0; }
-  .usage-table { min-width: 680px; }
-  .app-table { min-width: 380px; }
-  .table-hint {
-    display: none;
-    padding: 6px 12px;
-    border-bottom: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: .03em;
-    color: var(--ink-3);
-  }
-  .app-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .tag {
-    font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; padding: 1px 5px;
-    border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-3); color: var(--ink-3); text-transform: none;
-  }
-  .cat-box { padding: 20px; display: grid; gap: 12px; }
-  .cat-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
-  .cat-label b { font-family: var(--sans); font-weight: 600; }
-  .cat-track { height: 4px; background: var(--paper-3); margin-top: 5px; overflow: hidden; border-radius: 1px; }
-  .cat-track i { display: block; height: 100%; background: var(--accent); border-radius: 1px; }
-  .chart-box { padding: 20px; }
-  .up { color: var(--ok); }
-  .down { color: var(--bad); }
-  .prose-box { padding: 20px; }
-  .prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
-  @media (max-width: 820px) {
-    .two-col { grid-template-columns: 1fr; }
-    .usage-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .usage-summary b { font-size: 15px; white-space: normal; }
-    .usage-table { min-width: 520px; }
-    .app-table { min-width: 0; }
-    .usage-table .tag { display: none; }
-    .table-hint { display: block; }
-    .trend-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 360px) {
-    .usage-summary { grid-template-columns: 1fr; }
-    .usage-summary b { font-size: 14px; }
-    .usage-table { min-width: 480px; }
-    .app-table { min-width: 340px; }
-    .trend-strip { grid-template-columns: 1fr; }
-  }
-</style>
+.usage-tabs { display: inline-flex; gap: 2px; margin: 4px 0 20px; padding: 2px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2); }
+.usage-tabs a { padding: 5px 14px; font-family: var(--sans); font-size: 12.5px; font-weight: 550; letter-spacing: 0; color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); background: none; }
+.usage-tabs a:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; text-decoration: none; }
+.usage-tabs a[aria-current='page'] { color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
+.usage-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; border: 0; background: transparent; }
+.usage-summary > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
+.usage-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; }
+.trend-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; border: 0; background: transparent; }
+.trend-card { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; align-items: baseline; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); color: var(--ink); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.trend-card:hover { border-color: var(--accent-line); background: var(--paper-3); text-decoration: none; }
+.trend-rank { font-family: var(--sans); font-size: 10.5px; color: var(--ink-3); }
+.trend-name { font-weight: 500; }
+.trend-card b { font-family: var(--sans); font-size: 13.5px; grid-column: 2; font-weight: 600; }
+.trend-card .muted { grid-column: 2; font-size: 11px; }
+.usage-windows { position: relative; }
+.usage-windows > input { position: absolute; opacity: 0; pointer-events: none; }
+.usage-tabbar { display: inline-flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin: 10px 0 18px; padding: 2px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2); }
+.usage-tabbar::-webkit-scrollbar { display: none; }
+.usage-tabbar label { padding: 5px 14px; font-family: var(--sans); font-size: 12px; font-weight: 550; letter-spacing: 0; color: var(--ink-2); border: 1px solid transparent; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.usage-tabbar label:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; }
+.usage-pane { display: none; }
+#win-day:checked ~ .usage-tabbar label[for='win-day'], #win-week:checked ~ .usage-tabbar label[for='win-week'], #win-month:checked ~ .usage-tabbar label[for='win-month'] { color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
+#win-day:checked ~ .usage-panes .usage-pane-day, #win-week:checked ~ .usage-panes .usage-pane-week, #win-month:checked ~ .usage-panes .usage-pane-month { display: block; }
+.window-note { margin: 0 0 12px; font-size: 12px; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.two-col > div { min-width: 0; }
+.usage-table { min-width: 680px; }
+.app-table { min-width: 380px; }
+.table-hint { display: none; padding: 6px 12px; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--ink-3); }
+.app-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: .02em; padding: 1px 5px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper-3); color: var(--ink-3); text-transform: none; }
+.cat-box { padding: 20px; display: grid; gap: 12px; }
+.cat-label { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.cat-label b { font-family: var(--sans); font-weight: 600; }
+.cat-track { height: 4px; background: var(--paper-3); margin-top: 5px; overflow: hidden; border-radius: 1px; }
+.cat-track i { display: block; height: 100%; background: var(--accent); border-radius: 1px; }
+.chart-box { padding: 20px; }
+.up { color: var(--ok); }
+.down { color: var(--bad); }
+.prose-box { padding: 20px; }
+.prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
+@media (max-width: 820px) {
+      .two-col { grid-template-columns: 1fr; }
+      .usage-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .usage-summary b { font-size: 15px; white-space: normal; }
+      .usage-table { min-width: 520px; }
+      .app-table { min-width: 0; }
+      .usage-table .tag { display: none; }
+      .table-hint { display: block; }
+      .trend-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+      .usage-summary { grid-template-columns: 1fr; }
+      .usage-summary b { font-size: 14px; }
+      .usage-table { min-width: 480px; }
+      .app-table { min-width: 340px; }
+      .trend-strip { grid-template-columns: 1fr; }
+}
+    </style>

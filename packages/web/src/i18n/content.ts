@@ -1,8 +1,5 @@
 import type { Lang } from './dict';
-
-/** 变更记录表格数据（含少量行内 HTML，由页面用 set:html 渲染） */
 export type ChangeRow = { date: string; change: string; reason: string };
-
 export const CHANGELOG: Record<Lang, { spec: ChangeRow[]; product: ChangeRow[]; entries: ChangeRow[] }> = {
   zh: {
     spec: [
