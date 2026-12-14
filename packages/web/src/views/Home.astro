@@ -15,6 +15,8 @@ import { FOCUS_FORMS, isListed } from '../lib/shared';
 import { FORM_GUIDES } from '../i18n/guides';
 import { JOBS, JOB_IDS, jobRows } from '../lib/jobs';
 import { featuredNews, loadNews, newsTitle } from '../lib/news';
+import { blogCategoryLabel, postExcerpt, postTitle, sortPosts } from '../lib/blog';
+import { PODCASTS } from '../lib/podcasts';
 import { type Lang, formLabel, pathFor, t } from '../i18n/dict';
 interface Props {
   lang: Lang;
@@ -100,6 +102,7 @@ const titleLines = t(lang, 'home.decisionTitle').split('\n');
 const feed = loadNews();
 const homeNews = featuredNews(feed.items, 6);
 const wireNews = featuredNews(feed.items, 10);
+const homePosts = sortPosts().slice(0, 3);
 const recentEvents = (() => {
   const seen = new Set<string>();
   const out: AgentEvent[] = [];
@@ -429,6 +432,40 @@ const jsonLd = [
     </div>
   </section>
   <section class="section">
+    <div class="section-title">
+      <h2><a href={H('/blog/')}>{t(lang, 'blog.homeTitle')}</a></h2>
+      <span class="muted">{t(lang, 'blog.homeHint')}</span>
+      <a class="blog-home-all" href={H('/blog/')}>{t(lang, 'blog.homeAll')}</a>
+    </div>
+    <div class="blog-strip">
+      {homePosts.map((p) => (
+        <a class="blog-card" href={H(`/blog/${p.slug}/`)}>
+          <span class="blog-card-top">
+            <span class="blog-cat">{blogCategoryLabel(lang, p.category)}</span>
+            <time class="mono" datetime={p.date}>{p.date.slice(5)}</time>
+          </span>
+          <span class="blog-card-title">{postTitle(p, lang)}</span>
+          <span class="blog-card-ex">{postExcerpt(p, lang)}</span>
+          <span class="blog-card-foot">
+            <span class="mono blog-read">{t(lang, 'blog.read', { n: p.minutes })}</span>
+            <span class="blog-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+      <a class="blog-card pod-home-card" href={H('/podcast/')}>
+        <span class="blog-card-top">
+          <span class="blog-cat">{t(lang, 'nav.podcast')}</span>
+        </span>
+        <span class="blog-card-title">{t(lang, 'podcast.homeTitle')}</span>
+        <span class="blog-card-ex">{t(lang, 'podcast.homeHint')}</span>
+        <span class="blog-card-foot">
+          <span class="mono blog-read">{t(lang, 'podcast.showsLabel')} · {PODCASTS.length}</span>
+          <span class="blog-arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
+  </section>
+  <section class="section">
     <Newsletter lang={lang} source="home" />
   </section>
   <div class="box" style="margin-top:24px">
@@ -488,6 +525,22 @@ const jsonLd = [
 .news-title { font-size: 13.5px; font-weight: 500; line-height: 1.45; }
 .news-tag { padding: 2px 6px; border: 1px solid var(--rule); border-radius: 3px; font: 9.5px var(--mono); letter-spacing: 0.04em; color: var(--ink-3); white-space: nowrap; }
 .news-ext { text-align: right; font-size: 12px; color: var(--ink-4); }
+.blog-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.blog-home-all { margin-left: auto; font: 500 11.5px var(--mono); letter-spacing: 0.04em; color: var(--accent); }
+.blog-home-all:hover { text-decoration: underline; }
+.pod-home-card { background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 55%, transparent); box-shadow: 3px 3px 0 var(--sticker); color: #220914; }
+.pod-home-card:hover { background: var(--sunset); border-color: var(--ink); box-shadow: 4px 4px 0 var(--sticker); }
+.pod-home-card .blog-cat { background: rgba(255, 255, 255, 0.6); color: #220914; }
+.pod-home-card .blog-card-title { color: #220914; }
+.pod-home-card .blog-card-ex { color: rgba(34, 9, 20, 0.78); }
+.pod-home-card .blog-read { color: rgba(34, 9, 20, 0.62); }
+.pod-home-card .blog-arrow { color: #220914; }
+@media (max-width: 1100px) {
+      .blog-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+      .blog-strip { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
       .movers-grid { grid-template-columns: 1fr; }
       .news-row { grid-template-columns: 1fr auto; gap: 3px 10px; padding: 11px 0; }

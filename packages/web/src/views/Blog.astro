@@ -1,0 +1,224 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  BLOG_CATEGORIES,
+  type BlogCategory,
+  blogCategoryLabel,
+  postExcerpt,
+  postTitle,
+  postsByCategory,
+  sortPosts,
+} from '../lib/blog';
+import { type Lang, pathFor, t } from '../i18n/dict';
+interface Props {
+  lang: Lang;
+  category?: BlogCategory;
+}
+const { lang, category = null } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+const all = sortPosts();
+const posts = category ? postsByCategory(category) : all;
+const isCategoryPage = category !== null;
+const headline = isCategoryPage ? blogCategoryLabel(lang, category) : t(lang, 'blog.title');
+const lede = isCategoryPage ? t(lang, `blog.catDesc.${category}`) : t(lang, 'blog.lede');
+const featured = isCategoryPage ? null : (posts[0] ?? null);
+const list = featured ? posts.slice(1) : posts;
+const latest = all[0]?.date ?? '';
+const topics = new Set(posts.map((p) => p.category)).size;
+const description = lede;
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: headline,
+    description,
+    url: new URL(H(isCategoryPage ? `/blog/${category}/` : '/blog/'), SITE).href,
+    isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: posts.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: postTitle(p, lang),
+      url: new URL(H(`/blog/${p.slug}/`), SITE).href,
+    })),
+  },
+];
+---
+<Base lang={lang} pageTitle={headline} description={description} jsonLd={jsonLd}>
+  <header class="blog-head">
+    <div>
+      <span class="eyebrow">{t(lang, 'blog.eyebrow')}</span>
+      <h1>{headline}</h1>
+      <p class="lede">{lede}</p>
+    </div>
+    <dl class="snap-facts">
+      <div>
+        <dt>{t(lang, 'blog.postsLabel')}</dt>
+        <dd data-count={String(posts.length)}>{posts.length}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'blog.topicsLabel')}</dt>
+        <dd>{topics}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'blog.latest')}</dt>
+        <dd>{latest.slice(5)}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <nav class="blog-tabs" aria-label={t(lang, 'blog.title')}>
+    <a href={H('/blog/')} aria-current={!isCategoryPage ? 'page' : undefined}>{t(lang, 'blog.all')}</a>
+    {BLOG_CATEGORIES.map((c) => (
+      <a href={H(`/blog/${c}/`)} aria-current={isCategoryPage && category === c ? 'page' : undefined}>
+        {blogCategoryLabel(lang, c)}
+      </a>
+    ))}
+  </nav>
+
+  {featured && (
+    <a class="blog-feature" href={H(`/blog/${featured.slug}/`)}>
+      <span class="blog-feature-meta">
+        <span class="blog-cat">{blogCategoryLabel(lang, featured.category)}</span>
+        <time class="mono" datetime={featured.date}>{featured.date}</time>
+        <span class="mono">{t(lang, 'blog.read', { n: featured.minutes })}</span>
+      </span>
+      <span class="blog-feature-title">{postTitle(featured, lang)}</span>
+      <span class="blog-feature-ex">{postExcerpt(featured, lang)}</span>
+      <span class="blog-feature-foot">
+        <span class="blog-tags">{featured.tags.map((tag) => <span class="blog-tag">#{tag}</span>)}</span>
+        <span class="blog-arrow" aria-hidden="true">→</span>
+      </span>
+    </a>
+  )}
+
+  <section class="section">
+    {!isCategoryPage && list.length > 0 && (
+      <div class="section-title">
+        <h2>{t(lang, 'blog.moreTitle')}</h2>
+        <span class="muted">{t(lang, 'blog.posts', { n: list.length })}</span>
+      </div>
+    )}
+    {posts.length === 0 ? (
+      <p class="muted">{t(lang, 'blog.empty')}</p>
+    ) : (
+      <div class="blog-grid">
+        {list.map((p) => (
+          <a class="blog-card" href={H(`/blog/${p.slug}/`)}>
+            <span class="blog-card-top">
+              <span class="blog-cat">{blogCategoryLabel(lang, p.category)}</span>
+              <time class="mono" datetime={p.date}>{p.date.slice(5)}</time>
+              <span class="mono blog-read">{t(lang, 'blog.read', { n: p.minutes })}</span>
+            </span>
+            <span class="blog-card-title">{postTitle(p, lang)}</span>
+            <span class="blog-card-ex">{postExcerpt(p, lang)}</span>
+            <span class="blog-card-foot">
+              <span class="blog-tags">{p.tags.slice(0, 3).map((tag) => <span class="blog-tag">#{tag}</span>)}</span>
+              <span class="blog-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <div class="blog-cta">
+    <div>
+      <strong>{t(lang, 'blog.ctaTitle')}</strong>
+      <p class="muted">{t(lang, 'blog.ctaBody')}</p>
+    </div>
+    <div class="blog-cta-actions">
+      <a class="btn btn-primary" href={H('/')}>{t(lang, 'blog.ctaIndex')}</a>
+      <a class="btn" href={H('/podcast/')}>{t(lang, 'nav.podcast')}</a>
+      <a class="btn" href={H('/about/')}>{t(lang, 'blog.ctaMethod')}</a>
+    </div>
+  </div>
+  <p class="blog-note mono">{t(lang, 'blog.note')}</p>
+</Base>
+
+<style>
+.blog-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 40px;
+      align-items: end;
+      padding: 4px 0 18px;
+      border-bottom: 1px solid var(--rule-2);
+      margin-bottom: 16px;
+}
+.blog-head h1 { margin: 8px 0 10px; }
+.blog-head .lede { max-width: 74ch; }
+.blog-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+.blog-tabs a {
+      height: 32px;
+      padding: 0 14px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--rule-2);
+      border-radius: var(--r-pill);
+      font: 550 12px/1 var(--sans);
+      color: var(--ink-2);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.blog-tabs a:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-3); transform: translateY(-1px); text-decoration: none; }
+.blog-tabs a[aria-current='page'] { background: var(--sunset); color: #220914; border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
+
+.blog-feature {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px 26px 20px;
+      border: 1px solid var(--rule-2);
+      border-radius: var(--r);
+      background: var(--paper-2);
+      overflow: hidden;
+      color: var(--ink);
+      box-shadow: 5px 5px 0 color-mix(in srgb, var(--accent) 13%, transparent);
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+}
+.blog-feature::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--sunset); }
+.blog-feature:hover { text-decoration: none; transform: translate(-1px, -1px); box-shadow: 7px 7px 0 color-mix(in srgb, var(--accent) 20%, transparent); }
+.blog-feature-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.blog-feature-meta time { font: 10.5px var(--mono); letter-spacing: 0.04em; color: var(--ink-4); }
+.blog-feature-title { font: 700 27px/1.16 var(--sans); letter-spacing: -0.03em; text-wrap: balance; max-width: 30ch; }
+.blog-feature:hover .blog-feature-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.blog-feature-ex { max-width: 70ch; font-size: 13.5px; line-height: 1.62; color: var(--ink-2); }
+.blog-feature-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 6px; }
+
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+
+.blog-cta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      padding: 20px 22px;
+      border: 1px solid var(--rule-2);
+      border-radius: var(--r);
+      background: var(--paper-2);
+}
+.blog-cta strong { font-size: 15px; letter-spacing: -0.02em; }
+.blog-cta p { margin-top: 4px; font-size: 12.5px; }
+.blog-cta > div:first-child { flex: 1; min-width: 240px; }
+.blog-cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.blog-note { margin-top: 26px; font: 10px/1.6 var(--mono); letter-spacing: 0.05em; color: var(--ink-4); }
+
+@media (max-width: 768px) {
+      .blog-head { grid-template-columns: 1fr; gap: 18px; }
+      .blog-head .lede { max-width: none; }
+}
+@media (max-width: 640px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-feature { padding: 18px 16px 16px; }
+      .blog-feature-title { font-size: 21px; }
+      .blog-tabs { gap: 5px; }
+      .blog-tabs a { padding: 0 11px; height: auto; min-height: 38px; }
+      .blog-cta { padding: 16px; }
+}
+</style>

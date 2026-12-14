@@ -1,0 +1,261 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  blogCategoryLabel,
+  findPost,
+  postBody,
+  postExcerpt,
+  postTitle,
+  relatedPosts,
+  sortPosts,
+} from '../lib/blog';
+import { type Lang, pathFor, t } from '../i18n/dict';
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const post = findPost(slug);
+if (!post) throw new Error(`Unknown blog post: ${slug}`);
+const H = (p: string) => pathFor(lang, p);
+const body = postBody(post, lang);
+const ordered = sortPosts();
+const idx = ordered.findIndex((p) => p.slug === post.slug);
+const newer = idx > 0 ? ordered[idx - 1] : null;
+const older = idx >= 0 && idx < ordered.length - 1 ? ordered[idx + 1] : null;
+const related = relatedPosts(post, 2);
+const title = postTitle(post, lang);
+const excerpt = postExcerpt(post, lang);
+const category = blogCategoryLabel(lang, post.category);
+const heads = body.map((b, i) => ({ b, i })).filter(({ b }) => b.k === 'h');
+const description = excerpt;
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const url = new URL(H(`/blog/${post.slug}/`), SITE).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: post.date,
+  dateModified: post.date,
+  inLanguage: lang === 'en' ? 'en' : 'zh-CN',
+  url,
+  mainEntityOfPage: url,
+  articleSection: category,
+  keywords: post.tags.join(', '),
+  author: { '@type': 'Organization', name: 'AgentNews', url: SITE.href },
+  publisher: { '@type': 'Organization', name: 'AgentNews', logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', SITE).href } },
+  isPartOf: { '@type': 'Blog', name: t(lang, 'blog.title'), url: new URL(H('/blog/'), SITE).href },
+};
+---
+<Base lang={lang} pageTitle={title} description={description} jsonLd={jsonLd}>
+  <div class="post-crumbs">
+    <a href={H('/blog/')}>{t(lang, 'nav.blog')}</a>
+    <span aria-hidden="true">/</span>
+    <a href={H(`/blog/${post.category}/`)}>{category}</a>
+  </div>
+
+  <header class="post-head">
+    <span class="eyebrow">{t(lang, 'blog.eyebrow')}</span>
+    <h1>{title}</h1>
+    <p class="post-lede">{excerpt}</p>
+    <div class="post-meta">
+      <span class="blog-cat">{category}</span>
+      <time class="mono" datetime={post.date}>{post.date}</time>
+      <span class="mono">{t(lang, 'blog.read', { n: post.minutes })}</span>
+    </div>
+  </header>
+
+  <div class="post-layout">
+    <article class="post-body">
+      {body.map((b, i) => {
+        if (b.k === 'h') return <h2 id={`s-${i}`}>{b.t}</h2>;
+        if (b.k === 'p') return <p>{b.t}</p>;
+        if (b.k === 'ul')
+          return (
+            <ul>
+              {b.items.map((it) => (
+                <li>{it}</li>
+              ))}
+            </ul>
+          );
+        if (b.k === 'quote') return <blockquote>{b.t}</blockquote>;
+        if (b.k === 'note')
+          return (
+            <aside class="post-note">
+              <span class="post-note-mark" aria-hidden="true">◆</span>
+              <span>{b.t}</span>
+            </aside>
+          );
+        return (
+          <div class="post-links">
+            {b.items.map(([label, href]) => (
+              <a href={H(href)}>{label}<span aria-hidden="true"> →</span></a>
+            ))}
+          </div>
+        );
+      })}
+
+      <div class="post-tags">
+        <span class="mono post-tags-label">{t(lang, 'blog.tags')}</span>
+        {post.tags.map((tag) => <span class="blog-tag">#{tag}</span>)}
+      </div>
+
+      <nav class="post-pager" aria-label={t(lang, 'blog.related')}>
+        {newer ? (
+          <a class="post-pager-item" href={H(`/blog/${newer.slug}/`)}>
+            <span class="mono">{t(lang, 'blog.prev')}</span>
+            <b>{postTitle(newer, lang)}</b>
+          </a>
+        ) : <span />}
+        {older ? (
+          <a class="post-pager-item post-pager-next" href={H(`/blog/${older.slug}/`)}>
+            <span class="mono">{t(lang, 'blog.next')}</span>
+            <b>{postTitle(older, lang)}</b>
+          </a>
+        ) : <span />}
+      </nav>
+    </article>
+
+    <aside class="post-side">
+      {heads.length > 0 && (
+        <nav class="post-toc" aria-label={lang === 'en' ? 'On this page' : '本文目录'}>
+          <span class="post-side-label">{lang === 'en' ? 'On this page' : '本文目录'}</span>
+          {heads.map(({ b, i }) => (
+            <a href={`#s-${i}`}>{b.k === 'h' ? b.t : ''}</a>
+          ))}
+        </nav>
+      )}
+      <div class="post-side-cta">
+        <span class="post-side-label">{t(lang, 'blog.ctaTitle')}</span>
+        <p class="muted">{t(lang, 'blog.ctaBody')}</p>
+        <a class="btn btn-primary" href={H('/')}>{t(lang, 'blog.ctaIndex')}</a>
+        <a class="btn" href={H('/about/')}>{t(lang, 'blog.ctaMethod')}</a>
+      </div>
+    </aside>
+  </div>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="section-title">
+        <h2>{t(lang, 'blog.related')}</h2>
+        <a class="post-more" href={H('/blog/')}>{t(lang, 'blog.more')}</a>
+      </div>
+      <div class="post-related">
+        {related.map((p) => (
+          <a class="blog-card" href={H(`/blog/${p.slug}/`)}>
+            <span class="blog-card-top">
+              <span class="blog-cat">{blogCategoryLabel(lang, p.category)}</span>
+              <time class="mono" datetime={p.date}>{p.date.slice(5)}</time>
+            </span>
+            <span class="blog-card-title">{postTitle(p, lang)}</span>
+            <span class="blog-card-ex">{postExcerpt(p, lang)}</span>
+            <span class="blog-card-foot">
+              <span class="mono blog-read">{t(lang, 'blog.read', { n: p.minutes })}</span>
+              <span class="blog-arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+.post-crumbs { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font: 10px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); }
+.post-crumbs a { color: var(--ink-3); }
+.post-crumbs a:hover { color: var(--accent); text-decoration: none; }
+.post-head { max-width: 74ch; padding-bottom: 22px; border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
+.post-head h1 { margin: 12px 0 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.post-lede { font-size: 16px; line-height: 1.68; color: var(--ink-2); }
+.post-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.post-meta time, .post-meta > .mono { font-size: 10.5px; color: var(--ink-4); }
+
+.post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 44px; align-items: start; }
+.post-body { max-width: 72ch; min-width: 0; }
+.post-body > p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.78; color: var(--ink-2); }
+.post-body h2 { margin: 34px 0 12px; font-size: 21px; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); }
+.post-body h2:first-child { margin-top: 0; }
+.post-body > ul { margin: 0 0 18px; padding-left: 20px; }
+.post-body li { margin: 0 0 9px; font-size: 15px; line-height: 1.72; color: var(--ink-2); }
+.post-body li::marker { color: var(--accent); }
+.post-body blockquote {
+      margin: 24px 0;
+      padding: 4px 0 4px 18px;
+      border-left: 3px solid var(--accent);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+}
+.post-note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 24px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--rule-2);
+      border-radius: var(--r);
+      background: color-mix(in srgb, var(--accent) 6%, var(--paper-2));
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+}
+.post-note-mark { color: var(--accent); font-size: 10px; line-height: 1.9; }
+.post-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0; padding-top: 18px; border-top: 1px solid var(--rule); }
+.post-links a {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--rule-2);
+      border-radius: var(--r-pill);
+      background: var(--paper-2);
+      font: 550 12px/1 var(--sans);
+      color: var(--ink);
+}
+.post-links a:hover { border-color: var(--ink); background: var(--paper-3); text-decoration: none; }
+
+.post-tags { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.post-tags-label { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-4); }
+
+.post-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+.post-pager-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 12px 14px;
+      border: 1px solid var(--rule);
+      border-radius: var(--r);
+      background: var(--paper-2);
+      min-width: 0;
+}
+.post-pager-item .mono { font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-4); }
+.post-pager-item b { font-size: 13px; font-weight: 550; line-height: 1.4; letter-spacing: -0.01em; }
+.post-pager-item:hover { border-color: var(--ink-3); background: var(--paper-3); text-decoration: none; }
+.post-pager-next { text-align: right; align-items: flex-end; }
+
+.post-side { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px; }
+.post-side-label { display: block; margin-bottom: 8px; font: 600 9px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); }
+.post-toc { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 2px solid var(--rule); }
+.post-toc a { padding: 3px 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.post-toc a:hover { color: var(--accent); text-decoration: none; }
+.post-side-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
+.post-side-cta p { font-size: 12px; line-height: 1.55; }
+
+.post-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.post-more { margin-left: auto; font: 500 11.5px var(--mono); letter-spacing: 0.04em; color: var(--accent); }
+
+@media (max-width: 1024px) {
+      .post-layout { grid-template-columns: 1fr; gap: 28px; }
+      .post-side { position: static; flex-direction: row; flex-wrap: wrap; }
+      .post-toc { flex: 1 1 240px; }
+      .post-side-cta { flex: 1 1 260px; }
+}
+@media (max-width: 640px) {
+      .post-head h1 { font-size: 29px; }
+      .post-body > p, .post-body li { font-size: 15px; }
+      .post-pager, .post-related { grid-template-columns: 1fr; }
+      .post-pager-next { text-align: left; align-items: flex-start; }
+      .post-side { flex-direction: column; }
+}
+</style>

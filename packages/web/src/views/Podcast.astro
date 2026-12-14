@@ -1,0 +1,214 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  PODCASTS,
+  podcastTopicLabel,
+  showFocus,
+  showWhy,
+  type PodcastShow,
+} from '../lib/podcasts';
+import { type Lang, pathFor, t } from '../i18n/dict';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+const bySlug = new Map(PODCASTS.map((s) => [s.slug, s]));
+const pick = (...slugs: string[]): PodcastShow[] =>
+  slugs.map((s) => bySlug.get(s)).filter((s): s is PodcastShow => !!s);
+const goals = [
+  { key: 'build', shows: pick('latent-space', 'practical-ai') },
+  { key: 'research', shows: pick('twiml', 'gradient-dissent') },
+  { key: 'industry', shows: pick('cognitive-revolution', 'eye-on-ai') },
+];
+const topics = new Set(PODCASTS.map((s) => s.topic)).size;
+const title = t(lang, 'podcast.title');
+const description = t(lang, 'podcast.lede');
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const search = (base: string, q: string) => `${base}${encodeURIComponent(q)}`;
+const platformLinks = (s: PodcastShow) => [
+  { label: t(lang, 'podcast.official'), href: s.site },
+  { label: 'Apple', href: search('https://podcasts.apple.com/us/search?term=', s.name) },
+  { label: 'Spotify', href: search('https://open.spotify.com/search/', s.name) },
+  { label: 'YouTube', href: search('https://www.youtube.com/results?search_query=', `${s.name} podcast`) },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: new URL(H('/podcast/'), SITE).href,
+    isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: PODCASTS.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: s.name,
+      url: s.site,
+    })),
+  },
+];
+---
+<Base lang={lang} pageTitle={title} description={description} jsonLd={jsonLd}>
+  <header class="pod-head">
+    <div>
+      <span class="eyebrow">{t(lang, 'podcast.eyebrow')}</span>
+      <h1>{title}</h1>
+      <p class="lede">{t(lang, 'podcast.lede')}</p>
+    </div>
+    <dl class="snap-facts">
+      <div>
+        <dt>{t(lang, 'podcast.showsLabel')}</dt>
+        <dd data-count={String(PODCASTS.length)}>{PODCASTS.length}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'podcast.topicsLabel')}</dt>
+        <dd>{topics}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'podcast.sponsors')}</dt>
+        <dd>0</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>{t(lang, 'podcast.startTitle')}</h2>
+      <span class="muted">{t(lang, 'podcast.startHint')}</span>
+    </div>
+    <div class="pod-goals">
+      {goals.map((g) => (
+        <div class="pod-goal">
+          <span class="pod-goal-title">{t(lang, `podcast.goal.${g.key}`)}</span>
+          <p class="muted">{t(lang, `podcast.goalDesc.${g.key}`)}</p>
+          <div class="pod-goal-links">
+            {g.shows.map((s) => (
+              <a href={`#show-${s.slug}`}>{s.name}<span aria-hidden="true"> ↓</span></a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>{t(lang, 'podcast.showsTitle')}</h2>
+      <span class="muted">{t(lang, 'podcast.showsHint')}</span>
+    </div>
+    <div class="pod-grid">
+      {PODCASTS.map((s) => (
+        <article class="pod-card" id={`show-${s.slug}`}>
+          <div class="pod-card-head">
+            <span class="pod-art" aria-hidden="true">{s.mark}</span>
+            <div class="pod-name">
+              <h3>{s.name}</h3>
+              <span class="pod-hosts">{t(lang, 'podcast.hosts')} · {s.hosts}</span>
+            </div>
+            <span class="blog-cat">{podcastTopicLabel(lang, s.topic)}</span>
+          </div>
+          <p class="pod-focus">{showFocus(s, lang)}</p>
+          <p class="pod-why"><span class="pod-why-label">{t(lang, 'podcast.why')}</span>{showWhy(s, lang)}</p>
+          <div class="pod-tags">{s.tags.map((tag) => <span class="blog-tag">#{tag}</span>)}</div>
+          <div class="pod-links">
+            {platformLinks(s).map((l) => (
+              <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span aria-hidden="true"> ↗</span></a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <div class="pod-cta">
+    <div>
+      <strong>{t(lang, 'podcast.ctaTitle')}</strong>
+      <p class="muted">{t(lang, 'podcast.ctaBody')}</p>
+    </div>
+    <div class="pod-cta-actions">
+      <a class="btn btn-primary" href={H('/blog/')}>{t(lang, 'podcast.crossBlog')}</a>
+      <a class="btn" href={H('/bench/')}>{t(lang, 'podcast.crossBench')}</a>
+    </div>
+  </div>
+  <p class="pod-note mono">{t(lang, 'podcast.note')}</p>
+</Base>
+
+<style>
+.pod-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 40px;
+      align-items: end;
+      padding: 4px 0 18px;
+      border-bottom: 1px solid var(--rule-2);
+      margin-bottom: 18px;
+}
+.pod-head h1 { margin: 8px 0 10px; }
+.pod-head .lede { max-width: 74ch; }
+
+.pod-goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pod-goal { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
+.pod-goal-title { font: 650 14.5px/1.3 var(--sans); letter-spacing: -0.02em; }
+.pod-goal p { font-size: 12.5px; line-height: 1.55; }
+.pod-goal-links { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); }
+.pod-goal-links a { display: inline-flex; align-items: center; min-height: 30px; font: 500 12px var(--sans); color: var(--accent); }
+.pod-goal-links a:hover { text-decoration: underline; }
+
+.pod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pod-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); min-width: 0; scroll-margin-top: 24px; }
+.pod-card:target { border-color: var(--accent); box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 18%, transparent); }
+.pod-card-head { display: flex; align-items: center; gap: 12px; }
+.pod-art {
+      flex: none;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--sunset);
+      color: #220914;
+      border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+      box-shadow: 2px 2px 0 var(--sticker);
+      font: 400 18px/1 var(--display);
+      letter-spacing: 0.02em;
+      transform: rotate(-3deg);
+}
+.pod-name { flex: 1; min-width: 0; }
+.pod-name h3 { font-size: 15.5px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
+.pod-hosts { display: block; margin-top: 2px; font: 10.5px var(--mono); color: var(--ink-3); }
+.pod-focus { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.pod-why { font-size: 12.5px; line-height: 1.6; color: var(--ink-3); padding: 9px 11px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 5%, var(--paper-3)); }
+.pod-why-label { display: inline-block; margin-right: 7px; font: 600 9px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.pod-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pod-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.pod-links a { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font: 550 11.5px/1 var(--sans); color: var(--ink-2); }
+.pod-links a:hover { border-color: var(--ink); background: var(--paper-3); color: var(--ink); text-decoration: none; }
+
+.pod-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 34px; padding: 20px 22px; border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--paper-2); }
+.pod-cta strong { font-size: 15px; letter-spacing: -0.02em; }
+.pod-cta p { margin-top: 4px; font-size: 12.5px; }
+.pod-cta > div:first-child { flex: 1; min-width: 240px; }
+.pod-cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pod-note { margin-top: 26px; font: 10px/1.6 var(--mono); letter-spacing: 0.05em; color: var(--ink-4); }
+
+@media (max-width: 1024px) {
+      .pod-goals { grid-template-columns: 1fr; }
+      .pod-goals .pod-goal-links { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+}
+@media (max-width: 768px) {
+      .pod-head { grid-template-columns: 1fr; gap: 18px; }
+      .pod-head .lede { max-width: none; }
+      .pod-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+      .pod-card { padding: 15px; }
+      .pod-links a { height: 40px; padding: 0 14px; font-size: 12.5px; }
+      .pod-goal-links a { min-height: 40px; }
+      .pod-cta { padding: 16px; }
+}
+</style>
