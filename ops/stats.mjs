@@ -190,7 +190,7 @@ const run = async () => {
 
   console.log(`\nAgentNews · 最近 ${days} 天（${report.range.since.slice(0, 10)} → ${report.range.until.slice(0, 10)}，按北京时间分日）\n`);
   console.log('  总览');
-  console.log(`    页面浏览        ${fmt(totalViews)} 次 / ${fmt(viewedSessions)} sessions`);
+  console.log(`    页面浏览        ${fmt(totalViews)} 次 / ${fmt(viewedSessions)} 个会话`);
   console.log(`    人均浏览        ${report.totals.pagesPerSession.toFixed(2)} 页`);
   console.log(`    单页会话        ${pct(bounced, viewedSessions)}（${fmt(bounced)} / ${fmt(viewedSessions)}）`);
   console.log(`    决策会话        ${fmt(decisionSessions)}   决策率 ${pct(decisionSessions, viewedSessions)}`);
@@ -204,7 +204,7 @@ const run = async () => {
     const max = Math.max(...dailyIdx.map((r) => r.views), 1);
     console.log('\n  每日浏览');
     for (const r of dailyIdx) {
-      console.log(`    ${r.date}  ${bar(r.views, max)}  ${String(r.views).padStart(5)}  (${r.sessions} sessions)`);
+      console.log(`    ${r.date}  ${bar(r.views, max)}  ${String(r.views).padStart(5)}  (${r.sessions} 会话)`);
     }
   } else {
     console.log('\n  每日浏览        暂无数据');
@@ -217,8 +217,8 @@ const run = async () => {
   };
 
   section('页面 Top', topPages, ([path, n]) => `${String(n).padStart(5)}  ${path}`);
-  section('来源域名', refs, (r) => `${String(r.sessions).padStart(5)} sessions  ${r.ref}`);
-  section('国家/地区', countries, (r) => `${String(r.sessions).padStart(5)} sessions  ${r.c}`);
+  section('来源域名', refs, (r) => `${String(r.sessions).padStart(5)} 会话  ${r.ref}`);
+  section('国家/地区', countries, (r) => `${String(r.sessions).padStart(5)} 会话  ${r.c}`);
   section('语言', langs, (r) => `${String(r.n).padStart(5)}  ${r.l}`);
   section('设备', devices, (r) => `${String(r.n).padStart(5)}  ${devName[r.d] ?? r.d}`);
   section('活动来源', utms, (r) => `${String(r.n).padStart(5)}  ${r.utm}`);
