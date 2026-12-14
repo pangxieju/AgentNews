@@ -28,7 +28,8 @@
     "candidates:external": "node ops/candidates-from-external.mjs",
     "merge:yaml": "pnpm --filter @agentnews/pipeline merge:yaml",
     "analytics:migrate": "node ops/migrate-analytics.mjs",
-    "stats:password": "node ops/set-stats-password.mjs"
+    "stats:password": "node ops/set-stats-password.mjs",
+    "world:map": "node ops/build-world-map.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.7",

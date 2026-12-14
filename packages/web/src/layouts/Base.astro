@@ -51,7 +51,7 @@ const ogImage = props.ogImage
   ? /^https?:/i.test(props.ogImage)
     ? props.ogImage
     : new URL(props.ogImage, SITE).href
-  : new URL('/icon-512.png', SITE).href;
+  : new URL('/og.png', SITE).href;
 /* 静态 404 兜底页构建时路径固定为 /404：语言切换回到首页，避免 /zh/404/ 死链 */
 const isFallbackPage = base === '/404' || base === '/404/';
 const langHref = (target: Lang) => (isFallbackPage ? pathFor(target, '/') : swapLangPath(path, target));
@@ -175,11 +175,15 @@ const NAV_ICONS = [
     <link rel="alternate" hreflang="en" href={enHref} />
     <link rel="alternate" hreflang="x-default" href={enHref} />
     <link rel="alternate" type="application/rss+xml" title="AgentNews" href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="AgentNews · News" href="/news/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="AgentNews · Blog" href="/blog/feed.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={`${pageTitle} · AgentNews`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={`${pageTitle} · AgentNews`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={`${pageTitle} · AgentNews`} />
@@ -2090,6 +2094,34 @@ main { padding-top: 26px; }
             sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
             sessionStorage.setItem('an-sid', sid);
           }
+          var vid = '';
+          try {
+            vid = localStorage.getItem('an-vid') || '';
+            if (!vid) {
+              vid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+              localStorage.setItem('an-vid', vid);
+            }
+          } catch (_) {}
+          var dm = '';
+          try {
+            var ua = navigator.userAgent || '';
+            if (/iPhone/.test(ua)) dm = 'iPhone';
+            else if (/iPad/.test(ua)) dm = 'iPad';
+            else if (/Android/.test(ua)) {
+              var mm = ua.match(/Android [^;)]*;\s*(?:[a-z]{2}[-_][a-z]{2};\s*)?([^;)]+?)(?:\s+Build\/|\s*\))/i);
+              dm = mm ? mm[1].trim() : 'Android';
+              if (/^SM-/i.test(dm)) dm = 'Samsung Galaxy';
+              else if (/^ONEPLUS/i.test(dm)) dm = 'OnePlus';
+              else if (/^HUAWEI/i.test(dm)) dm = 'Huawei';
+              else if (/^HONOR/i.test(dm)) dm = 'Honor';
+              else if (/^(OPPO|vivo|realme)\b/i.test(dm)) dm = dm.split(/\s/)[0];
+              else if (/^(Mi|Redmi|POCO)\b/i.test(dm)) dm = dm.replace(/\s+/g, ' ');
+              dm = dm.replace(/\s+/g, ' ').slice(0, 28);
+            } else if (/Macintosh|Mac OS X/.test(ua)) dm = 'Mac';
+            else if (/Windows/.test(ua)) dm = 'Windows';
+            else if (/CrOS/.test(ua)) dm = 'ChromeOS';
+            else if (/Linux/.test(ua)) dm = 'Linux';
+          } catch (_) {}
           function track(e, extra) {
             try {
               var ref = '';
@@ -2119,23 +2151,81 @@ main { padding-top: 26px; }
                 r: ref,
                 d: device,
                 u: utm,
+                dm: dm,
+                v: vid,
               };
               var payload = JSON.stringify(Object.assign(base, extra || {}));
               if (navigator.sendBeacon) {
                 navigator.sendBeacon('/api/e', new Blob([payload], { type: 'application/json' }));
+              } else if (window.fetch) {
+                fetch('/api/e', {
+                  method: 'POST',
+                  keepalive: true,
+                  headers: { 'content-type': 'application/json' },
+                  body: payload,
+                }).catch(function () {});
               }
             } catch (_) {}
           }
           window.anTrack = track;
           var lastView = '';
+          var stay = { path: '', shown: 0, acc: 0, sd: 0, raf: 0 };
+          function accrue() {
+            if (stay.shown) {
+              stay.acc += Date.now() - stay.shown;
+              stay.shown = 0;
+            }
+          }
+          function calcScroll() {
+            try {
+              var el = document.documentElement;
+              var max = el.scrollHeight - el.clientHeight;
+              var depth = max <= 0 ? 100 : Math.round((el.scrollTop / max) * 100);
+              if (depth > stay.sd) stay.sd = Math.min(100, depth);
+            } catch (_) {}
+          }
+          function flushStay() {
+            if (!stay.path) return;
+            accrue();
+            if (stay.acc >= 1500) {
+              track('stay', { p: stay.path, t: Math.min(stay.acc, 1800000), sd: stay.sd });
+              stay.acc = 0;
+            }
+            if (document.visibilityState !== 'hidden') stay.shown = Date.now();
+          }
+          function resetStay() {
+            stay.path = location.pathname;
+            stay.acc = 0;
+            stay.sd = 0;
+            stay.shown = document.visibilityState === 'hidden' ? 0 : Date.now();
+            requestAnimationFrame(calcScroll);
+          }
           function trackView() {
             var key = location.pathname + location.search;
             if (key === lastView) return;
             lastView = key;
+            resetStay();
             track('view');
           }
           trackView();
           document.addEventListener('astro:page-load', trackView);
+          document.addEventListener('astro:before-swap', flushStay);
+          window.addEventListener(
+            'scroll',
+            function () {
+              if (stay.raf) return;
+              stay.raf = requestAnimationFrame(function () {
+                stay.raf = 0;
+                calcScroll();
+              });
+            },
+            { passive: true },
+          );
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'hidden') flushStay();
+            else if (!stay.shown) stay.shown = Date.now();
+          });
+          window.addEventListener('pagehide', flushStay);
           document.addEventListener(
             'click',
             function (ev) {

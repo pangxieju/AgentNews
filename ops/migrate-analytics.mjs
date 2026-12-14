@@ -39,6 +39,10 @@ const wanted = [
   ['dev', 'TEXT'],
   ['utm', 'TEXT'],
   ['q', 'TEXT'],
+  ['t', 'INTEGER'],
+  ['sd', 'INTEGER'],
+  ['dm', 'TEXT'],
+  ['vid', 'TEXT'],
 ];
 for (const [name, type] of wanted) {
   if (columns.has(name)) {
