@@ -4,6 +4,7 @@
  * 隐私口径：
  * - 不存 IP、不存 UA、不设 cookie；session 是 sessionStorage 里的随机串
  * - 只存：时间戳 / 事件名 / 页面路径 / agent slug / 匿名 session / 国家（CF 边缘提供）
+ *   + 页面语言 / 来源 host / 设备档位 / 活动来源 / 搜索词（见下）
  * - 保留 90 天（清理见 ops/stats.mjs 的 purge 说明）
  *
  * 事件：
