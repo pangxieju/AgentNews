@@ -1,0 +1,223 @@
+---
+import Base from '../layouts/Base.astro';
+import PodcastPlayer from '../components/PodcastPlayer';
+import {
+  PODCASTS,
+  podcastPlatformLinks,
+  podcastTopicLabel,
+  showFocus,
+  showWhy,
+} from '../lib/podcasts';
+import {
+  formatMinutes,
+  latestEpisodeDate,
+  loadPodcastMedia,
+  podcastEpisodes,
+  podcastFeedUrl,
+} from '../lib/media';
+import { type Lang, pathFor, t } from '../i18n/dict';
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+const show = PODCASTS.find((s) => s.slug === slug);
+if (!show) throw new Error(`Unknown podcast show: ${slug}`);
+const media = loadPodcastMedia();
+const episodes = podcastEpisodes(media, slug);
+const feed = podcastFeedUrl(media, slug);
+const latest = latestEpisodeDate(episodes);
+const related = PODCASTS.filter(
+  (s) => s.slug !== show.slug && (s.topic === show.topic || s.tags.some((tag) => show.tags.includes(tag))),
+).slice(0, 3);
+const title = show.name;
+const description = showFocus(show, lang);
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'PodcastSeries',
+    name: show.name,
+    description,
+    url: new URL(H(`/podcast/${show.slug}/`), SITE).href,
+    ...(feed ? { webFeed: feed } : {}),
+    sameAs: [show.site],
+  },
+  ...(episodes.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: `${show.name} · ${t(lang, 'podcast.latest')}`,
+          itemListElement: episodes.map((e, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'PodcastEpisode',
+              name: e.title,
+              datePublished: e.date,
+              url: e.link || undefined,
+              associatedMedia: {
+                '@type': 'MediaObject',
+                contentUrl: e.audio,
+                ...(e.duration ? { duration: `PT${Math.round(e.duration)}S` } : {}),
+              },
+            },
+          })),
+        },
+      ]
+    : []),
+];
+const linkCount = episodes.length;
+---
+<Base lang={lang} pageTitle={`${title} · Podcast`} description={description} jsonLd={jsonLd}>
+  <header class="show-head">
+    <div class="show-top">
+      <a class="show-back mono" href={H('/podcast/')}>← {t(lang, 'podcast.back')}</a>
+      <span class="blog-cat">{podcastTopicLabel(lang, show.topic)}</span>
+    </div>
+    <div class="show-title-row">
+      <span class="pod-art show-art" aria-hidden="true">{show.mark}</span>
+      <div class="show-title-copy">
+        <h1>{show.name}</h1>
+        <p class="show-hosts mono">{t(lang, 'podcast.hosts')} · {show.hosts}</p>
+      </div>
+      <dl class="show-facts">
+        <div>
+          <dt>{t(lang, 'podcast.episodesLabel')}</dt>
+          <dd>{linkCount || '—'}</dd>
+        </div>
+        <div>
+          <dt>{t(lang, 'podcast.updated')}</dt>
+          <dd>{latest ? latest.slice(5) : '—'}</dd>
+        </div>
+      </dl>
+    </div>
+    <p class="lede show-lede">{showFocus(show, lang)}</p>
+    <p class="show-why">
+      <span class="pod-why-label">{t(lang, 'podcast.why')}</span>
+      {showWhy(show, lang)}
+    </p>
+    <div class="show-tags">{show.tags.map((tag) => <span class="blog-tag">#{tag}</span>)}</div>
+    <div class="show-links">
+      {podcastPlatformLinks(lang, show).map((l) => (
+        <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}<span aria-hidden="true"> ↗</span></a>
+      ))}
+      {feed && (
+        <a class="show-feed" href={feed} target="_blank" rel="noopener noreferrer">
+          {t(lang, 'podcast.feed')}<span aria-hidden="true"> ↗</span>
+        </a>
+      )}
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>{t(lang, 'podcast.latest')}</h2>
+      <span class="muted">{t(lang, 'podcast.latestHint')}</span>
+    </div>
+    {episodes.length > 0 ? (
+      <PodcastPlayer client:load lang={lang} showName={show.name} episodes={episodes} />
+    ) : (
+      <div class="show-sync">
+        <p>{t(lang, 'podcast.noEpisodes')}</p>
+        <a class="btn" href={show.site} target="_blank" rel="noopener noreferrer">
+          {t(lang, 'podcast.official')} ↗
+        </a>
+      </div>
+    )}
+  </section>
+
+  <div class="show-foot">
+    <section class="show-about">
+      <h2>{t(lang, 'podcast.about')}</h2>
+      <p>{t(lang, 'podcast.aboutBody')}</p>
+      {episodes.length > 0 && (
+        <p class="mono show-runtime">
+          {episodes.length} {t(lang, 'podcast.episodesLabel')}
+          {episodes[0].duration ? ` · ${formatMinutes(episodes[0].duration, lang)}` : ''}
+        </p>
+      )}
+    </section>
+    {related.length > 0 && (
+      <section class="show-related">
+        <h2>{t(lang, 'podcast.related')}</h2>
+        <div class="show-related-list">
+          {related.map((s) => (
+            <a class="show-related-item" href={H(`/podcast/${s.slug}/`)}>
+              <span class="pod-art" aria-hidden="true">{s.mark}</span>
+              <span>
+                <b>{s.name}</b>
+                <em>{podcastTopicLabel(lang, s.topic)}</em>
+              </span>
+              <span class="show-related-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <div class="pod-cta show-cta">
+    <div>
+      <strong>{t(lang, 'podcast.ctaTitle')}</strong>
+      <p class="muted">{t(lang, 'podcast.ctaBody')}</p>
+    </div>
+    <div class="pod-cta-actions">
+      <a class="btn btn-primary" href={H('/blog/')}>{t(lang, 'podcast.crossBlog')}</a>
+      <a class="btn" href={H('/bench/')}>{t(lang, 'podcast.crossBench')}</a>
+    </div>
+  </div>
+  <p class="pod-note mono">{t(lang, 'podcast.note')}</p>
+</Base>
+
+<style>
+.show-head { padding: 4px 0 18px; border-bottom: 1px solid var(--rule-2); margin-bottom: 18px; }
+.show-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.show-back { font: 500 10.5px var(--mono); letter-spacing: 0.05em; color: var(--ink-3); }
+.show-back:hover { color: var(--accent); text-decoration: none; }
+.show-title-row { display: flex; align-items: center; gap: 14px; }
+.show-art { width: 58px; height: 58px; font-size: 22px; }
+.show-title-copy { flex: 1; min-width: 0; }
+.show-title-copy h1 { margin: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.08; letter-spacing: -0.035em; }
+.show-hosts { margin-top: 4px; font-size: 10.5px; letter-spacing: 0.03em; color: var(--ink-3); }
+.show-facts { display: flex; gap: 22px; margin: 0; }
+.show-facts dt { font: 600 9px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); }
+.show-facts dd { margin: 3px 0 0; font: 400 22px/1 var(--display); letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.show-lede { margin: 16px 0 0; max-width: 76ch; }
+.show-why { margin: 10px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+.show-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.show-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.show-links a { display: inline-flex; align-items: center; height: 34px; padding: 0 12px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font: 550 11.5px/1 var(--sans); color: var(--ink-2); touch-action: manipulation; }
+.show-links a:hover { border-color: var(--ink); background: var(--paper-3); color: var(--ink); text-decoration: none; }
+.show-links .show-feed { border-style: dashed; color: var(--accent); }
+
+.show-sync { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; border: 1px dashed var(--rule-2); border-radius: var(--r); background: var(--paper-2); }
+.show-sync p { font-size: 13px; color: var(--ink-3); }
+
+.show-foot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 28px; margin-top: 34px; }
+.show-about h2, .show-related h2 { font-size: 14px; letter-spacing: -0.015em; margin-bottom: 8px; }
+.show-about p { font-size: 12.5px; line-height: 1.7; color: var(--ink-3); max-width: 62ch; }
+.show-runtime { margin-top: 8px; font-size: 10px; color: var(--ink-4); letter-spacing: 0.04em; }
+.show-related-list { display: flex; flex-direction: column; gap: 7px; }
+.show-related-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper-2); color: var(--ink); touch-action: manipulation; }
+.show-related-item:hover { border-color: var(--rule-2); background: var(--paper-3); text-decoration: none; }
+.show-related-item .pod-art { width: 34px; height: 34px; font-size: 13px; border-radius: 8px; box-shadow: 1.5px 1.5px 0 var(--sticker); }
+.show-related-item b { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
+.show-related-item em { display: block; margin-top: 1px; font: 10px var(--mono); font-style: normal; color: var(--ink-4); }
+.show-related-arrow { margin-left: auto; color: var(--accent); }
+.show-cta { margin-top: 30px; }
+
+@media (max-width: 860px) {
+      .show-foot { grid-template-columns: 1fr; gap: 22px; }
+      .show-facts { gap: 16px; }
+}
+@media (max-width: 640px) {
+      .show-title-row { flex-wrap: wrap; }
+      .show-facts { width: 100%; justify-content: flex-start; gap: 26px; padding-top: 4px; }
+      .show-art { width: 50px; height: 50px; font-size: 19px; }
+      .show-links a { height: 40px; padding: 0 13px; font-size: 12px; }
+      .show-cta { padding: 16px; }
+}
+</style>

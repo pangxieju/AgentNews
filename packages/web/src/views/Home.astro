@@ -220,13 +220,6 @@ const jsonLd = [
       </div>
     </dl>
   </header>
-  <HomeConsole client:load items={consoleItems} jobs={consoleJobs} lang={lang} />
-  <div class="trust-strip">
-    <span><b>GitHub</b> stars · npm / PyPI downloads</span>
-    <span>{lang === 'en' ? 'Scores compared ' : '只在'}<b>{lang === 'en' ? 'within form' : '形态内'}</b>{lang === 'en' ? ' only' : '比较'}</span>
-    <span><b>0</b> {lang === 'en' ? 'sponsored placements' : '个付费位'}</span>
-    <span><b>BETA</b> {lang === 'en' ? 'pass rates, open method' : '实测通过率，方法公开'}</span>
-  </div>
   <section class="section">
     <div class="section-title">
       <h2><a href={H('/news/')}>{t(lang, 'home.watchTitle')}</a></h2>
@@ -245,6 +238,13 @@ const jsonLd = [
       ))}
     </div>
   </section>
+  <HomeConsole client:load items={consoleItems} jobs={consoleJobs} lang={lang} />
+  <div class="trust-strip">
+    <span><b>GitHub</b> stars · npm / PyPI downloads</span>
+    <span>{lang === 'en' ? 'Scores compared ' : '只在'}<b>{lang === 'en' ? 'within form' : '形态内'}</b>{lang === 'en' ? ' only' : '比较'}</span>
+    <span><b>0</b> {lang === 'en' ? 'sponsored placements' : '个付费位'}</span>
+    <span><b>BETA</b> {lang === 'en' ? 'pass rates, open method' : '实测通过率，方法公开'}</span>
+  </div>
   <div class="split section">
     <section class="panel" aria-labelledby="week-title">
       <div class="panel-head">

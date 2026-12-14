@@ -1,0 +1,332 @@
+{
+  "updated": "2026-12-14T06:11:40.211Z",
+  "channels": [
+    {
+      "slug": "anthropic",
+      "name": "Anthropic",
+      "count": 3
+    },
+    {
+      "slug": "openai",
+      "name": "OpenAI",
+      "count": 14
+    },
+    {
+      "slug": "deepmind",
+      "name": "Google DeepMind",
+      "count": 1
+    },
+    {
+      "slug": "latent-space",
+      "name": "Latent Space",
+      "count": 1
+    },
+    {
+      "slug": "ai-engineer",
+      "name": "AI Engineer",
+      "count": 11
+    }
+  ],
+  "items": [
+    {
+      "id": "TqWEJhxcWzk",
+      "title": "Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-13",
+      "summary": "An automated pull request review is only useful if its findings can lead to a tested fix. Elise Gonzales and Bradford Chang build that loop with Omnigent, combining coding agents, GitHub Actions and configurable review policies. They demonstrate how to change a review’s focus, compare findings across harnesses and tri…",
+      "thumb": "https://i1.ytimg.com/vi/TqWEJhxcWzk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=TqWEJhxcWzk"
+    },
+    {
+      "id": "8qaJcrhTraA",
+      "title": "Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-13",
+      "summary": "Keeping a coding harness does not mean surrendering control of inference. Francisco Javier Arceo shows how vLLM Agentic API connects familiar tools to open models while handling conversation state, tool execution, retrieval and compaction on the server. He traces requests through both sides of the agent loop, demonstr…",
+      "thumb": "https://i1.ytimg.com/vi/8qaJcrhTraA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=8qaJcrhTraA"
+    },
+    {
+      "id": "Kn5fBEr_EQI",
+      "title": "Weight-Space Programming: Can LLMs Edit Neural Networks? | Paper Club",
+      "channel": "Latent Space",
+      "channelSlug": "latent-space",
+      "date": "2026-12-12",
+      "summary": "Latent Space Paper Club — November 4, 2026 Vibhu Sapra walks through Sparks of Weight-Space Programming: experiments in which an LLM reads, writes, and edits neural network weights. The group examines game-playing policies, diffusion models, language identification, sycophancy, and a targeted fix for reasoning loops i…",
+      "thumb": "https://i4.ytimg.com/vi/Kn5fBEr_EQI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Kn5fBEr_EQI"
+    },
+    {
+      "id": "UexsaUJzmjg",
+      "title": "What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-12",
+      "summary": "Running agents across a company means coordinating work across apps, permissions and people. Karan Vaidya shares how Composio uses agent swarms for security and site reliability, following a pattern of triggers, focused agents and human review. He explains scoped access and prompt injection defenses, then answers ques…",
+      "thumb": "https://i2.ytimg.com/vi/UexsaUJzmjg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=UexsaUJzmjg"
+    },
+    {
+      "id": "PEkRWqhBbl4",
+      "title": "Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-12",
+      "summary": "An always running coding agent still needs a way to earn trust. Luke Alvoeiro explains how Factory moved from Missions to Workstreams: persistent goals with agent teams, shared memory and scalable sandbox environments. He traces the path from incoming signals to specifications, pull requests and validation, then shows…",
+      "thumb": "https://i1.ytimg.com/vi/PEkRWqhBbl4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4"
+    },
+    {
+      "id": "eog15BLdmh4",
+      "title": "What could AI help us discover?",
+      "channel": "Anthropic",
+      "channelSlug": "anthropic",
+      "date": "2026-12-11",
+      "summary": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. What do you want to know about AI? Send your questions to podcast@anthropic.com. https://anthropic.com/podcast/what-could-ai-help-us-discover",
+      "thumb": "https://i2.ytimg.com/vi/eog15BLdmh4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=eog15BLdmh4"
+    },
+    {
+      "id": "RgXOg5SzkWM",
+      "title": "Welcome to Anthropic",
+      "channel": "Anthropic",
+      "channelSlug": "anthropic",
+      "date": "2026-12-11",
+      "summary": "One of the first things every new employee hears is that “Anthropic is not a normal company” in an onboarding talk from our co-founder, Jack Clark. Join us for orientation and listen for yourself. What do you want to ask us? Send your questions to podcast@anthropic.com. https://www.anthropic.com/podcast/welcome-to-ant…",
+      "thumb": "https://i3.ytimg.com/vi/RgXOg5SzkWM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RgXOg5SzkWM"
+    },
+    {
+      "id": "qLA1x2ytak8",
+      "title": "Inside Anthropic: Our new podcast",
+      "channel": "Anthropic",
+      "channelSlug": "anthropic",
+      "date": "2026-12-11",
+      "summary": "How can AI make our lives better? How could it go wrong? And how can we make sure we build it safely? We started Anthropic to answer questions like these. On Inside Anthropic, you’ll meet the people researching and building AI here. We’ll share the discoveries we’re making and the debates we’re having along the way. L…",
+      "thumb": "https://i2.ytimg.com/vi/qLA1x2ytak8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=qLA1x2ytak8"
+    },
+    {
+      "id": "jgPRijtENYI",
+      "title": "GPT-6.3 Astra at work",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-11",
+      "summary": "Meet GPT-6.3 Astra, our most powerful model yet. From turning 3D models into technical drawings to building interactive dashboards that track global shipments, Astra helps teams take on more ambitious work. On Terminal-Bench 4.1, Astra outperforms competing models while costing up to 91% less per task. Learn more at h…",
+      "thumb": "https://i3.ytimg.com/vi/jgPRijtENYI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jgPRijtENYI"
+    },
+    {
+      "id": "w8gtRpm40QA",
+      "title": "GPT-6.3 Astra: First Impressions with Anton Biryukov at Ramp",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-11",
+      "summary": "“I have not seen a model do that before.” Anton Biryukov at Ramp used GPT-6.3 Astra to build a physics puzzle game for testing how AI models solve problems and learn from mistakes. When he asked Astra to explain part of the game, he expected a text answer. Astra created a detailed video walkthrough instead. Watch Anto…",
+      "thumb": "https://i4.ytimg.com/vi/w8gtRpm40QA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=w8gtRpm40QA"
+    },
+    {
+      "id": "DGDYHz6j2-8",
+      "title": "Audio and Video Understanding in GPT-6.3 Astra",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-11",
+      "summary": "What will you build now that your projects can see and hear? GPT-6.3 Astra brings audio and video understanding to Codex, the Responses API, and the Agents API. Astra can understand how speech, sound, and motion fit together over time. https://openai.com/index/introducing-gpt-6-3-astra/",
+      "thumb": "https://i1.ytimg.com/vi/DGDYHz6j2-8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=DGDYHz6j2-8"
+    },
+    {
+      "id": "i-dwTuumiPA",
+      "title": "GPT-6.3 Astra made this entire video",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-11",
+      "summary": "GPT-6.3 Astra is all you need. It made this entire video. It’s a faster, better collaborator on the rest of your project, and advances the frontier on coding, visual design, and professional work. It picks up on the context you’ve already shared, whether you’re refining an animation or building a site where people wil…",
+      "thumb": "https://i2.ytimg.com/vi/i-dwTuumiPA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=i-dwTuumiPA"
+    },
+    {
+      "id": "0WppbTW8nb4",
+      "title": "GPT-6.3 Astra can perceive motion and sound directly.",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-11",
+      "summary": "For the first time, Astra can perceive motion and sound directly. This allows it to understand how speech, audio, and action fit together, picking up on details that a transcript or still frames would miss. https://openai.com/index/introducing-gpt-6-3-astra/",
+      "thumb": "https://i1.ytimg.com/vi/0WppbTW8nb4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=0WppbTW8nb4"
+    },
+    {
+      "id": "DqJv5m-Tr6s",
+      "title": "Introducing GPT-6.3 Astra",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-11",
+      "summary": "GPT-6.3 Astra is building things end to end no model could complete before. Including this video. It advances the frontier across coding, visual design, and professional work—and is a better collaborator along the way. Rolling out today, with 3x more usage for Plus, Pro, and Business vs GPT-6.2 Astra on the same plan.…",
+      "thumb": "https://i1.ytimg.com/vi/DqJv5m-Tr6s/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=DqJv5m-Tr6s"
+    },
+    {
+      "id": "bh7FcWQdr7A",
+      "title": "Breaking world records with ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-11",
+      "summary": "When Joshua Iyalla first heard about the speed-punching world record, he thought it was for superhumans. Then he decided to give it a go. His first attempt didn’t work out, so he turned to ChatGPT to help rethink his training plan. It recommended the metronome method: practicing to a beat and gradually picking up the…",
+      "thumb": "https://i3.ytimg.com/vi/bh7FcWQdr7A/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=bh7FcWQdr7A"
+    },
+    {
+      "id": "660frlJUsBM",
+      "title": "Why a messy table is harder for a robot than a backflip",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-11",
+      "summary": "",
+      "thumb": "https://i3.ytimg.com/vi/660frlJUsBM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=660frlJUsBM"
+    },
+    {
+      "id": "-ZQHi-OiED0",
+      "title": "Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-11",
+      "summary": "A coding agent can produce more work than its operator has the energy to review. Lucas Meijer shares practical ways to reduce that burden: cleanup prompts, reviews backed by reproducible findings, planning that puts decisions first and demonstrations prepared for human evaluation. He shows his Agents in the Cloud work…",
+      "thumb": "https://i2.ytimg.com/vi/-ZQHi-OiED0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-ZQHi-OiED0"
+    },
+    {
+      "id": "dhlpFrzDyoU",
+      "title": "Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-11",
+      "summary": "Faster coding agents can leave engineers stuck supervising more work. Doug Clauson shares how the Kiro Crew team moved from individual sessions to memory, schedules, pipelines and orchestration. He explains why tests, focused review gates and a clear review record matter as concurrency grows, then shows how subtractin…",
+      "thumb": "https://i1.ytimg.com/vi/dhlpFrzDyoU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=dhlpFrzDyoU"
+    },
+    {
+      "id": "yMjaeaVdmm8",
+      "title": "You & Dot",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-10",
+      "summary": "Meet your dot in ChatGPT— it can help you with just about anything. Available now to Plus, Pro, Business, and Enterprise users in ChatGPT.",
+      "thumb": "https://i2.ytimg.com/vi/yMjaeaVdmm8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=yMjaeaVdmm8"
+    },
+    {
+      "id": "2JThQ9PPw7s",
+      "title": "Getting started with ChatGPT Space",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-10",
+      "summary": "ChatGPT Space is a place to create, organize, and share your work in ChatGPT. You can build interactive pages and presentations with ChatGPT and invite others to work on them with you. In this video, we’ll show you how to create your first page from scratch or from an existing chat, edit it with ChatGPT, and invite ot…",
+      "thumb": "https://i3.ytimg.com/vi/2JThQ9PPw7s/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=2JThQ9PPw7s"
+    },
+    {
+      "id": "4P4T9fvAsmA",
+      "title": "What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-10",
+      "summary": "An agent can reason well and still lack the facts a task requires. Jeffrey Pinner explains why model memory needs a search layer, then uses Exa’s ATLAS benchmark to examine complete, current answers. He contrasts human keyword searches with constrained agent queries and shows how semantic retrieval, partnered data and…",
+      "thumb": "https://i1.ytimg.com/vi/4P4T9fvAsmA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=4P4T9fvAsmA"
+    },
+    {
+      "id": "c3Zw3I_aowU",
+      "title": "Building a Safe Software Factory — Andrew Finch, Sonar",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-10",
+      "summary": "Generating more code shifts the bottleneck toward trust. Andrew Finch explains how Sonar approaches a safe software factory through four connected loops: pull request checks, verification after deployment, continuous maintenance and shared knowledge. He shows how AI code review and evidence can guide merge decisions a…",
+      "thumb": "https://i4.ytimg.com/vi/c3Zw3I_aowU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=c3Zw3I_aowU"
+    },
+    {
+      "id": "8Goad9DKtM0",
+      "title": "Build decision workflows with Decisions API",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-09",
+      "summary": "OpenAI’s Isabel Wallace shows how to use the Decisions API to route a support ticket to billing, product support, or onboarding. See how to set a confidence threshold so a teammate can review ambiguous requests. Try the Decisions Playground: https://platform.openai.com/decisions Read the guide: https://developers.open…",
+      "thumb": "https://i1.ytimg.com/vi/8Goad9DKtM0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=8Goad9DKtM0"
+    },
+    {
+      "id": "Inf8K0wTALQ",
+      "title": "Who can build for the web? Netlify’s Matt Biilmann on Codex",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-09",
+      "summary": "Netlify co-founder and CEO Matt Biilmann sees anyone comfortable with a spreadsheet as a potential web app builder. He explains how people use coding agents like Codex to build an app, then bring it to Netlify to run it and share it with the world. Watch full video here: https://youtu.be/q3b7xJ_6svY",
+      "thumb": "https://i2.ytimg.com/vi/Inf8K0wTALQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Inf8K0wTALQ"
+    },
+    {
+      "id": "q3b7xJ_6svY",
+      "title": "How coding agents like Codex are expanding Netlify’s audience",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-09",
+      "summary": "Thanks to Codex and other coding agents, Netlify is onboarding an average of 95,000 new users a day. Netlify helps people publish apps on the web and keep improving them once they’re live. Co-founder and CEO Matt Biilmann says coding agents have expanded Netlify’s potential audience from 17 million professional develo…",
+      "thumb": "https://i2.ytimg.com/vi/q3b7xJ_6svY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=q3b7xJ_6svY"
+    },
+    {
+      "id": "G1vNAkHrKIQ",
+      "title": "AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-09",
+      "summary": "Voice can become an interface for delegating work to remote agents. Thor Schaeff demonstrates Gemini audio understanding, smart transcription, custom voices and the Live API, then explains how conversational audio can coordinate work in a managed sandbox. A live music generation demo and audience questions explore the…",
+      "thumb": "https://i4.ytimg.com/vi/G1vNAkHrKIQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=G1vNAkHrKIQ"
+    },
+    {
+      "id": "8y9S9nh60zQ",
+      "title": "AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-09",
+      "summary": "A remote coding agent needs tools, persistent state and credentials it can use without exposing their values. Philipp Schmid builds a GitHub pull request reviewer with Gemini Managed Agents, reusable skills and remote MCP. The workshop walks through API access, GitHub OAuth and environment setup, then explains how the…",
+      "thumb": "https://i1.ytimg.com/vi/8y9S9nh60zQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=8y9S9nh60zQ"
+    },
+    {
+      "id": "GURwzKssTnk",
+      "title": "AFK Engineering (Part 1): From Terminal to Remote Agents — Ivan Leo, Google DeepMind",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-09",
+      "summary": "Repeatedly pasting context into a coding agent is work you can turn into a system. Ivan Leo demonstrates an Antigravity workflow built around raw context, clear definitions of good work and reusable tools. He shows how skills, command line interfaces, browser access and recurring retrospectives help agents handle ever…",
+      "thumb": "https://i4.ytimg.com/vi/GURwzKssTnk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=GURwzKssTnk"
+    },
+    {
+      "id": "5dsbNngehvs",
+      "title": "Now available: ChatGPT for Real Estate",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-08",
+      "summary": "Just listed 🏡: ChatGPT for Real Estate. Here’s what our new Real Estate Agent plugin and partner plugins can help you do: - Build personalized home search sites - Draft buyer follow-ups with Cloze and Follow Up Boss - Virtually stage rooms with Pedra and QuickStage - Build closing checklists from Docusign and BoldTra…",
+      "thumb": "https://i2.ytimg.com/vi/5dsbNngehvs/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5dsbNngehvs"
+    },
+    {
+      "id": "xs5EmF0Wg_g",
+      "title": "How Sierra used Codex to test 100+ pull requests",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-08",
+      "summary": "Sierra engineer Allen Chen rebuilt role-based access controls for Pinecone, the company’s internal AI platform, in two days with Codex. He estimates the work would have taken him at least three months without it. Allen explains how Codex agents wrote pull requests in parallel and how he had Codex test each one in a br…",
+      "thumb": "https://i1.ytimg.com/vi/xs5EmF0Wg_g/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=xs5EmF0Wg_g"
+    }
+  ]
+}

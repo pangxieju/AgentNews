@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoGrid from '../components/VideoGrid';
+import { loadVideoMedia } from '../lib/media';
+import { type Lang, pathFor, t } from '../i18n/dict';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+const media = loadVideoMedia();
+const title = t(lang, 'video.title');
+const description = t(lang, 'video.lede');
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const updated = media.updated.slice(0, 10);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: new URL(H('/video/'), SITE).href,
+    isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href },
+  },
+  ...(media.items.length
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: title,
+          itemListElement: media.items.slice(0, 20).map((v, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: {
+              '@type': 'VideoObject',
+              name: v.title,
+              description: v.summary || v.title,
+              thumbnailUrl: v.thumb,
+              uploadDate: v.date,
+              embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+              url: v.url,
+            },
+          })),
+        },
+      ]
+    : []),
+];
+---
+<Base lang={lang} pageTitle={title} description={description} jsonLd={jsonLd}>
+  <header class="vid-head">
+    <div>
+      <span class="eyebrow">{t(lang, 'video.eyebrow')}</span>
+      <h1>{title}</h1>
+      <p class="lede">{t(lang, 'video.lede')}</p>
+    </div>
+    <dl class="snap-facts">
+      <div>
+        <dt>{t(lang, 'video.videosLabel')}</dt>
+        <dd data-count={String(media.items.length)}>{media.items.length}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'video.channelsLabel')}</dt>
+        <dd>{media.channels.length}</dd>
+      </div>
+      <div>
+        <dt>{t(lang, 'video.updatedLabel')}</dt>
+        <dd>{updated ? updated.slice(5) : '—'}</dd>
+      </div>
+    </dl>
+  </header>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>{t(lang, 'video.latest')}</h2>
+      <span class="muted">{t(lang, 'video.latestHint')}</span>
+    </div>
+    <VideoGrid client:load lang={lang} items={media.items} channels={media.channels} />
+  </section>
+
+  <div class="vid-cta">
+    <div>
+      <strong>{t(lang, 'video.ctaTitle')}</strong>
+      <p class="muted">{t(lang, 'video.ctaBody')}</p>
+    </div>
+    <div class="vid-cta-actions">
+      <a class="btn btn-primary" href={H('/podcast/')}>{t(lang, 'nav.podcast')}</a>
+      <a class="btn" href={H('/blog/')}>{t(lang, 'podcast.crossBlog')}</a>
+      <a class="btn" href={H('/bench/')}>{t(lang, 'podcast.crossBench')}</a>
+    </div>
+  </div>
+  <p class="vid-note mono">{t(lang, 'video.note')}</p>
+</Base>
+
+<style>
+.vid-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 40px;
+      align-items: end;
+      padding: 4px 0 18px;
+      border-bottom: 1px solid var(--rule-2);
+      margin-bottom: 18px;
+}
+.vid-head h1 { margin: 8px 0 10px; }
+.vid-head .lede { max-width: 76ch; }
+.vid-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 34px; padding: 20px 22px; border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--paper-2); }
+.vid-cta strong { font-size: 15px; letter-spacing: -0.02em; }
+.vid-cta p { margin-top: 4px; font-size: 12.5px; }
+.vid-cta > div:first-child { flex: 1; min-width: 240px; }
+.vid-cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.vid-note { margin-top: 26px; font: 10px/1.6 var(--mono); letter-spacing: 0.05em; color: var(--ink-4); }
+@media (max-width: 768px) {
+      .vid-head { grid-template-columns: 1fr; gap: 18px; }
+      .vid-head .lede { max-width: none; }
+}
+@media (max-width: 640px) {
+      .vid-cta { padding: 16px; }
+}
+</style>

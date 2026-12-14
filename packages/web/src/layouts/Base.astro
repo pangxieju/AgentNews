@@ -4,6 +4,7 @@ import { loadLatestScores, loadAgentsMeta } from '../lib/data';
 import { FOCUS_FORMS, isListed, rankUrl } from '../lib/shared';
 import PinTray from '../components/PinTray';
 import CommandPalette from '../components/CommandPalette';
+import { PODCASTS } from '../lib/podcasts';
 import {
   HTML_LANG,
   type Lang,
@@ -62,6 +63,7 @@ const NAV = [
   { key: 'news', href: '/news/' },
   { key: 'blog', href: '/blog/' },
   { key: 'podcast', href: '/podcast/' },
+  { key: 'video', href: '/video/' },
   { key: 'board', href: '/top/open/all/month/' },
   { key: 'bench', href: '/bench/' },
   { key: 'usage', href: '/usage/' },
@@ -88,6 +90,13 @@ const searchPages = [
   { h: pathFor(lang, '/news/'), l: t(lang, 'nav.news'), k: t(lang, 'news.eyebrow'), a: 'AI news daily' },
   { h: pathFor(lang, '/blog/'), l: t(lang, 'blog.title'), k: t(lang, 'nav.blog'), a: 'Blog field notes' },
   { h: pathFor(lang, '/podcast/'), l: t(lang, 'podcast.title'), k: t(lang, 'nav.podcast'), a: 'Podcast listening list' },
+  { h: pathFor(lang, '/video/'), l: t(lang, 'video.title'), k: t(lang, 'nav.video'), a: 'AI video talks' },
+  ...PODCASTS.map((show) => ({
+    h: pathFor(lang, `/podcast/${show.slug}/`),
+    l: show.name,
+    k: t(lang, 'nav.podcast'),
+    a: `${show.hosts} ${show.tags.join(' ')}`,
+  })),
   { h: pathFor(lang, '/best/coding/'), l: t(lang, 'nav.bestCoding'), k: t(lang, 'best.crumb'), a: 'Best coding agents' },
   { h: pathFor(lang, '/best/research/'), l: t(lang, 'nav.bestResearch'), k: t(lang, 'best.crumb'), a: 'Best research agents' },
   { h: pathFor(lang, '/best/automation/'), l: t(lang, 'nav.bestAutomation'), k: t(lang, 'best.crumb'), a: 'Best automation agents' },
@@ -128,6 +137,7 @@ const NAV_ICONS = [
   'M2.5 3.4h4.4v4.4H2.5zM8.1 3.4h5.4v1.5H8.1zM8.1 6.3h5.4v1.5H8.1zM2.5 9.3h11v1.5h-11zM2.5 11.9h7.6v1.5H2.5z',
   'M12.1 1.5l2.4 2.4-1.6 1.6-2.4-2.4zM9.8 3.8l2.4 2.4-7.3 7.3H2.5v-2.4z',
   'M8 1.3a2.6 2.6 0 0 1 2.6 2.6v4.2a2.6 2.6 0 1 1-5.2 0V3.9A2.6 2.6 0 0 1 8 1.3zM3.6 7.6h1.4a3 3 0 0 0 6 0h1.4a4.4 4.4 0 0 1-3.7 4.3V14h2.3v1.4H5v-1.4h2.3v-2.1A4.4 4.4 0 0 1 3.6 7.6z',
+  'M1.5 4.2a1.7 1.7 0 0 1 1.7-1.7h5.2v11H3.2a1.7 1.7 0 0 1-1.7-1.7zM9.9 2.5l4.1-1v13l-4.1-1z',
   'M2.5 13.5h2.4V7.2H2.5zM6.8 13.5h2.4V2.5H6.8zM11.1 13.5h2.4V9.4h-2.4z',
   'M6.2 2.2h3.6v1.1l-1 .9v4l3.7 5.6a1 1 0 0 1-.8 1.6H4.3a1 1 0 0 1-.8-1.6l3.7-5.6v-4l-1-.9z',
   'M1.5 8.2h2.7L6 3.4l2.9 9.2 1.8-4.4h3.8',
@@ -152,6 +162,12 @@ const NAV_ICONS = [
     <meta name="theme-color" content="#f7eee3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0e0716" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {base.startsWith('/video') && (
+      <>
+        <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+      </>
+    )}
     <ClientRouter />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="zh-CN" href={zhHref} />
@@ -1021,6 +1037,27 @@ h3 { font-size: 14.5px; }
 .rail-tools { display: flex; align-items: center; justify-content: space-between; padding: 0 8px; }
 .rail-links { display: flex; gap: 12px; padding: 0 8px; font-size: 10.5px; color: var(--ink-4); }
 .rail-links a:hover { color: var(--ink-2); }
+@media (min-width: 1025px) and (max-height: 940px) {
+      .rail { gap: 8px; padding: 12px 10px 10px; }
+      .rail-brand { padding: 2px 8px 0; }
+      .rail-nav a { padding: 5px 8px; }
+      .rail-task { padding: 4px 8px; }
+      .rail-group { gap: 0; }
+      .rail-forms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 4px; }
+      .rail-forms .rail-label { grid-column: 1 / -1; }
+      .rail-forms a { padding: 3px 6px; font-size: 11.5px; }
+      .rail-forms a b { font-size: 9px; }
+      .rail-snap { display: none; }
+      .rail-foot { gap: 6px; padding-top: 8px; }
+}
+@media (min-width: 1025px) and (max-height: 760px) {
+      .rail-snap, .rail-links { display: none; }
+      .rail-group:not(.rail-forms) { display: none; }
+}
+@media (min-width: 1025px) and (max-height: 700px) {
+      .rail { gap: 6px; padding: 8px; }
+      .rail-foot { gap: 4px; padding-top: 6px; }
+}
 .segmented { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--rule-2); border-radius: 5px; background: var(--paper-2); }
 .segmented a, .segmented button { padding: 3px 8px; border-radius: 3px; border: 0; background: none; font: 500 11px/1.4 var(--sans); color: var(--ink-3); cursor: pointer; }
 .segmented a:hover, .segmented button:hover { color: var(--ink); background: var(--paper-3); text-decoration: none; }
@@ -1567,6 +1604,16 @@ main { padding-top: 26px; }
 .blog-card-ex { font-size: 12.5px; line-height: 1.6; color: var(--ink-3); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .blog-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 6px; }
 
+/* podcast art / CTA are shared by the index and show pages */
+.pod-art { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 10px; background: var(--sunset); color: #220914; border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); box-shadow: 2px 2px 0 var(--sticker); font: 400 18px/1 var(--display); letter-spacing: 0.02em; transform: rotate(-3deg); }
+.pod-why-label { display: inline-block; margin-right: 7px; font: 600 9px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.pod-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 34px; padding: 20px 22px; border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--paper-2); }
+.pod-cta strong { font-size: 15px; letter-spacing: -0.02em; }
+.pod-cta p { margin-top: 4px; font-size: 12.5px; }
+.pod-cta > div:first-child { flex: 1; min-width: 240px; }
+.pod-cta-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pod-note { margin-top: 26px; font: 10px/1.6 var(--mono); letter-spacing: 0.05em; color: var(--ink-4); }
+
     
     </style>
   </head>
@@ -1703,6 +1750,7 @@ main { padding-top: 26px; }
               <a href={pathFor(lang, '/news/')}>{t(lang, 'nav.news')}</a>
               <a href={pathFor(lang, '/blog/')}>{t(lang, 'nav.blog')}</a>
               <a href={pathFor(lang, '/podcast/')}>{t(lang, 'nav.podcast')}</a>
+              <a href={pathFor(lang, '/video/')}>{t(lang, 'nav.video')}</a>
               <a href={pathFor(lang, '/about/')}>{t(lang, 'footer.method')}</a>
               <a href={pathFor(lang, '/data/')}>{t(lang, 'footer.data')}</a>
               <a href="/feed.xml">{t(lang, 'footer.rss')}</a>
@@ -1720,7 +1768,7 @@ main { padding-top: 26px; }
         <span>{t(lang, 'nav.index')}</span>
       </a>
       <a href={pathFor(lang, '/top/open/all/month/')} aria-current={base.startsWith('/top') ? 'page' : undefined}>
-        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[4]} /></svg>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[5]} /></svg>
         <span>{t(lang, 'nav.board')}</span>
       </a>
       <a href={pathFor(lang, '/news/')} aria-current={isActive('/news/') ? 'page' : undefined}>
@@ -1728,7 +1776,7 @@ main { padding-top: 26px; }
         <span>{t(lang, 'nav.news')}</span>
       </a>
       <a href={pathFor(lang, '/compare/')} aria-current={isActive('/compare/') ? 'page' : undefined}>
-        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[7]} /></svg>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d={NAV_ICONS[8]} /></svg>
         <span>{t(lang, 'nav.compare')}</span>
       </a>
       <button type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">

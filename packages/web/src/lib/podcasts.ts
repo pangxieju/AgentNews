@@ -1,4 +1,4 @@
-import type { Lang } from '../i18n/dict';
+import { type Lang, t } from '../i18n/dict';
 
 /**
  * 播客收听清单（人工策划，非搬运）。
@@ -55,15 +55,15 @@ export const PODCASTS: PodcastShow[] = [
     why: ['想听研究进展和技术细节时听。', 'Listen for research progress and technical depth.'],
   },
   {
-    slug: 'gradient-dissent',
-    name: 'Gradient Dissent',
-    mark: 'GD',
-    hosts: 'Lukas Biewald · Weights & Biases',
+    slug: 'mlst',
+    name: 'Machine Learning Street Talk',
+    mark: 'ML',
+    hosts: 'Tim Scarfe & Keith Duggar',
     topic: 'models',
-    tags: ['mlops', 'teams', 'production'],
-    site: 'https://wandb.ai/site/gradient-dissent',
-    focus: ['机器学习从业者的工程与组织经验：实验、监控、把模型送进生产。', 'ML practitioners on experiments, monitoring and getting models into production.'],
-    why: ['关心团队怎么把模型跑稳时听。', 'Listen if you care how teams keep models running.'],
+    tags: ['research', 'philosophy', 'interviews'],
+    site: 'https://www.mlst.ai/',
+    focus: ['长篇深挖模型、认知与评测：研究者之间的辩论，而不是产品宣讲。', 'Long-form debates on models, cognition and evaluation — researchers arguing, not product pitches.'],
+    why: ['想把“模型到底会不会推理”想清楚时听。', 'Listen when you want to think through whether models actually reason.'],
   },
   {
     slug: 'msr-podcast',
@@ -119,3 +119,14 @@ export const podcastTopicLabel = (lang: Lang, topic: PodcastTopic): string => {
 
 export const showFocus = (s: PodcastShow, lang: Lang): string => s.focus[lang === 'zh' ? 0 : 1];
 export const showWhy = (s: PodcastShow, lang: Lang): string => s.why[lang === 'zh' ? 0 : 1];
+
+const enc = encodeURIComponent;
+export const podcastPlatformLinks = (
+  lang: Lang,
+  show: PodcastShow,
+): { label: string; href: string }[] => [
+  { label: t(lang, 'podcast.official'), href: show.site },
+  { label: 'Apple', href: `https://podcasts.apple.com/us/search?term=${enc(show.name)}` },
+  { label: 'Spotify', href: `https://open.spotify.com/search/${enc(show.name)}` },
+  { label: 'YouTube', href: `https://www.youtube.com/results?search_query=${enc(`${show.name} podcast`)}` },
+];

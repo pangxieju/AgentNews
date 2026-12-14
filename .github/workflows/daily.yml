@@ -112,6 +112,13 @@ jobs:
         continue-on-error: true
         run: pnpm news:refresh
 
+      # 每日媒体：播客 RSS 取最近单集、YouTube 频道 RSS 取最新视频
+      # 失败不阻断：保留上一次的 data/media，站点照常构建
+      - name: Refresh podcast and video feeds
+        if: steps.pre.outputs.deployed != 'true'
+        continue-on-error: true
+        run: pnpm media:refresh
+
       - name: Commit snapshots
         if: steps.pre.outputs.deployed != 'true'
         run: |

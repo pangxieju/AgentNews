@@ -15,9 +15,12 @@ import News from '../views/News.astro';
 import Blog from '../views/Blog.astro';
 import BlogPost from '../views/BlogPost.astro';
 import Podcast from '../views/Podcast.astro';
+import PodcastShow from '../views/PodcastShow.astro';
+import Video from '../views/Video.astro';
 import NotFound from '../views/NotFound.astro';
 import { NEWS_CATEGORIES, type NewsCategory } from '../lib/news';
 import { BLOG_CATEGORIES, BLOG_POSTS, findPost, type BlogCategory } from '../lib/blog';
+import { PODCASTS } from '../lib/podcasts';
 import { loadBench, loadLatestScores } from '../lib/data';
 import { FOCUS_FORMS, GRANS_UI, isListed } from '../lib/shared';
 import { JOB_IDS, isJobId } from '../lib/jobs';
@@ -51,6 +54,8 @@ export function getStaticPaths() {
     ...BLOG_CATEGORIES.map((c) => `blog/${c}`),
     ...BLOG_POSTS.map((p) => `blog/${p.slug}`),
     'podcast',
+    ...PODCASTS.map((s) => `podcast/${s.slug}`),
+    'video',
     ...benchModels.map((m) => `bench/${m.id}`),
   ];
   return paths.flatMap((p) => [
@@ -78,11 +83,12 @@ const IS_UNKNOWN =
     a !== 'best' &&
     a !== 'news' &&
     a !== 'blog' &&
-    a !== 'podcast') ||
+    a !== 'podcast' &&
+    a !== 'video') ||
   (a === 'usage' && b !== undefined && b !== 'models') ||
   (a === 'best' && !isJobId(b)) ||
   (a === 'news' && b !== undefined && !(NEWS_CATEGORIES as readonly string[]).includes(b)) ||
-  (a === 'podcast' && b !== undefined) ||
+  (a === 'podcast' && b !== undefined && !PODCASTS.some((s) => s.slug === b)) ||
   (a === 'blog' && c !== undefined) ||
   (a === 'blog' &&
     b !== undefined &&
@@ -115,5 +121,7 @@ const IS_UNKNOWN =
   <BlogPost lang={lang} slug={b} />
 )}
 {a === 'podcast' && b === undefined && <Podcast lang={lang} />}
+{a === 'podcast' && b !== undefined && <PodcastShow lang={lang} slug={b} />}
+{a === 'video' && b === undefined && <Video lang={lang} />}
 {a === 'vs' && pair !== null && <Vs lang={lang} aSlug={pair.a} bSlug={pair.b} />}
 {IS_UNKNOWN && <NotFound lang={lang} />}
