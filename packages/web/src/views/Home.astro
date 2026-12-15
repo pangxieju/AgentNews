@@ -111,7 +111,7 @@ const latestEpisodes = PODCASTS.flatMap((show) =>
   (podMedia.shows[show.slug]?.episodes ?? []).slice(0, 2).map((ep) => ({ show, ep })),
 )
   .sort((a, b) => b.ep.date.localeCompare(a.ep.date))
-  .slice(0, 3);
+  .slice(0, 4);
 const recentEvents = (() => {
   const seen = new Set<string>();
   const out: AgentEvent[] = [];
@@ -614,11 +614,12 @@ const jsonLd = [
 }
 /* 首页视频 / 播客模块（新增，排在新闻之前） */
 .home-media { margin-top: 30px; }
-.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-.media-panel { padding: 14px 14px 8px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); min-width: 0; }
+.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.media-panel { display: flex; flex-direction: column; padding: 14px 14px 8px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); min-width: 0; }
 .media-panel .section-title { margin-bottom: 9px; padding-bottom: 8px; }
 .media-panel .section-title h2 { font-size: 16px; }
-.vid-mini-list, .pod-mini-list { display: flex; flex-direction: column; }
+.vid-mini-list, .pod-mini-list { flex: 1; display: flex; flex-direction: column; }
+.vid-mini, .pod-mini { flex: 1; }
 .vid-mini { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--rule); color: var(--ink); }
 .vid-mini:first-child, .pod-mini:first-child { border-top: 0; }
 .vid-mini img { width: 120px; height: 68px; object-fit: cover; border-radius: var(--r-xs); border: 1px solid var(--rule-2); display: block; background: var(--paper-3); }

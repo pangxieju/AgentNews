@@ -1547,9 +1547,14 @@ main { padding-top: 26px; }
 .masthead { padding-bottom: 20px; }
 .masthead::after { top: 8px; right: 6px; }
 
-/* panels hug their own content instead of stretching to a taller neighbour */
-.split, .board-strip { align-items: start; }
+/* split pair share one row height; inner lists distribute so neither panel looks half-empty */
+.split { align-items: stretch; }
+.board-strip { align-items: start; }
 .split > *, .board-strip > * { min-width: 0; }
+.split .panel { display: flex; flex-direction: column; }
+.split .panel-body { flex: 1; display: flex; flex-direction: column; }
+.split .panel-body > .week-row { flex: 1; align-items: center; }
+.split .panel-body > .movers-grid { flex: 1; grid-auto-rows: 1fr; align-items: center; }
 .panel-head { flex-wrap: wrap; row-gap: 4px; align-items: baseline; }
 .panel[aria-labelledby='movers-title'] .panel-head > span:last-child { white-space: nowrap; }
 
