@@ -3,7 +3,7 @@
 - 审查范围：`packages/web`（layouts / views / components / pages / stats 函数）
 - 依据：Vercel Web Interface Guidelines（skill 内置快照 `434b7f9`）
 - 日期：2026-12-15
-- 结果：**已修复 180 处；判定无需改/有风险 60 处**，合计约 240 个审查点
+- 结果：**已修复 179 处；判定无需改/有风险 60 处**，合计约 240 个审查点
 - 验证：`astro check` 0 errors / 0 warnings；`pnpm build` 695 页通过；functions `tsc --noEmit` 通过
 
 > 行号为改动后行号。`FIX` = 已修改；`SKIP` = 评估后保留（附原因）。
