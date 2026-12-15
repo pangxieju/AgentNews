@@ -865,7 +865,10 @@ nav a.on { background:var(--sunset); color:#220914; border-color:color-mix(in sr
 .bar { width:70%; background:var(--sunset); border:1px solid var(--ink); border-bottom:0; }
 .count { font:9px var(--mono); color:var(--ink-3); margin-bottom:2px; }
 .date { font:9px var(--mono); color:var(--ink-4); margin-top:4px; white-space:nowrap; transform:rotate(-45deg); transform-origin:top left; height:26px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; margin-top:12px; align-items:start; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; margin-top:12px; align-items:stretch; grid-auto-rows:1fr; }
+.grid > .panel { display:flex; flex-direction:column; }
+.grid > .panel > .hours { flex:1; height:auto; min-height:150px; }
+.grid > .panel > .hours.mounted { flex:1; height:auto; min-height:150px; }
 .panel { border:1px solid var(--rule); border-radius:var(--r); background:var(--paper-2); padding:14px 16px; min-width:0; overflow-x:auto; }
 .panel.wide { grid-column:1 / -1; }
 .panel h2 { position:relative; font:700 15px var(--sans); letter-spacing:-.01em; text-transform:none; color:var(--ink); padding:0 0 9px 14px; border-bottom:1px solid var(--rule); margin-bottom:8px; }
@@ -911,9 +914,9 @@ table.dt { width:100%; border-collapse:collapse; font-size:12.5px; }
 .hours.mounted { height:150px; padding:10px 0 0; }
 .chart.mounted canvas, .hours.mounted canvas { display:block; width:100% !important; height:100% !important; }
 footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--rule); font:10px/1.7 var(--mono); color:var(--ink-4); }
-@media (max-width:760px){ .mapgrid{grid-template-columns:1fr} .dt td,.dt th{padding-left:3px;padding-right:3px} }
+@media (max-width:760px){ .mapgrid{grid-template-columns:1fr} .dt td,.dt th{padding-left:3px;padding-right:3px} .grid{grid-auto-rows:auto;align-items:start} .grid > .panel{display:block} .grid > .panel > .hours{flex:none;height:150px;min-height:0} .grid > .panel > .hours.mounted{flex:none;height:150px;min-height:0} }
 @media (max-width:620px){ .cards{grid-template-columns:repeat(2,1fr)} }
-@media (max-width:560px){ body{padding:18px 12px 36px} h1{font-size:23px} h1 b{width:32px;height:32px;font-size:16px} .chart{height:175px;gap:1px;padding:12px 12px 4px} .chart.mounted{height:175px;padding:12px 12px 4px} .hours{height:140px} .hours.mounted{height:140px;padding:10px 0 0} .date{display:none} .cards{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ body{padding:18px 12px 36px} h1{font-size:23px} h1 b{width:32px;height:32px;font-size:16px} .chart{height:175px;gap:1px;padding:12px 12px 4px} .chart.mounted{height:175px;padding:12px 12px 4px} .hours{height:140px} .hours.mounted{height:140px;padding:10px 0 0} .grid > .panel > .hours{height:140px} .grid > .panel > .hours.mounted{height:140px} .date{display:none} .cards{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
@@ -947,11 +950,13 @@ ${mapPanel}
   ${table('访问时段（北京时间）', `<div class="hours" id="hour-chart" role="img" aria-label="24 小时访问时段分布图">${hourBars}</div>`, '暂无数据')}
 </div>
 <div class="grid">
-  ${table('内容类型表现', kinds, '暂无内容数据')}
-  ${table('阅读深度 Top（按总停留）', deepRead, '还没有停留数据，部署后新的访问会开始上报')}
+  ${table('内容类型表现', kinds, '暂无内容数据', ' wide')}
 </div>
 <div class="grid">
   ${table('页面 Top · 浏览 / 停留 / 读完率', pages)}
+  ${table('阅读深度 Top（按总停留）', deepRead, '还没有停留数据，部署后新的访问会开始上报')}
+</div>
+<div class="grid">
   ${table('入口页 · 首屏落在哪里', entries, '暂无数据')}
   ${table('离开页 · 最后看的是哪页', exits, '暂无数据')}
 </div>
