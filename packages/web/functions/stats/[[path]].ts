@@ -3,7 +3,7 @@
  *
  * - HTTP Basic Auth 保护，凭据来自 Pages 环境变量 STATS_USER / STATS_PASS 或 D1 stats_auth
  * - 直接读 D1 events 表，不落任何新的埋点
- * - ?days=7|30|90 切换窗口，?format=json 返回同一份数据
+ * - ?days=7|30|90 切换窗口，?lang=zh|en 切换语言（默认中文），?format=json 返回同一份数据
  * - 不缓存、不索引、不引用外部资源
  */
 import { MAP_H, MAP_W, WORLD } from './_world';
@@ -106,28 +106,246 @@ const normalizePath = (p: unknown): string => {
   return value.replace(/\/$/, '');
 };
 
-const kindOf = (path: string): string => {
+type Lang = 'zh' | 'en';
+
+const ZH = {
+  tagline: '私有统计',
+  skip: '跳到主要内容',
+  rangeLabel: '统计时间范围',
+  sub: (r: string, t: string) => `${r} · 按北京时间分日 · 环比为等长上一周期 · 生成于 ${t}（北京时间）`,
+  cards: {
+    views: '页面浏览',
+    viewsS: (s: number) => `近 ${s} 个会话`,
+    visitors: '独立访客',
+    visitorsS: (a: number, d: number) => `${a} / ${d} 天有访问`,
+    sessions: '会话',
+    sessionsS: (p: string) => `人均 ${p} 页`,
+    dwell: '平均停留',
+    dwellS: '每次页面浏览',
+    read: '读完率',
+    readS: '滚动 ≥ 75% 的页面',
+    bounce: '单页会话',
+    decision: '决策会话',
+    decisionS: (p: string) => `决策率 ${p}`,
+    outbound: '外链点击',
+    outboundS: (c: string) => `对比 ${c} 次`,
+    plays: '站内播放',
+    playsS: '播客 + 视频',
+    search: '搜索选中',
+    searchS: (s: string) => `订阅 ${s}`,
+  },
+  delta: {
+    flat: '→ 持平',
+    prev: '较上期 —',
+    unit: (v: number, up: boolean, unit: 'rel' | 'pp') => `${up ? '▲' : '▼'} ${up ? '+' : ''}${v.toFixed(1)}${unit === 'pp' ? 'pp' : '%'}`,
+  },
+  chartAria: '每日页面浏览与会话趋势图',
+  hoursTitle: '访问时段（北京时间）',
+  hoursAria: '24 小时访问时段分布图',
+  mapTitle: '国家 / 地区分布',
+  mapSvgAria: '访问来源世界地图，有流量的国家/地区高亮',
+  mapLabel: (n: number) => `颜色越深 = 会话越多 · 共 ${n} 个地区`,
+  deviceTitle: '设备：移动端 vs 电脑端',
+  deviceSub: '设备型号占比 · 环比上期',
+  splitAria: (m: string, d: string) => `移动端 ${m}%，电脑端 ${d}%`,
+  legendMobile: '手机 / 平板',
+  legendDesktop: '电脑',
+  legendUnknown: '未知',
+  mobile: '移动端',
+  desktop: '电脑端',
+  typeMobile: '移动',
+  typeDesktop: '电脑',
+  typeUnknown: '未知',
+  devName: { m: '手机', t: '平板', d: '桌面', '??': '未知' } as Record<string, string>,
+  modelUnknown: (n: string) => `${n}（未识别型号）`,
+  deviceUnknown: '未知设备',
+  linuxDesktop: 'Linux 桌面',
+  noDevice: '暂无设备数据',
+  noModels: '暂无型号数据',
+  pagesTitle: '页面 Top · 浏览 / 停留 / 读完率',
+  deepTitle: '阅读深度 Top（按总停留）',
+  deepEmpty: '还没有停留数据，部署后新的访问会开始上报',
+  entriesTitle: '入口页 · 首屏落在哪里',
+  exitsTitle: '离开页 · 最后看的是哪页',
+  kindsTitle: '内容类型表现',
+  kindsWide: 'wide',
+  refsTitle: '来源域名',
+  langTitle: '语言',
+  utmTitle: '活动来源（UTM）',
+  searchTitle: '搜索词',
+  outTitle: '外链 Top',
+  playTitle: '站内播放',
+  emptyGeneric: '暂无数据',
+  noRefs: '暂无外部来源',
+  noUtm: '暂无活动参数',
+  noSearch: '暂无搜索选中',
+  noOut: '暂无外链点击',
+  noPlay: '暂无播放',
+  th: {
+    page: '页面', views: '浏览', dwell: '平均停留', read: '读完率',
+    totalDwell: '总停留', avg: '平均', kind: '内容类型',
+    entry: '首屏入口页', exit: '最后离开页', sessions: '会话',
+    deviceModel: '设备 / 型号', share: '占比', wow: '环比',
+    country: '国家 / 地区', lang: '语言', value: '数值',
+  },
+  list: {
+    sessionsViews: (s: string, v: string) => `${s} 会话 · ${v} 浏览`,
+    views: (v: string) => `${v} 浏览`,
+    selected: (v: string) => `${v} 选中`,
+    clicks: (v: string) => `${v} 点击`,
+    times: (v: string) => `${v} 次`,
+    zh: '中文', en: 'English', unknown: '未知',
+  },
+  tooltip: {
+    times: (v: string) => `${v} 次`,
+    views: (v: string) => `${v} 次浏览`,
+    hours: (h: string) => `${h}:00–${h}:59（北京时间）`,
+  },
+  chart: {
+    views: '浏览',
+    sessions: '会话',
+    hoursTitle: '访问时段分布（北京时间）',
+  },
+  langName: '中文',
+  dayTitles: (d: string, v: number, s: number) => `${d} · ${v} 次 · ${s} 会话`,
+  hourTitles: (h: string, v: number) => `${h}:00–${h}:59（北京时间）· ${v} 次浏览`,
+  footer: '数据源：Cloudflare D1 · events 表，保留 90 天。此页面不缓存、不索引，仅限 Basic Auth 账号访问。',
+  footer2: '停留时长在页面离开或切换时上报（仅统计可见时间），设备型号由浏览器 UA 归类后只保存型号名；修改密码运行 node ops/set-stats-password.mjs。',
+};
+
+const EN: typeof ZH = {
+  tagline: 'Private Stats',
+  skip: 'Skip to main content',
+  rangeLabel: 'Stats range',
+  sub: (r: string, t: string) => `${r} · daily by Beijing time · compare vs equal-length previous period · generated at ${t} (Beijing)`,
+  cards: {
+    views: 'Page Views',
+    viewsS: (s: number) => `${s} sessions`,
+    visitors: 'Unique Visitors',
+    visitorsS: (a: number, d: number) => `${a} / ${d} days active`,
+    sessions: 'Sessions',
+    sessionsS: (p: string) => `${p} pages / session`,
+    dwell: 'Avg Dwell',
+    dwellS: 'per page view',
+    read: 'Read-Through',
+    readS: 'scrolled ≥ 75%',
+    bounce: 'Single-Page',
+    decision: 'Decision Sessions',
+    decisionS: (p: string) => `decision rate ${p}`,
+    outbound: 'Outbound Clicks',
+    outboundS: (c: string) => `vs ${c} compare`,
+    plays: 'Plays',
+    playsS: 'podcast + video',
+    search: 'Search Picks',
+    searchS: (s: string) => `${s} subscribes`,
+  },
+  delta: {
+    flat: '→ flat',
+    prev: 'vs prev —',
+    unit: (v: number, up: boolean, unit: 'rel' | 'pp') => `${up ? '▲' : '▼'} ${up ? '+' : ''}${v.toFixed(1)}${unit === 'pp' ? 'pp' : '%'}`,
+  },
+  chartAria: 'Daily page views and sessions trend',
+  hoursTitle: 'Visits by Hour (Beijing)',
+  hoursAria: '24-hour visits distribution',
+  mapTitle: 'Countries / Regions',
+  mapSvgAria: 'World map of traffic sources; countries with traffic highlighted',
+  mapLabel: (n: number) => `Darker = more sessions · ${n} regions`,
+  deviceTitle: 'Devices: Mobile vs Desktop',
+  deviceSub: 'Device model share · vs previous period',
+  splitAria: (m: string, d: string) => `Mobile ${m}%, desktop ${d}%`,
+  legendMobile: 'Phone / tablet',
+  legendDesktop: 'Desktop',
+  legendUnknown: 'Unknown',
+  mobile: 'Mobile',
+  desktop: 'Desktop',
+  typeMobile: 'Mobile',
+  typeDesktop: 'Desktop',
+  typeUnknown: 'Unknown',
+  devName: { m: 'Phone', t: 'Tablet', d: 'Desktop', '??': 'Unknown' },
+  modelUnknown: (n: string) => `${n} (model unknown)`,
+  deviceUnknown: 'Unknown device',
+  linuxDesktop: 'Linux desktop',
+  noDevice: 'No device data yet',
+  noModels: 'No model data yet',
+  pagesTitle: 'Top Pages · Views / Dwell / Read-Through',
+  deepTitle: 'Deep Reads Top (by total dwell)',
+  deepEmpty: 'No dwell data yet; new visits will report after deploy',
+  entriesTitle: 'Entry Pages · where sessions land',
+  exitsTitle: 'Exit Pages · what was viewed last',
+  kindsTitle: 'Content Types',
+  kindsWide: 'wide',
+  refsTitle: 'Referrers',
+  langTitle: 'Languages',
+  utmTitle: 'Campaigns (UTM)',
+  searchTitle: 'Search Queries',
+  outTitle: 'Top Outbound',
+  playTitle: 'On-site Plays',
+  emptyGeneric: 'No data yet',
+  noRefs: 'No external referrers',
+  noUtm: 'No campaign parameters',
+  noSearch: 'No search selections',
+  noOut: 'No outbound clicks',
+  noPlay: 'No plays',
+  th: {
+    page: 'Page', views: 'Views', dwell: 'Avg dwell', read: 'Read-through',
+    totalDwell: 'Total dwell', avg: 'Avg', kind: 'Type',
+    entry: 'Entry page', exit: 'Exit page', sessions: 'Sessions',
+    deviceModel: 'Device / model', share: 'Share', wow: 'WoW',
+    country: 'Country / region', lang: 'Language', value: 'Value',
+  },
+  list: {
+    sessionsViews: (s: string, v: string) => `${s} sessions · ${v} views`,
+    views: (v: string) => `${v} views`,
+    selected: (v: string) => `${v} picks`,
+    clicks: (v: string) => `${v} clicks`,
+    times: (v: string) => `${v}×`,
+    zh: '中文', en: 'English', unknown: 'Unknown',
+  },
+  tooltip: {
+    times: (v: string) => `${v}×`,
+    views: (v: string) => `${v} views`,
+    hours: (h: string) => `${h}:00–${h}:59 (Beijing)`,
+  },
+  chart: {
+    views: 'Views',
+    sessions: 'Sessions',
+    hoursTitle: 'Visits by hour (Beijing)',
+  },
+  langName: 'English',
+  dayTitles: (d: string, v: number, s: number) => `${d} · ${v} views · ${s} sessions`,
+  hourTitles: (h: string, v: number) => `${h}:00–${h}:59 (Beijing) · ${v} views`,
+  footer: 'Source: Cloudflare D1 events table, 90-day retention. Not cached, not indexed, Basic Auth only.',
+  footer2: 'Dwell is reported on page leave/switch (visible time only); device models are classified from the browser UA and stored as the model name only; run node ops/set-stats-password.mjs to change the password.',
+};
+
+const LANGS: Record<Lang, typeof ZH> = { zh: ZH, en: EN };
+
+const langFrom = (request: Request): Lang =>
+  new URL(request.url).searchParams.get('lang') === 'en' ? 'en' : 'zh';
+
+const kindOf = (path: string, lang: Lang): string => {
   const s = path.replace(/^\/zh(?=\/|$)/, '') || '/';
-  if (s === '/') return '首页';
-  if (/^\/agent\//.test(s)) return 'Agent 详情';
-  if (s === '/agents') return 'Agent 列表';
-  if (/^\/news\//.test(s)) return '新闻详情';
-  if (s === '/news') return '新闻列表';
-  if (/^\/blog\//.test(s)) return '博客详情';
-  if (s === '/blog') return '博客列表';
-  if (/^\/podcast\//.test(s)) return '播客详情';
-  if (s === '/podcast') return '播客列表';
-  if (/^\/video\//.test(s)) return '视频详情';
-  if (s === '/video') return '视频列表';
-  if (s.startsWith('/compare')) return '对比';
-  if (s.startsWith('/top')) return '榜单';
-  if (s.startsWith('/bench')) return '基准';
-  if (s.startsWith('/usage')) return '价格/用量';
-  if (s.startsWith('/best')) return '推荐榜';
-  if (s.startsWith('/vs')) return 'VS 对比';
-  if (s.startsWith('/data')) return '数据';
-  if (s.startsWith('/about')) return '关于';
-  return '其他';
+  const zh = lang === 'zh';
+  if (s === '/') return zh ? '首页' : 'Home';
+  if (/^\/agent\//.test(s)) return zh ? 'Agent 详情' : 'Agent detail';
+  if (s === '/agents') return zh ? 'Agent 列表' : 'Agent list';
+  if (/^\/news\//.test(s)) return zh ? '新闻详情' : 'News detail';
+  if (s === '/news') return zh ? '新闻列表' : 'News list';
+  if (/^\/blog\//.test(s)) return zh ? '博客详情' : 'Blog detail';
+  if (s === '/blog') return zh ? '博客列表' : 'Blog list';
+  if (/^\/podcast\//.test(s)) return zh ? '播客详情' : 'Podcast detail';
+  if (s === '/podcast') return zh ? '播客列表' : 'Podcast list';
+  if (/^\/video\//.test(s)) return zh ? '视频详情' : 'Video detail';
+  if (s === '/video') return zh ? '视频列表' : 'Video list';
+  if (s.startsWith('/compare')) return zh ? '对比' : 'Compare';
+  if (s.startsWith('/top')) return zh ? '榜单' : 'Ranks';
+  if (s.startsWith('/bench')) return zh ? '基准' : 'Bench';
+  if (s.startsWith('/usage')) return zh ? '价格/用量' : 'Usage';
+  if (s.startsWith('/best')) return zh ? '推荐榜' : 'Best-of';
+  if (s.startsWith('/vs')) return zh ? 'VS 对比' : 'VS';
+  if (s.startsWith('/data')) return zh ? '数据' : 'Data';
+  if (s.startsWith('/about')) return zh ? '关于' : 'About';
+  return zh ? '其他' : 'Other';
 };
 
 type Row = Record<string, unknown>;
@@ -211,7 +429,7 @@ const splitDevices = (rows: DeviceRow[]): DeviceSplit => {
   return out;
 };
 
-const buildReport = async (env: Env, days: number) => {
+const buildReport = async (env: Env, days: number, lang: Lang = 'zh') => {
   const until = Date.now();
   const since = until - days * DAY;
   const prevUntil = since;
@@ -412,13 +630,13 @@ const buildReport = async (env: Env, days: number) => {
 
   const kindMap = new Map<string, { kind: string; views: number; ms: number; segs: number; full: number }>();
   for (const [p, views] of pageMap) {
-    const kind = kindOf(p);
+    const kind = kindOf(p, lang);
     const hit = kindMap.get(kind) ?? { kind, views: 0, ms: 0, segs: 0, full: 0 };
     hit.views += views;
     kindMap.set(kind, hit);
   }
   for (const [p, s] of stayMap) {
-    const kind = kindOf(p);
+    const kind = kindOf(p, lang);
     const hit = kindMap.get(kind) ?? { kind, views: 0, ms: 0, segs: 0, full: 0 };
     hit.ms += s.ms;
     hit.segs += s.segs;
@@ -439,14 +657,15 @@ const buildReport = async (env: Env, days: number) => {
   const curMobileShare = curKnown ? curSplit.mobile / curKnown : 0;
   const prevMobileShare = prevKnown ? prevSplit.mobile / prevKnown : 0;
 
-  const devName: Record<string, string> = { m: '手机', t: '平板', d: '桌面', '??': '未知' };
+  const TL = LANGS[lang];
+  const devName: Record<string, string> = { ...TL.devName };
   const typeOf = (d: string): 'mobile' | 'desktop' | 'unknown' =>
     d === 'm' || d === 't' ? 'mobile' : d === 'd' ? 'desktop' : 'unknown';
   const modelLabel = (d: string, m: string): string => {
     if (!m || m === '??') {
-      return d === '??' ? '未知设备' : `${devName[d] ?? d}（未识别型号）`;
+      return d === '??' ? TL.deviceUnknown : TL.modelUnknown(devName[d] ?? d);
     }
-    if (d === 'd') return m === 'Mac' ? 'macOS' : m === 'Windows' ? 'Windows' : m === 'Linux' ? 'Linux 桌面' : m;
+    if (d === 'd') return m === 'Mac' ? 'macOS' : m === 'Windows' ? 'Windows' : m === 'Linux' ? TL.linuxDesktop : m;
     return m;
   };
   const modelMap = new Map<string, { key: string; type: string; label: string; views: number; prev: number }>();
@@ -525,30 +744,33 @@ const buildReport = async (env: Env, days: number) => {
 
 type Report = Awaited<ReturnType<typeof buildReport>>;
 
-const regionNames = (() => {
+type RegionNameOf = { of: (code: string) => string | undefined };
+
+const regionNames: Record<Lang, RegionNameOf | null> = (() => {
   try {
     const DN = (
       Intl as unknown as {
-        DisplayNames?: new (locales: string[], opts: { type: string }) => { of: (code: string) => string | undefined };
+        DisplayNames?: new (locales: string[], opts: { type: string }) => RegionNameOf;
       }
     ).DisplayNames;
-    return DN ? new DN(['zh-CN'], { type: 'region' }) : null;
+    return DN ? { zh: new DN(['zh-CN'], { type: 'region' }), en: new DN(['en-US'], { type: 'region' }) } : { zh: null, en: null };
   } catch {
-    return null;
+    return { zh: null, en: null };
   }
 })();
-const countryName = (code: string): string => {
-  if (code === '??') return '未知';
+const countryName = (code: string, lang: Lang = 'zh'): string => {
+  if (code === '??') return lang === 'zh' ? '未知' : 'Unknown';
   try {
-    return regionNames?.of(code) || code;
+    return regionNames[lang]?.of(code) || code;
   } catch {
     return code;
   }
 };
 
-const deltaSpan = (value: number | null, unit: 'rel' | 'pp', invert = false): string => {
-  if (value === null || !Number.isFinite(value)) return '<span class="delta flat">较上期 —</span>';
-  if (Math.abs(value) < 0.05) return '<span class="delta flat">→ 持平</span>';
+const deltaSpan = (value: number | null, unit: 'rel' | 'pp', lang: Lang = 'zh', invert = false): string => {
+  if (value === null || !Number.isFinite(value))
+    return `<span class="delta flat">${lang === 'zh' ? '较上期 —' : 'vs prev —'}</span>`;
+  if (Math.abs(value) < 0.05) return `<span class="delta flat">${lang === 'zh' ? '→ 持平' : '→ flat'}</span>`;
   const up = value > 0;
   const good = invert ? !up : up;
   return `<span class="delta ${good ? 'good' : 'bad'}">${up ? '▲' : '▼'} ${up ? '+' : ''}${value.toFixed(1)}${unit === 'pp' ? 'pp' : '%'}</span>`;
@@ -578,7 +800,7 @@ const listRows = (rows: { label: string; value: string }[]): string => {
     .join('')}</tbody></table>`;
 };
 
-const renderMap = (report: Report): string => {
+const renderMap = (report: Report, lang: Lang): string => {
   const { countries } = report;
   const data = new Map(countries.filter((c) => c.country.length === 2).map((c) => [c.country, c]));
   const maxSessions = Math.max(...countries.map((c) => c.sessions), 1);
@@ -587,7 +809,7 @@ const renderMap = (report: Report): string => {
     const d = data.get(c.id);
     const op = d ? Math.min(0.95, 0.22 + 0.73 * Math.sqrt(d.sessions / maxSessions)) : 0;
     const title = d
-      ? `<title>${escapeHtml(countryName(c.id))} · ${fmt(d.views)} 浏览 · ${fmt(d.sessions)} 会话</title>`
+      ? `<title>${escapeHtml(countryName(c.id, lang))} · ${fmt(d.views)} ${lang === 'zh' ? '浏览' : 'views'} · ${fmt(d.sessions)} ${lang === 'zh' ? '会话' : 'sessions'}</title>`
       : '';
     return `<path d="${c.d}" class="cty${d ? ' lit' : ''}"${d ? ` style="fill-opacity:${op.toFixed(2)}"` : ''}>${title}</path>`;
   }).join('');
@@ -613,78 +835,80 @@ const renderMap = (report: Report): string => {
       }
       if (!pos) return '';
       const r = Math.min(110, 26 + Math.sqrt(c.sessions) * 9);
-      return `<circle cx="${pos[0]}" cy="${pos[1]}" r="${r.toFixed(0)}" class="dot"><title>${escapeHtml(countryName(c.country))} · ${fmt(c.views)} 浏览 · ${fmt(c.sessions)} 会话</title></circle>`;
+      return `<circle cx="${pos[0]}" cy="${pos[1]}" r="${r.toFixed(0)}" class="dot"><title>${escapeHtml(countryName(c.country, lang))} · ${fmt(c.views)} ${lang === 'zh' ? '浏览' : 'views'} · ${fmt(c.sessions)} ${lang === 'zh' ? '会话' : 'sessions'}</title></circle>`;
     })
     .join('');
-  return `<svg class="map-svg" viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="访问来源世界地图，有流量的国家/地区高亮">${paths}${dots}</svg>`;
+  return `<svg class="map-svg" viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="${lang === 'zh' ? '访问来源世界地图，有流量的国家/地区高亮' : 'World map of traffic sources; countries with traffic highlighted'}">${paths}${dots}</svg>`;
 };
 
-const renderHtml = (report: Report): string => {
+const renderHtml = (report: Report, lang: Lang): string => {
+  const T = LANGS[lang];
   const { totals, prev, daily } = report;
   const max = Math.max(...daily.map((d) => d.views), 1);
   const rangeLabel = `${report.range.since.slice(0, 10)} → ${report.range.until.slice(0, 10)}`;
   const activeDays = daily.filter((d) => d.views > 0).length;
 
+  const C = T.cards;
   const cards: { k: string; v: string; s: string; d: string }[] = [
     {
-      k: '页面浏览',
+      k: C.views,
       v: fmt(totals.views),
-      s: `近 ${totals.sessions} 个会话`,
-      d: deltaSpan(relDelta(totals.views, prev.views), 'rel'),
+      s: C.viewsS(totals.sessions),
+      d: deltaSpan(relDelta(totals.views, prev.views), 'rel', lang),
     },
     {
-      k: '独立访客',
+      k: C.visitors,
       v: fmt(totals.visitors),
-      s: `${activeDays} / ${report.range.days} 天有访问`,
-      d: deltaSpan(relDelta(totals.visitors, prev.visitors), 'rel'),
+      s: C.visitorsS(activeDays, report.range.days),
+      d: deltaSpan(relDelta(totals.visitors, prev.visitors), 'rel', lang),
     },
     {
-      k: '会话',
+      k: C.sessions,
       v: fmt(totals.sessions),
-      s: `人均 ${totals.pagesPerSession.toFixed(2)} 页`,
-      d: deltaSpan(relDelta(totals.sessions, prev.sessions), 'rel'),
+      s: C.sessionsS(totals.pagesPerSession.toFixed(2)),
+      d: deltaSpan(relDelta(totals.sessions, prev.sessions), 'rel', lang),
     },
     {
-      k: '平均停留',
+      k: C.dwell,
       v: fmtDuration(totals.avgDwell),
-      s: '每次页面浏览',
-      d: deltaSpan(relDelta(totals.avgDwell, prev.avgDwell), 'rel'),
+      s: C.dwellS,
+      d: deltaSpan(relDelta(totals.avgDwell, prev.avgDwell), 'rel', lang),
     },
     {
-      k: '读完率',
+      k: C.read,
       v: totals.readRate ? pct(totals.readRate, 1) : '—',
-      s: '滚动 ≥ 75% 的页面',
-      d: deltaSpan(ppDelta(totals.readRate, prev.readRate), 'pp'),
+      s: C.readS,
+      d: deltaSpan(ppDelta(totals.readRate, prev.readRate), 'pp', lang),
     },
     {
-      k: '单页会话',
+      k: C.bounce,
       v: pct(totals.bounced, totals.sessions),
       s: `${fmt(totals.bounced)} / ${fmt(totals.sessions)}`,
-      d: deltaSpan(ppDelta(totals.bounceRate, prev.bounceRate), 'pp', true),
+      d: deltaSpan(ppDelta(totals.bounceRate, prev.bounceRate), 'pp', lang, true),
     },
     {
-      k: '决策会话',
+      k: C.decision,
       v: fmt(totals.decisionSessions),
-      s: `决策率 ${pct(totals.decisionSessions, totals.sessions)}`,
-      d: deltaSpan(relDelta(totals.decisionSessions, prev.decisionSessions), 'rel'),
+      s: C.decisionS(pct(totals.decisionSessions, totals.sessions)),
+      d: deltaSpan(relDelta(totals.decisionSessions, prev.decisionSessions), 'rel', lang),
     },
     {
-      k: '外链点击',
+      k: C.outbound,
       v: fmt(totals.outbound),
-      s: `对比 ${fmt(totals.compare)} 次`,
-      d: deltaSpan(relDelta(totals.outbound, prev.outbound), 'rel'),
+      s: C.outboundS(fmt(totals.compare)),
+      d: deltaSpan(relDelta(totals.outbound, prev.outbound), 'rel', lang),
     },
     {
-      k: '站内播放',
+      k: C.plays,
       v: fmt(totals.plays),
-      s: '播客 + 视频',
-      d: deltaSpan(relDelta(totals.plays, prev.plays), 'rel'),
+      s: C.playsS,
+      d: deltaSpan(relDelta(totals.plays, prev.plays), 'rel', lang),
     },
     {
-      k: '搜索选中',
+      k: C.search,
       v: fmt(totals.searches),
-      s: `订阅 ${fmt(totals.subscribes)}`,
-      d: deltaSpan(relDelta(totals.searches, prev.searches), 'rel'),
+      s: C.searchS(fmt(totals.subscribes)),
+      d: deltaSpan(relDelta(totals.searches, prev.searches), 'rel', lang),
     },
   ];
 
@@ -694,7 +918,7 @@ const renderHtml = (report: Report): string => {
       const step = Math.ceil(daily.length / 18);
       const showDate = i % step === 0;
       const showCount = daily.length <= 31 || d.views === max;
-      return `<div class="day" title="${escapeHtml(d.date)} · ${d.views} 次 · ${d.sessions} 会话">
+      return `<div class="day" title="${escapeHtml(T.dayTitles(d.date, d.views, d.sessions))}">
         <span class="bar" style="height:${h}%"></span>
         <span class="count">${showCount && d.views ? d.views : ''}</span>
         <span class="date">${showDate ? escapeHtml(d.date.slice(5)) : ''}</span>
@@ -709,7 +933,7 @@ const renderHtml = (report: Report): string => {
     `<span class="mono">${p.readRate ? pct(p.readRate, 1) : '—'}</span>`,
   ]);
   const pages = dataTable(
-    [{ label: '页面' }, { label: '浏览', r: true }, { label: '平均停留', r: true }, { label: '读完率', r: true }],
+    [{ label: T.th.page }, { label: T.th.views, r: true }, { label: T.th.dwell, r: true }, { label: T.th.read, r: true }],
     pageRows,
   );
 
@@ -720,7 +944,7 @@ const renderHtml = (report: Report): string => {
     `<span class="mono">${fmt(p.views)}</span>`,
   ]);
   const deepRead = dataTable(
-    [{ label: '页面' }, { label: '总停留', r: true }, { label: '平均', r: true }, { label: '浏览', r: true }],
+    [{ label: T.th.page }, { label: T.th.totalDwell, r: true }, { label: T.th.avg, r: true }, { label: T.th.views, r: true }],
     deepRows,
   );
 
@@ -731,52 +955,52 @@ const renderHtml = (report: Report): string => {
     `<span class="mono">${k.readRate ? pct(k.readRate, 1) : '—'}</span>`,
   ]);
   const kinds = dataTable(
-    [{ label: '内容类型' }, { label: '浏览', r: true }, { label: '平均停留', r: true }, { label: '读完率', r: true }],
+    [{ label: T.th.kind }, { label: T.th.views, r: true }, { label: T.th.dwell, r: true }, { label: T.th.read, r: true }],
     kindRows,
   );
 
   const entryRows = report.entryPages.map((p) => [`<span class="path">${escapeHtml(p.path)}</span>`, fmt(p.n)]);
-  const entries = dataTable([{ label: '首屏入口页' }, { label: '会话', r: true }], entryRows);
+  const entries = dataTable([{ label: T.th.entry }, { label: T.th.sessions, r: true }], entryRows);
   const exitRows = report.exitPages.map((p) => [`<span class="path">${escapeHtml(p.path)}</span>`, fmt(p.n)]);
-  const exits = dataTable([{ label: '最后离开页' }, { label: '会话', r: true }], exitRows);
+  const exits = dataTable([{ label: T.th.exit }, { label: T.th.sessions, r: true }], exitRows);
 
   const split = report.deviceSplit;
   const splitTotal = Math.max(split.mobile + split.desktop, 1);
   const mobilePct = (split.mobile / splitTotal) * 100;
   const desktopPct = 100 - mobilePct;
   const splitBar = `<div class="device-head">
-      <div><span class="big mono">${split.mobile + split.desktop ? `${((split.mobile / splitTotal) * 100).toFixed(0)}%` : '—'}</span><span class="muted">移动端</span>${deltaSpan(split.deltaPp, 'pp')}</div>
-      <div><span class="big mono">${split.mobile + split.desktop ? `${((split.desktop / splitTotal) * 100).toFixed(0)}%` : '—'}</span><span class="muted">电脑端</span></div>
+      <div><span class="big mono">${split.mobile + split.desktop ? `${((split.mobile / splitTotal) * 100).toFixed(0)}%` : '—'}</span><span class="muted">${T.mobile}</span>${deltaSpan(split.deltaPp, 'pp', lang)}</div>
+      <div><span class="big mono">${split.mobile + split.desktop ? `${((split.desktop / splitTotal) * 100).toFixed(0)}%` : '—'}</span><span class="muted">${T.desktop}</span></div>
     </div>
-    <div class="split" role="img" aria-label="移动端 ${mobilePct.toFixed(0)}%，电脑端 ${desktopPct.toFixed(0)}%">
+    <div class="split" role="img" aria-label="${escapeHtml(T.splitAria(mobilePct.toFixed(0), desktopPct.toFixed(0)))}">
       <span class="seg mobile" style="width:${mobilePct}%"></span>
       <span class="seg desktop" style="width:${desktopPct}%"></span>
     </div>
-    <div class="legend"><span><i class="sw mobile"></i>手机 / 平板 ${fmt(split.mobile)}</span><span><i class="sw desktop"></i>电脑 ${fmt(split.desktop)}</span>${split.unknown ? `<span><i class="sw unknown"></i>未知 ${fmt(split.unknown)}</span>` : ''}</div>`;
+    <div class="legend"><span><i class="sw mobile"></i>${T.legendMobile} ${fmt(split.mobile)}</span><span><i class="sw desktop"></i>${T.legendDesktop} ${fmt(split.desktop)}</span>${split.unknown ? `<span><i class="sw unknown"></i>${T.legendUnknown} ${fmt(split.unknown)}</span>` : ''}</div>`;
 
-  const typeName: Record<string, string> = { mobile: '移动', desktop: '电脑', unknown: '未知' };
+  const typeName: Record<string, string> = { mobile: T.typeMobile, desktop: T.typeDesktop, unknown: T.typeUnknown };
   const modelRows = report.deviceModels.map((m) => [
     `<span class="tag ${m.type}">${typeName[m.type]}</span> ${escapeHtml(m.label)}`,
     `<span class="mono">${fmt(m.views)}</span>`,
     `<span class="mono">${pct(m.share, 1)}</span>`,
-    `<span class="mono">${deltaSpan(m.deltaPp === null ? null : m.deltaPp, 'pp')}</span>`,
+    `<span class="mono">${deltaSpan(m.deltaPp === null ? null : m.deltaPp, 'pp', lang)}</span>`,
   ]);
   const models = dataTable(
-    [{ label: '设备 / 型号' }, { label: '浏览', r: true }, { label: '占比', r: true }, { label: '环比', r: true }],
+    [{ label: T.th.deviceModel }, { label: T.th.views, r: true }, { label: T.th.share, r: true }, { label: T.th.wow, r: true }],
     modelRows,
   );
 
   const countryRows = report.countries.slice(0, 12).map((c) => {
     const share = totals.views ? c.views / totals.views : 0;
     return [
-      `<span class="flag">${escapeHtml(countryName(c.country))}</span>`,
+      `<span class="flag">${escapeHtml(countryName(c.country, lang))}</span>`,
       `<span class="mono">${fmt(c.sessions)}</span>`,
       `<span class="mono">${fmt(c.views)}</span>`,
       `<span class="mono">${pct(share, 1)}</span>`,
     ];
   });
   const countryTable = dataTable(
-    [{ label: '国家 / 地区' }, { label: '会话', r: true }, { label: '浏览', r: true }, { label: '占比', r: true }],
+    [{ label: T.th.country }, { label: T.th.sessions, r: true }, { label: T.th.views, r: true }, { label: T.th.share, r: true }],
     countryRows,
   );
 
@@ -785,7 +1009,7 @@ const renderHtml = (report: Report): string => {
     .map((h) => {
       const height = h.views ? Math.max(4, Math.round((h.views / maxHour) * 100)) : 1;
       const peak = h.views === maxHour && h.views > 0;
-      return `<div class="hour" title="${h.hour}:00–${h.hour}:59（北京时间）· ${h.views} 次浏览">
+      return `<div class="hour" title="${escapeHtml(T.hourTitles(String(h.hour), h.views))}">
         <span class="hbar${peak ? ' peak' : ''}" style="height:${height}%"></span>
         <span class="hlabel">${Number(h.hour) % 6 === 0 ? Number(h.hour) : ''}</span>
       </div>`;
@@ -797,41 +1021,41 @@ const renderHtml = (report: Report): string => {
     hours: report.hours.map((h) => ({ hour: Number(h.hour), views: h.views })),
   }).replace(/</g, '\\u003c');
 
-  const refs = listRows(report.referrers.map((r) => ({ label: r.host, value: `${fmt(r.sessions)} 会话 · ${fmt(r.views)} 浏览` })));
+  const refs = listRows(report.referrers.map((r) => ({ label: r.host, value: T.list.sessionsViews(fmt(r.sessions), fmt(r.views)) })));
   const languages = listRows(
     report.languages.map((r) => ({
-      label: r.lang === 'zh' ? '中文' : r.lang === 'en' ? 'English' : '未知',
+      label: r.lang === 'zh' ? T.list.zh : r.lang === 'en' ? T.list.en : T.list.unknown,
       value: fmt(r.views),
     })),
   );
-  const campaigns = listRows(report.campaigns.map((r) => ({ label: r.utm, value: `${fmt(r.views)} 浏览` })));
-  const searches = listRows(report.searches.map((r) => ({ label: r.query, value: `${fmt(r.selections)} 选中` })));
-  const outs = listRows(report.outboundAgents.map((r) => ({ label: r.agent, value: `${fmt(r.clicks)} 点击` })));
-  const plays = listRows(report.plays.map((r) => ({ label: r.path, value: `${fmt(r.plays)} 次` })));
+  const campaigns = listRows(report.campaigns.map((r) => ({ label: r.utm, value: T.list.views(fmt(r.views)) })));
+  const searches = listRows(report.searches.map((r) => ({ label: r.query, value: T.list.selected(fmt(r.selections)) })));
+  const outs = listRows(report.outboundAgents.map((r) => ({ label: r.agent, value: T.list.clicks(fmt(r.clicks)) })));
+  const plays = listRows(report.plays.map((r) => ({ label: r.path, value: T.list.times(fmt(r.plays)) })));
 
   const mapPanel = `<section class="panel wide map-panel">
-    <h2>国家 / 地区分布</h2>
+    <h2>${T.mapTitle}</h2>
     <div class="mapgrid">
-      <div class="mapwrap">${renderMap(report)}<div class="maplabel">颜色越深 = 会话越多${report.countries.length ? ` · 共 ${report.countries.length} 个地区` : ''}</div></div>
-      <div class="mapside">${countryTable || '<p class="empty">暂无数据</p>'}</div>
+      <div class="mapwrap">${renderMap(report, lang)}<div class="maplabel">${escapeHtml(T.mapLabel(report.countries.length))}</div></div>
+      <div class="mapside">${countryTable || `<p class="empty">${T.emptyGeneric}</p>`}</div>
     </div>
   </section>`;
 
   const devicePanel = `<section class="panel">
-    <h2>设备：移动端 vs 电脑端</h2>
-    ${split.mobile + split.desktop + split.unknown > 0 ? splitBar : '<p class="empty">暂无设备数据</p>'}
-    <div class="subhead">设备型号占比 · 环比上期</div>
-    ${models || '<p class="empty">暂无型号数据</p>'}
+    <h2>${T.deviceTitle}</h2>
+    ${split.mobile + split.desktop + split.unknown > 0 ? splitBar : `<p class="empty">${T.noDevice}</p>`}
+    <div class="subhead">${T.deviceSub}</div>
+    ${models || `<p class="empty">${T.noModels}</p>`}
   </section>`;
 
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${lang === 'zh' ? 'zh-CN' : 'en'}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
 <meta name="theme-color" content="#f7eee3" />
-<title>AgentNews · 私有统计</title>
+<title>AgentNews · ${T.tagline}</title>
 <style>
 :root { color-scheme:light; --paper:#f7eee3; --paper-2:#fffaf4; --paper-3:#f0e1d1; --rule:#e6d3c0; --rule-2:#cbb19b; --ink:#19101a; --ink-2:#453348; --ink-3:#6d5870; --ink-4:#9d86a0; --accent:#c90f57; --accent-2:#ff6a2a; --ink-blue:#2b2148; --sunset:linear-gradient(112deg,#ff2f7e 0%,#ff6a2a 46%,#ffc14a 100%); --ok:#14794a; --bad:#b3261e; --sans:'Geist',system-ui,-apple-system,'Segoe UI','PingFang SC','Noto Sans SC',sans-serif; --mono:'Geist Mono','Cascadia Mono',Consolas,ui-monospace,monospace; --display:'Anton','Geist',system-ui,sans-serif; --sticker:color-mix(in srgb,var(--ink) 88%,transparent); --r:14px; --r-xs:6px; }
 @font-face { font-family:'Geist'; src:url('/fonts/geist-latin.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; }
@@ -851,6 +1075,7 @@ nav { display:flex; gap:4px; flex-wrap:wrap; }
 nav a { padding:6px 12px; border:1px solid var(--rule-2); border-radius:999px; background:var(--paper-2); font:500 11px var(--mono); letter-spacing:.06em; text-decoration:none; color:var(--ink-2); transition:background .15s ease,border-color .15s ease,color .15s ease; }
 nav a:hover { background:var(--paper-3); border-color:var(--ink-4); color:var(--ink); }
 nav a.on { background:var(--sunset); color:#220914; border-color:color-mix(in srgb,var(--ink) 52%,transparent); box-shadow:2px 2px 0 var(--sticker); font-weight:600; }
+.lang-sep { font:500 11px var(--mono); color:var(--ink-4); padding:0 2px; align-self:center; }
 .cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:1fr; gap:12px; margin:16px 0 12px; }
 .card { padding:14px 16px; border:1px solid var(--rule); border-radius:var(--r); background:var(--paper-2); display:flex; flex-direction:column; gap:3px; }
 .card h3 { font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
@@ -861,10 +1086,10 @@ nav a.on { background:var(--sunset); color:#220914; border-color:color-mix(in sr
 .delta.bad { color:var(--bad); }
 .delta.flat { color:var(--ink-4); }
 .chart { display:flex; align-items:flex-end; gap:3px; height:210px; padding:14px 16px 6px; margin:0 0 12px; border:1px solid var(--rule); border-radius:var(--r); background:var(--paper-2); overflow:hidden; }
-.day { position:relative; flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; min-width:0; }
+.day { position:relative; flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; min-width:0; padding-bottom:20px; }
 .bar { width:70%; background:var(--sunset); border:1px solid var(--ink); border-bottom:0; }
-.count { font:9px var(--mono); color:var(--ink-3); margin-bottom:2px; }
-.date { font:9px var(--mono); color:var(--ink-4); margin-top:4px; white-space:nowrap; transform:rotate(-45deg); transform-origin:top left; height:26px; }
+.count { font:9px var(--mono); color:var(--ink-3); margin-bottom:2px; white-space:nowrap; }
+.date { position:absolute; bottom:0; left:50%; transform:translateX(-50%); font:9px var(--mono); color:var(--ink-4); white-space:nowrap; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; margin-top:12px; align-items:stretch; grid-auto-rows:1fr; }
 .grid > .panel { display:flex; flex-direction:column; }
 .grid > .panel > .hours { flex:1; height:auto; min-height:150px; }
@@ -920,19 +1145,22 @@ footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--rule); fo
 </style>
 </head>
 <body>
-<a class="skip" href="#main">跳到主要内容</a>
+<a class="skip" href="#main">${escapeHtml(T.skip)}</a>
 <div class="wrap" id="main" role="main">
 <header>
   <div>
-    <h1><b aria-hidden="true">A</b> AgentNews · 私有统计</h1>
-    <div class="sub">${escapeHtml(rangeLabel)} · 按北京时间分日 · 环比为等长上一周期 · 生成于 ${escapeHtml(new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 16).replace('T', ' '))}（北京时间）</div>
+    <h1><b aria-hidden="true">A</b> AgentNews · ${T.tagline}</h1>
+    <div class="sub">${escapeHtml(T.sub(rangeLabel, new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 16).replace('T', ' ')))}</div>
   </div>
-  <nav aria-label="统计时间范围">
-    <a href="?days=1"${report.range.days === 1 ? ' class="on"' : ''}>24h</a>
-    <a href="?days=7"${report.range.days === 7 ? ' class="on"' : ''}>7d</a>
-    <a href="?days=30"${report.range.days === 30 ? ' class="on"' : ''}>30d</a>
-    <a href="?days=90"${report.range.days === 90 ? ' class="on"' : ''}>90d</a>
-    <a href="?days=${report.range.days}&amp;format=json">JSON</a>
+  <nav aria-label="${escapeHtml(T.rangeLabel)}">
+    <a href="?days=1&amp;lang=${lang}"${report.range.days === 1 ? ' class="on"' : ''}>24h</a>
+    <a href="?days=7&amp;lang=${lang}"${report.range.days === 7 ? ' class="on"' : ''}>7d</a>
+    <a href="?days=30&amp;lang=${lang}"${report.range.days === 30 ? ' class="on"' : ''}>30d</a>
+    <a href="?days=90&amp;lang=${lang}"${report.range.days === 90 ? ' class="on"' : ''}>90d</a>
+    <a href="?days=${report.range.days}&amp;lang=${lang}&amp;format=json">JSON</a>
+    <span class="lang-sep" aria-hidden="true">·</span>
+    <a href="?days=${report.range.days}&amp;lang=zh"${lang === 'zh' ? ' class="on"' : ''} ${lang === 'zh' ? 'aria-current="page"' : ''}>中文</a>
+    <a href="?days=${report.range.days}&amp;lang=en"${lang === 'en' ? ' class="on"' : ''} ${lang === 'en' ? 'aria-current="page"' : ''}>EN</a>
   </nav>
 </header>
 <div class="cards">
@@ -943,37 +1171,38 @@ footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--rule); fo
     )
     .join('')}
 </div>
-<div class="chart" id="daily-chart" role="img" aria-label="每日页面浏览与会话趋势图">${chart}</div>
+<div class="chart" id="daily-chart" role="img" aria-label="${escapeHtml(T.chartAria)}">${chart}</div>
 ${mapPanel}
 <div class="grid">
   ${devicePanel}
-  ${table('访问时段（北京时间）', `<div class="hours" id="hour-chart" role="img" aria-label="24 小时访问时段分布图">${hourBars}</div>`, '暂无数据')}
+  ${table(T.hoursTitle, `<div class="hours" id="hour-chart" role="img" aria-label="${escapeHtml(T.hoursAria)}">${hourBars}</div>`, T.emptyGeneric)}
 </div>
 <div class="grid">
-  ${table('内容类型表现', kinds, '暂无内容数据', ' wide')}
+  ${table(T.kindsTitle, kinds, T.emptyGeneric, ' wide')}
 </div>
 <div class="grid">
-  ${table('页面 Top · 浏览 / 停留 / 读完率', pages)}
-  ${table('阅读深度 Top（按总停留）', deepRead, '还没有停留数据，部署后新的访问会开始上报')}
+  ${table(T.pagesTitle, pages)}
+  ${table(T.deepTitle, deepRead, T.deepEmpty)}
 </div>
 <div class="grid">
-  ${table('入口页 · 首屏落在哪里', entries, '暂无数据')}
-  ${table('离开页 · 最后看的是哪页', exits, '暂无数据')}
+  ${table(T.entriesTitle, entries, T.emptyGeneric)}
+  ${table(T.exitsTitle, exits, T.emptyGeneric)}
 </div>
 <div class="grid">
-  ${table('来源域名', refs, '暂无外部来源')}
-  ${table('语言', languages)}
-  ${table('活动来源（UTM）', campaigns, '暂无活动参数')}
-  ${table('搜索词', searches, '暂无搜索选中')}
-  ${table('外链 Top', outs, '暂无外链点击')}
-  ${table('站内播放', plays, '暂无播放')}
+  ${table(T.refsTitle, refs, T.noRefs)}
+  ${table(T.langTitle, languages, T.emptyGeneric)}
+  ${table(T.utmTitle, campaigns, T.noUtm)}
+  ${table(T.searchTitle, searches, T.noSearch)}
+  ${table(T.outTitle, outs, T.noOut)}
+  ${table(T.playTitle, plays, T.noPlay)}
 </div>
-<footer>数据源：Cloudflare D1 · events 表，保留 90 天。此页面不缓存、不索引，仅限 Basic Auth 账号访问。<br />停留时长在页面离开或切换时上报（仅统计可见时间），设备型号由浏览器 UA 归类后只保存型号名；修改密码运行 node ops/set-stats-password.mjs。</footer>
+<footer>${T.footer}<br />${T.footer2}</footer>
 </div>
 <script src="/vendor/chart-4.4.7.umd.min.js" defer></script>
 <script>
 (function () {
   var payload = ${chartPayload};
+  var L = ${JSON.stringify({ views: T.chart.views, sessions: T.chart.sessions, hoursTitle: T.chart.hoursTitle, chartAria: T.chartAria, tooltipViews: T.tooltip.views, tooltipHours: T.tooltip.hours }).replace(/</g, '\\u003c')};
   function boot() {
     if (!window.Chart) return;
     var cs = getComputedStyle(document.documentElement);
@@ -1053,7 +1282,7 @@ ${mapPanel}
     }
     var daily = payload.daily || [];
     if (daily.length) {
-      mount('daily-chart', '每日浏览与会话趋势', {
+      mount('daily-chart', L.chartAria, {
         type: 'bar',
         data: {
           labels: daily.map(function (d) {
@@ -1061,7 +1290,7 @@ ${mapPanel}
           }),
           datasets: [
             {
-              label: '浏览',
+              label: L.views,
               data: daily.map(function (d) {
                 return d.views;
               }),
@@ -1074,7 +1303,7 @@ ${mapPanel}
             },
             {
               type: 'line',
-              label: '会话',
+              label: L.sessions,
               data: daily.map(function (d) {
                 return d.sessions;
               }),
@@ -1131,7 +1360,7 @@ ${mapPanel}
           return h.views;
         }),
       );
-      mount('hour-chart', '访问时段分布（北京时间）', {
+      mount('hour-chart', L.hoursTitle, {
         type: 'bar',
         data: {
           labels: hours.map(function (h) {
@@ -1139,7 +1368,7 @@ ${mapPanel}
           }),
           datasets: [
             {
-              label: '浏览',
+              label: L.views,
               data: hours.map(function (h) {
                 return h.views;
               }),
@@ -1163,10 +1392,10 @@ ${mapPanel}
             tooltip: tooltip({
               callbacks: {
                 title: function (items) {
-                  return items[0].label + ':00–' + items[0].label + ':59（北京时间）';
+                  return L.tooltipHours(items[0].label);
                 },
                 label: function (item) {
-                  return item.formattedValue + ' 次浏览';
+                  return L.tooltipViews(item.formattedValue);
                 },
               },
             }),
@@ -1227,10 +1456,11 @@ export const onRequestGet = async (ctx: { request: Request; env: Env }): Promise
     });
   }
 
+  const lang = langFrom(request);
   const days = rangeFrom(request);
-  const report = await buildReport(env, days);
+  const report = await buildReport(env, days, lang);
   if (new URL(request.url).searchParams.get('format') === 'json') {
     return new Response(JSON.stringify(report, null, 2), { status: 200, headers: JSON_HEADERS });
   }
-  return new Response(renderHtml(report), { status: 200, headers: HEADERS });
+  return new Response(renderHtml(report, lang), { status: 200, headers: HEADERS });
 };
