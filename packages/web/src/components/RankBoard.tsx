@@ -555,7 +555,7 @@ export default function RankBoard(props: Props) {
             <ul class="rank-cards" aria-label={formLabel(lang, grp.form)}>
               {rows.map((r) => (
                 <li key={r.slug} class="rank-card">
-                  <div class="rank-card-main" style="cursor:pointer" onClick={(e) => openRow(e, r.slug)}>
+                  <a class="rank-card-main" href={H(`/agent/${r.slug}/`)}>
                     <span class="pos">{r.rank_in_form ?? '—'}{isTie(r) ? '=' : ''}{moveBadge(r)}</span>
                     <AgentIcon
                       slug={r.slug}
@@ -565,7 +565,7 @@ export default function RankBoard(props: Props) {
                       size={28}
                     />
                     <span class="rank-card-name">
-                      <a class="name" href={H(`/agent/${r.slug}/`)}>{hit(r.name, tokens)}</a>
+                      <span class="name">{hit(r.name, tokens)}</span>
                       <span class="tags">
                         <span class={`badge ${r.oss_bucket === 'open' ? 'b-open' : r.oss_bucket === 'semi' ? 'b-semi' : 'b-closed'}`}>
                           {bucketText(lang, r.oss_bucket)}
@@ -586,13 +586,14 @@ export default function RankBoard(props: Props) {
                       }
                       aria-pressed={pins.includes(r.slug)}
                       onClick={(e) => {
+                        e.preventDefault();
                         e.stopPropagation();
                         onPin(r.slug, r.name);
                       }}
                     >
                       {pins.includes(r.slug) ? '✓' : '+'}
                     </button>
-                  </div>
+                  </a>
                   <div class="rank-card-stats">
                     {cols
                       .filter((c) => c.key !== 'score')

@@ -194,7 +194,7 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
               ×
             </button>
           )}
-          <kbd aria-hidden="true">↵</kbd>
+          <span aria-hidden="true"><kbd>↵</kbd></span>
         </div>
         <div class="console-list" role="list" aria-label={searching ? t(lang, 'home.results') : jobDef?.label}>
           {results.map((r, i) => {
