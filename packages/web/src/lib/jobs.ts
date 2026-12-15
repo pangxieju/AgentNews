@@ -1,5 +1,4 @@
 import type { ScoreRow } from '@agentnews/core';
-import type { Lang } from '../i18n/dict';
 import { isListed } from './shared';
 export type JobId = 'coding' | 'research' | 'automation';
 export const JOB_IDS: readonly JobId[] = ['coding', 'research', 'automation'] as const;
@@ -154,4 +153,3 @@ export function jobRows<T extends Pick<ScoreRow, 'slug' | 'form' | 'score'>>(
     .filter((r) => isListed(r) && forms.has(r.form) && r.score != null)
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
 }
-export const jobLabel = (lang: Lang, job: JobId) => JOBS[job].label[lang];

@@ -125,14 +125,6 @@ export const latestEpisodeDate = (episodes: PodcastEpisode[]): string => {
   return latest;
 };
 
-export function formatDuration(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds <= 0) return '';
-  const h = Math.floor(seconds / 3600);
-  const m = Math.floor((seconds % 3600) / 60);
-  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-  return `${m}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-}
-
 export function formatMinutes(seconds: number, lang: 'zh' | 'en'): string {
   if (!seconds) return '';
   const minutes = Math.max(1, Math.round(seconds / 60));

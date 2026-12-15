@@ -6,7 +6,6 @@ import { type Lang, t } from '../i18n/dict';
  * 新增节目：复制一项，填 focus / why 的双语版本与 topic。
  */
 export type PodcastTopic = 'ai' | 'agents' | 'models';
-export const PODCAST_TOPICS = ['ai', 'agents', 'models'] as const;
 
 export interface PodcastShow {
   slug: string;
