@@ -3,20 +3,12 @@ import Base from '../layouts/Base.astro';
 import VideoGrid from '../components/VideoGrid';
 import { loadVideoMedia } from '../lib/media';
 import { type Lang, pathFor, t } from '../i18n/dict';
+import { fmtDate } from '../lib/fmt';
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
-const DATE_LOCALE = lang === 'en' ? 'en-US' : 'zh-CN';
-const MD_FMT = new Intl.DateTimeFormat(DATE_LOCALE, { month: '2-digit', day: '2-digit', timeZone: 'UTC' });
-/** ISO `YYYY-MM-DD` → locale month/day, keeping the existing numeric layout. */
-const fmtDate = (iso: string): string => {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
-  const parts = MD_FMT.formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
-  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  return `${pick('month')}-${pick('day')}`;
-};
 const media = loadVideoMedia();
 const title = t(lang, 'video.title');
 const description = t(lang, 'video.lede');

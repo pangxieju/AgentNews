@@ -1,22 +1,12 @@
 ---
 import { newsSummary, newsTitle, type NewsItem } from '../lib/news';
 import type { Lang } from '../i18n/dict';
+import { fmtDate } from '../lib/fmt';
 interface Props {
   item: NewsItem;
   lang: Lang;
 }
 const { item, lang } = Astro.props;
-const MD_FMT = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'zh-CN', {
-  month: '2-digit',
-  day: '2-digit',
-  timeZone: 'UTC',
-});
-const fmtDate = (iso: string): string => {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
-  const parts = MD_FMT.formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
-  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  return `${pick('month')}-${pick('day')}`;
-};
 ---
 <a class="news-row" href={item.url} target="_blank" rel="noopener noreferrer">
   <span class="row-source">{item.source}</span>

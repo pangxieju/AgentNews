@@ -12,27 +12,13 @@ import {
   type NewsCategory,
 } from '../lib/news';
 import { type Lang, pathFor, t } from '../i18n/dict';
+import { fmtDate } from '../lib/fmt';
 interface Props {
   lang: Lang;
   category?: NewsCategory;
 }
 const { lang, category = null } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
-const DATE_LOCALE = lang === 'en' ? 'en-US' : 'zh-CN';
-const MD_FMT = new Intl.DateTimeFormat(DATE_LOCALE, { month: '2-digit', day: '2-digit', timeZone: 'UTC' });
-const FULL_FMT = new Intl.DateTimeFormat(DATE_LOCALE, {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  timeZone: 'UTC',
-});
-/** ISO `YYYY-MM-DD` → locale month/day (or full date), keeping the existing numeric layout. */
-const fmtDate = (iso: string, full = false): string => {
-  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
-  const parts = (full ? FULL_FMT : MD_FMT).formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
-  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  return full ? `${pick('year')}-${pick('month')}-${pick('day')}` : `${pick('month')}-${pick('day')}`;
-};
 const feed = loadNews();
 const sorted = sortNews(feed.items);
 const isCategoryPage = category !== null;

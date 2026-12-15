@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import AgentIcon from '../components/AgentIcon';
 import { loadModels, loadModelIcons, type ModelUsage, type UsageWindow } from '../lib/data';
 import { type Lang, pathFor } from '../i18n/dict';
+import { fmtCtx, fmtPrice, fmtShare, fmtTokens } from '../lib/fmt';
 interface Props {
   lang: Lang;
 }
@@ -31,24 +32,6 @@ const WINDOWS: Array<{ key: UsageWindow; label: string; blurb: string }> = [
     blurb: en ? 'Trailing 30 days.' : '滚动 30 天。',
   },
 ];
-const fmtTokens = (n: number | null | undefined): string => {
-  if (n == null) return '—';
-  if (n >= 1e12) return `${(n / 1e12).toFixed(n >= 1e13 ? 0 : 1)}T`;
-  if (n >= 1e9) return `${(n / 1e9).toFixed(n >= 1e10 ? 0 : 1)}B`;
-  if (n >= 1e6) return `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M`;
-  if (n >= 1e3) return `${(n / 1e3).toFixed(0)}K`;
-  return String(Math.round(n));
-};
-const fmtShare = (v: number | null | undefined): string =>
-  v == null ? '—' : `${(v * 100).toFixed(v < 0.01 ? 2 : 1)}%`;
-const fmtPrice = (v: number | null | undefined): string =>
-  v == null ? '—' : `$${v < 0.1 ? v.toFixed(3) : v.toFixed(2)}`;
-const fmtCtx = (v: number | null | undefined): string => {
-  if (v == null) return '—';
-  if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(v >= 10_000_000 ? 0 : 1)}M`;
-  if (v >= 1_000) return `${Math.round(v / 1_000)}K`;
-  return String(v);
-};
 const topModels = (window: UsageWindow): ModelUsage[] => models?.windows[window].top.slice(0, 25) ?? [];
 const authors = (window: UsageWindow) => models?.authors[window] ?? [];
 const openShare = (window: UsageWindow): number | null => {
