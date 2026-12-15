@@ -248,13 +248,14 @@ const NAV_ICONS = [
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-html { scrollbar-gutter: stable; }
+html { scrollbar-gutter: stable; scroll-padding-top: 90px; }
 body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.62; font-variant-numeric: tabular-nums; }
 a { color: inherit; text-decoration: none; }
 a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 code { font-size: 0.88em; padding: 0.1em 0.3em; background: var(--paper-3); color: var(--ink-2); }
-h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; text-wrap: balance; }
+h1, h2, h3, h4, [id] { scroll-margin-top: 90px; }
 h1 { font-size: 29px; letter-spacing: -0.018em; }
 h2 { font-size: 16px; }
 h3 { font-size: 15px; }
@@ -479,7 +480,7 @@ tr:hover .pin-btn, .pin-btn:focus-visible, .pin-btn.is-pinned { opacity: 1; }
 .pos-bar i.tone-danger { background: var(--heat-5); }
 .pos-empty { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
 .health-pos { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em; color: var(--ink-3); }
-.health-pos > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.health-pos > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .health-pos .pos-bar { flex: 1 1 auto; min-width: 34px; }
 .health-card { display: flex; flex-direction: column; }
 .health-card .detail { flex: 1 1 auto; }
@@ -533,7 +534,7 @@ tr:hover .pin-btn, .pin-btn:focus-visible, .pin-btn.is-pinned { opacity: 1; }
 :where(a, button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 a, button, .btn, .chip, .tab, .segmented a, .segmented button, .picker-item, .rank-row td, .board-row, .form-card { transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, opacity 0.14s ease; }
 button:active, .btn:active, .chip:active, .tab:active { transform: translateY(1px); }
-button, .btn { touch-action: manipulation; }
+a, button, .btn { touch-action: manipulation; }
 html { scroll-behavior: smooth; }
 body.an-modal-open { overflow: hidden; }
 mark.q-hit, .pal-mark { background: color-mix(in srgb, var(--heat-3) 34%, transparent); color: inherit; padding: 0; }
@@ -561,6 +562,7 @@ mark.q-hit, .pal-mark { background: color-mix(in srgb, var(--heat-3) 34%, transp
 .pal-input { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
 .pal-input::placeholder { color: var(--ink-4); }
 .pal-input:focus-visible { outline: none; }
+.pal-input-row:focus-within { box-shadow: inset 0 -2px 0 var(--accent); }
 .pal-close { border: 1px solid var(--rule); background: var(--paper-3); color: var(--ink-3); padding: 2px 6px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; cursor: pointer; }
 .pal-close:hover { color: var(--ink); border-color: var(--ink); }
 .pal-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; }
@@ -618,6 +620,7 @@ mark.q-hit, .pal-mark { background: color-mix(in srgb, var(--heat-3) 34%, transp
 .cmp-combo-search svg { color: var(--ink-3); flex: none; }
 .cmp-combo-search input { width: 100%; border: 0; outline: none; background: none; color: var(--ink); font: inherit; font-size: 13px; }
 .cmp-combo-search input:focus-visible { outline: none; }
+.cmp-combo-search:focus-within { box-shadow: inset 0 -2px 0 var(--accent); }
 .cmp-combo-list { list-style: none; margin: 0; padding: 4px 0; max-height: 286px; overflow-y: auto; overscroll-behavior: contain; }
 .cmp-combo-opt { display: flex; align-items: center; gap: 8px; padding: 7px 11px; cursor: pointer; }
 .cmp-combo-opt.is-active, .cmp-combo-opt:hover { background: var(--paper-3); }
@@ -1176,6 +1179,7 @@ th.num, td.num { text-align: right; font-family: var(--mono); font-variant-numer
 .console-search input::placeholder { color: var(--ink-4); }
 .console-search kbd { font: 10px var(--mono); color: var(--ink-4); border: 1px solid var(--rule); border-radius: 3px; padding: 2px 5px; }
 .console-clear { border: 0; background: none; color: var(--ink-4); font-size: 16px; cursor: pointer; }
+.console-clear:hover { color: var(--ink); }
 .console-list { padding: 5px; min-height: 214px; }
 .console-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 52px 62px 26px; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 5px; color: var(--ink); }
 .console-row:hover, .console-row.is-active { background: var(--paper-3); text-decoration: none; }
@@ -1277,7 +1281,7 @@ body:has(.pin-tray) .app-main { padding-bottom: 64px; }
       .tabbar a:hover, .tabbar button:hover { text-decoration: none; color: var(--ink); }
       .tabbar [aria-current='page'] { color: var(--accent); }
       .mobile-menu:not([hidden]) { display: flex; }
-      .mobile-menu { position: fixed; inset: 0; z-index: 80; flex-direction: column; background: var(--paper); overflow-y: auto; }
+      .mobile-menu { position: fixed; inset: 0; z-index: 80; flex-direction: column; background: var(--paper); overflow-y: auto; overscroll-behavior: contain; }
       .mobile-menu-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--rule); font: 600 15px var(--sans); position: sticky; top: 0; background: var(--paper); z-index: 1; }
       .mobile-menu-head button { width: 34px; height: 34px; border: 1px solid var(--rule-2); border-radius: 5px; background: var(--paper-2); color: var(--ink-2); font-size: 18px; line-height: 1; }
       .mobile-menu-body { padding: 8px 16px 40px; }
@@ -1811,7 +1815,7 @@ main { padding-top: 26px; }
         <a class="rail-brand" href={pathFor(lang, '/')}>
           <span class="brand-mark" aria-hidden="true">A</span>
           <span class="rail-brand-text">
-            <b>AgentNews</b>
+            <b translate="no">AgentNews</b>
             <em>AI agent index</em>
           </span>
         </a>
@@ -1887,7 +1891,7 @@ main { padding-top: 26px; }
         <header class="mobilebar">
           <a class="brand" href={pathFor(lang, '/')} aria-label="AgentNews">
             <span class="brand-mark" aria-hidden="true">A</span>
-            <span class="brand-name">AgentNews</span>
+            <span class="brand-name" translate="no">AgentNews</span>
           </a>
           <button class="mobilebar-icon" type="button" data-command-open aria-label={t(lang, 'search.open')}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -1909,7 +1913,7 @@ main { padding-top: 26px; }
           </button>
         </header>
 
-        <main id="main">
+        <main id="main" tabindex="-1">
           <div class="container">
             {hasData ? (
               <slot />
@@ -1975,7 +1979,7 @@ main { padding-top: 26px; }
 
     <div class="mobile-menu" id="mobile-menu" hidden>
       <div class="mobile-menu-head">
-        <span>AgentNews</span>
+        <span translate="no">AgentNews</span>
         <button type="button" data-menu-toggle aria-label={lang === 'en' ? 'Close menu' : '关闭菜单'}>×</button>
       </div>
       <div class="mobile-menu-body">

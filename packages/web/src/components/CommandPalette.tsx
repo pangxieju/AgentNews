@@ -52,6 +52,7 @@ export default function CommandPalette({ lang }: Props) {
   const [index, setIndex] = useState<SearchIndex>(EMPTY);
   const [recent, setRecent] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const prevFocus = useRef<HTMLElement | null>(null);
   const hrefOf = (a: SearchAgent) => pathFor(lang, `/agent/${a.s}/`);
@@ -209,7 +210,8 @@ export default function CommandPalette({ lang }: Props) {
         }
         if (e.key === 'Tab') {
           e.preventDefault();
-          inputRef.current?.focus();
+          if (document.activeElement === inputRef.current) closeBtnRef.current?.focus();
+          else inputRef.current?.focus();
         }
       }}
     >
@@ -238,7 +240,13 @@ export default function CommandPalette({ lang }: Props) {
             }}
             onKeyDown={onInputKeyDown}
           />
-          <button class="pal-close" type="button" aria-label={t(lang, 'search.close')} onClick={close}>
+          <button
+            ref={closeBtnRef}
+            class="pal-close"
+            type="button"
+            aria-label={t(lang, 'search.close')}
+            onClick={close}
+          >
             Esc
           </button>
         </div>

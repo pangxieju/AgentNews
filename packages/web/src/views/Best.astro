@@ -89,7 +89,7 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
   </div>
   <div class="verdict">
     <span class="verdict-tag">{t(lang, 'best.verdict')}</span>
-    <p class="verdict-line">{verdict}</p>
+    <p class="verdict-line">{verdict || '—'}</p>
     <p class="verdict-sub">
       {t(lang, 'best.verdictSub', { n: list.length, date })}
     </p>
@@ -113,7 +113,7 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
       <span class="muted">{t(lang, 'best.tableHint', { n: list.length, date })}</span>
     </div>
     <div class="box">
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <thead>
             <tr>
@@ -129,6 +129,16 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
             </tr>
           </thead>
           <tbody>
+            {ranked.length === 0 && (
+              <tr>
+                <td
+                  colspan={5 + (hasInstallsDelta ? 1 : 0) + (hasGrowth ? 1 : 0) + (hasBench ? 2 : 0)}
+                  class="muted"
+                >
+                  {lang === 'en' ? 'No agents match this job yet.' : '该场景暂无可比条目。'}
+                </td>
+              </tr>
+            )}
             {ranked.map((r, i) => {
               const b = benchFor(r.slug);
               return (
@@ -199,10 +209,12 @@ const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-
 .verdict-line { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-top: 6px; }
 .verdict-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 5px; }
 .disclosure { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); padding: 10px 14px; border-top: 1px solid var(--rule); line-height: 1.6; }
+.table-wrap:focus-visible { outline-offset: -3px; }
 .faq { display: grid; gap: 0; border: 1px solid var(--rule); background: var(--paper-2); }
 .faq details { border-bottom: 1px solid var(--rule); }
 .faq details:last-child { border-bottom: 0; }
 .faq summary { cursor: pointer; padding: 13px 16px; font-weight: 600; font-size: 14px; list-style: none; }
+.faq summary:hover { background: var(--paper-3); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::before { content: '＋'; color: var(--accent); margin-right: 9px; font-family: var(--mono); }
 .faq details[open] summary::before { content: '－'; }

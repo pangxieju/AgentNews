@@ -23,10 +23,20 @@ const id = `nl-${source}-${lang}`;
   </div>
   <div class="nl-fields">
     <label class="sr-only" for={id}>{t(lang, 'nl.label')}</label>
-    <input id={id} name="email" type="email" inputmode="email" autocomplete="email" placeholder={t(lang, 'nl.ph')} required />
+    <input
+      id={id}
+      name="email"
+      type="email"
+      inputmode="email"
+      autocomplete="email"
+      spellcheck="false"
+      placeholder={t(lang, 'nl.ph')}
+      aria-describedby={`${id}-msg`}
+      required
+    />
     <button type="submit">{t(lang, 'nl.cta')}</button>
   </div>
-  <p class="nl-msg" role="status" aria-live="polite"></p>
+  <p class="nl-msg" id={`${id}-msg`} role="status" aria-live="polite"></p>
 </form>
 <script is:inline>
   (function () {
@@ -44,9 +54,12 @@ const id = `nl-${source}-${lang}`;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         msg.textContent = form.dataset.err || 'Invalid email';
         msg.className = 'nl-msg is-err';
+        input.setAttribute('aria-invalid', 'true');
+        input.focus();
         return;
       }
       btn.disabled = true;
+      input.removeAttribute('aria-invalid');
       msg.textContent = '';
       msg.className = 'nl-msg';
       try {

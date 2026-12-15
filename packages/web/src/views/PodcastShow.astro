@@ -22,6 +22,15 @@ interface Props {
 }
 const { lang, slug } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
+const DATE_LOCALE = lang === 'en' ? 'en-US' : 'zh-CN';
+const MD_FMT = new Intl.DateTimeFormat(DATE_LOCALE, { month: '2-digit', day: '2-digit', timeZone: 'UTC' });
+/** ISO `YYYY-MM-DD` → locale month/day, keeping the existing numeric layout. */
+const fmtDate = (iso: string): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const parts = MD_FMT.formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${pick('month')}-${pick('day')}`;
+};
 const show = PODCASTS.find((s) => s.slug === slug);
 if (!show) throw new Error(`Unknown podcast show: ${slug}`);
 const media = loadPodcastMedia();
@@ -74,7 +83,7 @@ const linkCount = episodes.length;
 <Base lang={lang} pageTitle={`${title} · Podcast`} description={description} jsonLd={jsonLd}>
   <header class="show-head">
     <div class="show-top">
-      <a class="show-back mono" href={H('/podcast/')}>← {t(lang, 'podcast.back')}</a>
+      <a class="show-back mono" href={H('/podcast/')}><span aria-hidden="true">←</span> {t(lang, 'podcast.back')}</a>
       <span class="blog-cat">{podcastTopicLabel(lang, show.topic)}</span>
     </div>
     <div class="show-title-row">
@@ -90,7 +99,7 @@ const linkCount = episodes.length;
         </div>
         <div>
           <dt>{t(lang, 'podcast.updated')}</dt>
-          <dd>{latest ? latest.slice(5) : '—'}</dd>
+          <dd>{latest ? fmtDate(latest) : '—'}</dd>
         </div>
       </dl>
     </div>
@@ -123,7 +132,7 @@ const linkCount = episodes.length;
       <div class="show-sync">
         <p>{t(lang, 'podcast.noEpisodes')}</p>
         <a class="btn" href={show.site} target="_blank" rel="noopener noreferrer">
-          {t(lang, 'podcast.official')} ↗
+          {t(lang, 'podcast.official')} <span aria-hidden="true">↗</span>
         </a>
       </div>
     )}
@@ -175,7 +184,7 @@ const linkCount = episodes.length;
 <style>
 .show-head { padding: 4px 0 18px; border-bottom: 1px solid var(--rule-2); margin-bottom: 18px; }
 .show-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.show-back { font: 500 10.5px var(--mono); letter-spacing: 0.05em; color: var(--ink-3); }
+.show-back { font: 500 10.5px var(--mono); letter-spacing: 0.05em; color: var(--ink-3); touch-action: manipulation; }
 .show-back:hover { color: var(--accent); text-decoration: none; }
 .show-title-row { display: flex; align-items: center; gap: 14px; }
 .show-art { width: 58px; height: 58px; font-size: 22px; }
@@ -206,6 +215,8 @@ const linkCount = episodes.length;
 .show-related-item .pod-art { width: 34px; height: 34px; font-size: 13px; border-radius: var(--r-xs); box-shadow: 1.5px 1.5px 0 var(--sticker); }
 .show-related-item b { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
 .show-related-item em { display: block; margin-top: 1px; font: 10px var(--mono); font-style: normal; color: var(--ink-4); }
+.show-related-item > span:nth-child(2) { min-width: 0; }
+.show-related-item b, .show-related-item em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .show-related-arrow { margin-left: auto; color: var(--accent); }
 .show-cta { margin-top: 30px; }
 

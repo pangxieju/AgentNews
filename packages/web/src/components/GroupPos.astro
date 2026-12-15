@@ -12,7 +12,7 @@ const label = title ?? (p == null ? '—' : `${width}% · n=${n}`);
 {p == null ? (
   <span class="pos-empty" title={title}>—</span>
 ) : (
-  <span class="pos-bar" title={label} aria-label={label}>
+  <span class="pos-bar" title={label} role="img" aria-label={label}>
     <i class={`tone-${tone}`} style={`width:${width}%`} />
   </span>
 )}

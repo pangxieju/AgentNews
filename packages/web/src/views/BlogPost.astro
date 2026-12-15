@@ -18,6 +18,21 @@ const { lang, slug } = Astro.props;
 const post = findPost(slug);
 if (!post) throw new Error(`Unknown blog post: ${slug}`);
 const H = (p: string) => pathFor(lang, p);
+const DATE_LOCALE = lang === 'en' ? 'en-US' : 'zh-CN';
+const MD_FMT = new Intl.DateTimeFormat(DATE_LOCALE, { month: '2-digit', day: '2-digit', timeZone: 'UTC' });
+const FULL_FMT = new Intl.DateTimeFormat(DATE_LOCALE, {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  timeZone: 'UTC',
+});
+/** ISO `YYYY-MM-DD` → locale month/day (or full date), keeping the existing numeric layout. */
+const fmtDate = (iso: string, full = false): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const parts = (full ? FULL_FMT : MD_FMT).formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return full ? `${pick('year')}-${pick('month')}-${pick('day')}` : `${pick('month')}-${pick('day')}`;
+};
 const body = postBody(post, lang);
 const ordered = sortPosts();
 const idx = ordered.findIndex((p) => p.slug === post.slug);
@@ -49,11 +64,11 @@ const jsonLd = {
 };
 ---
 <Base lang={lang} pageTitle={title} description={description} jsonLd={jsonLd}>
-  <div class="post-crumbs">
+  <nav class="post-crumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑'}>
     <a href={H('/blog/')}>{t(lang, 'nav.blog')}</a>
     <span aria-hidden="true">/</span>
     <a href={H(`/blog/${post.category}/`)}>{category}</a>
-  </div>
+  </nav>
 
   <header class="post-head">
     <span class="eyebrow">{t(lang, 'blog.eyebrow')}</span>
@@ -61,7 +76,7 @@ const jsonLd = {
     <p class="post-lede">{excerpt}</p>
     <div class="post-meta">
       <span class="blog-cat">{category}</span>
-      <time class="mono" datetime={post.date}>{post.date}</time>
+      <time class="mono" datetime={post.date}>{fmtDate(post.date, true)}</time>
       <span class="mono">{t(lang, 'blog.read', { n: post.minutes })}</span>
     </div>
   </header>
@@ -101,7 +116,7 @@ const jsonLd = {
         {post.tags.map((tag) => <span class="blog-tag">#{tag}</span>)}
       </div>
 
-      <nav class="post-pager" aria-label={t(lang, 'blog.related')}>
+      <nav class="post-pager" aria-label={lang === 'en' ? 'Post navigation' : '文章导航'}>
         {newer ? (
           <a class="post-pager-item" href={H(`/blog/${newer.slug}/`)}>
             <span class="mono">{t(lang, 'blog.prev')}</span>
@@ -146,7 +161,7 @@ const jsonLd = {
           <a class="blog-card" href={H(`/blog/${p.slug}/`)}>
             <span class="blog-card-top">
               <span class="blog-cat">{blogCategoryLabel(lang, p.category)}</span>
-              <time class="mono" datetime={p.date}>{p.date.slice(5)}</time>
+              <time class="mono" datetime={p.date}>{fmtDate(p.date)}</time>
             </span>
             <span class="blog-card-title">{postTitle(p, lang)}</span>
             <span class="blog-card-ex">{postExcerpt(p, lang)}</span>
@@ -163,6 +178,7 @@ const jsonLd = {
 
 <style>
 .post-crumbs { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font: 10px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-4); }
+.post-crumbs a, .post-toc a, .post-pager-item, .post-links a, .post-related .blog-card { touch-action: manipulation; }
 .post-crumbs a { color: var(--ink-3); }
 .post-crumbs a:hover { color: var(--accent); text-decoration: none; }
 .post-head { max-width: 74ch; padding-bottom: 22px; border-bottom: 1px solid var(--rule); margin-bottom: 26px; }
@@ -170,6 +186,7 @@ const jsonLd = {
 .post-lede { font-size: 16px; line-height: 1.68; color: var(--ink-2); }
 .post-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
 .post-meta time, .post-meta > .mono { font-size: 10.5px; color: var(--ink-4); }
+.post-related time { font-variant-numeric: tabular-nums; }
 
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 44px; align-items: start; }
 .post-body { max-width: 72ch; min-width: 0; }
@@ -237,7 +254,7 @@ const jsonLd = {
 .post-side { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 18px; }
 .post-side-label { display: block; margin-bottom: 8px; font: 600 9px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-4); }
 .post-toc { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 2px solid var(--rule); }
-.post-toc a { padding: 3px 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.post-toc a { padding: 3px 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-3); scroll-margin-top: 72px; }
 .post-toc a:hover { color: var(--accent); text-decoration: none; }
 .post-side-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
 .post-side-cta p { font-size: 12px; line-height: 1.55; }

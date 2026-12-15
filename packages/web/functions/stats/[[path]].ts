@@ -565,7 +565,7 @@ const table = (title: string, rows: string, empty = '暂无数据', extra = ''):
 const dataTable = (cols: { label: string; r?: boolean }[], rows: string[][]): string =>
   rows.length
     ? `<table class="dt"><thead><tr>${cols
-        .map((c) => `<th${c.r ? ' class="r"' : ''}>${escapeHtml(c.label)}</th>`)
+        .map((c) => `<th scope="col"${c.r ? ' class="r"' : ''}>${escapeHtml(c.label)}</th>`)
         .join('')}</tr></thead><tbody>${rows
         .map((r) => `<tr>${r.map((cell, i) => `<td${cols[i]?.r ? ' class="r"' : ''}>${cell}</td>`).join('')}</tr>`)
         .join('')}</tbody></table>`
@@ -830,15 +830,19 @@ const renderHtml = (report: Report): string => {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#f7eee3" />
 <title>AgentNews · 私有统计</title>
 <style>
-:root { --paper:#f7eee3; --paper-2:#fffaf4; --paper-3:#f0e1d1; --rule:#e6d3c0; --rule-2:#cbb19b; --ink:#19101a; --ink-2:#453348; --ink-3:#6d5870; --ink-4:#9d86a0; --accent:#c90f57; --accent-2:#ff6a2a; --ink-blue:#2b2148; --sunset:linear-gradient(112deg,#ff2f7e 0%,#ff6a2a 46%,#ffc14a 100%); --ok:#14794a; --bad:#b3261e; --sans:'Geist',system-ui,-apple-system,'Segoe UI','PingFang SC','Noto Sans SC',sans-serif; --mono:'Geist Mono','Cascadia Mono',Consolas,ui-monospace,monospace; --display:'Anton','Geist',system-ui,sans-serif; --sticker:color-mix(in srgb,var(--ink) 88%,transparent); --r:14px; --r-xs:6px; }
+:root { color-scheme:light; --paper:#f7eee3; --paper-2:#fffaf4; --paper-3:#f0e1d1; --rule:#e6d3c0; --rule-2:#cbb19b; --ink:#19101a; --ink-2:#453348; --ink-3:#6d5870; --ink-4:#9d86a0; --accent:#c90f57; --accent-2:#ff6a2a; --ink-blue:#2b2148; --sunset:linear-gradient(112deg,#ff2f7e 0%,#ff6a2a 46%,#ffc14a 100%); --ok:#14794a; --bad:#b3261e; --sans:'Geist',system-ui,-apple-system,'Segoe UI','PingFang SC','Noto Sans SC',sans-serif; --mono:'Geist Mono','Cascadia Mono',Consolas,ui-monospace,monospace; --display:'Anton','Geist',system-ui,sans-serif; --sticker:color-mix(in srgb,var(--ink) 88%,transparent); --r:14px; --r-xs:6px; }
 @font-face { font-family:'Geist'; src:url('/fonts/geist-latin.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; }
 @font-face { font-family:'Geist Mono'; src:url('/fonts/geist-mono-latin.woff2') format('woff2'); font-weight:100 900; font-style:normal; font-display:swap; }
 @font-face { font-family:'Anton'; src:url('/fonts/anton-latin.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
 * { box-sizing:border-box; margin:0; padding:0; }
 body { background: radial-gradient(72rem 40rem at 108% -12%, rgba(255,47,126,.10), transparent 62%), radial-gradient(60rem 36rem at -8% 4%, rgba(255,140,50,.10), transparent 60%), radial-gradient(circle, rgba(25,16,26,.045) .7px, transparent .9px) 0 0 / 7px 7px, var(--paper); color:var(--ink); font:15px/1.55 var(--sans); padding:28px 18px 48px; }
 .wrap { max-width:1200px; margin:0 auto; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+.skip { position:absolute; left:-9999px; top:0; padding:8px 14px; background:var(--ink); color:var(--paper); font:600 12px var(--sans); text-decoration:none; border-radius:0 0 var(--r-xs) 0; z-index:20; }
+.skip:focus { left:0; }
 header { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; padding-bottom:16px; border-bottom:1px solid var(--rule-2); }
 h1 { display:flex; align-items:center; gap:12px; font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.01em; font-size:clamp(26px,3vw,38px); line-height:1.05; }
 h1 b { display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none; background:var(--sunset); color:#220914; border:1px solid color-mix(in srgb,var(--ink) 62%,transparent); box-shadow:2px 2px 0 var(--sticker); transform:rotate(-4deg); font-size:19px; padding:0; letter-spacing:0; }
@@ -847,10 +851,10 @@ nav { display:flex; gap:4px; flex-wrap:wrap; }
 nav a { padding:6px 12px; border:1px solid var(--rule-2); border-radius:999px; background:var(--paper-2); font:500 11px var(--mono); letter-spacing:.06em; text-decoration:none; color:var(--ink-2); transition:background .15s ease,border-color .15s ease,color .15s ease; }
 nav a:hover { background:var(--paper-3); border-color:var(--ink-4); color:var(--ink); }
 nav a.on { background:var(--sunset); color:#220914; border-color:color-mix(in srgb,var(--ink) 52%,transparent); box-shadow:2px 2px 0 var(--sticker); font-weight:600; }
-.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(156px,1fr)); gap:12px; margin:16px 0 12px; }
+.cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:1fr; gap:12px; margin:16px 0 12px; }
 .card { padding:14px 16px; border:1px solid var(--rule); border-radius:var(--r); background:var(--paper-2); display:flex; flex-direction:column; gap:3px; }
 .card h3 { font:10px var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
-.card strong { font:400 26px/1.15 var(--display); letter-spacing:.01em; }
+.card strong { font:400 26px/1.15 var(--display); letter-spacing:.01em; font-variant-numeric:tabular-nums; }
 .card small { color:var(--ink-3); font:10px var(--mono); }
 .delta { font:10px var(--mono); letter-spacing:.01em; white-space:nowrap; }
 .delta.good { color:var(--ok); }
@@ -908,17 +912,19 @@ table.dt { width:100%; border-collapse:collapse; font-size:12.5px; }
 .chart.mounted canvas, .hours.mounted canvas { display:block; width:100% !important; height:100% !important; }
 footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--rule); font:10px/1.7 var(--mono); color:var(--ink-4); }
 @media (max-width:760px){ .mapgrid{grid-template-columns:1fr} .dt td,.dt th{padding-left:3px;padding-right:3px} }
+@media (max-width:620px){ .cards{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:560px){ body{padding:18px 12px 36px} h1{font-size:23px} h1 b{width:32px;height:32px;font-size:16px} .chart{height:175px;gap:1px;padding:12px 12px 4px} .chart.mounted{height:175px;padding:12px 12px 4px} .hours{height:140px} .hours.mounted{height:140px;padding:10px 0 0} .date{display:none} .cards{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">跳到主要内容</a>
+<div class="wrap" id="main" role="main">
 <header>
   <div>
-    <h1><b>A</b> AgentNews · 私有统计</h1>
+    <h1><b aria-hidden="true">A</b> AgentNews · 私有统计</h1>
     <div class="sub">${escapeHtml(rangeLabel)} · 按北京时间分日 · 环比为等长上一周期 · 生成于 ${escapeHtml(new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 16).replace('T', ' '))}（北京时间）</div>
   </div>
-  <nav>
+  <nav aria-label="统计时间范围">
     <a href="?days=1"${report.range.days === 1 ? ' class="on"' : ''}>24h</a>
     <a href="?days=7"${report.range.days === 7 ? ' class="on"' : ''}>7d</a>
     <a href="?days=30"${report.range.days === 30 ? ' class="on"' : ''}>30d</a>
@@ -934,11 +940,11 @@ footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--rule); fo
     )
     .join('')}
 </div>
-<div class="chart" id="daily-chart">${chart}</div>
+<div class="chart" id="daily-chart" role="img" aria-label="每日页面浏览与会话趋势图">${chart}</div>
 ${mapPanel}
 <div class="grid">
   ${devicePanel}
-  ${table('访问时段（北京时间）', `<div class="hours" id="hour-chart">${hourBars}</div>`, '暂无数据')}
+  ${table('访问时段（北京时间）', `<div class="hours" id="hour-chart" role="img" aria-label="24 小时访问时段分布图">${hourBars}</div>`, '暂无数据')}
 </div>
 <div class="grid">
   ${table('内容类型表现', kinds, '暂无内容数据')}

@@ -8,6 +8,15 @@ interface Props {
 }
 const { lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
+const DATE_LOCALE = lang === 'en' ? 'en-US' : 'zh-CN';
+const MD_FMT = new Intl.DateTimeFormat(DATE_LOCALE, { month: '2-digit', day: '2-digit', timeZone: 'UTC' });
+/** ISO `YYYY-MM-DD` → locale month/day, keeping the existing numeric layout. */
+const fmtDate = (iso: string): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const parts = MD_FMT.formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${pick('month')}-${pick('day')}`;
+};
 const media = loadVideoMedia();
 const title = t(lang, 'video.title');
 const description = t(lang, 'video.lede');
@@ -64,7 +73,7 @@ const jsonLd = [
       </div>
       <div>
         <dt>{t(lang, 'video.updatedLabel')}</dt>
-        <dd>{updated ? updated.slice(5) : '—'}</dd>
+        <dd>{updated ? fmtDate(updated) : '—'}</dd>
       </div>
     </dl>
   </header>
@@ -101,7 +110,8 @@ const jsonLd = [
       border-bottom: 1px solid var(--rule-2);
       margin-bottom: 18px;
 }
-.vid-head h1 { margin: 8px 0 10px; }
+.vid-head h1 { margin: 8px 0 10px; text-wrap: balance; }
+.snap-facts dd { font-variant-numeric: tabular-nums; }
 .vid-head .lede { max-width: 76ch; }
 .vid-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 34px; padding: 20px 22px; border: 1px solid var(--rule-2); border-radius: var(--r); background: var(--paper-2); }
 .vid-cta strong { font-size: 15px; letter-spacing: -0.02em; }

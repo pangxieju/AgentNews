@@ -18,6 +18,21 @@ interface Props {
 }
 const { lang, category = null } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
+const DATE_LOCALE = lang === 'en' ? 'en-US' : 'zh-CN';
+const MD_FMT = new Intl.DateTimeFormat(DATE_LOCALE, { month: '2-digit', day: '2-digit', timeZone: 'UTC' });
+const FULL_FMT = new Intl.DateTimeFormat(DATE_LOCALE, {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  timeZone: 'UTC',
+});
+/** ISO `YYYY-MM-DD` → locale month/day (or full date), keeping the existing numeric layout. */
+const fmtDate = (iso: string, full = false): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const parts = (full ? FULL_FMT : MD_FMT).formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return full ? `${pick('year')}-${pick('month')}-${pick('day')}` : `${pick('month')}-${pick('day')}`;
+};
 const feed = loadNews();
 const sorted = sortNews(feed.items);
 const isCategoryPage = category !== null;
@@ -61,7 +76,7 @@ const itemCount = category ? categoryNews(feed.items, category).length : feed.it
     <dl class="snap-facts">
       <div>
         <dt>{t(lang, 'news.updated')}</dt>
-        <dd>{snapshot.slice(5)}</dd>
+        <dd>{snapshot ? fmtDate(snapshot) : '—'}</dd>
       </div>
       <div>
         <dt>{t(lang, 'news.storiesLabel')}</dt>
@@ -87,14 +102,14 @@ const itemCount = category ? categoryNews(feed.items, category).length : feed.it
     <section class="section">
       <div class="section-title">
         <h2>{t(lang, 'news.today')}</h2>
-        <span class="muted">{snapshot}</span>
+        <span class="muted">{snapshot ? fmtDate(snapshot, true) : '—'}</span>
       </div>
       <div class="lead-grid">
         {top.map((item) => (
           <a class="lead" href={item.url} target="_blank" rel="noopener noreferrer">
             <span class="lead-meta">
               <span class="row-source">{item.source}</span>
-              <span class="row-date mono">{item.date.slice(5)}</span>
+              <span class="row-date mono"><time datetime={item.date}>{fmtDate(item.date)}</time></span>
             </span>
             <span class="lead-title">{newsTitle(item, lang)}</span>
             {newsSummary(item, lang) && <span class="lead-summary">{newsSummary(item, lang)}</span>}
@@ -145,15 +160,16 @@ const itemCount = category ? categoryNews(feed.items, category).length : feed.it
 </Base>
 <style>
 .news-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; padding: 4px 0 18px; border-bottom: 1px solid var(--rule-2); margin-bottom: 18px; }
+.snap-facts dd { font-variant-numeric: tabular-nums; }
 .news-head h1 { margin: 8px 0 10px; }
 .news-head .lede { max-width: 72ch; }
 .news-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
-.news-tabs a { height: 30px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font: 550 12px/1 var(--sans); color: var(--ink-2); transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; }
+.news-tabs a { height: 30px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--rule-2); border-radius: var(--r-pill); font: 550 12px/1 var(--sans); color: var(--ink-2); touch-action: manipulation; transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease; }
 .news-tabs a:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-2); transform: translateY(-1px); text-decoration: none; }
 .news-tabs a[aria-current='page'] { background: var(--sunset); color: #220914; border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
 .lead-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); overflow: hidden; }
 .lead-grid::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--sunset); z-index: 1; }
-.lead { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-right: 1px solid var(--rule); color: var(--ink); min-width: 0; }
+.lead { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-right: 1px solid var(--rule); color: var(--ink); min-width: 0; touch-action: manipulation; }
 .lead:last-child { border-right: 0; }
 .lead:hover { background: var(--paper-3); text-decoration: none; }
 .lead-meta { display: flex; align-items: center; gap: 8px; }

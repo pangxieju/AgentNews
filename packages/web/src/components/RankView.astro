@@ -90,9 +90,9 @@ const jsonLd = [
 ---
 <Base lang={lang} pageTitle={t(lang, titleKey)} description={description} jsonLd={jsonLd} noindex={isAlias}>
 <div class="page-head">
-  <div class="crumbs">
-    <a href={H('/')}>AgentNews</a><span>/</span><span>{t(lang, 'rank.crumb')}</span>
-  </div>
+  <nav class="crumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑'}>
+    <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span aria-current="page">{t(lang, 'rank.crumb')}</span>
+  </nav>
   <span class="eyebrow">{t(lang, bucket === 'open' ? 'rank.eyebrowOpen' : 'rank.eyebrowClosed', { date })}</span>
   <h1 id="rank-title">{t(lang, titleKey)}</h1>
   <p class="lede">

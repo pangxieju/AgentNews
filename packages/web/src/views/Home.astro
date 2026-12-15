@@ -24,6 +24,21 @@ interface Props {
 }
 const { lang } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
+const DATE_LOCALE = lang === 'en' ? 'en-US' : 'zh-CN';
+const MD_FMT = new Intl.DateTimeFormat(DATE_LOCALE, { month: '2-digit', day: '2-digit', timeZone: 'UTC' });
+const FULL_FMT = new Intl.DateTimeFormat(DATE_LOCALE, {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  timeZone: 'UTC',
+});
+/** ISO `YYYY-MM-DD` → locale month/day (or full date), keeping the existing numeric layout. */
+const fmtDate = (iso: string, full = false): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const parts = (full ? FULL_FMT : MD_FMT).formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return full ? `${pick('year')}-${pick('month')}-${pick('day')}` : `${pick('month')}-${pick('day')}`;
+};
 const data = loadLatestScores();
 const rows = data?.rows ?? [];
 const listedRows = rows.filter(isListed);
@@ -151,8 +166,8 @@ const eventNote = (e: AgentEvent): string => {
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 const description =
   lang === 'en'
-    ? `Pick the right AI agent with evidence. ${listedRows.length} agents across terminal, IDE plugin, AI IDE, desktop, browser, framework, platform, autonomous and assistant forms — adoption data, in-form scores and measured pass rates. Snapshot ${date}.`
-    : `用证据选对 AI agent。${listedRows.length} 个终端 / IDE 插件 / AI IDE / 桌面 / 浏览器 / 框架 / 平台 / 自主 / 助手产品，按形态内排名，附实测通过率与成本。快照 ${date}。`;
+    ? `Pick the right AI agent with evidence. ${listedRows.length} agents across terminal, IDE plugin, AI IDE, desktop, browser, framework, platform, autonomous and assistant forms — adoption data, in-form scores and measured pass rates. Snapshot ${fmtDate(date, true)}.`
+    : `用证据选对 AI agent。${listedRows.length} 个终端 / IDE 插件 / AI IDE / 桌面 / 浏览器 / 框架 / 平台 / 自主 / 助手产品，按形态内排名，附实测通过率与成本。快照 ${fmtDate(date, true)}。`;
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -206,7 +221,7 @@ const jsonLd = [
   </aside>
   <header class="masthead">
     <div>
-      <span class="eyebrow">{t(lang, 'home.eyebrow', { date })}</span>
+      <span class="eyebrow">{t(lang, 'home.eyebrow', { date: fmtDate(date, true) })}</span>
       <h1 class="masthead-title">
         {titleLines.map((line, i) => (
           <>{i > 0 && <br />}{line}</>
@@ -225,7 +240,7 @@ const jsonLd = [
       </div>
       <div>
         <dt>{t(lang, 'app.snapshot')}</dt>
-        <dd>{date.slice(5)}</dd>
+        <dd>{fmtDate(date)}</dd>
       </div>
     </dl>
   </header>
@@ -237,12 +252,20 @@ const jsonLd = [
           <a class="news-all" href={H('/video/')}>{t(lang, 'app.more')}</a>
         </div>
         <div class="vid-mini-list">
-          {latestVideos.map((v) => (
+          {latestVideos.map((v, i) => (
             <a class="vid-mini" href={H('/video/')}>
-              <img src={v.thumb} alt="" width="128" height="72" loading="lazy" decoding="async" />
+              <img
+                src={v.thumb}
+                alt=""
+                width="128"
+                height="72"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                decoding="async"
+              />
               <span class="vid-mini-body">
                 <span class="vid-mini-title">{v.title}</span>
-                <span class="vid-mini-meta mono">{v.channel} · {v.date.slice(5)}</span>
+                <span class="vid-mini-meta mono">{v.channel} · <time datetime={v.date}>{fmtDate(v.date)}</time></span>
               </span>
             </a>
           ))}
@@ -261,8 +284,8 @@ const jsonLd = [
               <span class="pod-mini-body">
                 <span class="pod-mini-title">{ep.title}</span>
                 <span class="pod-mini-meta mono">
-                  {show.name} · {ep.date.slice(5)}
-                  {ep.duration ? ` · ${formatMinutes(ep.duration)}` : ''}
+                  {show.name} · <time datetime={ep.date}>{fmtDate(ep.date)}</time>
+                  {ep.duration ? ` · ${formatMinutes(ep.duration, lang)}` : ''}
                 </span>
               </span>
               <span class="pod-mini-play" aria-hidden="true">▶</span>
@@ -283,7 +306,7 @@ const jsonLd = [
       {homeNews.map((n) => (
         <a class="news-row" href={n.url} target="_blank" rel="noopener noreferrer">
           <span class="news-source">{n.source}</span>
-          <span class="news-date mono">{n.date.slice(5)}</span>
+          <span class="news-date mono"><time datetime={n.date}>{fmtDate(n.date)}</time></span>
           <span class="news-title">{newsTitle(n, lang)}</span>
           <span class="news-tag">{t(lang, `news.cat.${n.category}`)}</span>
           <span class="news-ext" aria-hidden="true">↗</span>
@@ -293,7 +316,7 @@ const jsonLd = [
   </section>
   <HomeConsole client:visible items={consoleItems} jobs={consoleJobs} lang={lang} />
   <div class="trust-strip">
-    <span><b>GitHub</b> stars · npm / PyPI downloads</span>
+    <span><b translate="no">GitHub</b> stars · <span translate="no">npm / PyPI</span> downloads</span>
     <span>{lang === 'en' ? 'Scores compared ' : '只在'}<b>{lang === 'en' ? 'within form' : '形态内'}</b>{lang === 'en' ? ' only' : '比较'}</span>
     <span><b>0</b> {lang === 'en' ? 'sponsored placements' : '个付费位'}</span>
     <span><b>BETA</b> {lang === 'en' ? 'pass rates, open method' : '实测通过率，方法公开'}</span>
@@ -321,7 +344,7 @@ const jsonLd = [
               <span class="week-agent">{e.name}</span>
               <span class="week-note">{eventNote(e)}</span>
             </span>
-            <span class="week-date">{e.date.slice(5)}</span>
+            <span class="week-date"><time datetime={e.date}>{fmtDate(e.date)}</time></span>
           </a>
         ))}
       </div>
@@ -329,7 +352,7 @@ const jsonLd = [
     <section class="panel" aria-labelledby="movers-title">
       <div class="panel-head">
         <span id="movers-title">{t(lang, 'home.moversUp')} / {t(lang, 'home.moversDown')}</span>
-        <span>{base7 ? `${base7} → ${date}` : '7d'}</span>
+        <span>{base7 ? `${fmtDate(base7, true)} → ${fmtDate(date, true)}` : '7d'}</span>
       </div>
       <div class="panel-body">
         {!hasMovers && (
@@ -339,9 +362,20 @@ const jsonLd = [
           <div class="movers-grid">
             {[...moversUp, ...moversDown].map(({ r, m }) => (
               <a class="mover" href={H(`/agent/${r.slug}/`)}>
-                <span class={`mv-delta ${m.d > 0 ? 'is-up' : 'is-down'}`} aria-label={m.d > 0 ? `▲${m.d}` : `▼${-m.d}`}>
-                  {m.d > 0 ? '▲' : '▼'}
-                  {Math.abs(m.d)}
+                <span class={`mv-delta ${m.d > 0 ? 'is-up' : 'is-down'}`}>
+                  <span class="sr-only">
+                    {m.d > 0
+                      ? lang === 'en'
+                        ? `Up ${m.d} places`
+                        : `排名上升 ${m.d} 位`
+                      : lang === 'en'
+                        ? `Down ${-m.d} places`
+                        : `排名下降 ${-m.d} 位`}
+                  </span>
+                  <span aria-hidden="true">
+                    {m.d > 0 ? '▲' : '▼'}
+                    {Math.abs(m.d)}
+                  </span>
                 </span>
                 <AgentIcon
                   slug={r.slug}
@@ -382,7 +416,7 @@ const jsonLd = [
             {top ? `${top.name ?? top.slug}` : t(lang, 'home.noData')}
             {top && <b>{top.score}</b>}
           </span>
-          <span class="form-arrow">→</span>
+          <span class="form-arrow" aria-hidden="true">→</span>
         </a>
       ))}
     </div>
@@ -408,7 +442,7 @@ const jsonLd = [
             {c.top ? c.top.name : t(lang, 'home.noData')}
             {c.top && <b>{c.top.score}</b>}
           </span>
-          <span class="form-arrow">→</span>
+          <span class="form-arrow" aria-hidden="true">→</span>
         </a>
       ))}
     </div>
@@ -416,7 +450,7 @@ const jsonLd = [
   <section class="section">
     <div class="section-title">
       <h2>{t(lang, 'home.board')}</h2>
-      <span class="muted">{t(lang, 'home.boardHint', { date })}</span>
+      <span class="muted">{t(lang, 'home.boardHint', { date: fmtDate(date, true) })}</span>
     </div>
     <div class="board-strip">
       <div class="panel">
@@ -495,7 +529,7 @@ const jsonLd = [
         <a class="blog-card" href={H(`/blog/${p.slug}/`)}>
           <span class="blog-card-top">
             <span class="blog-cat">{blogCategoryLabel(lang, p.category)}</span>
-            <time class="mono" datetime={p.date}>{p.date.slice(5)}</time>
+            <time class="mono" datetime={p.date}>{fmtDate(p.date)}</time>
           </span>
           <span class="blog-card-title">{postTitle(p, lang)}</span>
           <span class="blog-card-ex">{postExcerpt(p, lang)}</span>
@@ -564,6 +598,9 @@ const jsonLd = [
 .mv-delta.is-down { color: var(--heat-3); }
 .mini-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-val { display: inline-flex; align-items: baseline; gap: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.vid-mini, .pod-mini, .week-row, .mover, .mini-row, .form-row, .news-row, .blog-card { touch-action: manipulation; }
+.snap-facts dd, .form-count, .mini-pos, .mini-val, .mv-delta { font-variant-numeric: tabular-nums; }
 .panel-head .chip { height: 20px; font-size: 10px; }
 .section-title h2 a { color: inherit; }
 .section-title h2 a:hover { text-decoration: none; }
@@ -624,7 +661,7 @@ const jsonLd = [
 .vid-mini:first-child, .pod-mini:first-child { border-top: 0; }
 .vid-mini img { width: 120px; height: 68px; object-fit: cover; border-radius: var(--r-xs); border: 1px solid var(--rule-2); display: block; background: var(--paper-3); }
 .vid-mini-title, .pod-mini-title { font-size: 13px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.vid-mini-meta, .pod-mini-meta { display: block; margin-top: 4px; font-size: 10px; color: var(--ink-3); }
+.vid-mini-meta, .pod-mini-meta { display: block; margin-top: 4px; font-size: 10px; color: var(--ink-3); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vid-mini:hover .vid-mini-title, .pod-mini:hover .pod-mini-title { text-decoration: underline; text-underline-offset: 2px; }
 .pod-mini { display: grid; grid-template-columns: 34px minmax(0, 1fr) 24px; gap: 11px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); color: var(--ink); }
 .pod-mini-art { width: 34px; height: 34px; font-size: 13px; border-radius: var(--r-xs); transform: none; box-shadow: 1.5px 1.5px 0 var(--sticker); }

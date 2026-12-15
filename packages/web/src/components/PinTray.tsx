@@ -31,6 +31,15 @@ export default function PinTray({ lang }: Props) {
   const href =
     pathFor(lang, '/compare/') +
     `?${pins.map((s, i) => `${['a', 'b', 'c'][i]}=${s}`).join('&')}`;
+  const afterRemoval = (next: string[]) => {
+    requestAnimationFrame(() => {
+      if (next.length > 0) {
+        document.querySelector<HTMLElement>('.pin-tray .pin-x')?.focus();
+        return;
+      }
+      document.getElementById('main')?.focus();
+    });
+  };
   return (
     <div class="pin-tray" role="region" aria-label={t(lang, 'tray.aria')}>
       <div class="pin-tray-inner">
@@ -46,7 +55,11 @@ export default function PinTray({ lang }: Props) {
                 type="button"
                 class="pin-x"
                 aria-label={t(lang, 'tray.remove', { name: i.name })}
-                onClick={() => setPins(removePin(i.slug))}
+                onClick={() => {
+                  const next = removePin(i.slug);
+                  setPins(next);
+                  afterRemoval(next);
+                }}
               >
                 ×
               </button>
@@ -59,7 +72,15 @@ export default function PinTray({ lang }: Props) {
           ) : (
             <span class="pin-hint">{t(lang, 'tray.hint')}</span>
           )}
-          <button type="button" class="pin-clear" onClick={() => setPins(clearPins())}>
+          <button
+            type="button"
+            class="pin-clear"
+            onClick={() => {
+              const next = clearPins();
+              setPins(next);
+              afterRemoval(next);
+            }}
+          >
             {t(lang, 'tray.clear')}
           </button>
         </div>

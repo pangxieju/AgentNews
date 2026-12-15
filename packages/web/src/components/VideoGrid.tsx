@@ -1,8 +1,19 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { type Lang, t } from '../i18n/dict';
 import type { VideoChannel, VideoItem } from '../lib/media';
 import { track } from '../lib/nav';
 import './VideoGrid.css';
+
+const MD_FMT: Record<Lang, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat('en-US', { month: '2-digit', day: '2-digit', timeZone: 'UTC' }),
+  zh: new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', timeZone: 'UTC' }),
+};
+const mdDate = (iso: string, lang: Lang): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const parts = MD_FMT[lang].formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${pick('month')}-${pick('day')}`;
+};
 
 interface Props {
   lang: Lang;
@@ -13,6 +24,7 @@ interface Props {
 export default function VideoGrid({ lang, items, channels }: Props) {
   const [filter, setFilter] = useState('all');
   const [active, setActive] = useState<string | null>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const visible = filter === 'all' ? items : items.filter((item) => item.channelSlug === filter);
   const allLabel = lang === 'zh' ? '全部' : 'All';
 
@@ -20,6 +32,10 @@ export default function VideoGrid({ lang, items, channels }: Props) {
     const channel = new URLSearchParams(window.location.search).get('channel');
     if (channel && channels.some((c) => c.slug === channel)) setFilter(channel);
   }, [channels]);
+
+  useEffect(() => {
+    if (active) frameRef.current?.focus();
+  }, [active]);
 
   const choose = (slug: string) => {
     setFilter(slug);
@@ -63,8 +79,10 @@ export default function VideoGrid({ lang, items, channels }: Props) {
               <div class="vid-frame">
                 {isActive ? (
                   <iframe
+                    ref={frameRef}
                     src={`https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&rel=0&modestbranding=1`}
                     title={item.title}
+                    tabIndex={-1}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -99,7 +117,7 @@ export default function VideoGrid({ lang, items, channels }: Props) {
               <div class="vid-body">
                 <div class="vid-meta mono">
                   <span class="vid-source">{item.channel}</span>
-                  <time datetime={item.date}>{item.date.slice(5)}</time>
+                  <time datetime={item.date}>{mdDate(item.date, lang)}</time>
                 </div>
                 <h3 class="vid-title">{item.title}</h3>
                 {item.summary && <p class="vid-summary">{item.summary}</p>}

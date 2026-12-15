@@ -221,6 +221,7 @@ export default function CompareBoard({ items, lang }: Props) {
   const chooseCombo = (idx: number, slug: string) => {
     setSlot(idx, slug);
     setOpenIdx(null);
+    document.getElementById(`cmp-btn-${idx}`)?.focus();
   };
   const preset = (form: string) => {
     const top = items
@@ -316,6 +317,7 @@ export default function CompareBoard({ items, lang }: Props) {
             if (e.key === 'Escape') {
               e.preventDefault();
               setOpenIdx(null);
+              document.getElementById(`cmp-btn-${idx}`)?.focus();
               return;
             }
             if (e.key === 'Tab') {
@@ -348,10 +350,16 @@ export default function CompareBoard({ items, lang }: Props) {
               <div class="cmp-combo">
                 <button
                   type="button"
+                  id={`cmp-btn-${idx}`}
                   class={`cmp-combo-btn${selected ? ' is-filled' : ''}`}
                   aria-haspopup="listbox"
                   aria-expanded={isOpen}
-                  aria-label={t(lang, 'compare.openAria', { n: idx + 1 })}
+                  aria-controls={isOpen ? `cmp-list-${idx}` : undefined}
+                  aria-label={
+                    selected
+                      ? `${t(lang, 'compare.openAria', { n: idx + 1 })}: ${selected.name}`
+                      : t(lang, 'compare.openAria', { n: idx + 1 })
+                  }
                   onClick={() => openCombo(idx)}
                 >
                   {selected ? (
@@ -379,6 +387,7 @@ export default function CompareBoard({ items, lang }: Props) {
                     onClick={() => {
                       setSlot(idx, '');
                       setOpenIdx(null);
+                      document.getElementById(`cmp-btn-${idx}`)?.focus();
                     }}
                   >
                     ×
@@ -535,7 +544,13 @@ export default function CompareBoard({ items, lang }: Props) {
                         return (
                           <td key={i.slug} class={`cmp-cell num${win ? ' is-best' : ''}`}>
                             {v == null ? '—' : row.fmt(v)}
-                            {win && <i class="cmp-dot" role="img" aria-label="best in row" />}
+                            {win && (
+                              <i
+                                class="cmp-dot"
+                                role="img"
+                                aria-label={lang === 'en' ? 'Best in row' : '本行最优'}
+                              />
+                            )}
                           </td>
                         );
                       }
@@ -550,7 +565,7 @@ export default function CompareBoard({ items, lang }: Props) {
       ) : (
         <div class="cmp-empty">
           <span class="eyebrow">Compare</span>
-          <h3>{t(lang, 'compare.emptyTitle')}</h3>
+          <h3 aria-level={2}>{t(lang, 'compare.emptyTitle')}</h3>
           <p class="muted">{t(lang, 'compare.empty')}</p>
           <div class="row" style="justify-content:center;margin-top:12px">
             <button type="button" class="btn btn-sm" data-command-open>

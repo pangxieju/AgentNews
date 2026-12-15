@@ -84,7 +84,7 @@ const description = en
   </nav>
   {!models && (
     <div class="warn">
-      {en ? 'No model snapshot yet. Run ' : '暂无模型快照，请先运行 '}<code>pnpm collect</code>.
+      {en ? 'No model snapshot yet. Run ' : '暂无模型快照，请先运行 '}<code translate="no">pnpm collect</code>{en ? '.' : '。'}
     </div>
   )}
   {models && (
@@ -113,9 +113,9 @@ const description = en
         {WINDOWS.map((w, i) => (
           <input type="radio" name="model-window" id={`mwin-${w.key}`} checked={i === 2} />
         ))}
-        <div class="tabbar" role="tablist" aria-label={en ? 'Time window' : '时间窗口'}>
+        <div class="tabbar" role="group" aria-label={en ? 'Time window' : '时间窗口'}>
           {WINDOWS.map((w) => (
-            <label for={`mwin-${w.key}`} role="tab">{w.label}</label>
+            <label for={`mwin-${w.key}`}>{w.label}</label>
           ))}
         </div>
         <div class="panes">
@@ -134,13 +134,13 @@ const description = en
                   </div>
                   <div class="box">
                     <p class="table-hint">{en ? 'Swipe horizontally for all metrics' : '左右滑动查看完整指标'}</p>
-                    <div class="table-wrap">
+                    <div class="table-wrap" tabindex="0">
                       <table class="model-table">
                         <thead>
                           <tr>
                             <th class="pos">#</th>
                             <th>{en ? 'Model' : '模型'}</th>
-                            <th class="num">Tokens</th>
+                            <th class="num">{en ? 'Tokens' : 'Token'}</th>
                             <th class="num">{en ? 'Share' : '份额'}</th>
                             <th class="num hide-sm">{en ? 'Context' : '上下文'}</th>
                             <th class="num hide-sm">$/M in</th>
@@ -162,8 +162,8 @@ const description = en
                                   <a href={`https://openrouter.ai/${m.id}`} target="_blank" rel="noopener">{m.name}</a>
                                   {m.variantTag && <span class="tag">{m.variantTag}</span>}
                                   <span class="author">{m.authorName}</span>
-                                  {m.openWeight === true && <span class="tag open">open</span>}
-                                  {m.openWeight === false && <span class="tag">closed</span>}
+                                  {m.openWeight === true && <span class="tag open">{en ? 'open' : '开源'}</span>}
+                                  {m.openWeight === false && <span class="tag">{en ? 'closed' : '闭源'}</span>}
                                 </div>
                               </td>
                               <td class="num"><strong>{fmtTokens(m.tokens)}</strong></td>
@@ -189,7 +189,7 @@ const description = en
                         <div class="cat-label">
                           <span class="author-label">
                             <AgentIcon slug={a.author} name={a.name} icon={iconFor(a.author)} size={18} />
-                            {a.name} <span class="muted" style="font-size:10px">{a.models} models</span>
+                            {a.name} <span class="muted" style="font-size:10px">{a.models} {en ? 'models' : '个模型'}</span>
                           </span>
                           <b>{fmtShare(a.share)}</b>
                         </div>
@@ -237,7 +237,7 @@ const description = en
 .usage-tabs a[aria-current='page'] { color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
 .model-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; border: 0; background: transparent; }
 .model-summary > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
-.model-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; }
+.model-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .wtabs { position: relative; }
 .wtabs > input { position: absolute; opacity: 0; pointer-events: none; }
 .tabbar { position: static; display: inline-flex; gap: 2px; margin: 10px 0 18px; padding: 2px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: var(--paper-2); }
@@ -245,6 +245,8 @@ const description = en
 .tabbar label:hover { color: var(--ink); background: var(--paper-3); border-color: transparent; }
 .pane { display: none; }
 #mwin-day:checked ~ .tabbar label[for='mwin-day'], #mwin-week:checked ~ .tabbar label[for='mwin-week'], #mwin-month:checked ~ .tabbar label[for='mwin-month'] { color: #220914; background: var(--sunset); border-color: color-mix(in srgb, var(--ink) 45%, transparent); box-shadow: 2px 2px 0 var(--sticker); }
+#mwin-day:focus-visible ~ .tabbar label[for='mwin-day'], #mwin-week:focus-visible ~ .tabbar label[for='mwin-week'], #mwin-month:focus-visible ~ .tabbar label[for='mwin-month'] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.table-wrap:focus-visible { outline-offset: -3px; }
 #mwin-day:checked ~ .panes .pane-day, #mwin-week:checked ~ .panes .pane-week, #mwin-month:checked ~ .panes .pane-month { display: block; }
 .window-note { margin: 0 0 12px; font-size: 12px; }
 .two-col { display: grid; grid-template-columns: 1fr; gap: 24px; }

@@ -325,7 +325,7 @@ export default function RankBoard(props: Props) {
     const title = moveTitle(m, gran, baseDate, lang);
     const cls = m.state === 'up' ? 'mv-up' : m.state === 'down' ? 'mv-down' : m.state === 'same' ? 'mv-same' : 'mv-new';
     return (
-      <span class={`mv ${cls}`} title={title}>
+      <span class={`mv ${cls}`} title={title} role="img" aria-label={title}>
         {moveArrow(m, lang)}
       </span>
     );
@@ -416,7 +416,7 @@ export default function RankBoard(props: Props) {
       {!hasDeltas && <p class="rank-hint">{t(lang, 'rank.hint')}</p>}
       {groups.length === 0 && query && (
         <div class="rank-empty-search" role="status">
-          <h3>{t(lang, 'rank.noMatch', { q: query })}</h3>
+          <h3 aria-level={2}>{t(lang, 'rank.noMatch', { q: query })}</h3>
           <p>{t(lang, 'rank.searchHint')}</p>
           <button type="button" class="btn btn-sm" onClick={() => setQuery('')}>
             {t(lang, 'rank.noMatchCta')}
@@ -426,7 +426,7 @@ export default function RankBoard(props: Props) {
       {groups.length === 0 && !query && (
         <div class="box rank-empty">
           <div class="box-body">
-            <h3 style="margin-bottom:3px">{t(lang, 'rank.emptyTitle')}</h3>
+            <h3 style="margin-bottom:3px" aria-level={2}>{t(lang, 'rank.emptyTitle')}</h3>
             <p class="muted" style="font-size:12.5px">
               {form !== 'all'
                 ? t(lang, 'rank.emptyForm', {
@@ -449,7 +449,7 @@ export default function RankBoard(props: Props) {
           return (
           <section class="box" key={grp.form}>
             <div class="box-header">
-              <span class="row" style="gap:7px">
+              <span class="row" style="gap:7px" role="heading" aria-level={2}>
                 {formLabel(lang, grp.form)}
                 <span class="counter">{grp.rows.filter((r) => r.rank_in_form != null).length}</span>
               </span>
@@ -458,10 +458,10 @@ export default function RankBoard(props: Props) {
               </span>
             </div>
             <div class="table-wrap">
-              <table class="rank-table">
+              <table class="rank-table" aria-label={formLabel(lang, grp.form)}>
                 <thead>
                   <tr>
-                    <th class="pos" title={t(lang, 'rank.officialRank')}>#</th>
+                    <th class="pos" title={t(lang, 'rank.officialRank')} aria-label={t(lang, 'rank.officialRank')}>#</th>
                     <th>Agent</th>
                     {cols.map((c) =>
                       c.sortable === false ? (
@@ -481,7 +481,7 @@ export default function RankBoard(props: Props) {
                         </th>
                       ),
                     )}
-                    <th style="width:2rem" aria-label="pin"></th>
+                    <th style="width:2rem" aria-label={lang === 'en' ? 'Pin' : '钉选'}></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -552,10 +552,10 @@ export default function RankBoard(props: Props) {
                 </tbody>
               </table>
             </div>
-            <ul class="rank-cards">
+            <ul class="rank-cards" aria-label={formLabel(lang, grp.form)}>
               {rows.map((r) => (
                 <li key={r.slug} class="rank-card">
-                  <a class="rank-card-main" href={H(`/agent/${r.slug}/`)}>
+                  <div class="rank-card-main" style="cursor:pointer" onClick={(e) => openRow(e, r.slug)}>
                     <span class="pos">{r.rank_in_form ?? '—'}{isTie(r) ? '=' : ''}{moveBadge(r)}</span>
                     <AgentIcon
                       slug={r.slug}
@@ -565,7 +565,7 @@ export default function RankBoard(props: Props) {
                       size={28}
                     />
                     <span class="rank-card-name">
-                      <span class="name">{hit(r.name, tokens)}</span>
+                      <a class="name" href={H(`/agent/${r.slug}/`)}>{hit(r.name, tokens)}</a>
                       <span class="tags">
                         <span class={`badge ${r.oss_bucket === 'open' ? 'b-open' : r.oss_bucket === 'semi' ? 'b-semi' : 'b-closed'}`}>
                           {bucketText(lang, r.oss_bucket)}
@@ -579,17 +579,20 @@ export default function RankBoard(props: Props) {
                     <button
                       type="button"
                       class={`pin-btn${pins.includes(r.slug) ? ' is-pinned' : ''}`}
-                      aria-label={t(lang, 'rank.pin', { name: r.name })}
+                      aria-label={
+                        pins.includes(r.slug)
+                          ? t(lang, 'rank.unpin', { name: r.name })
+                          : t(lang, 'rank.pin', { name: r.name })
+                      }
                       aria-pressed={pins.includes(r.slug)}
                       onClick={(e) => {
-                        e.preventDefault();
                         e.stopPropagation();
                         onPin(r.slug, r.name);
                       }}
                     >
                       {pins.includes(r.slug) ? '✓' : '+'}
                     </button>
-                  </a>
+                  </div>
                   <div class="rank-card-stats">
                     {cols
                       .filter((c) => c.key !== 'score')

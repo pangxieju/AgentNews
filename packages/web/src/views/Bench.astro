@@ -276,8 +276,8 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
   </div>
   {!bench || !board || board.agents.length === 0 ? (
     <div class="warn" style="margin-top:16px">
-      {en ? 'No benchmark data yet. Run ' : '暂无实测数据。运行 '}<code>pnpm bench &lt;trials.jsonl&gt;</code>{' '}
-      {en ? '(or ' : '（或 '}<code>pnpm bench --from-arena-lite &lt;lite.json&gt;</code>{en ? ') to populate.' : '）导入。'}
+      {en ? 'No benchmark data yet. Run ' : '暂无实测数据。运行 '}<code translate="no">pnpm bench &lt;trials.jsonl&gt;</code>{' '}
+      {en ? '(or ' : '（或 '}<code translate="no">pnpm bench --from-arena-lite &lt;lite.json&gt;</code>{en ? ') to populate.' : '）导入。'}
     </div>
   ) : (
     <>
@@ -292,7 +292,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         </div>
       )}
       {/* 模型选择 */}
-      <div class="row" style="gap:8px;flex-wrap:wrap;margin:14px 0">
+      <nav class="row" aria-label={en ? 'Model board' : '模型榜'} style="gap:8px;flex-wrap:wrap;margin:14px 0">
         {bench.models.map((m: BenchModel) => (
           <a
             class="btn btn-sm"
@@ -303,7 +303,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             {m.label}
           </a>
         ))}
-      </div>
+      </nav>
       {/* Bench Index v1：AA 风格的综合指数 */}
       {benchIndex && indexTop.length > 0 && (
         <section class="section">
@@ -316,7 +316,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             </span>
           </div>
           <div class="box">
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <thead>
                   <tr>
@@ -367,7 +367,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         </section>
       )}
       {/* 英雄散点 */}
-      <div class="box" style="overflow-x:auto">
+      <div class="box" style="overflow-x:auto" tabindex="0">
         <div class="box-header">{en ? 'Pass rate vs cost per pass' : '通过率 × 单次通过成本'}</div>
         <div class="box-body">
           <svg viewBox={`0 0 ${W} ${HT}`} width="100%" style="min-width:720px;max-width:900px;height:auto" role="img" aria-label={en ? 'scatter of pass rate vs cost per pass' : '通过率与单次通过成本散点图'}>
@@ -387,7 +387,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
               fill="var(--accent, #2b4ad6)"
               opacity="0.05"
             />
-            <text x={PAD.l + 8} y={PAD.t + 16} font-size="10" fill="currentColor" opacity="0.55">
+            <text x={PAD.l + 8} y={PAD.t + 16} font-size="10" fill="currentColor" opacity="0.75">
               {en ? 'Most attractive quadrant' : '最值得关注的象限'}
             </text>
             {frontier.length >= 2 && (
@@ -476,11 +476,13 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         <div class="section-title">
           <h2>{en ? 'Ranking' : '排名'}</h2>
           <span class="muted">
-            {board.agents.length} agents · {fmt(board.trials)} trials · {board.tasks.length} tasks
+            {en
+              ? `${board.agents.length} agents · ${fmt(board.trials)} trials · ${board.tasks.length} tasks`
+              : `${board.agents.length} 个 agent · ${fmt(board.trials)} 次试验 · ${board.tasks.length} 个任务`}
           </span>
         </div>
         <div class="box">
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0">
             <table>
               <thead>
                 <tr>
@@ -543,7 +545,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             </span>
           </div>
           <div class="box" style="padding:16px">
-            <LineChart series={[{ name: 'Best Bench Index', points: indexFrontier }]} height={220} zeroBased />
+            <LineChart series={[{ name: en ? 'Best Bench Index' : '最佳能力指数', points: indexFrontier }]} height={220} zeroBased />
           </div>
           <p class="muted" style="font-size:11.5px;margin-top:8px">
             {en
@@ -572,9 +574,9 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
             {en ? 'one line per harness across models — does switching the model change the ranking?' : '每条线是一个 harness 跨模型移动：换模型会不会换赢家？'}
           </span>
         </div>
-        <div class="box" style="overflow-x:auto">
+        <div class="box" style="overflow-x:auto" tabindex="0">
           <div class="box-body">
-            <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style="min-width:720px;max-width:900px;height:auto" role="img" aria-label="model sensitivity">
+            <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style="min-width:720px;max-width:900px;height:auto" role="img" aria-label={en ? 'Line chart: each harness across models — cost per pass vs pass rate' : '折线图：同一 harness 在不同模型下的单次通过成本与通过率'}>
               {syTicks.map((tk) => (
                 <g>
                   <line x1={SPAD.l} x2={SW - SPAD.r} y1={tk.y} y2={tk.y} stroke="var(--rule)" stroke-dasharray="2 3" />
@@ -629,14 +631,14 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
           <h2>{en ? 'Task heatmap' : '任务热力图'}</h2>
           <span class="muted">{en ? 'pass rate per task · greener = better' : '每个任务的通过率 · 越绿越好'}</span>
         </div>
-        <div class="box heat-scroll" style="overflow-x:auto">
+        <div class="box heat-scroll" style="overflow-x:auto" tabindex="0">
           <div class="box-body" style="min-width:max-content">
-            <table style="border-collapse:separate;border-spacing:2px">
+            <table aria-label={en ? 'Task pass-rate heatmap' : '任务通过率热力图'} style="border-collapse:separate;border-spacing:2px">
               <thead>
                 <tr>
-                  <th style="text-align:left;font-size:10px;position:sticky;left:0;background:var(--paper-2)">{en ? 'Agent' : 'Agent'}</th>
+                  <th scope="col" style="text-align:left;font-size:10px;position:sticky;left:0;background:var(--paper-2)">{en ? 'Agent' : 'Agent'}</th>
                   {heatTasks.map((tk) => (
-                    <th style="font-size:8.5px;font-weight:400;writing-mode:vertical-rl;transform:rotate(180deg);height:90px;vertical-align:bottom;opacity:.6">{tk}</th>
+                    <th scope="col" style="font-size:8.5px;font-weight:400;writing-mode:vertical-rl;transform:rotate(180deg);height:90px;vertical-align:bottom;opacity:.6">{tk}</th>
                   ))}
                 </tr>
               </thead>
@@ -656,7 +658,9 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
                           class="bench-hit"
                           data-tip={cellTip(a, tk)}
                           style={`width:20px;height:18px;background:${heatColor(v)};border-radius:2px`}
-                        />
+                        >
+                          <span class="bench-vh">{v == null ? '—' : fmtPct(v)}</span>
+                        </td>
                       );
                     })}
                   </tr>
@@ -675,7 +679,7 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
         {en ? 'Raw data: ' : '原始数据：'}<a href={H('/data/bench.json')}>/data/bench.json</a>
         {' · '}
         <a href={H('/data/external.json')}>{en ? 'external benchmarks' : '外部评测'}</a>
-        {bench ? ` · generated ${bench.generated_at}` : ''}
+        {bench ? ` · ${en ? 'generated' : '生成于'} ${bench.generated_at}` : ''}
       </p>
     </>
   )}
@@ -684,6 +688,8 @@ const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
 .heat-scroll { scrollbar-width: none; -ms-overflow-style: none; }
 .heat-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }
 .heat-scroll .box-body { padding-left: 14px; padding-right: 14px; }
+.table-wrap:focus-visible { outline-offset: -3px; }
+.bench-vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .bench-tip { position: fixed; z-index: 9999; max-width: 300px; padding: 9px 11px; background: var(--paper-2, #fff); color: var(--ink, #10151a); border: 1px solid var(--rule, #d5dde5); border-radius: var(--r-sm); box-shadow: var(--shadow-2, 0 10px 28px rgba(0, 0, 0, 0.16)); font-size: 11.5px; line-height: 1.55; white-space: pre-line; pointer-events: none; }
 .bench-tip[hidden] { display: none; }
 .bench-hit { cursor: pointer; }

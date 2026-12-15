@@ -32,6 +32,7 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const [pins, setPins] = useState<string[]>([]);
+  const [focusIdx, setFocusIdx] = useState<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const H = (p: string) => pathFor(lang, p);
   useEffect(() => {
@@ -114,25 +115,50 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
       }
     }
   };
+  const onTabKeyDown = (e: KeyboardEvent) => {
+    if (!jobs.length) return;
+    const idx = jobs.findIndex((j) => j.id === job);
+    if (idx < 0) return;
+    let next = idx;
+    if (e.key === 'ArrowRight') next = (idx + 1) % jobs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + jobs.length) % jobs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = jobs.length - 1;
+    else return;
+    e.preventDefault();
+    const target = jobs[next];
+    if (!target) return;
+    setJob(target.id);
+    document.getElementById(`console-tab-${target.id}`)?.focus();
+  };
   const compareTop = verdict.map((r, i) => `${['a', 'b', 'c'][i]}=${r.slug}`).join('&');
   return (
     <section class="console" aria-label={lang === 'en' ? 'Find an agent' : '查找 agent'}>
+      <style>{'#console-input::-webkit-search-cancel-button { display: none; }'}</style>
       <div class="console-top">
-        <div class="console-tabs" role="tablist" aria-label={t(lang, 'home.jobs')}>
+        <div
+          class="console-tabs"
+          role="tablist"
+          aria-label={t(lang, 'home.jobs')}
+          onKeyDown={(e) => onTabKeyDown(e as unknown as KeyboardEvent)}
+        >
           {jobs.map((j) => (
             <button
               key={j.id}
+              id={`console-tab-${j.id}`}
               type="button"
               role="tab"
               class="console-tab"
               aria-selected={job === j.id}
+              aria-controls="console-panel"
+              tabIndex={job === j.id ? 0 : -1}
               onClick={() => setJob(j.id)}
             >
               {j.label}
             </button>
           ))}
         </div>
-        <span class="console-hint">
+        <span class="console-hint" aria-live="polite">
           {searching
             ? lang === 'en'
               ? `Searching all forms · ${results.length} ${results.length === 1 ? 'match' : 'matches'}`
@@ -142,7 +168,12 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
               : `${jobDef?.label ?? ''}前 ${results.length} 名 · ↑↓ 选择 · ↵ 打开`}
         </span>
       </div>
-      <div class="console-main">
+      <div
+        class="console-main"
+        id="console-panel"
+        role="tabpanel"
+        aria-labelledby={jobDef ? `console-tab-${jobDef.id}` : undefined}
+      >
         <div class="console-search">
           <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z" />
@@ -163,21 +194,31 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
               ×
             </button>
           )}
-          <kbd>↵</kbd>
+          <kbd aria-hidden="true">↵</kbd>
         </div>
-        <div class="console-list" role="listbox" aria-label={searching ? t(lang, 'home.results') : jobDef?.label}>
+        <div class="console-list" role="list" aria-label={searching ? t(lang, 'home.results') : jobDef?.label}>
           {results.map((r, i) => {
             const on = pins.includes(r.slug);
             return (
               <div
                 key={r.slug}
-                role="option"
-                tabIndex={-1}
-                aria-selected={i === active}
+                role="listitem"
+                aria-current={i === active ? 'true' : undefined}
                 class={`console-row${i === active ? ' is-active' : ''}`}
+                style={
+                  focusIdx === i
+                    ? 'outline:2px solid var(--accent);outline-offset:-2px'
+                    : undefined
+                }
                 onMouseEnter={() => setActive(i)}
               >
-                <a class="cr-link" href={H(`/agent/${r.slug}/`)} style="display:contents">
+                <a
+                  class="cr-link"
+                  href={H(`/agent/${r.slug}/`)}
+                  style="display:contents"
+                  onFocus={() => setFocusIdx(i)}
+                  onBlur={() => setFocusIdx(null)}
+                >
                   <AgentIcon slug={r.slug} name={r.name} icon={r.icon} iconFallback={r.iconFallback} size={24} />
                   <span class="cr-main">
                     <span class="cr-name">{r.name}</span>
@@ -207,7 +248,7 @@ export default function HomeConsole({ items, jobs, lang }: Props) {
             );
           })}
           {results.length === 0 && (
-            <p class="console-empty">
+            <p class="console-empty" role="listitem">
               {t(lang, 'home.noResults')}{' '}
               <a href={H('/top/open/all/month/')}>{t(lang, 'home.searchBoard')}</a>
             </p>

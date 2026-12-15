@@ -17,6 +17,7 @@ interface Props {
 }
 const { lang, slug } = Astro.props;
 const H = (p: string) => pathFor(lang, p);
+const numLocale = lang === 'en' ? 'en-US' : 'zh-CN';
 const data = loadLatestScores();
 const rows = data?.rows ?? [];
 const date = data?.date ?? '—';
@@ -210,7 +211,7 @@ const jsonLd = row
           </h1>
           <p class="lede" style="font-size:13.5px">{t(lang, 'agent.lede', { date })}</p>
           {row.score != null && (
-            <p class="lede" style="font-size:11.5px;opacity:.65;margin-top:2px">
+            <p class="lede" style="font-size:11.5px;color:var(--ink-3);margin-top:2px">
               {t(lang, 'agent.coverage', { n: scoreBasisCount })}
             </p>
           )}
@@ -229,7 +230,7 @@ const jsonLd = row
             </div>
             <div>
               <span data-k>{growthWin ? t(lang, 'agent.growthWindow', { w: growthWin }) : t(lang, 'agent.statGrowth')}</span>
-              <b class={growthVal != null ? (growthVal > 0 ? 'up' : 'down') : ''}>
+              <b class={growthVal != null ? (growthVal > 0 ? 'up' : growthVal < 0 ? 'down' : '') : ''}>
                 {fmtPct(growthVal)}
               </b>
             </div>
@@ -254,10 +255,11 @@ const jsonLd = row
             <h3>{t(lang, 'agent.install')}</h3>
             {info.command ? (
               <div class="cmd-row">
-                <code>{info.command}</code>
+                <code translate="no">{info.command}</code>
                 <button
                   class="btn btn-sm"
                   type="button"
+                  aria-live="polite"
                   data-copy={info.command}
                   data-copied={t(lang, 'app.copied')}
                 >
@@ -286,7 +288,7 @@ const jsonLd = row
             </div>
             {meta?.note && (
               <p class="muted" style="font-size:12.5px;margin-top:14px">
-                {t(lang, 'agent.note')}：{meta.note}
+                {t(lang, 'agent.note')}{lang === 'en' ? ': ' : '：'}{meta.note}
               </p>
             )}
           </div>
@@ -466,7 +468,7 @@ const jsonLd = row
                       </a>
                     )}
                   </div>
-                  <pre class="release-notes">{row.metrics.release_notes}</pre>
+                  <pre class="release-notes" tabindex="0">{row.metrics.release_notes}</pre>
                 </>
               ) : (
                 <p class="muted" style="font-size:12.5px;margin-top:10px">
@@ -630,7 +632,7 @@ const jsonLd = row
           </span>
         </div>
         <div class="box">
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0">
             <table>
               <thead>
                 <tr>
@@ -677,7 +679,7 @@ const jsonLd = row
               {t(lang, 'agent.groupPosLegend')}
             </span>
           </summary>
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0">
             <table>
               <thead>
                 <tr>
@@ -747,7 +749,7 @@ const jsonLd = row
                   <td>{t(lang, 'agent.version')}</td>
                   <td class="num mono" style="font-size:12px">
                     {row.metrics?.version ?? '—'}
-                    {row.metrics?.version_at ? <span class="muted" style="opacity:.7"> · {row.metrics.version_at.slice(0, 10)}</span> : ''}
+                    {row.metrics?.version_at ? <span class="muted" style="color:var(--ink-3)"> · {row.metrics.version_at.slice(0, 10)}</span> : ''}
                   </td>
                   <td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>
                 </tr>
@@ -798,7 +800,7 @@ const jsonLd = row
             </div>
             {usageReady && (
               <div style="padding:8px 16px 16px">
-                <LineChart series={[{ name: 'OpenRouter tokens / mo', points: usagePts }]} unit="tokens" height={160} />
+                <LineChart series={[{ name: lang === 'en' ? 'OpenRouter tokens / mo' : 'OpenRouter token / 月', points: usagePts }]} unit="tokens" height={160} />
               </div>
             )}
           </div>
@@ -884,8 +886,16 @@ const jsonLd = row
                 ) : (
                   <>
                     <div style="display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;margin-bottom:8px">
-                      <span style="color:var(--success, #1c7a4e)">+{promptMeta.diffSummary.addedLines} lines / +{promptMeta.diffSummary.addedChars.toLocaleString('en-US')} chars</span>
-                      <span style="color:var(--danger, #ab2f28)">−{promptMeta.diffSummary.removedLines} lines / −{promptMeta.diffSummary.removedChars.toLocaleString('en-US')} chars</span>
+                      <span style="color:var(--success, #1c7a4e)">
+                        {lang === 'en'
+                          ? `+${promptMeta.diffSummary.addedLines} lines / +${promptMeta.diffSummary.addedChars.toLocaleString(numLocale)} chars`
+                          : `+${promptMeta.diffSummary.addedLines} 行 / +${promptMeta.diffSummary.addedChars.toLocaleString(numLocale)} 字符`}
+                      </span>
+                      <span style="color:var(--danger, #ab2f28)">
+                        {lang === 'en'
+                          ? `−${promptMeta.diffSummary.removedLines} lines / −${promptMeta.diffSummary.removedChars.toLocaleString(numLocale)} chars`
+                          : `−${promptMeta.diffSummary.removedLines} 行 / −${promptMeta.diffSummary.removedChars.toLocaleString(numLocale)} 字符`}
+                      </span>
                     </div>
                     {(promptMeta.diffSummary.sectionsAdded.length > 0 || promptMeta.diffSummary.sectionsRemoved.length > 0) && (
                       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
@@ -945,7 +955,7 @@ const jsonLd = row
             <span class="muted">{t(lang, 'agent.peersHint', { form: formLabel(lang, row.form) })}</span>
           </div>
           <div class="box">
-            <div class="table-wrap">
+            <div class="table-wrap" tabindex="0">
               <table>
                 <thead>
                   <tr>
@@ -979,7 +989,7 @@ const jsonLd = row
                       <td class="num hide-sm">{fmtPct(r.growth_pct ?? r.growth_30d_pct)}</td>
                       <td class="mono muted hide-sm" style="font-size:11px">
                         {r.metrics?.version ?? '—'}
-                        {r.metrics?.version_at ? <span style="opacity:.6"> · {r.metrics.version_at.slice(0, 10)}</span> : ''}
+                        {r.metrics?.version_at ? <span style="color:var(--ink-3)"> · {r.metrics.version_at.slice(0, 10)}</span> : ''}
                       </td>
                     </tr>
                   ))}
@@ -1041,15 +1051,16 @@ const jsonLd = row
             <div class="box-header"><span>{t(lang, 'agent.embedTitle')}</span></div>
             <div class="box-body">
               <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-                <img src={badgePath} alt="AgentNews badge" height="34" loading="lazy" />
+                <img src={badgePath} alt="AgentNews badge" width="180" height="34" loading="lazy" />
                 <span class="muted" style="font-size:12.5px;max-width:52ch">{t(lang, 'agent.embedHint')}</span>
               </div>
               <div class="cmd-row" style="margin-top:12px">
                 <span class="mono" style="font-size:10px;letter-spacing:.08em;color:var(--ink-3)">HTML</span>
-                <code>{badgeHtml}</code>
+                <code translate="no">{badgeHtml}</code>
                 <button
                   class="btn btn-sm"
                   type="button"
+                  aria-live="polite"
                   data-copy={badgeHtml}
                   data-copied={t(lang, 'app.copied')}
                   data-track="badge"
@@ -1060,10 +1071,11 @@ const jsonLd = row
               </div>
               <div class="cmd-row" style="margin-top:8px">
                 <span class="mono" style="font-size:10px;letter-spacing:.08em;color:var(--ink-3)">Markdown</span>
-                <code>{badgeMd}</code>
+                <code translate="no">{badgeMd}</code>
                 <button
                   class="btn btn-sm"
                   type="button"
+                  aria-live="polite"
                   data-copy={badgeMd}
                   data-copied={t(lang, 'app.copied')}
                   data-track="badge"
@@ -1110,4 +1122,6 @@ const jsonLd = row
 .metric-grid > div:last-child { border-right: 0; }
 .metric-grid span[data-k] { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
 .metric-grid b { font-family: var(--mono); font-size: 16px; font-weight: 500; }
+.table-wrap:focus-visible { outline-offset: -3px; }
+summary.box-header:hover { background: var(--paper-3); }
     </style>

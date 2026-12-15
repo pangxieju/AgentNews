@@ -52,8 +52,8 @@ const links = [
     <h1>{t(lang, 'app.notFound')}</h1>
     <p class="lede">{t(lang, 'notfound.lede')}</p>
     <div class="row" style="margin-top:18px">
-      <a class="btn btn-primary" href={H('/')}>← {t(lang, 'app.home')}</a>
-      <button type="button" class="btn" data-command-open>{t(lang, 'search.open')}</button>
+      <a class="btn btn-primary" href={H('/')}><span aria-hidden="true">←</span> {t(lang, 'app.home')}</a>
+      <button type="button" class="btn" data-command-open aria-haspopup="dialog">{t(lang, 'search.open')}</button>
     </div>
   </div>
   <section class="section">

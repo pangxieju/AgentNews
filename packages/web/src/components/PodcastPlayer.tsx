@@ -26,6 +26,17 @@ const clock = (seconds: number): string => {
     : `${m}:${String(s).padStart(2, '0')}`;
 };
 
+const MD_FMT: Record<Lang, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat('en-US', { month: '2-digit', day: '2-digit', timeZone: 'UTC' }),
+  zh: new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', timeZone: 'UTC' }),
+};
+const mdDate = (iso: string, lang: Lang): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso;
+  const parts = MD_FMT[lang].formatToParts(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+  const pick = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
+  return `${pick('month')}-${pick('day')}`;
+};
+
 export default function PodcastPlayer({ lang, showName, episodes }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [active, setActive] = useState<string | null>(null);
@@ -112,7 +123,7 @@ export default function PodcastPlayer({ lang, showName, episodes }: Props) {
                 </button>
                 <div class="ep-copy">
                   <span class="ep-meta mono">
-                    <time datetime={episode.date}>{episode.date.slice(5)}</time>
+                    <time datetime={episode.date}>{mdDate(episode.date, lang)}</time>
                     {episode.duration > 0 && <span>· {minutes(episode.duration, lang)}</span>}
                   </span>
                   <span class="ep-title">{episode.title}</span>
@@ -141,6 +152,7 @@ export default function PodcastPlayer({ lang, showName, episodes }: Props) {
                     value={Math.min(time, Math.max(duration, 1))}
                     onInput={(event) => seek(Number(event.currentTarget.value))}
                     aria-label={t(lang, 'podcast.seek')}
+                    aria-valuetext={`${clock(time)} / ${clock(duration)}`}
                   />
                   <span class="ep-time mono">
                     {clock(time)} / {clock(duration)}

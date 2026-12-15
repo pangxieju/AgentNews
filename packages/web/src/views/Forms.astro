@@ -63,7 +63,7 @@ const jsonLd = guide
     <>
       <div class="page-head">
         <div class="crumbs">
-          <a href={H('/')}>AgentNews</a><span>/</span><span>{t(lang, 'forms.crumb')}</span>
+          <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{t(lang, 'forms.crumb')}</span>
         </div>
         <span class="eyebrow">{t(lang, 'forms.eyebrow', { en: guide.en })}</span>
         <h1>{formLabel(lang, form)}</h1>
@@ -72,11 +72,11 @@ const jsonLd = guide
       <div class="grid" style="margin-top:0">
         <div class="card">
           <h2>{t(lang, 'forms.fit')}</h2>
-          <ul class="guide-list">{guide.fit.map((x) => <li>{x}</li>)}</ul>
+          <ul class="guide-list" role="list">{guide.fit.map((x) => <li>{x}</li>)}</ul>
         </div>
         <div class="card">
           <h2>{t(lang, 'forms.tradeoff')}</h2>
-          <ul class="guide-list">{guide.tradeoff.map((x) => <li>{x}</li>)}</ul>
+          <ul class="guide-list" role="list">{guide.tradeoff.map((x) => <li>{x}</li>)}</ul>
         </div>
         <div class="card">
           <h2>{t(lang, 'forms.watch')}</h2>
@@ -89,19 +89,26 @@ const jsonLd = guide
           <span class="muted">{t(lang, 'forms.boardHint', { n: list.length, open: openCount, closed: list.length - openCount, date })}</span>
         </div>
         <div class="box">
-          <div class="table-wrap">
+          <div class="table-wrap" tabindex="0" role="region" aria-label={formLabel(lang, form)}>
             <table>
               <thead>
                 <tr>
-                  <th class="pos">#</th><th>Agent</th><th class="hide-sm">{t(lang, 'metric.bucket')}</th>
-                  <th class="num">{t(lang, 'metric.score')}</th><th class="num">{t(lang, 'metric.stars')}</th>
-                  <th class="num hide-sm">{t(lang, 'metric.installs')}</th>
-                  {hasGrowth && <th class="num">{t(lang, 'metric.growth30d')}</th>}
-                  <th class="hide-sm">{t(lang, 'forms.version')}</th>
-                  <th class="hide-sm">{t(lang, 'forms.release')}</th>
+                  <th scope="col" class="pos">#</th><th scope="col">Agent</th><th scope="col" class="hide-sm">{t(lang, 'metric.bucket')}</th>
+                  <th scope="col" class="num">{t(lang, 'metric.score')}</th><th scope="col" class="num">{t(lang, 'metric.stars')}</th>
+                  <th scope="col" class="num hide-sm">{t(lang, 'metric.installs')}</th>
+                  {hasGrowth && <th scope="col" class="num">{t(lang, 'metric.growth30d')}</th>}
+                  <th scope="col" class="hide-sm">{t(lang, 'forms.version')}</th>
+                  <th scope="col" class="hide-sm">{t(lang, 'forms.release')}</th>
                 </tr>
               </thead>
               <tbody>
+                {list.length === 0 && (
+                  <tr>
+                    <td colspan={hasGrowth ? 9 : 8} class="muted" style="text-align:center;padding:22px 12px">
+                      {lang === 'en' ? 'No listed agents in this form yet.' : '该形态暂无上榜条目。'}
+                    </td>
+                  </tr>
+                )}
                 {list.map((r) => (
                   <tr>
                     <td class="pos">{r.rank_in_form ?? '—'}</td>
@@ -140,7 +147,7 @@ const jsonLd = guide
         <section class="section">
           <div class="cta-band">
             <div>
-              <span class="eyebrow">Compare</span>
+              <span class="eyebrow">{lang === 'en' ? 'Compare' : '对比'}</span>
               <h2>{t(lang, 'forms.compareTitle')}</h2>
               <p>{t(lang, 'forms.compareDesc', { a: top2[0]!.name, b: top2[1]!.name })}</p>
             </div>
