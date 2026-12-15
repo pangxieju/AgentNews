@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-14T17:04:47.267Z",
+  "updated": "2026-12-15T17:04:36.181Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-14T17:04:46.980Z",
+      "updated": "2026-12-15T17:04:36.181Z",
       "episodes": [
         {
           "id": "youtube:c6005rsvdAg",
@@ -117,7 +117,7 @@
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-14T17:04:46.918Z",
+      "updated": "2026-12-15T17:04:35.058Z",
       "episodes": [
         {
           "id": "ba05f2a1-bbf4-40f9-9ed4-513c93ed1bbe",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-14T17:04:46.882Z",
+      "updated": "2026-12-15T17:04:34.984Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-14T17:04:46.959Z",
+      "updated": "2026-12-15T17:04:35.099Z",
       "episodes": [
         {
           "id": "47a41d72-f352-11f1-a430-f3d9fb25af13",
@@ -459,8 +459,17 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-14T17:04:47.046Z",
+      "updated": "2026-12-15T17:04:35.185Z",
       "episodes": [
+        {
+          "id": "12d39272-f4a0-11f1-adf9-1f2b66ebb4b0",
+          "title": "The Zero-Day Close: Rillet's Stephen Hedlund on Agentic ERP, Real-Time Books & Outcome Pricing",
+          "date": "2026-12-15",
+          "summary": "Stephen Hedlund, Head of Finance & Growth at Rillet, joins the show to discuss how agentic ERP architecture is modernizing corporate accounting and replacing legacy giants like SAP and NetSuite. He explains how AI agents automate transactional plumbing and cash reconciliation to achieve a zero-day month-end close and…",
+          "duration": 4671,
+          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP5193847232.mp3",
+          "link": "https://www.cognitiverevolution.ai/the-zero-day-close-rillet-s-stephen-hedlund-on-agentic-erp-real-time-books-outcome-pricing/"
+        },
         {
           "id": "eef1b146-f4da-11f1-a30a-fb4cf09febb9",
           "title": "AI:AM: Make Me a Million? Frontier Models ≤10²⁶, Leopold's Black Hole & the Rise of Open-Ended AI",
@@ -559,21 +568,12 @@
           "duration": 6309,
           "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6275291421.mp3",
           "link": "https://www.cognitiverevolution.ai/kyc-becomes-kya-sentinel-bio-s-joshua-monrad-on-dna-screening-uplift-studies-agent-monitoring/"
-        },
-        {
-          "id": "d6c5efae-d524-11f1-a8ef-e7db8dfa447b",
-          "title": "AI:AM: Carbon in the Arena, Mistral's Le Chonk, the Agent-Run Economy, Ferroelectric RAM + New Hacks",
-          "date": "2026-10-31",
-          "summary": "Nathan Labenz and Prakash Narayanan examine whether prevailing AI assumptions survive real-world data across conversations with Anastasios Angelopoulos of Arena, Debo Olaosebikan of Kepler Computing, Samvit Ramadurgam of Union, Michael Freeman of ServiceNow, and Sagar Vaze of Mistral. The discussions evaluate producti…",
-          "duration": 5277,
-          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP4811263746.mp3",
-          "link": "https://www.cognitiverevolution.ai/ai-am-carbon-in-the-arena-mistral-s-le-chonk-the-agent-run-economy-ferroelectric-ram-new-hacks/"
         }
       ]
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-14T17:04:47.267Z",
+      "updated": "2026-12-15T17:04:35.431Z",
       "episodes": [
         {
           "id": "b456dd32-17a9-42f2-90f9-73bd0a2d10cd",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-14T17:04:46.820Z",
+      "updated": "2026-12-15T17:04:35.033Z",
       "episodes": [
         {
           "id": "284941ba-f3ba-11f1-a7c3-8f725812138a",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-14T17:04:46.859Z",
+      "updated": "2026-12-15T17:04:35.021Z",
       "episodes": [
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",

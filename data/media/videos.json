@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T17:05:01.583Z",
+  "updated": "2026-12-15T17:04:50.799Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -14,7 +14,7 @@
     {
       "slug": "deepmind",
       "name": "Google DeepMind",
-      "count": 1
+      "count": 2
     },
     {
       "slug": "latent-space",
@@ -24,10 +24,85 @@
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 11
+      "count": 9
+    },
+    {
+      "slug": "msr",
+      "name": "Microsoft Research",
+      "count": 1
     }
   ],
   "items": [
+    {
+      "id": "lmYbIq5JTno",
+      "title": "Designing a Drone from Scratch with Codex",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "All four mounting holes line up. So why does the flight controller still hit the drone frame in eight places? Tony Loehr uses Codex and the Physical Engineering plugin to design Lantern 65, a 65 mm indoor quadcopter. See how he models the frame in CAD, routes a custom flight controller in KiCad, and catches a fit prob…",
+      "thumb": "https://i1.ytimg.com/vi/lmYbIq5JTno/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=lmYbIq5JTno"
+    },
+    {
+      "id": "kqCv05HrLrU",
+      "title": "Rachmaninoff – Andante from the Cello Sonata, Op. 19 | Jonah Kim & Christine McLeavey",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "You asked for the full performance from our GPT-6.3 Astra demo. Here it is! Jonah Kim and Christine McLeavey perform the Andante, the third movement of Sergei Rachmaninoff’s Sonata for Cello and Piano in G minor, Op. 19. The piano introduces the melody, and the cello picks it up a few bars later. We asked GPT-6.3 Astr…",
+      "thumb": "https://i4.ytimg.com/vi/kqCv05HrLrU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=kqCv05HrLrU"
+    },
+    {
+      "id": "8DEN90VhnRo",
+      "title": "Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-15",
+      "summary": "A passing test is useful evidence only when it applies to the code being submitted. Stephen Chin and Cassandra Chin show how Tracetoon reconstructs agent sessions to produce pull request descriptions and comics grounded in real work. They introduce Relate as a way to connect changes, decisions and checks, then compare…",
+      "thumb": "https://i1.ytimg.com/vi/8DEN90VhnRo/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=8DEN90VhnRo"
+    },
+    {
+      "id": "w8f_bjrvUsg",
+      "title": "On How to Evaluate Crop Maps When Farm Labels are Biased",
+      "channel": "Microsoft Research",
+      "channelSlug": "msr",
+      "date": "2026-12-15",
+      "summary": "Crop mapping models are often evaluated using field labels that may not accurately represent the areas where the models are ultimately deployed. Labels collected along roads, near settlements, or in more accessible locations can introduce sampling biases that lead to misleading estimates of model performance. In this…",
+      "thumb": "https://i4.ytimg.com/vi/w8f_bjrvUsg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=w8f_bjrvUsg"
+    },
+    {
+      "id": "HyCI00V-rDA",
+      "title": "Steve Way + Danny Kurtzman React to Skydive in ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-14",
+      "summary": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” - Steve Way to Danny Kurtzman of THEGOODBADTHINGS when he tried Skydive in ChatGPT for the first time. https://openai.com/in…",
+      "thumb": "https://i1.ytimg.com/vi/HyCI00V-rDA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=HyCI00V-rDA"
+    },
+    {
+      "id": "PTuBIC_1tmc",
+      "title": "Meet Skydive in ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-14",
+      "summary": "You speak. Skydive does. Introducing Skydive in ChatGPT, a whole new way of using your computer. Just tell it what you want, by speaking or typing, and watch it happen at lightning speed. Skydive is the fastest way for AI to operate your computer, made possible by recent advancements in computer use speed, accuracy, a…",
+      "thumb": "https://i1.ytimg.com/vi/PTuBIC_1tmc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=PTuBIC_1tmc"
+    },
+    {
+      "id": "suIHOhNhgao",
+      "title": "Introducing Skydive in ChatGPT: Use your computer at the speed of thought",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-14",
+      "summary": "Sam Altman, Ari Weinstein, Ryan Hileman, Luke Miles, Hanson Wang, and Tomer introduce and demo Skydive.",
+      "thumb": "https://i4.ytimg.com/vi/suIHOhNhgao/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=suIHOhNhgao"
+    },
     {
       "id": "Z7DGtitGhp4",
       "title": "How Mozilla uses GPT‑6 Cyber to strengthen Firefox’s defenses",
@@ -47,6 +122,26 @@
       "summary": "How do you put AI in the hands of every employee while keeping human expertise at the heart of luxury? At Adopt AI in Paris, Franck Le Moal, Group IT & Technology Director at LVMH, and Emmanuel Marill, Managing Director EMEA at OpenAI, announce our partnership and explore what we can achieve together. With direct acce…",
       "thumb": "https://i1.ytimg.com/vi/dl9dNV0OlAs/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=dl9dNV0OlAs"
+    },
+    {
+      "id": "PG61RxSb-Sk",
+      "title": "Behind the scenes of Dear Upstairs Neighbors",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-14",
+      "summary": "Explore the creative process behind an animated film created by Pixar and DreamWorks alums, an Academy award-winner and AI researchers at Google DeepMind. ___ Keep an eye on socials for more information on Dear Upstairs Neighbor. Subscribe to our channel https://www.youtube.com/@googledeepmind Find us on X https://twi…",
+      "thumb": "https://i1.ytimg.com/vi/PG61RxSb-Sk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=PG61RxSb-Sk"
+    },
+    {
+      "id": "jff02Et8VvA",
+      "title": "Multiplayer Software Factories — Patrick Debois, Tessl",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-14",
+      "summary": "When every teammate runs coding agents, one main branch and one shared backlog become coordination problems. Patrick Debois maps the shift from solo coding to multiplayer software factories: dividing ownership, isolating context, resolving conflicting intent and testing combinations of changes. He connects those techn…",
+      "thumb": "https://i3.ytimg.com/vi/jff02Et8VvA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jff02Et8VvA"
     },
     {
       "id": "G5HSZdJKzCQ",
@@ -237,96 +332,6 @@
       "summary": "Faster coding agents can leave engineers stuck supervising more work. Doug Clauson shares how the Kiro Crew team moved from individual sessions to memory, schedules, pipelines and orchestration. He explains why tests, focused review gates and a clear review record matter as concurrency grows, then shows how subtractin…",
       "thumb": "https://i1.ytimg.com/vi/dhlpFrzDyoU/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=dhlpFrzDyoU"
-    },
-    {
-      "id": "yMjaeaVdmm8",
-      "title": "You & Dot",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-10",
-      "summary": "Meet your dot in ChatGPT— it can help you with just about anything. Available now to Plus, Pro, Business, and Enterprise users in ChatGPT.",
-      "thumb": "https://i2.ytimg.com/vi/yMjaeaVdmm8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=yMjaeaVdmm8"
-    },
-    {
-      "id": "2JThQ9PPw7s",
-      "title": "Getting started with ChatGPT Space",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-10",
-      "summary": "ChatGPT Space is a place to create, organize, and share your work in ChatGPT. You can build interactive pages and presentations with ChatGPT and invite others to work on them with you. In this video, we’ll show you how to create your first page from scratch or from an existing chat, edit it with ChatGPT, and invite ot…",
-      "thumb": "https://i3.ytimg.com/vi/2JThQ9PPw7s/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=2JThQ9PPw7s"
-    },
-    {
-      "id": "4P4T9fvAsmA",
-      "title": "What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-10",
-      "summary": "An agent can reason well and still lack the facts a task requires. Jeffrey Pinner explains why model memory needs a search layer, then uses Exa’s ATLAS benchmark to examine complete, current answers. He contrasts human keyword searches with constrained agent queries and shows how semantic retrieval, partnered data and…",
-      "thumb": "https://i1.ytimg.com/vi/4P4T9fvAsmA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=4P4T9fvAsmA"
-    },
-    {
-      "id": "c3Zw3I_aowU",
-      "title": "Building a Safe Software Factory — Andrew Finch, Sonar",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-10",
-      "summary": "Generating more code shifts the bottleneck toward trust. Andrew Finch explains how Sonar approaches a safe software factory through four connected loops: pull request checks, verification after deployment, continuous maintenance and shared knowledge. He shows how AI code review and evidence can guide merge decisions a…",
-      "thumb": "https://i4.ytimg.com/vi/c3Zw3I_aowU/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=c3Zw3I_aowU"
-    },
-    {
-      "id": "8Goad9DKtM0",
-      "title": "Build decision workflows with Decisions API",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-09",
-      "summary": "OpenAI’s Isabel Wallace shows how to use the Decisions API to route a support ticket to billing, product support, or onboarding. See how to set a confidence threshold so a teammate can review ambiguous requests. Try the Decisions Playground: https://platform.openai.com/decisions Read the guide: https://developers.open…",
-      "thumb": "https://i1.ytimg.com/vi/8Goad9DKtM0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=8Goad9DKtM0"
-    },
-    {
-      "id": "Inf8K0wTALQ",
-      "title": "Who can build for the web? Netlify’s Matt Biilmann on Codex",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-09",
-      "summary": "Netlify co-founder and CEO Matt Biilmann sees anyone comfortable with a spreadsheet as a potential web app builder. He explains how people use coding agents like Codex to build an app, then bring it to Netlify to run it and share it with the world. Watch full video here: https://youtu.be/q3b7xJ_6svY",
-      "thumb": "https://i2.ytimg.com/vi/Inf8K0wTALQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Inf8K0wTALQ"
-    },
-    {
-      "id": "q3b7xJ_6svY",
-      "title": "How coding agents like Codex are expanding Netlify’s audience",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-09",
-      "summary": "Thanks to Codex and other coding agents, Netlify is onboarding an average of 95,000 new users a day. Netlify helps people publish apps on the web and keep improving them once they’re live. Co-founder and CEO Matt Biilmann says coding agents have expanded Netlify’s potential audience from 17 million professional develo…",
-      "thumb": "https://i2.ytimg.com/vi/q3b7xJ_6svY/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=q3b7xJ_6svY"
-    },
-    {
-      "id": "G1vNAkHrKIQ",
-      "title": "AFK Engineering (Part 3): Gemini Audio & Live API — Thor Schaeff, Google DeepMind",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-09",
-      "summary": "Voice can become an interface for delegating work to remote agents. Thor Schaeff demonstrates Gemini audio understanding, smart transcription, custom voices and the Live API, then explains how conversational audio can coordinate work in a managed sandbox. A live music generation demo and audience questions explore the…",
-      "thumb": "https://i4.ytimg.com/vi/G1vNAkHrKIQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=G1vNAkHrKIQ"
-    },
-    {
-      "id": "8y9S9nh60zQ",
-      "title": "AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-09",
-      "summary": "A remote coding agent needs tools, persistent state and credentials it can use without exposing their values. Philipp Schmid builds a GitHub pull request reviewer with Gemini Managed Agents, reusable skills and remote MCP. The workshop walks through API access, GitHub OAuth and environment setup, then explains how the…",
-      "thumb": "https://i1.ytimg.com/vi/8y9S9nh60zQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=8y9S9nh60zQ"
     }
   ]
 }
