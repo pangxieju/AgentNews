@@ -64,6 +64,11 @@
     "source": "https://github.com/Tencent",
     "login": "Tencent"
   },
+  "upstage": {
+    "file": "upstage.png",
+    "source": "https://github.com/upstage",
+    "login": "upstage"
+  },
   "xiaomi": {
     "file": "xiaomi.png",
     "source": "https://github.com/XiaoMi",

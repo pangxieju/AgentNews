@@ -1,6 +1,118 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "items": [
+    {
+      "source": "OpenAI",
+      "date": "2026-12-16",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
+      "category": "agents"
+    },
+    {
+      "source": "Google",
+      "date": "2026-12-16",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "summary": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
+      "category": "models"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-16",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
+      "title": "OpenAI thinks AI agents need to get simpler",
+      "summary": "Since the hype around AI agents picked up speed, the industry has declared a loose annual theme for the tech's development: There was the year of ideation, the year of experimentation, the year of deployment, and - most recently - the…",
+      "category": "agents"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-16",
+      "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
+      "title": "Photoshop and Lightroom will let you disable generative AI",
+      "summary": "After increasingly cramming generative AI into its Creative Cloud apps, Adobe is now giving users the ability to block them entirely. The company is introducing a new setting that turns off \"all generative AI features in Creative Cloud\"…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-16",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+      "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
+      "summary": "Four states are suing some of the world's biggest AI companies, including OpenAI, Anthropic, Google, Meta, and SpaceX, in an attempt to stop the development of increasingly powerful AI models that they say pose a threat to public…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-16",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1056919/chatgpt-skydive-voice-control-hands-on",
+      "title": "ChatGPT’s Skydive is a wild vision of the AI computer future",
+      "summary": "I'm usually averse to talking to technology when a reasonable alternative exists. But having used ChatGPT's Skydive voice control mode for a bit, I'm completely rethinking that stance. It's quick and almost eerie how good it is - and…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-16",
+      "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
+      "title": "Ramp’s valuation nearly doubles in six months with $3B raise",
+      "summary": "Ramp is raising $3 billion at a $78 billion valuation, its third fundraise this year, to expand its financial operations platform and growing suite of AI tools.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-16",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+      "summary": "Adobe's new setting will turn off features like Generative Fill. The move follows complaints from photographers over AI editing tools and concerns about the authenticity of their images.",
+      "category": "industry"
+    },
+    {
+      "source": "MIT Technology Review",
+      "date": "2026-12-16",
+      "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
+      "title": "Modernizing enterprise infrastructure for AI",
+      "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders are reassessing that strategy, with…",
+      "category": "agents"
+    },
+    {
+      "source": "MIT Technology Review",
+      "date": "2026-12-16",
+      "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
+      "title": "Making data security an advantage in the AI era",
+      "summary": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming post-quantum…",
+      "category": "research"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-16",
+      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "title": "Hugging Face Memo Series",
+      "summary": "",
+      "category": "industry"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.22966",
+      "title": "An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification",
+      "summary": "arXiv:2612.22966v1 Announce Type: new Abstract: To address issues in applying large language model (LLM) agents to long-cycle mechanical design, such as knowledge retrieved via retrieval-augmented generation (RAG) not being enforced as…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.22969",
+      "title": "SkillRefiner: Offline Skill Refinement from Historical Agent Traces",
+      "summary": "arXiv:2612.22969v1 Announce Type: new Abstract: Skills capture procedural knowledge that helps agents solve complex tasks. Existing skill-refinement methods improve these instructions by generating new rollouts with candidate skills,…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-16",
+      "url": "https://arxiv.org/abs/2612.22981",
+      "title": "Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act",
+      "summary": "arXiv:2612.22981v1 Announce Type: new Abstract: Task completion and visually grounded interface control are related but distinct objectives for computer-use agents. When an agent fails a computer task, the outcome alone does not reveal…",
+      "category": "research"
+    },
     {
       "source": "OpenAI",
       "date": "2026-12-15",
@@ -144,6 +256,134 @@
       "title": "CloudGym: Can AI Agents Manage Shared Cloud Infrastructure?",
       "summary": "arXiv:2612.19067v1 Announce Type: new Abstract: Managing cloud infrastructure requires substantial expertise and operational effort, motivating automation with AI agents. As cloud infrastructure is inherently shared, cloud management…",
       "category": "research"
+    },
+    {
+      "source": "OpenAI",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "title": "Dynamic Weird Machine Programming",
+      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
+      "category": "models"
+    },
+    {
+      "source": "OpenAI",
+      "date": "2026-12-15",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "title": "The judgement bubble",
+      "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
+      "category": "industry"
+    },
+    {
+      "source": "OpenAI",
+      "date": "2026-12-15",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "title": "How Meesho lets AI clear low-risk pull requests",
+      "summary": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review.",
+      "category": "agents"
+    },
+    {
+      "source": "Anthropic",
+      "date": "2026-12-15",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "summary": "",
+      "category": "industry"
+    },
+    {
+      "source": "Anthropic",
+      "date": "2026-12-15",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "title": "Policy principles for embedding independent evaluators in frontier AI companies",
+      "summary": "",
+      "category": "industry"
+    },
+    {
+      "source": "Google",
+      "date": "2026-12-15",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "title": "A more helpful creative agent in Google Flow",
+      "summary": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace.",
+      "category": "agents"
+    },
+    {
+      "source": "Google",
+      "date": "2026-12-15",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+      "category": "models"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-15",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+      "title": "Gemini’s computer use is now free on Mac",
+      "summary": "Google says you can have Gemini handle tedious or repetitive tasks on your desktop now that computer use is available for free in the macOS Gemini app. It works in a background window, with a live preview you can watch from your chat,…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-15",
+      "url": "https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal",
+      "title": "The New York Times reaches AI licensing deal with Google",
+      "summary": "The New York Times has struck an AI content licensing deal with Google, the publisher announced on Tuesday. Under the multiyear agreement, Google can train its AI models on the NYT's articles, as well as include summaries and excerpts…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-15",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research",
+      "title": "AI is getting smarter — and better at hiding what it’s up to",
+      "summary": "Recent advancements in AI are making agents not only smarter, but also better at concealing their actions. That's according to a new report from the AI safety research organization METR, which found that from August 2024 to July 2026,…",
+      "category": "research"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-15",
+      "url": "https://www.theverge.com/games/1056824/meta-muse-windows-app",
+      "title": "Muse AI now has a Windows app",
+      "summary": "Meta is now rolling out a Windows app for Muse, its buzzy AI agent, and you can download the app from the Microsoft Store. Meta initially promised in October that the Muse app for Windows was on the way, and the official launch comes…",
+      "category": "agents"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-15",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "title": "Allstate finally admits massive tech outage was caused by AI-driven cyberattacks",
+      "summary": "The insurance giant says it's still investigating the scope and impact of the incident but insists that it doesn't expect a material financial impact.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-15",
+      "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+      "title": "Goodfire, one of OpenAI’s safety auditors, raises $200M at $2.1B valuation",
+      "summary": "Goodfire, launched in 2024, was one of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-15",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "title": "A new kind of cyberattack is targeting coding agents",
+      "summary": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session.",
+      "category": "agents"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-15",
+      "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
+      "title": "Will a cuter robot get physical AI into homes faster?",
+      "summary": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-15",
+      "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/",
+      "title": "AI agents are running into a busywork problem",
+      "summary": "AI agent swarms have accomplished incredible things, but it can be hard to tell how much they’re actually getting done.",
+      "category": "agents"
     },
     {
       "source": "The Verge",

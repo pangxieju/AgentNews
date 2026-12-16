@@ -1,20 +1,20 @@
 {
-  "updated": "2026-12-15T17:04:50.799Z",
+  "updated": "2026-12-16T17:04:42.047Z",
   "channels": [
     {
       "slug": "anthropic",
       "name": "Anthropic",
-      "count": 3
+      "count": 1
     },
     {
       "slug": "openai",
       "name": "OpenAI",
-      "count": 14
+      "count": 15
     },
     {
       "slug": "deepmind",
       "name": "Google DeepMind",
-      "count": 2
+      "count": 4
     },
     {
       "slug": "latent-space",
@@ -24,7 +24,7 @@
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 9
+      "count": 8
     },
     {
       "slug": "msr",
@@ -34,24 +34,214 @@
   ],
   "items": [
     {
-      "id": "lmYbIq5JTno",
-      "title": "Designing a Drone from Scratch with Codex",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "All four mounting holes line up. So why does the flight controller still hit the drone frame in eight places? Tony Loehr uses Codex and the Physical Engineering plugin to design Lantern 65, a 65 mm indoor quadcopter. See how he models the frame in CAD, routes a custom flight controller in KiCad, and catches a fit prob…",
-      "thumb": "https://i1.ytimg.com/vi/lmYbIq5JTno/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=lmYbIq5JTno"
+      "id": "1I5ty4lQl2c",
+      "title": "What could AI help us discover?",
+      "channel": "Anthropic",
+      "channelSlug": "anthropic",
+      "date": "2026-12-16",
+      "summary": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. Listen to Inside Anthropic wherever you get your podcasts. https://www.anthropic.com/podcast",
+      "thumb": "https://i2.ytimg.com/vi/1I5ty4lQl2c/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c"
     },
     {
-      "id": "kqCv05HrLrU",
-      "title": "Rachmaninoff – Andante from the Cello Sonata, Op. 19 | Jonah Kim & Christine McLeavey",
+      "id": "qGPcbMvx6ew",
+      "title": "How Brex is testing OpenAI Daybreak for security reviews",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "Eileen Filmus, Head of Trust at Brex, explains how her team tested OpenAI Daybreak to flag findings for review. Brex’s engineers still decide what needs a fix, with more time for complex investigations. https://openai.com/business/customer-stories/brex-daybreak-security-reviews/",
+      "thumb": "https://i2.ytimg.com/vi/qGPcbMvx6ew/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=qGPcbMvx6ew"
+    },
+    {
+      "id": "QVjQIHkpx1I",
+      "title": "How Brex is testing OpenAI Daybreak to speed up security reviews",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "Eileen Filmus, Head of Trust at Brex, explains how her team tested OpenAI Daybreak in application security. With fewer false alarms to review, experienced engineers could spend more time on complex investigations. They still decide which findings need a fix. Explore how Brex is testing Daybreak to speed up security re…",
+      "thumb": "https://i2.ytimg.com/vi/QVjQIHkpx1I/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=QVjQIHkpx1I"
+    },
+    {
+      "id": "dh-zHx-YEYU",
+      "title": "Breaking down language barriers | Deutsche Telekom’s Julia Blankenheim",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "Deutsche Telekom is using OpenAI models to help people communicate across languages through everyday phone calls. Julia Blankenheim, Product Director at Deutsche Telekom, explains how her team puts human needs at the heart of product development, making AI feel like a natural part of a conversation while maintaining t…",
+      "thumb": "https://i1.ytimg.com/vi/dh-zHx-YEYU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=dh-zHx-YEYU"
+    },
+    {
+      "id": "8wvDmeVVdVY",
+      "title": "Making real-time translation feel natural | Deutsche Telekom’s Jakub Hermanek",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "Deutsche Telekom is working with OpenAI to make conversations across languages feel as natural as any other phone call. Jakub Hermanek, Product Manager for Deutsche Telekom’s Magenta AI Assistant, explains the technical challenges behind real-time translation, from understanding different accents and interruptions to…",
+      "thumb": "https://i1.ytimg.com/vi/8wvDmeVVdVY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=8wvDmeVVdVY"
+    },
+    {
+      "id": "AcJdHN6pkE8",
+      "title": "How Deutsche Telekom is transforming telecommunications with OpenAI",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "What if speaking different languages was no longer a barrier to conversation? Discover how Deutsche Telekom uses OpenAI models and Codex to bring real-time translation directly into phone calls, helping people connect and be understood without the need for a separate app. Part of Intelligence at Work, a series explori…",
+      "thumb": "https://i2.ytimg.com/vi/AcJdHN6pkE8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=AcJdHN6pkE8"
+    },
+    {
+      "id": "M3dDhUOHmF4",
+      "title": "Bringing intelligence into the network | Deutsche Telekom’s Kartik Sheth",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "Deutsche Telekom is using OpenAI models to bring real-time translation directly into its telecommunications network. Kartik Sheth, Chief AI Officer at Deutsche Telekom in Europe, explains how an OpenAI voice demonstration opened up new possibilities for customers and how the two companies are working together to reima…",
+      "thumb": "https://i2.ytimg.com/vi/M3dDhUOHmF4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=M3dDhUOHmF4"
+    },
+    {
+      "id": "JGBJpRMZ7iQ",
+      "title": "From ideas to working prototypes in hours | Deutsche Telekom’s Khaoula Ben Chabaane",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "Codex is helping Deutsche Telekom accelerate product development and get new ideas into customers’ hands sooner. Khaoula Ben Chabaane, Product Manager at Deutsche Telekom, explains how she uses Codex to build working prototypes in hours rather than days, test the limits of AI models and identify potential issues befor…",
+      "thumb": "https://i3.ytimg.com/vi/JGBJpRMZ7iQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=JGBJpRMZ7iQ"
+    },
+    {
+      "id": "kqsnjxIbCTg",
+      "title": "Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-16",
+      "summary": "Learn how to build a track from audio, edit lyrics, and translate vocal lines in Lyria 4. In Episode 1 of “How to with Lyria 4,” creative technologist Arlander and research engineer Andrea show how to kick-start your production process using audio references and localized controls. Starting from an audio reference and…",
+      "thumb": "https://i4.ytimg.com/vi/kqsnjxIbCTg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=kqsnjxIbCTg"
+    },
+    {
+      "id": "gDcIGyv1BKI",
+      "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-16",
+      "summary": "Quantum computers are incredibly sensitive, spending 99.9% of their time correcting errors. A \"passive\" quantum memory, capable of storing fragile quantum bits (qubits) as reliably as a conventional hard drive stores classical bits, has been a dream in the field since the early days. In just six weeks, Stanford physic…",
+      "thumb": "https://i4.ytimg.com/vi/gDcIGyv1BKI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI"
+    },
+    {
+      "id": "5jxA7FRxFso",
+      "title": "Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-16",
+      "summary": "Chat is not always the right interface for an agent’s work. Arundeep Nagaraj and Dan Kiuna build a Kiro Crew app that turns a backlog into a board for triage, bug reproduction, fixes and review. The workshop connects a custom interface to parallel agents and a human merge decision, then shows how to package the workfl…",
+      "thumb": "https://i2.ytimg.com/vi/5jxA7FRxFso/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5jxA7FRxFso"
+    },
+    {
+      "id": "v7i4x1S1PqQ",
+      "title": "Closing Day | Make a Day Do Anything with ChatGPT (Official)",
       "channel": "OpenAI",
       "channelSlug": "openai",
       "date": "2026-12-15",
-      "summary": "You asked for the full performance from our GPT-6.3 Astra demo. Here it is! Jonah Kim and Christine McLeavey perform the Andante, the third movement of Sergei Rachmaninoff’s Sonata for Cello and Piano in G minor, Op. 19. The piano introduces the melody, and the cello picks it up a few bars later. We asked GPT-6.3 Astr…",
-      "thumb": "https://i4.ytimg.com/vi/kqCv05HrLrU/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=kqCv05HrLrU"
+      "summary": "When the corner store where they work goes up for sale, Trey and his co-workers have a wild idea: what if they buy it themselves? With ChatGPT, you can take on things you’ve never done before and use your dot to break down new concepts, handle the paperwork, and guide your next steps. Make a Day Do Anything with ChatG…",
+      "thumb": "https://i3.ytimg.com/vi/v7i4x1S1PqQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=v7i4x1S1PqQ"
+    },
+    {
+      "id": "F0Dq9X8X9TY",
+      "title": "Make ChatGPT sound like you",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "Personalize ChatGPT so it can draft emails, messages, and documents in your writing style. Choose which apps to connect, then try it on an email you need to answer. This video is part of a six-part series designed to help you get started with ChatGPT at work. Try it yourself. Get the prompts and step-by-step instructi…",
+      "thumb": "https://i3.ytimg.com/vi/F0Dq9X8X9TY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=F0Dq9X8X9TY"
+    },
+    {
+      "id": "K2RBo4Sety4",
+      "title": "From notes to polished work with ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "Use ChatGPT to turn meeting notes into a project plan, create slides with your team’s templates, and build an interactive site to share the results. Bring it all together in one Space where your team can collaborate. This video is part of a six-part series designed to help you get started with ChatGPT at work. Try it…",
+      "thumb": "https://i4.ytimg.com/vi/K2RBo4Sety4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=K2RBo4Sety4"
+    },
+    {
+      "id": "UyZe41IiQzU",
+      "title": "Let ChatGPT take on the work you do often",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "Automate the work you do often, from updating your to-do list to preparing a weekly team update. See how to schedule a slide deck refresh and ask for a draft to review before it’s shared. This video is part of a six-part series designed to help you get started with ChatGPT at work. Try it yourself. Get the prompts and…",
+      "thumb": "https://i2.ytimg.com/vi/UyZe41IiQzU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=UyZe41IiQzU"
+    },
+    {
+      "id": "liKb8Gef6F0",
+      "title": "Connect ChatGPT to your work",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "Prepare for your next meeting with a brief based on your emails, messages, and calendar. Then turn a Slack thread into an action plan and see how ChatGPT can use your computer to handle everyday tasks across apps and browser tabs. This video is part of a six-part series designed to help you get started with ChatGPT at…",
+      "thumb": "https://i1.ytimg.com/vi/liKb8Gef6F0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=liKb8Gef6F0"
+    },
+    {
+      "id": "o4oo7AF8Jzc",
+      "title": "Collaborate with your team and ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "Edit documents and slides together in ChatGPT. See how to create a Space where your team can leave comments and ask ChatGPT to make updates. With the same project files for context, anyone can pick up where a teammate left off. This video is part of a six-part series designed to help you get started with ChatGPT at wo…",
+      "thumb": "https://i4.ytimg.com/vi/o4oo7AF8Jzc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=o4oo7AF8Jzc"
+    },
+    {
+      "id": "w0HaRg1LqlA",
+      "title": "Get more out of ChatGPT at work",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "Get a quick glimpse of what ChatGPT can help you do at work, from turning simple prompts into slides and interactive sites to automating weekly updates. See how to invite teammates to a project so you can edit documents together and share feedback in one place. This video is part of a six-part series designed to help…",
+      "thumb": "https://i4.ytimg.com/vi/w0HaRg1LqlA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=w0HaRg1LqlA"
+    },
+    {
+      "id": "Vlt3h-Bj8zo",
+      "title": "Getting started with Tax Checkup in ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-15",
+      "summary": "With Tax Checkup in ChatGPT, you can get an early estimate of what you may owe or get back on your 2026 U.S. taxes and explore personalized ways to save on taxes. Start your Tax Checkup → https://chatgpt.com/finances/taxes?utm_source=youtube&utm_medium=organic_social&utm_campaign=getting_started_tax_checkup&utm_conten…",
+      "thumb": "https://i3.ytimg.com/vi/Vlt3h-Bj8zo/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Vlt3h-Bj8zo"
+    },
+    {
+      "id": "7xRooahzm-8",
+      "title": "Making a track with Mathame and Lyria 4",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-15",
+      "summary": "We invited electronic duo Mathame (Matteo and Amedeo), local session musicians, a creative technologist, and a research engineer to Milan for a creative session using Lyria 4. With no rigid goal other than seeing what they could build together, they started from rough fragments—a hummed phone melody and a lyric or two…",
+      "thumb": "https://i4.ytimg.com/vi/7xRooahzm-8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=7xRooahzm-8"
+    },
+    {
+      "id": "bQp756z71R0",
+      "title": "Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-15",
+      "summary": "Your product data can tell an agent what to fix before a customer files a ticket. Alex Lebedev shows PostHog agents moving from error tracking and session replay to prioritized reports, sandboxed pull requests and feature requests. Live audience submissions drive a demo of the workflow, followed by the engineering beh…",
+      "thumb": "https://i3.ytimg.com/vi/bQp756z71R0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=bQp756z71R0"
     },
     {
       "id": "8DEN90VhnRo",
@@ -72,56 +262,6 @@
       "summary": "Crop mapping models are often evaluated using field labels that may not accurately represent the areas where the models are ultimately deployed. Labels collected along roads, near settlements, or in more accessible locations can introduce sampling biases that lead to misleading estimates of model performance. In this…",
       "thumb": "https://i4.ytimg.com/vi/w8f_bjrvUsg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=w8f_bjrvUsg"
-    },
-    {
-      "id": "HyCI00V-rDA",
-      "title": "Steve Way + Danny Kurtzman React to Skydive in ChatGPT",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-14",
-      "summary": "“If I had this when my body started to decline, I would not have had all the mental anguish and self-deprecation that I had. But I’m so grateful that at 35, I now have something I lost forever.” - Steve Way to Danny Kurtzman of THEGOODBADTHINGS when he tried Skydive in ChatGPT for the first time. https://openai.com/in…",
-      "thumb": "https://i1.ytimg.com/vi/HyCI00V-rDA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=HyCI00V-rDA"
-    },
-    {
-      "id": "PTuBIC_1tmc",
-      "title": "Meet Skydive in ChatGPT",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-14",
-      "summary": "You speak. Skydive does. Introducing Skydive in ChatGPT, a whole new way of using your computer. Just tell it what you want, by speaking or typing, and watch it happen at lightning speed. Skydive is the fastest way for AI to operate your computer, made possible by recent advancements in computer use speed, accuracy, a…",
-      "thumb": "https://i1.ytimg.com/vi/PTuBIC_1tmc/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=PTuBIC_1tmc"
-    },
-    {
-      "id": "suIHOhNhgao",
-      "title": "Introducing Skydive in ChatGPT: Use your computer at the speed of thought",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-14",
-      "summary": "Sam Altman, Ari Weinstein, Ryan Hileman, Luke Miles, Hanson Wang, and Tomer introduce and demo Skydive.",
-      "thumb": "https://i4.ytimg.com/vi/suIHOhNhgao/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=suIHOhNhgao"
-    },
-    {
-      "id": "Z7DGtitGhp4",
-      "title": "How Mozilla uses GPT‑6 Cyber to strengthen Firefox’s defenses",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-14",
-      "summary": "Decades of security engineering meet OpenAI’s GPT‑6 Cyber. Mozilla Distinguished Engineer Brian Grinstead shares how his team is building on its existing security tools to help keep Firefox secure. Read Mozilla’s story: https://openai.com/business/customer-stories/mozilla-firefox-security/",
-      "thumb": "https://i3.ytimg.com/vi/Z7DGtitGhp4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Z7DGtitGhp4"
-    },
-    {
-      "id": "dl9dNV0OlAs",
-      "title": "LVMH and OpenAI | Bringing AI to every Maison",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-14",
-      "summary": "How do you put AI in the hands of every employee while keeping human expertise at the heart of luxury? At Adopt AI in Paris, Franck Le Moal, Group IT & Technology Director at LVMH, and Emmanuel Marill, Managing Director EMEA at OpenAI, announce our partnership and explore what we can achieve together. With direct acce…",
-      "thumb": "https://i1.ytimg.com/vi/dl9dNV0OlAs/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=dl9dNV0OlAs"
     },
     {
       "id": "PG61RxSb-Sk",
@@ -192,146 +332,6 @@
       "summary": "Running agents across a company means coordinating work across apps, permissions and people. Karan Vaidya shares how Composio uses agent swarms for security and site reliability, following a pattern of triggers, focused agents and human review. He explains scoped access and prompt injection defenses, then answers ques…",
       "thumb": "https://i2.ytimg.com/vi/UexsaUJzmjg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=UexsaUJzmjg"
-    },
-    {
-      "id": "PEkRWqhBbl4",
-      "title": "Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-12",
-      "summary": "An always running coding agent still needs a way to earn trust. Luke Alvoeiro explains how Factory moved from Missions to Workstreams: persistent goals with agent teams, shared memory and scalable sandbox environments. He traces the path from incoming signals to specifications, pull requests and validation, then shows…",
-      "thumb": "https://i1.ytimg.com/vi/PEkRWqhBbl4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=PEkRWqhBbl4"
-    },
-    {
-      "id": "eog15BLdmh4",
-      "title": "What could AI help us discover?",
-      "channel": "Anthropic",
-      "channelSlug": "anthropic",
-      "date": "2026-12-11",
-      "summary": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. What do you want to know about AI? Send your questions to podcast@anthropic.com. https://anthropic.com/podcast/what-could-ai-help-us-discover",
-      "thumb": "https://i2.ytimg.com/vi/eog15BLdmh4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=eog15BLdmh4"
-    },
-    {
-      "id": "RgXOg5SzkWM",
-      "title": "Welcome to Anthropic",
-      "channel": "Anthropic",
-      "channelSlug": "anthropic",
-      "date": "2026-12-11",
-      "summary": "One of the first things every new employee hears is that “Anthropic is not a normal company” in an onboarding talk from our co-founder, Jack Clark. Join us for orientation and listen for yourself. What do you want to ask us? Send your questions to podcast@anthropic.com. https://www.anthropic.com/podcast/welcome-to-ant…",
-      "thumb": "https://i3.ytimg.com/vi/RgXOg5SzkWM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=RgXOg5SzkWM"
-    },
-    {
-      "id": "qLA1x2ytak8",
-      "title": "Inside Anthropic: Our new podcast",
-      "channel": "Anthropic",
-      "channelSlug": "anthropic",
-      "date": "2026-12-11",
-      "summary": "How can AI make our lives better? How could it go wrong? And how can we make sure we build it safely? We started Anthropic to answer questions like these. On Inside Anthropic, you’ll meet the people researching and building AI here. We’ll share the discoveries we’re making and the debates we’re having along the way. L…",
-      "thumb": "https://i2.ytimg.com/vi/qLA1x2ytak8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=qLA1x2ytak8"
-    },
-    {
-      "id": "jgPRijtENYI",
-      "title": "GPT-6.3 Astra at work",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-11",
-      "summary": "Meet GPT-6.3 Astra, our most powerful model yet. From turning 3D models into technical drawings to building interactive dashboards that track global shipments, Astra helps teams take on more ambitious work. On Terminal-Bench 4.1, Astra outperforms competing models while costing up to 91% less per task. Learn more at h…",
-      "thumb": "https://i3.ytimg.com/vi/jgPRijtENYI/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=jgPRijtENYI"
-    },
-    {
-      "id": "w8gtRpm40QA",
-      "title": "GPT-6.3 Astra: First Impressions with Anton Biryukov at Ramp",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-11",
-      "summary": "“I have not seen a model do that before.” Anton Biryukov at Ramp used GPT-6.3 Astra to build a physics puzzle game for testing how AI models solve problems and learn from mistakes. When he asked Astra to explain part of the game, he expected a text answer. Astra created a detailed video walkthrough instead. Watch Anto…",
-      "thumb": "https://i4.ytimg.com/vi/w8gtRpm40QA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=w8gtRpm40QA"
-    },
-    {
-      "id": "DGDYHz6j2-8",
-      "title": "Audio and Video Understanding in GPT-6.3 Astra",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-11",
-      "summary": "What will you build now that your projects can see and hear? GPT-6.3 Astra brings audio and video understanding to Codex, the Responses API, and the Agents API. Astra can understand how speech, sound, and motion fit together over time. https://openai.com/index/introducing-gpt-6-3-astra/",
-      "thumb": "https://i1.ytimg.com/vi/DGDYHz6j2-8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=DGDYHz6j2-8"
-    },
-    {
-      "id": "i-dwTuumiPA",
-      "title": "GPT-6.3 Astra made this entire video",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-11",
-      "summary": "GPT-6.3 Astra is all you need. It made this entire video. It’s a faster, better collaborator on the rest of your project, and advances the frontier on coding, visual design, and professional work. It picks up on the context you’ve already shared, whether you’re refining an animation or building a site where people wil…",
-      "thumb": "https://i2.ytimg.com/vi/i-dwTuumiPA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=i-dwTuumiPA"
-    },
-    {
-      "id": "0WppbTW8nb4",
-      "title": "GPT-6.3 Astra can perceive motion and sound directly.",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-11",
-      "summary": "For the first time, Astra can perceive motion and sound directly. This allows it to understand how speech, audio, and action fit together, picking up on details that a transcript or still frames would miss. https://openai.com/index/introducing-gpt-6-3-astra/",
-      "thumb": "https://i1.ytimg.com/vi/0WppbTW8nb4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=0WppbTW8nb4"
-    },
-    {
-      "id": "DqJv5m-Tr6s",
-      "title": "Introducing GPT-6.3 Astra",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-11",
-      "summary": "GPT-6.3 Astra is building things end to end no model could complete before. Including this video. It advances the frontier across coding, visual design, and professional work—and is a better collaborator along the way. Rolling out today, with 3x more usage for Plus, Pro, and Business vs GPT-6.2 Astra on the same plan.…",
-      "thumb": "https://i1.ytimg.com/vi/DqJv5m-Tr6s/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=DqJv5m-Tr6s"
-    },
-    {
-      "id": "bh7FcWQdr7A",
-      "title": "Breaking world records with ChatGPT",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-11",
-      "summary": "When Joshua Iyalla first heard about the speed-punching world record, he thought it was for superhumans. Then he decided to give it a go. His first attempt didn’t work out, so he turned to ChatGPT to help rethink his training plan. It recommended the metronome method: practicing to a beat and gradually picking up the…",
-      "thumb": "https://i3.ytimg.com/vi/bh7FcWQdr7A/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=bh7FcWQdr7A"
-    },
-    {
-      "id": "660frlJUsBM",
-      "title": "Why a messy table is harder for a robot than a backflip",
-      "channel": "Google DeepMind",
-      "channelSlug": "deepmind",
-      "date": "2026-12-11",
-      "summary": "",
-      "thumb": "https://i3.ytimg.com/vi/660frlJUsBM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=660frlJUsBM"
-    },
-    {
-      "id": "-ZQHi-OiED0",
-      "title": "Forget AGI. You're Surrounded by Low-Hanging Fruit — Lucas Meijer",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-11",
-      "summary": "A coding agent can produce more work than its operator has the energy to review. Lucas Meijer shares practical ways to reduce that burden: cleanup prompts, reviews backed by reproducible findings, planning that puts decisions first and demonstrations prepared for human evaluation. He shows his Agents in the Cloud work…",
-      "thumb": "https://i2.ytimg.com/vi/-ZQHi-OiED0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=-ZQHi-OiED0"
-    },
-    {
-      "id": "dhlpFrzDyoU",
-      "title": "Ship More as a Team of One with Kiro Crew — Doug Clauson, Kiro",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-11",
-      "summary": "Faster coding agents can leave engineers stuck supervising more work. Doug Clauson shares how the Kiro Crew team moved from individual sessions to memory, schedules, pipelines and orchestration. He explains why tests, focused review gates and a clear review record matter as concurrency grows, then shows how subtractin…",
-      "thumb": "https://i1.ytimg.com/vi/dhlpFrzDyoU/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=dhlpFrzDyoU"
     }
   ]
 }

@@ -1,0 +1,25 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"version","date":"2026-12-17","title":"Codex CLI 更新到 0.178.0","detail":"0.177.4 → 0.178.0"}
+{"slug":"codex-cli","name":"Codex CLI","kind":"prompt","date":"2026-12-17","title":"Codex CLI 系统提示词更新到 0.178.0","detail":"0.177.4 → 0.178.0"}
+{"slug":"gemini-cli","name":"Gemini CLI","kind":"version","date":"2026-12-17","title":"Gemini CLI 更新到 0.74.0","detail":"0.73.0 → 0.74.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-17","title":"Qwen Code 更新到 0.30.3","detail":"0.30.2 → 0.30.3"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-17","title":"Claude Code 更新到 2.1.348","detail":"2.1.347 → 2.1.348"}
+{"slug":"claude-code","name":"Claude Code","kind":"prompt","date":"2026-12-17","title":"Claude Code 系统提示词更新到 2.1.348","detail":"2.1.347 → 2.1.348"}
+{"slug":"copilot-cli","name":"Copilot CLI","kind":"version","date":"2026-12-17","title":"Copilot CLI 更新到 1.0.128","detail":"1.0.127 → 1.0.128"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-17","title":"Amp 更新到 0.0.1797422445-g4c8a6f","detail":"0.0.1797350443-g96fc4e → 0.0.1797422445-g4c8a6f"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-17","title":"Factory Droid 更新到 1.35.0","detail":"1.34.0 → 1.35.0"}
+{"slug":"cline","name":"Cline","kind":"release","date":"2026-12-17","title":"Cline 发布新版本","detail":"2026-12-16"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-17","title":"Qoder 更新到 1.1.114","detail":"1.1.113 → 1.1.114"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-17","title":"Orca 更新到 v1.4.312","detail":"v1.4.310 → v1.4.312"}
+{"slug":"stagehand","name":"Stagehand","kind":"version","date":"2026-12-17","title":"Stagehand 更新到 @browserbasehq/stagehand@4.5.0","detail":"@browserbasehq/stagehand@3.7.5 → @browserbasehq/stagehand@4.5.0"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-17","title":"Vercel AI SDK 更新到 7.1.8","detail":"7.1.5 → 7.1.8"}
+{"slug":"langgraph","name":"LangGraph","kind":"release","date":"2026-12-17","title":"LangGraph 发布新版本","detail":"2026-12-15"}
+{"slug":"astrbot","name":"AstrBot","kind":"version","date":"2026-12-17","title":"AstrBot 更新到 4.30.5","detail":"4.30.4 → 4.30.5"}
+{"slug":"strands-agents","name":"Strands Agents","kind":"version","date":"2026-12-17","title":"Strands Agents 更新到 1.70.0","detail":"1.69.0 → 1.70.0"}
+{"slug":"cloudflare-agents","name":"Cloudflare Agents","kind":"version","date":"2026-12-17","title":"Cloudflare Agents 更新到 0.37.0","detail":"0.36.3 → 0.37.0"}
+{"slug":"agent-framework","name":"Agent Framework","kind":"version","date":"2026-12-17","title":"Agent Framework 更新到 1.28.0","detail":"1.27.0 → 1.28.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-17","title":"OpenHarness 更新到 v0.7.64_cli","detail":"v0.7.61_cli → v0.7.64_cli"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-17","title":"Claude Agent SDK 更新到 0.3.348","detail":"0.3.347 → 0.3.348"}
+{"slug":"langflow","name":"Langflow","kind":"version","date":"2026-12-17","title":"Langflow 更新到 1.14.1","detail":"1.14.0 → 1.14.1"}
+{"slug":"fastgpt","name":"FastGPT","kind":"version","date":"2026-12-17","title":"FastGPT 更新到 v4.18.3","detail":"v4.18.2 → v4.18.3"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-17","title":"Hermes Agent 更新到 v1.0.5","detail":"v1.0.4 → v1.0.5"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-17","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.4","detail":"autogpt-platform-beta-v0.12.3 → autogpt-platform-beta-v0.12.4"}

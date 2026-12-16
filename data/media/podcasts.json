@@ -1,10 +1,19 @@
 {
-  "updated": "2026-12-15T17:04:36.181Z",
+  "updated": "2026-12-16T17:04:27.892Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-15T17:04:36.181Z",
+      "updated": "2026-12-16T17:04:27.892Z",
       "episodes": [
+        {
+          "id": "01a27bac-5d03-711c-b979-513824f283c2",
+          "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+          "date": "2026-12-15",
+          "summary": "How did the team behind Terminal-Bench end up building the standard for AI agent evals? When we went to a Harbor meetup in February, it was standing room only. At NeurIPS, Xiangning Lin ( https://x.com/Rosierosiiiie/status/2132277375010533646 ), a Har...",
+          "duration": 3395,
+          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a27bac-5d03-7344-8dac-17249e984ae7/01a27bac-5e91-70a5-bd42-d000ccc2c313.mp3",
+          "link": "https://latent.space/p/harbor"
+        },
         {
           "id": "youtube:c6005rsvdAg",
           "title": "⚡ Silicon Valley Is Reward Hacking — Jessy Huang",
@@ -103,21 +112,12 @@
           "duration": 4893,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a22d9e-c7cb-74e8-9595-ef608c45e0cc/01a22da3-67b8-7d4f-b681-dc81d3bd6203.mp3",
           "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research"
-        },
-        {
-          "id": "01a21efa-24c7-73e6-9c0f-67c191aeb8ff",
-          "title": "Inside the AI Training Data Market — Gabe Greenberg, G2i",
-          "date": "2026-11-27",
-          "summary": "A frontier lab can pay more for training data it gets to keep exclusive, or take a discount on data another lab can buy too. At AI Engineer CODE, G2i founder Gabe Greenberg tells swyx how labs make that decision, how small pilot orders turn into bigger...",
-          "duration": 1942,
-          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a21efa-24c7-769b-afbe-cd7e135e4e85/01a21efa-28a3-7145-a228-ed763afc8f37.mp3",
-          "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_the_ai_training_data_market_gabe_greenberg_g2i"
         }
       ]
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-15T17:04:35.058Z",
+      "updated": "2026-12-16T17:04:27.452Z",
       "episodes": [
         {
           "id": "ba05f2a1-bbf4-40f9-9ed4-513c93ed1bbe",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-15T17:04:34.984Z",
+      "updated": "2026-12-16T17:04:27.474Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,8 +345,17 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-15T17:04:35.099Z",
+      "updated": "2026-12-16T17:04:27.558Z",
       "episodes": [
+        {
+          "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
+          "title": "How Self-Improving AI Bends the Cost-Quality Curve with Carlos Guestrin - #789",
+          "date": "2026-12-16",
+          "summary": "When agent costs climb, the disciplined move is to set a quality bar in your evals and find the cheapest model that clears it. Carlos Guestrin, Stanford professor and creator of XGBoost, argues you can go further and specialize the system to your task. He builds loops that keep improving the system on your own data an…",
+          "duration": 4396,
+          "audio": "https://pscrb.fm/rss/p/traffic.megaphone.fm/MLN3050583963.mp3",
+          "link": "https://twimlai.com/podcast/twimlai/self-improving-ai-bends-cost-quality-curve"
+        },
         {
           "id": "47a41d72-f352-11f1-a430-f3d9fb25af13",
           "title": "The Hidden Attention Tax in AI Video Generation with Mohsen Ghafoorian - #788",
@@ -445,21 +454,12 @@
           "duration": 4068,
           "audio": "https://pscrb.fm/rss/p/traffic.megaphone.fm/MLN3408561388.mp3",
           "link": "https://twimlai.com/podcast/twimlai/math-olympiads-navier-stokes-how-fast-ai-progressing"
-        },
-        {
-          "id": "5a17b890-b20e-11f1-bc6f-87362412e42a",
-          "title": "From Voice Agents to AI Avatars with Alexander Smola - #777",
-          "date": "2026-09-17",
-          "summary": "Voice AI has gotten remarkably good, but natural conversation remains a high bar. Small delays, awkward interruptions, or the wrong tone can quickly break the illusion—and adding vision and visual presence only raises the stakes. In this episode, Alex Smola, co-founder and CEO of Boson AI, explores the path from today…",
-          "duration": 3898,
-          "audio": "https://pscrb.fm/rss/p/traffic.megaphone.fm/MLN7382779687.mp3",
-          "link": "https://twimlai.com/podcast/twimlai/voice-agents-ai-avatars"
         }
       ]
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-15T17:04:35.185Z",
+      "updated": "2026-12-16T17:04:27.647Z",
       "episodes": [
         {
           "id": "12d39272-f4a0-11f1-adf9-1f2b66ebb4b0",
@@ -573,7 +573,7 @@
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-15T17:04:35.431Z",
+      "updated": "2026-12-16T17:04:27.700Z",
       "episodes": [
         {
           "id": "b456dd32-17a9-42f2-90f9-73bd0a2d10cd",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-15T17:04:35.033Z",
+      "updated": "2026-12-16T17:04:27.511Z",
       "episodes": [
         {
           "id": "284941ba-f3ba-11f1-a7c3-8f725812138a",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-15T17:04:35.021Z",
+      "updated": "2026-12-16T17:04:27.405Z",
       "episodes": [
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",
