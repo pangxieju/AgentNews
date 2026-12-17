@@ -1,6 +1,102 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "items": [
+    {
+      "source": "OpenAI",
+      "date": "2026-12-17",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "title": "PerfectTed is making AI everyone’s advantage",
+      "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
+      "category": "agents"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-17",
+      "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+      "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
+      "summary": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief advisor of the AI Now Institute, an independent AI…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
+      "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
+      "summary": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+      "summary": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs.",
+      "category": "research"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+      "title": "How Higgsfield built a fast-growing business around AI video",
+      "summary": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+      "summary": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
+      "category": "agents"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+      "summary": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety…",
+      "category": "research"
+    },
+    {
+      "source": "MIT Technology Review",
+      "date": "2026-12-17",
+      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+      "title": "These 10 charts show what changed in AI in 2026",
+      "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same time, the AI boom continues to…",
+      "category": "industry"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-17",
+      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+      "summary": "",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.25160",
+      "title": "Calibrating Agentic LLMs for Clinical Prediction",
+      "summary": "arXiv:2612.25160v1 Announce Type: new Abstract: Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.25198",
+      "title": "A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction",
+      "summary": "arXiv:2612.25198v1 Announce Type: new Abstract: Evaluating agents on long-horizon scientific workflows requires detailed, task-specific criteria that credit meaningful intermediate progress. PaperBench provides such criteria for machine…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-17",
+      "url": "https://arxiv.org/abs/2612.25217",
+      "title": "AIDE: End-to-end agentic AI for inverse structural design of stretchable electronics",
+      "summary": "arXiv:2612.25217v1 Announce Type: new Abstract: Stretchable electronics enable intimate integration with soft, curvilinear and dynamic biological tissues, but their structural design remains slow and expertise-intensive because features…",
+      "category": "research"
+    },
     {
       "source": "OpenAI",
       "date": "2026-12-16",
@@ -112,6 +208,54 @@
       "title": "Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act",
       "summary": "arXiv:2612.22981v1 Announce Type: new Abstract: Task completion and visually grounded interface control are related but distinct objectives for computer-use agents. When an agent fails a computer task, the outcome alone does not reveal…",
       "category": "research"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-16",
+      "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
+      "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
+      "summary": "Over the past few months, financial institutions including Citibank, Bank of America, and JPMorgan Chase have all warned their customers: If you give an AI agent access to your account, don't come crying to us. As users begin giving…",
+      "category": "agents"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-16",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+      "title": "You can talk to Muse on Meta’s AI smart glasses now",
+      "summary": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name. Meta says you can use it on compatible glasses for things like setting a sale reminder…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-16",
+      "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
+      "title": "Google scraps plan to force schools to allow AI summaries to use search",
+      "summary": "Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC). On Wednesday, Google VP and General Manager of Education Chris Phillips wrote…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-16",
+      "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
+      "title": "State AGs say they don’t need new laws to rein in frontier AI",
+      "summary": "Four state attorneys general are invoking long-standing negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for lawmakers to pass new safety legislation.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-16",
+      "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
+      "title": "Muse arrives on Meta AI glasses in the US",
+      "summary": "The upgrade will let wearers access Muse's connected apps and services, continue conversations across devices, and use a custom wake word.",
+      "category": "industry"
+    },
+    {
+      "source": "GitHub",
+      "date": "2026-12-16",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "summary": "This step-by-step guide will help you make and improve the skills you use every day.",
+      "category": "agents"
     },
     {
       "source": "OpenAI",

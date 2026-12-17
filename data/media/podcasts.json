@@ -1,10 +1,28 @@
 {
-  "updated": "2026-12-16T17:04:27.892Z",
+  "updated": "2026-12-17T17:03:55.870Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-16T17:04:27.892Z",
+      "updated": "2026-12-17T17:03:55.520Z",
       "episodes": [
+        {
+          "id": "01a2835b-59cc-71fb-b937-bf1c3a7c9c7c",
+          "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+          "date": "2026-12-17",
+          "summary": "Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns in a perfe...",
+          "duration": 4790,
+          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3",
+          "link": "https://latent.space/p/langchain-agents"
+        },
+        {
+          "id": "01a281bc-e138-7f24-b085-d6ef0c4963a5",
+          "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+          "date": "2026-12-17",
+          "summary": "What’s the most valuable thing an AI model can do for a biologist? Sam Sinai has a pretty good answer. Save them an experiment. Sam and Adrian Veres were roommates long before they were cofounders. At Dyno Therapeutics, they’ve spent years on a decept...",
+          "duration": 6951,
+          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a281bc-e138-73a1-b0ea-caac4bda0caf/01a281bc-e338-7a87-a12d-a428b8c13327.mp3",
+          "link": "https://latent.space/p/dyno"
+        },
         {
           "id": "01a27bac-5d03-711c-b979-513824f283c2",
           "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
@@ -94,31 +112,22 @@
           "duration": 5336,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a239ac-d265-7dba-9dc4-f3661d10ee19/01a239ac-d5f0-7465-8fc8-76875f66c377.mp3",
           "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant"
-        },
-        {
-          "id": "01a23329-d529-7732-a524-03b750980c12",
-          "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
-          "date": "2026-12-01",
-          "summary": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. If you can watch, see the annotated video on YouTube ( https://youtu.be/RxhG9QCs7bI ) for the demos, slides, an...",
-          "duration": 1738,
-          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a23329-d529-7187-b6a0-53461ed9b728/01a23329-d924-790d-8ad6-7ea6efa93fac.mp3",
-          "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero"
-        },
-        {
-          "id": "01a22d9e-c7cb-7bc6-88d0-c2532495e98e",
-          "title": "🔬 Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research",
-          "date": "2026-11-30",
-          "summary": "A map of a fly brain went viral as a brain upload. What did Google Research and its collaborators actually build, and what would it take to turn that wiring diagram into a simulation that can predict behavior? On Latent Space AI for Science, RJ Honicky...",
-          "duration": 4893,
-          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a22d9e-c7cb-74e8-9595-ef608c45e0cc/01a22da3-67b8-7d4f-b681-dc81d3bd6203.mp3",
-          "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research"
         }
       ]
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-16T17:04:27.452Z",
+      "updated": "2026-12-17T17:03:55.576Z",
       "episodes": [
+        {
+          "id": "5b4574ef-8303-4d79-87fd-624388b69071",
+          "title": "An AI Agent Walks Into a Bank…",
+          "date": "2026-12-17",
+          "summary": "Chris Benson studied finance and became an engineer. Aser Blanco studied engineering and became a banker. Get the two of them together on Practical AI and, naturally, they end up talking about shoes. Specifically, how do you give an AI agent permission to spend up to $300 on a pair of shoes and exactly $0 on anything…",
+          "duration": 3086,
+          "audio": "https://pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/media.transistor.fm/687949d4/fee7ab4b.mp3",
+          "link": "https://share.transistor.fm/s/687949d4"
+        },
         {
           "id": "ba05f2a1-bbf4-40f9-9ed4-513c93ed1bbe",
           "title": "Building Safer AI Agents: Zero Trust & Risk Management",
@@ -217,21 +226,12 @@
           "duration": 2839,
           "audio": "https://pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/media.transistor.fm/217445d3/e1eb0b6a.mp3",
           "link": "https://share.transistor.fm/s/217445d3"
-        },
-        {
-          "id": "2dbddf03-71ae-48d0-b902-a03f383621ac",
-          "title": "From AGENTS.md to Enterprise Deployment",
-          "date": "2026-09-24",
-          "summary": "AI agents are moving beyond laptops and prototypes and into enterprise environments where security, compliance, scalability, and reliability matter. Nick Kuhn from VMware Tanzu Platform joins Daniel and Chris to discuss what changes (and what doesn’t) when deploying agents alongside traditional applications. They expl…",
-          "duration": 2932,
-          "audio": "https://pscrb.fm/rss/p/dts.podtrac.com/redirect.mp3/media.transistor.fm/74934e48/4c629c07.mp3",
-          "link": "https://share.transistor.fm/s/74934e48"
         }
       ]
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-16T17:04:27.474Z",
+      "updated": "2026-12-17T17:03:55.529Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-16T17:04:27.558Z",
+      "updated": "2026-12-17T17:03:55.734Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,7 +459,7 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-16T17:04:27.647Z",
+      "updated": "2026-12-17T17:03:55.695Z",
       "episodes": [
         {
           "id": "12d39272-f4a0-11f1-adf9-1f2b66ebb4b0",
@@ -573,7 +573,7 @@
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-16T17:04:27.700Z",
+      "updated": "2026-12-17T17:03:55.870Z",
       "episodes": [
         {
           "id": "b456dd32-17a9-42f2-90f9-73bd0a2d10cd",
@@ -687,8 +687,17 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-16T17:04:27.511Z",
+      "updated": "2026-12-17T17:03:55.651Z",
       "episodes": [
+        {
+          "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
+          "title": "What Do Airplanes and AI Factories Have in Common? | NVIDIA AI Podcast Ep. 306",
+          "date": "2026-12-17",
+          "summary": "How do you design, build, and operate an AI factory that delivers more value? NVIDIA’s Carter Abdallah joins leaders from Nebius and Dassault Systèmes at GTC Berlin to explore AI factory economics, from virtual twins and simulation to reliable infrastructure and accelerated engineering. Discover what AI factories can…",
+          "duration": 1576,
+          "audio": "https://cohst.app/pdcst/9V4R8T/traffic.megaphone.fm/NVC8733879357.mp3",
+          "link": ""
+        },
         {
           "id": "284941ba-f3ba-11f1-a7c3-8f725812138a",
           "title": "Why Most Drug Candidates Fail, and How AI Can Help | NVIDIA AI Podcast Ep. 305",
@@ -787,21 +796,12 @@
           "duration": 1787,
           "audio": "https://cohst.app/pdcst/9V4R8T/traffic.megaphone.fm/NVC1970448695.mp3?updated=1777583284",
           "link": ""
-        },
-        {
-          "id": "c1864c80-3766-11f1-a17b-8323ac12a047",
-          "title": "How AI Will Change Quantum Computing - Ep. 294",
-          "date": "2026-04-14",
-          "summary": "What happens when you combine AI with quantum computing? NVIDIA's Nic Harrigan joins the AI Podcast to break down the state of quantum, explain why error correction is the pivotal challenge, and reveal how NVIDIA Ising—the world's first open AI model family for quantum—is changing the game. 🔗 Resources mentioned: ► R…",
-          "duration": 1888,
-          "audio": "https://cohst.app/pdcst/9V4R8T/traffic.megaphone.fm/NVC7634787225.mp3?updated=1777589805",
-          "link": ""
         }
       ]
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-16T17:04:27.405Z",
+      "updated": "2026-12-17T17:03:55.475Z",
       "episodes": [
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",

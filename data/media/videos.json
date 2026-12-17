@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T17:04:42.047Z",
+  "updated": "2026-12-17T17:04:10.398Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -14,17 +14,12 @@
     {
       "slug": "deepmind",
       "name": "Google DeepMind",
-      "count": 4
-    },
-    {
-      "slug": "latent-space",
-      "name": "Latent Space",
-      "count": 1
+      "count": 6
     },
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 8
+      "count": 7
     },
     {
       "slug": "msr",
@@ -34,6 +29,46 @@
   ],
   "items": [
     {
+      "id": "orzfno7-BBo",
+      "title": "How PerfectTed is making AI everyone’s advantage with ChatGPT and Codex",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-17",
+      "summary": "Meet co-founder Marisa Poster and the team at PerfectTed, who are using ChatGPT to bring bigger ideas to life—from custom 3D-printed designs to nationwide campaigns. Discover how the growing matcha brand is helping people across the business build new skills, solve problems and take their ideas further. Read the full…",
+      "thumb": "https://i4.ytimg.com/vi/orzfno7-BBo/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=orzfno7-BBo"
+    },
+    {
+      "id": "UOM938uBhm0",
+      "title": "How MIXI uses Codex to test games and help employees build software",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-17",
+      "summary": "MIXI uses Codex to playtest mobile games like Monster Strike and help employees across the company build software. See how a business team member with no programming experience prototyped software for MIXI’s conversational robot, Romi, in a day. Read the full story: https://openai.com/business/customer-stories/mixi-co…",
+      "thumb": "https://i2.ytimg.com/vi/UOM938uBhm0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=UOM938uBhm0"
+    },
+    {
+      "id": "aCTQE97erXo",
+      "title": "Swap genres & restyle tracks | How to with Lyria 4 (Ep.3)",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-17",
+      "summary": "Learn how to swap genres, restyle arrangements, and transform tracks in Lyria 4 while preserving core musical ideas. In Episode 3 of “How to with Lyria 4,” creative technologist Arlander and research engineer Andrea demonstrate restyling by turning a track into early 2000s Jungle and a classical arrangement—showing ho…",
+      "thumb": "https://i2.ytimg.com/vi/aCTQE97erXo/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=aCTQE97erXo"
+    },
+    {
+      "id": "ENfIOhcxbWg",
+      "title": "Build a Personal Agent with Exa Search — Jakub Hojsan, Exa",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-17",
+      "summary": "A personal agent needs web search, memory, browser access and a way to message its owner. Jakub Hojsan connects OpenRouter, Exa search highlights, Kernel and Mem0 in a local starter repository, then walks through Linq messaging and webhooks. When messaging onboarding hits a waitlist, he discusses terminal testing and…",
+      "thumb": "https://i2.ytimg.com/vi/ENfIOhcxbWg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg"
+    },
+    {
       "id": "1I5ty4lQl2c",
       "title": "What could AI help us discover?",
       "channel": "Anthropic",
@@ -42,6 +77,16 @@
       "summary": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. Listen to Inside Anthropic wherever you get your podcasts. https://www.anthropic.com/podcast",
       "thumb": "https://i2.ytimg.com/vi/1I5ty4lQl2c/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c"
+    },
+    {
+      "id": "7XmtxeF4mck",
+      "title": "Messi asks ChatGPT to plan a family vacation",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-16",
+      "summary": "Messi is planning a family vacation and ChatGPT helped pull together a jam packed itinerary. He made one change: a day with absolutely nothing planned. Try it yourself: “Help us plan a trip with something fun for everyone.”",
+      "thumb": "https://i4.ytimg.com/vi/7XmtxeF4mck/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=7XmtxeF4mck"
     },
     {
       "id": "qGPcbMvx6ew",
@@ -114,6 +159,16 @@
       "url": "https://www.youtube.com/watch?v=JGBJpRMZ7iQ"
     },
     {
+      "id": "a22ukUDFHgY",
+      "title": "Edit stems & extend tracks | How to with Lyria 4 (Ep. 2)",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-16",
+      "summary": "Learn how to edit stems, extend arrangements, and in-paint audio in Lyria 4 without destroying your mix. In Episode 2 of “How to with Lyria 4,” creative technologist Arlander and research engineer Andrea demonstrate how to isolate specific stem elements and make precise, targeted changes—giving creatives granular cont…",
+      "thumb": "https://i2.ytimg.com/vi/a22ukUDFHgY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=a22ukUDFHgY"
+    },
+    {
       "id": "kqsnjxIbCTg",
       "title": "Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)",
       "channel": "Google DeepMind",
@@ -132,6 +187,16 @@
       "summary": "Quantum computers are incredibly sensitive, spending 99.9% of their time correcting errors. A \"passive\" quantum memory, capable of storing fragile quantum bits (qubits) as reliably as a conventional hard drive stores classical bits, has been a dream in the field since the early days. In just six weeks, Stanford physic…",
       "thumb": "https://i4.ytimg.com/vi/gDcIGyv1BKI/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI"
+    },
+    {
+      "id": "d9EXwn1Eshs",
+      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-16",
+      "summary": "Code can pass a review and still violate the behavior a business needs. Taylor demonstrates Gitar with three pull requests in a ticketing application, moving from an initial review to contextual rules and automated fixes. Ticket transfers, hidden fees and repeat scans show why intent matters alongside tests. The works…",
+      "thumb": "https://i1.ytimg.com/vi/d9EXwn1Eshs/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs"
     },
     {
       "id": "5jxA7FRxFso",
@@ -192,36 +257,6 @@
       "summary": "Prepare for your next meeting with a brief based on your emails, messages, and calendar. Then turn a Slack thread into an action plan and see how ChatGPT can use your computer to handle everyday tasks across apps and browser tabs. This video is part of a six-part series designed to help you get started with ChatGPT at…",
       "thumb": "https://i1.ytimg.com/vi/liKb8Gef6F0/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=liKb8Gef6F0"
-    },
-    {
-      "id": "o4oo7AF8Jzc",
-      "title": "Collaborate with your team and ChatGPT",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "Edit documents and slides together in ChatGPT. See how to create a Space where your team can leave comments and ask ChatGPT to make updates. With the same project files for context, anyone can pick up where a teammate left off. This video is part of a six-part series designed to help you get started with ChatGPT at wo…",
-      "thumb": "https://i4.ytimg.com/vi/o4oo7AF8Jzc/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=o4oo7AF8Jzc"
-    },
-    {
-      "id": "w0HaRg1LqlA",
-      "title": "Get more out of ChatGPT at work",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "Get a quick glimpse of what ChatGPT can help you do at work, from turning simple prompts into slides and interactive sites to automating weekly updates. See how to invite teammates to a project so you can edit documents together and share feedback in one place. This video is part of a six-part series designed to help…",
-      "thumb": "https://i4.ytimg.com/vi/w0HaRg1LqlA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=w0HaRg1LqlA"
-    },
-    {
-      "id": "Vlt3h-Bj8zo",
-      "title": "Getting started with Tax Checkup in ChatGPT",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "With Tax Checkup in ChatGPT, you can get an early estimate of what you may owe or get back on your 2026 U.S. taxes and explore personalized ways to save on taxes. Start your Tax Checkup → https://chatgpt.com/finances/taxes?utm_source=youtube&utm_medium=organic_social&utm_campaign=getting_started_tax_checkup&utm_conten…",
-      "thumb": "https://i3.ytimg.com/vi/Vlt3h-Bj8zo/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Vlt3h-Bj8zo"
     },
     {
       "id": "7xRooahzm-8",
@@ -292,46 +327,6 @@
       "summary": "Too much of an engineer’s day can disappear into relaying messages and chasing reviews. Charlie Meyer shows how he uses Devin in Slack to maintain context, triage work and coordinate with teammates. Giovanni D’Antonio then examines the research underneath that experience: faster models, training on proprietary data, d…",
       "thumb": "https://i4.ytimg.com/vi/G5HSZdJKzCQ/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=G5HSZdJKzCQ"
-    },
-    {
-      "id": "TqWEJhxcWzk",
-      "title": "Agentic Code Review with Omnigent — Elise Gonzales & Bradford Chang, Databricks",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-13",
-      "summary": "An automated pull request review is only useful if its findings can lead to a tested fix. Elise Gonzales and Bradford Chang build that loop with Omnigent, combining coding agents, GitHub Actions and configurable review policies. They demonstrate how to change a review’s focus, compare findings across harnesses and tri…",
-      "thumb": "https://i1.ytimg.com/vi/TqWEJhxcWzk/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=TqWEJhxcWzk"
-    },
-    {
-      "id": "8qaJcrhTraA",
-      "title": "Keep the Harness, Own Your Inference — Francisco Javier Arceo, Baseten",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-13",
-      "summary": "Keeping a coding harness does not mean surrendering control of inference. Francisco Javier Arceo shows how vLLM Agentic API connects familiar tools to open models while handling conversation state, tool execution, retrieval and compaction on the server. He traces requests through both sides of the agent loop, demonstr…",
-      "thumb": "https://i1.ytimg.com/vi/8qaJcrhTraA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=8qaJcrhTraA"
-    },
-    {
-      "id": "Kn5fBEr_EQI",
-      "title": "Weight-Space Programming: Can LLMs Edit Neural Networks? | Paper Club",
-      "channel": "Latent Space",
-      "channelSlug": "latent-space",
-      "date": "2026-12-12",
-      "summary": "Latent Space Paper Club — November 4, 2026 Vibhu Sapra walks through Sparks of Weight-Space Programming: experiments in which an LLM reads, writes, and edits neural network weights. The group examines game-playing policies, diffusion models, language identification, sycophancy, and a targeted fix for reasoning loops i…",
-      "thumb": "https://i4.ytimg.com/vi/Kn5fBEr_EQI/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Kn5fBEr_EQI"
-    },
-    {
-      "id": "UexsaUJzmjg",
-      "title": "What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-12",
-      "summary": "Running agents across a company means coordinating work across apps, permissions and people. Karan Vaidya shares how Composio uses agent swarms for security and site reliability, following a pattern of triggers, focused agents and human review. He explains scoped access and prompt injection defenses, then answers ques…",
-      "thumb": "https://i2.ytimg.com/vi/UexsaUJzmjg/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=UexsaUJzmjg"
     }
   ]
 }
