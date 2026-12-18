@@ -93,6 +93,26 @@ pnpm bench:icons                          # 同步 Arena harness logo → public
 口径：只统计经 OpenRouter 转发的请求（BYOK / 直连不可见）；份额分母是 Top 榜内总量，不是全站；
 **不参与综合分**。
 
+---
+
+## AI 硬件行情（Hardware，每日）
+
+AI 加速卡按 GPU·小时计的云端租赁价格与每日涨跌：主价格为 Vast.ai 可核验按需报价的中位数
+（按 GPU 数归一化、过滤低可靠主机），RunPod 最低按需标价作为参照。覆盖 B300 / B200 / H200 /
+H100 / A100 / L40S / RTX PRO 6000 / RTX 5090 / RTX 4090。
+
+| 页面 / 数据 | 说明 |
+|---|---|
+| `/hardware/` | 价格榜：中位价、1/7/30 日涨跌、区间、竞价、RunPod 参照与走势 |
+| `/data/hardware.json` | 最新硬件行情快照（含各型号报价与样本数） |
+
+```bash
+pnpm hardware:refresh   # 抓取当日行情 → data/hardware/YYYY-MM-DD.json
+```
+
+口径：只反映云端租赁挂牌价，不含税费 / 存储 / 流量，不是硬件零售价；历史不足 1/7/30 天时
+涨跌显示「—」，不伪造 0。每日由 `.github/workflows/daily.yml` 在北京时间 01:30 自动采集。
+
 ## 系统提示词档案（Phistory）
 
 coding-agent CLI 的提示词版本索引：最新版本、发布时间、累计版本数、快照数、diff / trace 深链。
@@ -187,6 +207,7 @@ data/
   security/YYYY-MM-DD.json   OSV 公告汇总（不评级）
   usage/YYYY-MM-DD.json      OpenRouter 用量快照（Top Apps / 分类 / agent 映射）
   models/YYYY-MM-DD.json     OpenRouter 模型用量快照（Top 模型 / 厂商份额）
+  hardware/YYYY-MM-DD.json   AI 硬件行情快照（GPU 云租赁价格 / 涨跌）
   prompts/YYYY-MM-DD.json    Phistory 提示词版本索引（元数据 + 结构 diff 摘要）
   bench/history/YYYY-MM-DD.json  Bench Index 日快照（前沿随时间）
   archive/2026-W46.json      周/月冻结归档（审计，经 /data/archive/{label}.json 暴露）

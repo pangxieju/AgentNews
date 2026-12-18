@@ -17,6 +17,7 @@
     "rescore": "tsx src/rescore.ts",
     "bench": "tsx src/bench.ts",
     "bench:icons": "tsx src/bench-icons.ts",
+    "hardware": "tsx src/hardware-cli.ts",
     "merge:yaml": "tsx src/merge-yaml.ts"
   },
   "dependencies": {

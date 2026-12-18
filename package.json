@@ -7,6 +7,7 @@
     "validate": "pnpm --filter @agentnews/pipeline validate",
     "news:refresh": "node ops/refresh-news.mjs",
     "media:refresh": "node ops/refresh-media.mjs",
+    "hardware:refresh": "pnpm --filter @agentnews/pipeline hardware",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "build": "pnpm --filter @agentnews/web build",

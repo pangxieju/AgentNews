@@ -1,0 +1,208 @@
+{
+  "generated_at": "2026-12-18",
+  "source": {
+    "name": "Vast.ai · RunPod",
+    "url": "https://vast.ai/",
+    "note": "Median ask price of verified Vast.ai on-demand GPU offers, normalized per GPU-hour. RunPod is the lowest on-demand list price. USD, excludes taxes, storage and egress; not a retail purchase price."
+  },
+  "models": [
+    {
+      "id": "b300",
+      "name": "B300",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 288,
+      "quote": {
+        "median": 9.6898,
+        "min": 8.9628,
+        "p25": 9.3773,
+        "p75": 10.9505,
+        "max": 12.5009,
+        "count": 40,
+        "spotMedian": 9.3125,
+        "spotCount": 40
+      },
+      "runpod": 6.94
+    },
+    {
+      "id": "b200",
+      "name": "B200",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 180,
+      "quote": {
+        "median": 8.1263,
+        "min": 6.5632,
+        "p25": 7.5013,
+        "p75": 8.7398,
+        "max": 10.001,
+        "count": 46,
+        "spotMedian": 7.5,
+        "spotCount": 46
+      },
+      "runpod": 5.98
+    },
+    {
+      "id": "h200",
+      "name": "H200 SXM",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 141,
+      "quote": {
+        "median": 4.6123,
+        "min": 3.422,
+        "p25": 4.2111,
+        "p75": 4.8706,
+        "max": 7.5446,
+        "count": 33,
+        "spotMedian": 4.6053,
+        "spotCount": 33
+      },
+      "runpod": 3.59
+    },
+    {
+      "id": "h100-sxm",
+      "name": "H100 SXM",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "quote": {
+        "median": 2.3351,
+        "min": 1.6006,
+        "p25": 1.7874,
+        "p75": 3.2671,
+        "max": 4.4407,
+        "count": 54,
+        "spotMedian": 1.8935,
+        "spotCount": 54
+      },
+      "runpod": 2.69
+    },
+    {
+      "id": "h100-pcie",
+      "name": "H100 PCIe",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "quote": {
+        "median": 2.6672,
+        "min": 2.5339,
+        "p25": 2.5517,
+        "p75": 2.7044,
+        "max": 2.8496,
+        "count": 15,
+        "spotMedian": 1.6667,
+        "spotCount": 15
+      },
+      "runpod": null
+    },
+    {
+      "id": "a100-sxm",
+      "name": "A100 SXM",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "quote": {
+        "median": 1.054,
+        "min": 0.4807,
+        "p25": 0.6678,
+        "p75": 1.121,
+        "max": 1.2567,
+        "count": 55,
+        "spotMedian": 0.973,
+        "spotCount": 55
+      },
+      "runpod": 1.39
+    },
+    {
+      "id": "a100-pcie",
+      "name": "A100 PCIe",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "quote": {
+        "median": 0.7389,
+        "min": 0.3274,
+        "p25": 0.6006,
+        "p75": 0.8733,
+        "max": 1.3363,
+        "count": 59,
+        "spotMedian": 0.613,
+        "spotCount": 59
+      },
+      "runpod": 1.19
+    },
+    {
+      "id": "l40s",
+      "name": "L40S",
+      "vendor": "NVIDIA",
+      "category": "workstation",
+      "memoryGb": 48,
+      "quote": {
+        "median": 0.7339,
+        "min": 0.4152,
+        "p25": 0.6013,
+        "p75": 0.7609,
+        "max": 0.8726,
+        "count": 47,
+        "spotMedian": 0.6,
+        "spotCount": 47
+      },
+      "runpod": 0.79
+    },
+    {
+      "id": "rtx-pro-6000",
+      "name": "RTX PRO 6000",
+      "vendor": "NVIDIA",
+      "category": "workstation",
+      "memoryGb": 96,
+      "quote": {
+        "median": 1.4401,
+        "min": 1.1782,
+        "p25": 1.3649,
+        "p75": 1.5229,
+        "max": 2.0018,
+        "count": 50,
+        "spotMedian": 1.0667,
+        "spotCount": 50
+      },
+      "runpod": 1.69
+    },
+    {
+      "id": "rtx-5090",
+      "name": "RTX 5090",
+      "vendor": "NVIDIA",
+      "category": "consumer",
+      "memoryGb": 32,
+      "quote": {
+        "median": 0.6971,
+        "min": 0.4689,
+        "p25": 0.6505,
+        "p75": 0.8837,
+        "max": 1.1714,
+        "count": 28,
+        "spotMedian": 0.6533,
+        "spotCount": 28
+      },
+      "runpod": 0.69
+    },
+    {
+      "id": "rtx-4090",
+      "name": "RTX 4090",
+      "vendor": "NVIDIA",
+      "category": "consumer",
+      "memoryGb": 24,
+      "quote": {
+        "median": 0.455,
+        "min": 0.323,
+        "p25": 0.4124,
+        "p75": 0.4733,
+        "max": 1.0007,
+        "count": 30,
+        "spotMedian": 0.4268,
+        "spotCount": 30
+      },
+      "runpod": 0.34
+    }
+  ]
+}

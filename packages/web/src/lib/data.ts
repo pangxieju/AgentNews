@@ -19,6 +19,7 @@ const BENCH_HISTORY_DIR = join(DATA_DIR, 'bench', 'history');
 const EXTERNAL_FILE = join(DATA_DIR, 'external', 'latest.json');
 const USAGE_DIR = join(DATA_DIR, 'usage');
 const MODELS_DIR = join(DATA_DIR, 'models');
+const HARDWARE_DIR = join(DATA_DIR, 'hardware');
 const PROMPTS_DIR = join(DATA_DIR, 'prompts');
 function readJson<T>(path: string): T | null {
   try {
@@ -295,6 +296,50 @@ export function loadUsageHistory(limit = 30): UsageSnapshot[] {
   const byDate = new Map<string, UsageSnapshot>();
   for (const f of files) {
     const snapshot = readJson<UsageSnapshot>(join(USAGE_DIR, f));
+    if (snapshot) byDate.set(snapshot.generated_at, snapshot);
+  }
+  return [...byDate.values()].sort((a, b) => a.generated_at.localeCompare(b.generated_at));
+}
+export type HardwareQuote = {
+  median: number;
+  min: number;
+  p25: number;
+  p75: number;
+  max: number;
+  count: number;
+  spotMedian: number | null;
+  spotCount: number;
+};
+export type HardwareModelSnapshot = {
+  id: string;
+  name: string;
+  vendor: string;
+  category: string;
+  memoryGb: number | null;
+  quote: HardwareQuote | null;
+  runpod: number | null;
+};
+export type HardwareSnapshot = {
+  generated_at: string;
+  source: { name: string; url: string; note: string };
+  models: HardwareModelSnapshot[];
+};
+export function loadHardware(): HardwareSnapshot | null {
+  const files = existsSync(HARDWARE_DIR)
+    ? readdirSync(HARDWARE_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
+    : [];
+  const f = files[files.length - 1] ?? latestFile(HARDWARE_DIR);
+  return f ? readJson<HardwareSnapshot>(join(HARDWARE_DIR, f)) : null;
+}
+export function loadHardwareHistory(limit = 90): HardwareSnapshot[] {
+  if (!existsSync(HARDWARE_DIR)) return [];
+  const files = readdirSync(HARDWARE_DIR)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort()
+    .slice(-limit);
+  const byDate = new Map<string, HardwareSnapshot>();
+  for (const f of files) {
+    const snapshot = readJson<HardwareSnapshot>(join(HARDWARE_DIR, f));
     if (snapshot) byDate.set(snapshot.generated_at, snapshot);
   }
   return [...byDate.values()].sort((a, b) => a.generated_at.localeCompare(b.generated_at));

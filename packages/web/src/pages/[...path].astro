@@ -9,6 +9,7 @@ import Data from '../views/Data.astro';
 import Bench from '../views/Bench.astro';
 import Usage from '../views/Usage.astro';
 import UsageModels from '../views/UsageModels.astro';
+import Hardware from '../views/Hardware.astro';
 import Vs from '../views/Vs.astro';
 import Best from '../views/Best.astro';
 import News from '../views/News.astro';
@@ -49,6 +50,7 @@ export function getStaticPaths() {
     'bench',
     'usage',
     'usage/models',
+    'hardware',
     'news',
     ...NEWS_CATEGORIES.map((c) => `news/${c}`),
     'blog',
@@ -81,6 +83,7 @@ const IS_UNKNOWN =
     a !== 'data' &&
     a !== 'bench' &&
     a !== 'usage' &&
+    a !== 'hardware' &&
     a !== 'vs' &&
     a !== 'best' &&
     a !== 'news' &&
@@ -89,6 +92,7 @@ const IS_UNKNOWN =
     a !== 'video' &&
     a !== 'sponsor') ||
   (a === 'usage' && b !== undefined && b !== 'models') ||
+  (a === 'hardware' && b !== undefined) ||
   (a === 'best' && !isJobId(b)) ||
   (a === 'news' && b !== undefined && !(NEWS_CATEGORIES as readonly string[]).includes(b)) ||
   (a === 'podcast' && b !== undefined && !PODCASTS.some((s) => s.slug === b)) ||
@@ -112,6 +116,7 @@ const IS_UNKNOWN =
 {a === 'bench' && <Bench lang={lang} model={b} />}
 {a === 'usage' && b === undefined && <Usage lang={lang} />}
 {a === 'usage' && b === 'models' && <UsageModels lang={lang} />}
+{a === 'hardware' && b === undefined && <Hardware lang={lang} />}
 {a === 'news' && b === undefined && <News lang={lang} />}
 {a === 'news' && b !== undefined && (NEWS_CATEGORIES as readonly string[]).includes(b) && (
   <News lang={lang} category={b as NewsCategory} />

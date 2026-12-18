@@ -119,6 +119,13 @@ jobs:
         continue-on-error: true
         run: pnpm media:refresh
 
+      # 每日硬件行情：抓 Vast.ai / RunPod 的 GPU 云租赁价格，写入 data/hardware/YYYY-MM-DD.json
+      # 失败不阻断：保留上一次的行情快照，站点照常构建
+      - name: Refresh hardware prices
+        if: steps.pre.outputs.deployed != 'true'
+        continue-on-error: true
+        run: pnpm hardware:refresh
+
       - name: Commit snapshots
         if: steps.pre.outputs.deployed != 'true'
         run: |
