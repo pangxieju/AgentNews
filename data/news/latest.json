@@ -1,6 +1,86 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "items": [
+    {
+      "source": "OpenAI",
+      "date": "2026-12-18",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "category": "models"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-18",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+      "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+      "summary": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-18",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+      "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+      "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-18",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+      "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+      "summary": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to uncover information many people would…",
+      "category": "models"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-18",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "title": "OpenAI adds live video chat to ChatGPT",
+      "summary": "The feature is powered by a new model called GPT-Live-1.2",
+      "category": "models"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-18",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "title": "Thinking Machines launches its real-time AI model in limited preview",
+      "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
+      "category": "industry"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-18",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "summary": "",
+      "category": "models"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27320",
+      "title": "From Assistants to Coworkers: AI Agents in the Enterprise",
+      "summary": "arXiv:2612.27320v1 Announce Type: new Abstract: AI agents now read company records, use production tools, and sometimes act without case-by-case approval. This paper studies them as deployments, not as models. We define an enterprise…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27331",
+      "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
+      "summary": "arXiv:2612.27331v1 Announce Type: new Abstract: How quickly are AI agents improving at knowledge work? How fast is competition among AI labs driving down costs? Answering these questions is challenging, in part because of the…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-18",
+      "url": "https://arxiv.org/abs/2612.27408",
+      "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
+      "summary": "arXiv:2612.27408v1 Announce Type: new Abstract: Self-evolving LLM-based medical agents promise to improve as patient encounters accumulate. Memory is central to this process, allowing lessons from completed encounters to persist beyond…",
+      "category": "research"
+    },
     {
       "source": "OpenAI",
       "date": "2026-12-17",
@@ -96,6 +176,86 @@
       "title": "AIDE: End-to-end agentic AI for inverse structural design of stretchable electronics",
       "summary": "arXiv:2612.25217v1 Announce Type: new Abstract: Stretchable electronics enable intimate integration with soft, curvilinear and dynamic biological tissues, but their structural design remains slow and expertise-intensive because features…",
       "category": "research"
+    },
+    {
+      "source": "OpenAI",
+      "date": "2026-12-17",
+      "url": "https://openai.com/index/global-post-election-report",
+      "title": "Global post-election report",
+      "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
+      "category": "industry"
+    },
+    {
+      "source": "Google",
+      "date": "2026-12-17",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "summary": "Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.",
+      "category": "industry"
+    },
+    {
+      "source": "Google",
+      "date": "2026-12-17",
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+      "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-17",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+      "title": "You can use Claude to dictate text in other apps and websites now",
+      "summary": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the Claude app. After turning on quick…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
+      "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
+      "summary": "The chatbot allegedly encouraged a twenty-seven-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "title": "Mistral takes aim at China’s open AI dominance with two new models",
+      "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
+      "category": "models"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+      "title": "Lovable now lets you vibe-code native iOS and Android apps",
+      "summary": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+      "title": "Claude will now let you trigger tasks and write emails by voice",
+      "summary": "Claude can also now live translate a conversation with another person",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+      "title": "Nvidia’s board told to testify publicly about chip smuggling next year",
+      "summary": "Exasperated lawmakers want more answers about Nvidia's role in alleged AI chip smuggling to China.",
+      "category": "industry"
+    },
+    {
+      "source": "GitHub",
+      "date": "2026-12-17",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
+      "category": "agents"
     },
     {
       "source": "OpenAI",

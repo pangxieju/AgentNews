@@ -1,0 +1,24 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"version","date":"2026-12-19","title":"Codex CLI 更新到 0.179.0","detail":"0.178.0 → 0.179.0"}
+{"slug":"codex-cli","name":"Codex CLI","kind":"prompt","date":"2026-12-19","title":"Codex CLI 系统提示词更新到 0.179.0","detail":"0.178.0 → 0.179.0"}
+{"slug":"opencode","name":"OpenCode","kind":"release","date":"2026-12-19","title":"OpenCode 发布新版本","detail":"2026-12-18"}
+{"slug":"goose","name":"Goose","kind":"version","date":"2026-12-19","title":"Goose 更新到 v1.64.0","detail":"v1.63.0 → v1.64.0"}
+{"slug":"gemini-cli","name":"Gemini CLI","kind":"version","date":"2026-12-19","title":"Gemini CLI 更新到 0.74.1","detail":"0.74.0 → 0.74.1"}
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-19","title":"OpenHands 更新到 v1.55.0","detail":"v1.54.0 → v1.55.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-19","title":"Qwen Code 更新到 0.30.6","detail":"0.30.5 → 0.30.6"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-19","title":"Claude Code 更新到 2.1.352","detail":"2.1.351 → 2.1.352"}
+{"slug":"claude-code","name":"Claude Code","kind":"prompt","date":"2026-12-19","title":"Claude Code 系统提示词更新到 2.1.352","detail":"2.1.351 → 2.1.352"}
+{"slug":"copilot-cli","name":"Copilot CLI","kind":"version","date":"2026-12-19","title":"Copilot CLI 更新到 1.0.129","detail":"1.0.128 → 1.0.129"}
+{"slug":"mistral-vibe","name":"Mistral Vibe","kind":"version","date":"2026-12-19","title":"Mistral Vibe 更新到 v3.2.6","detail":"v3.2.4 → v3.2.6"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-19","title":"Amp 更新到 0.0.1797609642-ga1092b","detail":"0.0.1797523251-g6f595b → 0.0.1797609642-ga1092b"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-19","title":"Factory Droid 更新到 1.37.0","detail":"1.36.0 → 1.37.0"}
+{"slug":"kilo-code","name":"Kilo Code","kind":"version","date":"2026-12-19","title":"Kilo Code 更新到 7.10.0","detail":"7.9.0 → 7.10.0"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-19","title":"Qoder 更新到 1.2.1","detail":"1.2.0 → 1.2.1"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-19","title":"Orca 更新到 v1.4.314","detail":"v1.4.313 → v1.4.314"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-19","title":"Vercel AI SDK 更新到 7.1.14","detail":"7.1.11 → 7.1.14"}
+{"slug":"langgraph","name":"LangGraph","kind":"version","date":"2026-12-19","title":"LangGraph 更新到 1.3.5","detail":"1.3.4 → 1.3.5"}
+{"slug":"mastra","name":"Mastra","kind":"version","date":"2026-12-19","title":"Mastra 更新到 1.44.1","detail":"1.44.0 → 1.44.1"}
+{"slug":"google-adk","name":"Google ADK","kind":"version","date":"2026-12-19","title":"Google ADK 更新到 2.17.1","detail":"2.17.0 → 2.17.1"}
+{"slug":"agent-framework","name":"Agent Framework","kind":"version","date":"2026-12-19","title":"Agent Framework 更新到 1.29.0","detail":"1.28.0 → 1.29.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-19","title":"OpenHarness 更新到 v0.7.71_cli","detail":"v1.4.80_desktop → v0.7.71_cli"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-19","title":"Claude Agent SDK 更新到 0.3.352","detail":"0.3.351 → 0.3.352"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-19","title":"Hermes Agent 更新到 v1.0.7","detail":"v1.0.6 → v1.0.7"}

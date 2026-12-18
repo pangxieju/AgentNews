@@ -1,15 +1,24 @@
 {
-  "updated": "2026-12-17T17:03:55.870Z",
+  "updated": "2026-12-18T17:03:54.454Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-17T17:03:55.520Z",
+      "updated": "2026-12-18T17:03:54.276Z",
       "episodes": [
+        {
+          "id": "01a2890c-6139-7204-a422-e9326d03a2f4",
+          "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
+          "date": "2026-12-18",
+          "summary": "Watch the annotated episode on YouTube : 📺 https://youtu.be/5AC_gIAjrtg When swyx wrote his bull case for $TEAM at the time of the 2015 IPO, Atlassian was doing roughly $300M in revenue. A decade later at $7B ARR, the core problem remains unchanged: how do you give teams the context to collaborate on their most impor…",
+          "duration": 3343,
+          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2890c-6139-769b-b5ce-acb296a5332c/01a2890c-62bc-7f14-b39c-ff573d3e2c6a.mp3",
+          "link": "https://latent.space/p/atlassian"
+        },
         {
           "id": "01a2835b-59cc-71fb-b937-bf1c3a7c9c7c",
           "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
           "date": "2026-12-17",
-          "summary": "Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns in a perfe...",
+          "summary": "Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns in a perfectly good draft. You can see every document it read and every tool it…",
           "duration": 4790,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2835b-59cc-7dc2-a1a2-5f6ea259a626/01a2835b-5bda-7f20-a395-11e0ba440259.mp3",
           "link": "https://latent.space/p/langchain-agents"
@@ -18,7 +27,7 @@
           "id": "01a281bc-e138-7f24-b085-d6ef0c4963a5",
           "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
           "date": "2026-12-17",
-          "summary": "What’s the most valuable thing an AI model can do for a biologist? Sam Sinai has a pretty good answer. Save them an experiment. Sam and Adrian Veres were roommates long before they were cofounders. At Dyno Therapeutics, they’ve spent years on a decept...",
+          "summary": "What’s the most valuable thing an AI model can do for a biologist? Sam Sinai has a pretty good answer. Save them an experiment. Sam and Adrian Veres were roommates long before they were cofounders. At Dyno Therapeutics, they’ve spent years on a deceptively simple question. If you know which cells need a genetic medici…",
           "duration": 6951,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a281bc-e138-73a1-b0ea-caac4bda0caf/01a281bc-e338-7a87-a12d-a428b8c13327.mp3",
           "link": "https://latent.space/p/dyno"
@@ -27,7 +36,7 @@
           "id": "01a27bac-5d03-711c-b979-513824f283c2",
           "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
           "date": "2026-12-15",
-          "summary": "How did the team behind Terminal-Bench end up building the standard for AI agent evals? When we went to a Harbor meetup in February, it was standing room only. At NeurIPS, Xiangning Lin ( https://x.com/Rosierosiiiie/status/2132277375010533646 ), a Har...",
+          "summary": "How did the team behind Terminal-Bench end up building the standard for AI agent evals? When we went to a Harbor meetup in February, it was standing room only. At NeurIPS, Xiangning Lin , a Harbor Index contributor, pointed out that university labs were using the same tools as the frontier labs to build their own benc…",
           "duration": 3395,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a27bac-5d03-7344-8dac-17249e984ae7/01a27bac-5e91-70a5-bd42-d000ccc2c313.mp3",
           "link": "https://latent.space/p/harbor"
@@ -45,7 +54,7 @@
           "id": "01a26192-840d-73c7-8c7e-fd4b60dacb16",
           "title": "Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special",
           "date": "2026-12-10",
-          "summary": "Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax ( https://syntax.fm/about ) to ask Lovable cofounder and CTO Fabian ...",
+          "summary": "Give 100 coding agents the same problem and you can throw out every answer that fails to compile. What if all 100 pass? At AI Engineer CODE, we teamed up with Scott Tolinski of Syntax to ask Lovable cofounder and CTO Fabian Hedin how his team picks a winner. For someone building a business on Lovable, the test might b…",
           "duration": 2184,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a26192-840d-7894-b643-ea17fb4598a3/01a26192-8792-7df2-9dc6-36b0157ff112.mp3",
           "link": "https://latent.space/p/lovable"
@@ -54,7 +63,7 @@
           "id": "01a2562a-96b4-7910-a98f-6cebe16fcc6e",
           "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
           "date": "2026-12-08",
-          "summary": "What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much money should you give it when the whole point of running the scraper is to find out how many ...",
+          "summary": "What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much money should you give it when the whole point of running the scraper is to find out how many events there are? At AI Engineer CODE, swyx sat down with Jan Čurn…",
           "duration": 1452,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2562a-96b4-76ce-93df-64ceb905e2a6/01a2562a-9a42-77a8-996b-1751b57d7569.mp3",
           "link": "https://latent.space/p/apify"
@@ -63,7 +72,7 @@
           "id": "01a252aa-c85c-79b6-b1a5-9ef409bb00d0",
           "title": "🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs",
           "date": "2026-12-07",
-          "summary": "“Ferraris should be rare. Cell therapy should not be rare.” — Fred Parietti One batch can yield five million identical tablets. With a personalized cell therapy, the whole batch is for one patient. How do you get the economics of mass production when t...",
+          "summary": "“Ferraris should be rare. Cell therapy should not be rare.” — Fred Parietti One batch can yield five million identical tablets. With a personalized cell therapy, the whole batch is for one patient. How do you get the economics of mass production when the batch size stays at one ? We visited Fred Parietti , cofounder a…",
           "duration": 5433,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a252aa-c85c-708e-b8aa-620c9f56ea67/01a252aa-ca53-782a-818d-61119cffdad6.mp3",
           "link": "https://latent.space/p/multiply"
@@ -72,7 +81,7 @@
           "id": "01a248d3-1efc-7875-82d0-8d4ec80a004c",
           "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
           "date": "2026-12-06",
-          "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year ( https://www.youtube.com/watch?v=T0mZJjl_dsA ), we talked with the alphaXiv team about finding good papers and making it easier to try th...",
+          "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year , we talked with the alphaXiv team about finding good papers and making it easier to try the work behind them. For NeurIPS in Sydney this year, we caught up with Rehaan Ahmad, Daniel Kim, and Lino Le Van t…",
           "duration": 5371,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a248d3-1efc-74ce-a997-6bbad7e2a971/01a249cb-2464-7519-85e7-c01d2d0abf66.mp3",
           "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026"
@@ -81,7 +90,7 @@
           "id": "01a2427a-14b8-79a0-a673-7dbadc6cdc64",
           "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
           "date": "2026-12-04",
-          "summary": "Ode with Anthropic ( https://ode.com/ ) thinks you can build a trillion-dollar services business right now. Anthropic, Blackstone and Hellman &amp; Friedman are among the investors who put $1.5 billion ( https://techcrunch.com/2026/05/04/anthropic-and-open...",
+          "summary": "Ode with Anthropic thinks you can build a trillion-dollar services business right now. Anthropic, Blackstone and Hellman &amp; Friedman are among the investors who put $1.5 billion behind that bet. In this episode, we talk with Eddie Siegel, Ode’s CTO and cofounder, and Hugh Wimberly, a staff software engineer there,…",
           "duration": 4507,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2427a-14b8-7bf8-96c1-70391f3d6d84/01a2427a-1638-709f-b2d6-7d45009fe106.mp3",
           "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_ode_with_anthropic_s_1_5b_ai_services_bet_eddie_siegel_hugh_wimberly"
@@ -90,7 +99,7 @@
           "id": "01a2423f-00a7-79b0-bbe7-94b86bb3c8ae",
           "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
           "date": "2026-12-04",
-          "summary": "When we first had Artificial Analysis on ( https://latent.space/p/artificialanalysis/ ), we talked about how a side project in Sydney became a leaderboard that engineers check every time a new model drops. For the return visit, we asked cofounders Mica...",
+          "summary": "When we first had Artificial Analysis on , we talked about how a side project in Sydney became a leaderboard that engineers check every time a new model drops. For the return visit, we asked cofounders Micah Hill-Smith (@_micah_h) and George Cameron (@grmcameron) what happens once the labs are training against the sam…",
           "duration": 7423,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2423f-00a7-7042-b956-6713ad184f55/01a2423f-05b8-7308-935e-96da0562ee6c.mp3",
           "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt"
@@ -99,25 +108,16 @@
           "id": "01a23f3d-c179-714f-b133-e0927c964c0d",
           "title": "Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI",
           "date": "2026-12-04",
-          "summary": "When Matt Palmer (@mattyp) ( https://x.com/mattyp ) joined Cursor, he set himself a small onboarding challenge. How much could he learn without Slacking his new manager, Lee Robinson? He gave an early Grok Bot access to the team’s knowledge bases and s...",
+          "summary": "When Matt Palmer (@mattyp) joined Cursor, he set himself a small onboarding challenge. How much could he learn without Slacking his new manager, Lee Robinson? He gave an early Grok Bot access to the team’s knowledge bases and started asking it the questions he would normally ask a coworker. A surprising amount of the…",
           "duration": 3760,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a23f3d-c179-7886-a294-334b61bfce00/01a23f43-3817-70bb-b3fd-bd5fb7d75aeb.mp3",
           "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi"
-        },
-        {
-          "id": "01a239ac-d265-7df0-b662-80ddbf84da4e",
-          "title": "🔬 Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant",
-          "date": "2026-12-03",
-          "summary": "Could AI get good at choosing the next experiment before it understands what happens inside a cell? Octant co-founder and CEO Sri Kosuri joins Brandon Anderson and RJ Honicky to explain why he thinks the answer might be yes, and what that means for the...",
-          "duration": 5336,
-          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a239ac-d265-7dba-9dc4-f3661d10ee19/01a239ac-d5f0-7465-8fc8-76875f66c377.mp3",
-          "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant"
         }
       ]
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-17T17:03:55.576Z",
+      "updated": "2026-12-18T17:03:54.076Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-17T17:03:55.529Z",
+      "updated": "2026-12-18T17:03:54.180Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-17T17:03:55.734Z",
+      "updated": "2026-12-18T17:03:54.454Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,7 +459,7 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-17T17:03:55.695Z",
+      "updated": "2026-12-18T17:03:54.304Z",
       "episodes": [
         {
           "id": "12d39272-f4a0-11f1-adf9-1f2b66ebb4b0",
@@ -573,8 +573,17 @@
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-17T17:03:55.870Z",
+      "updated": "2026-12-18T17:03:54.419Z",
       "episodes": [
+        {
+          "id": "43cb441f-5aae-4314-8d7d-b428ad3fe175",
+          "title": "How AI and Drones Are Turning a 150-Year-Old Industry Into a Tech Play | ZenaTech",
+          "date": "2026-12-18",
+          "summary": "Most people think of land surveying as a slow, manual, unsexy business. ZenaTech sees it as a $20 billion industry with no leaders, an aging workforce full of motivated sellers, and almost no one using modern technology. That combination - fragmentation, timing, and a clear technological edge - is exactly what their r…",
+          "duration": 2131,
+          "audio": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/pdst.fm/e/arttrk.com/p/VI4CS/prfx.byspotify.com/e/mgln.ai/e/p58841/pscrb.fm/rss/p/traffic.libsyn.com/secure/aneyeonai/CS_398_LA_V1.mp3?dest-id=727317",
+          "link": "https://aneyeonai.libsyn.com/how-ai-and-drones-are-turning-a-150-year-old-industry-into-a-tech-play-zenatech"
+        },
         {
           "id": "b456dd32-17a9-42f2-90f9-73bd0a2d10cd",
           "title": "The Irish Unicorn Solving Enterprise AI's Biggest Unsolved Problem | Eoin Hinchy, Tines",
@@ -673,21 +682,12 @@
           "duration": 3074,
           "audio": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/pdst.fm/e/arttrk.com/p/VI4CS/prfx.byspotify.com/e/mgln.ai/e/p58841/pscrb.fm/rss/p/traffic.libsyn.com/secure/aneyeonai/CS-388-LAudio_V2.mp3?dest-id=727317",
           "link": "https://aneyeonai.libsyn.com/the-coordination-tax-why-ai-is-burning-out-your-best-people-dan-oconnell-front"
-        },
-        {
-          "id": "d4a8bd8a-2d61-4484-aeb5-8f9ace53f85d",
-          "title": "Ukraine's Secret Weapon: The Points System Winning the Drone War | Andrii Hrytseniuk",
-          "date": "2026-10-02",
-          "summary": "Ukraine tracks every confirmed drone kill with video evidence, deduplicates the data to prevent double-counting, converts verified strikes into e-points, and delivers newly ordered weapons to frontline units in two weeks instead of twelve months. Andrii Hrytseniuk, CEO of Brave1- Ukraine's government defense innovatio…",
-          "duration": 2034,
-          "audio": "https://dts.podtrac.com/redirect.mp3/pscrb.fm/rss/p/pdst.fm/e/arttrk.com/p/VI4CS/prfx.byspotify.com/e/mgln.ai/e/p58841/pscrb.fm/rss/p/traffic.libsyn.com/secure/aneyeonai/CS-364-L_V3.mp3?dest-id=727317",
-          "link": "https://aneyeonai.libsyn.com/ukraines-secret-weapon-the-points-system-winning-the-drone-war-andrii-hrytseniuk"
         }
       ]
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-17T17:03:55.651Z",
+      "updated": "2026-12-18T17:03:54.214Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-17T17:03:55.475Z",
+      "updated": "2026-12-18T17:03:54.132Z",
       "episodes": [
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",

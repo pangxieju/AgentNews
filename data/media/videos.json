@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-17T17:04:10.398Z",
+  "updated": "2026-12-18T17:04:08.937Z",
   "channels": [
     {
       "slug": "anthropic",
       "name": "Anthropic",
-      "count": 1
+      "count": 3
     },
     {
       "slug": "openai",
@@ -19,7 +19,7 @@
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 7
+      "count": 5
     },
     {
       "slug": "msr",
@@ -28,6 +28,116 @@
     }
   ],
   "items": [
+    {
+      "id": "WRarB-E3Yyw",
+      "title": "Meet Live Video in ChatGPT Voice",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "ChatGPT can now see, listen, and speak all at the same time. With live video in ChatGPT Voice, powered by GPT-Live-1.2, you can show ChatGPT what’s around you, ask questions, and tell it when to chime in. Start a voice conversation in the ChatGPT app on iOS or Android, then tap the live video icon in the top right. Tr…",
+      "thumb": "https://i4.ytimg.com/vi/WRarB-E3Yyw/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=WRarB-E3Yyw"
+    },
+    {
+      "id": "gTyzGrtjL8Y",
+      "title": "GPT-Live 1.2 is here",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "The API now supports live video input, so you can build voice agents that see, listen, and speak at the same time. Also now powering voice in ChatGPT and Codex.",
+      "thumb": "https://i4.ytimg.com/vi/gTyzGrtjL8Y/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=gTyzGrtjL8Y"
+    },
+    {
+      "id": "c0lNaI0BaUM",
+      "title": "Access your dot on Apple Watch",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "Your dot is now on Apple Watch. On his way to a demo, Romain Huet asks his dot to find a door code in Slack. By the time he reaches the door, the code is on his wrist. To get started, update the ChatGPT app on your iPhone and add a shortcut to your dot on your favorite watch face. Learn more at https://chatgpt.com/dot…",
+      "thumb": "https://i4.ytimg.com/vi/c0lNaI0BaUM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=c0lNaI0BaUM"
+    },
+    {
+      "id": "bu_S9DR5cjs",
+      "title": "What’s new for ChatGPT plugin developers",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "Developers have built over 25,000 plugins for ChatGPT and Codex. In this video, Corey Ching from OpenAI walks through the latest updates to building, publishing, and growing your plugins. See how plugin extensions can access device capabilities like the camera and microphone, how to catch and resolve issues before sub…",
+      "thumb": "https://i3.ytimg.com/vi/bu_S9DR5cjs/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=bu_S9DR5cjs"
+    },
+    {
+      "id": "mY9lemOtqmU",
+      "title": "The latest from our biology team",
+      "channel": "Anthropic",
+      "channelSlug": "anthropic",
+      "date": "2026-12-17",
+      "summary": "Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement. What do you want to know about AI? Send your questions to podcast@anthropic.com. https://anthropic.com/podcast/the-latest-from-our-biology-team",
+      "thumb": "https://i2.ytimg.com/vi/mY9lemOtqmU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=mY9lemOtqmU"
+    },
+    {
+      "id": "1tyywaRhWck",
+      "title": "Introducing Claude Conjectures",
+      "channel": "Anthropic",
+      "channelSlug": "anthropic",
+      "date": "2026-12-17",
+      "summary": "Our molecular biology team has worked with Claude to produce tens of thousands of candidate discoveries. Today, we’re sharing the first several hundred in an open catalog, Claude Conjectures, and providing up to $100 million in grants for scientists to test them. The conjectures are supported by strong evidence, but t…",
+      "thumb": "https://i2.ytimg.com/vi/1tyywaRhWck/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=1tyywaRhWck"
+    },
+    {
+      "id": "G0-g_luTZMc",
+      "title": "Keep the day moving | with ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-17",
+      "summary": "ChatGPT can help you understand complex documents in real time on the go so you can move through your day and know your next move without missing a beat.",
+      "thumb": "https://i4.ytimg.com/vi/G0-g_luTZMc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=G0-g_luTZMc"
+    },
+    {
+      "id": "ag_WUtb08j8",
+      "title": "Make a thought a thing | with ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-17",
+      "summary": "Got a vision? ChatGPT can bring your idea to life in real time then browse sites to help you get it in front of the people who can help make it real.",
+      "thumb": "https://i2.ytimg.com/vi/ag_WUtb08j8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ag_WUtb08j8"
+    },
+    {
+      "id": "vLfgtS5Kr7U",
+      "title": "Closing Day | Make a Day Do Anything with ChatGPT",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-17",
+      "summary": "When the corner store where they work goes up for sale, Trey and his co-workers have a wild idea: what if they buy it themselves? With ChatGPT, you can take on things you've never done before and use your dot to break down new concepts, handle the paperwork, and guide your next steps. Make a Day Do Anything with ChatG…",
+      "thumb": "https://i3.ytimg.com/vi/vLfgtS5Kr7U/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=vLfgtS5Kr7U"
+    },
+    {
+      "id": "ATvEGA9jpeM",
+      "title": "Calling your dot from Apple CarPlay",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-17",
+      "summary": "On his drive home, Romain calls his dot, Croissant, through Apple CarPlay to get ready for a talk. Who’s in the audience, and what would they want to hear? Before they hang up, Croissant spots a demo and two developer docs that still use an older model. Romain asks it to update them for GPT Live 1.1, test the demo, an…",
+      "thumb": "https://i2.ytimg.com/vi/ATvEGA9jpeM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ATvEGA9jpeM"
+    },
+    {
+      "id": "OdtnEOckO10",
+      "title": "How CodeRabbit tested GPT-6.3 Astra on thousands of pull requests",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-17",
+      "summary": "CodeRabbit replayed thousands of pull requests from open-source projects to see how well GPT-6.3 Astra could catch bugs that span multiple files. In early testing, Astra generated roughly 20% more code review comments than the previous generation of Astra and Sol, with fewer duplicates. CodeRabbit co-founder and CEO H…",
+      "thumb": "https://i4.ytimg.com/vi/OdtnEOckO10/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=OdtnEOckO10"
+    },
     {
       "id": "orzfno7-BBo",
       "title": "How PerfectTed is making AI everyone’s advantage with ChatGPT and Codex",
@@ -47,6 +157,16 @@
       "summary": "MIXI uses Codex to playtest mobile games like Monster Strike and help employees across the company build software. See how a business team member with no programming experience prototyped software for MIXI’s conversational robot, Romi, in a day. Read the full story: https://openai.com/business/customer-stories/mixi-co…",
       "thumb": "https://i2.ytimg.com/vi/UOM938uBhm0/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=UOM938uBhm0"
+    },
+    {
+      "id": "l3FJZzTTXl0",
+      "title": "A look back at AI in 2026 with Hannah Fry",
+      "channel": "Google DeepMind",
+      "channelSlug": "deepmind",
+      "date": "2026-12-17",
+      "summary": "That’s a wrap! 2026 has been a landmark year for AI research—from understanding the human brain and forecasting extreme weather to exploring how models reason and what a post-AGI world may look like. In this special year-in-review episode of Google DeepMind: The Podcast, Professor Hannah Fry revisits standout moments…",
+      "thumb": "https://i1.ytimg.com/vi/l3FJZzTTXl0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0"
     },
     {
       "id": "aCTQE97erXo",
@@ -119,46 +239,6 @@
       "url": "https://www.youtube.com/watch?v=dh-zHx-YEYU"
     },
     {
-      "id": "8wvDmeVVdVY",
-      "title": "Making real-time translation feel natural | Deutsche Telekom’s Jakub Hermanek",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "Deutsche Telekom is working with OpenAI to make conversations across languages feel as natural as any other phone call. Jakub Hermanek, Product Manager for Deutsche Telekom’s Magenta AI Assistant, explains the technical challenges behind real-time translation, from understanding different accents and interruptions to…",
-      "thumb": "https://i1.ytimg.com/vi/8wvDmeVVdVY/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=8wvDmeVVdVY"
-    },
-    {
-      "id": "AcJdHN6pkE8",
-      "title": "How Deutsche Telekom is transforming telecommunications with OpenAI",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "What if speaking different languages was no longer a barrier to conversation? Discover how Deutsche Telekom uses OpenAI models and Codex to bring real-time translation directly into phone calls, helping people connect and be understood without the need for a separate app. Part of Intelligence at Work, a series explori…",
-      "thumb": "https://i2.ytimg.com/vi/AcJdHN6pkE8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=AcJdHN6pkE8"
-    },
-    {
-      "id": "M3dDhUOHmF4",
-      "title": "Bringing intelligence into the network | Deutsche Telekom’s Kartik Sheth",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "Deutsche Telekom is using OpenAI models to bring real-time translation directly into its telecommunications network. Kartik Sheth, Chief AI Officer at Deutsche Telekom in Europe, explains how an OpenAI voice demonstration opened up new possibilities for customers and how the two companies are working together to reima…",
-      "thumb": "https://i2.ytimg.com/vi/M3dDhUOHmF4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=M3dDhUOHmF4"
-    },
-    {
-      "id": "JGBJpRMZ7iQ",
-      "title": "From ideas to working prototypes in hours | Deutsche Telekom’s Khaoula Ben Chabaane",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "Codex is helping Deutsche Telekom accelerate product development and get new ideas into customers’ hands sooner. Khaoula Ben Chabaane, Product Manager at Deutsche Telekom, explains how she uses Codex to build working prototypes in hours rather than days, test the limits of AI models and identify potential issues befor…",
-      "thumb": "https://i3.ytimg.com/vi/JGBJpRMZ7iQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=JGBJpRMZ7iQ"
-    },
-    {
       "id": "a22ukUDFHgY",
       "title": "Edit stems & extend tracks | How to with Lyria 4 (Ep. 2)",
       "channel": "Google DeepMind",
@@ -209,56 +289,6 @@
       "url": "https://www.youtube.com/watch?v=5jxA7FRxFso"
     },
     {
-      "id": "v7i4x1S1PqQ",
-      "title": "Closing Day | Make a Day Do Anything with ChatGPT (Official)",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "When the corner store where they work goes up for sale, Trey and his co-workers have a wild idea: what if they buy it themselves? With ChatGPT, you can take on things you’ve never done before and use your dot to break down new concepts, handle the paperwork, and guide your next steps. Make a Day Do Anything with ChatG…",
-      "thumb": "https://i3.ytimg.com/vi/v7i4x1S1PqQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=v7i4x1S1PqQ"
-    },
-    {
-      "id": "F0Dq9X8X9TY",
-      "title": "Make ChatGPT sound like you",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "Personalize ChatGPT so it can draft emails, messages, and documents in your writing style. Choose which apps to connect, then try it on an email you need to answer. This video is part of a six-part series designed to help you get started with ChatGPT at work. Try it yourself. Get the prompts and step-by-step instructi…",
-      "thumb": "https://i3.ytimg.com/vi/F0Dq9X8X9TY/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=F0Dq9X8X9TY"
-    },
-    {
-      "id": "K2RBo4Sety4",
-      "title": "From notes to polished work with ChatGPT",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "Use ChatGPT to turn meeting notes into a project plan, create slides with your team’s templates, and build an interactive site to share the results. Bring it all together in one Space where your team can collaborate. This video is part of a six-part series designed to help you get started with ChatGPT at work. Try it…",
-      "thumb": "https://i4.ytimg.com/vi/K2RBo4Sety4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=K2RBo4Sety4"
-    },
-    {
-      "id": "UyZe41IiQzU",
-      "title": "Let ChatGPT take on the work you do often",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "Automate the work you do often, from updating your to-do list to preparing a weekly team update. See how to schedule a slide deck refresh and ask for a draft to review before it’s shared. This video is part of a six-part series designed to help you get started with ChatGPT at work. Try it yourself. Get the prompts and…",
-      "thumb": "https://i2.ytimg.com/vi/UyZe41IiQzU/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=UyZe41IiQzU"
-    },
-    {
-      "id": "liKb8Gef6F0",
-      "title": "Connect ChatGPT to your work",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-15",
-      "summary": "Prepare for your next meeting with a brief based on your emails, messages, and calendar. Then turn a Slack thread into an action plan and see how ChatGPT can use your computer to handle everyday tasks across apps and browser tabs. This video is part of a six-part series designed to help you get started with ChatGPT at…",
-      "thumb": "https://i1.ytimg.com/vi/liKb8Gef6F0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=liKb8Gef6F0"
-    },
-    {
       "id": "7xRooahzm-8",
       "title": "Making a track with Mathame and Lyria 4",
       "channel": "Google DeepMind",
@@ -297,36 +327,6 @@
       "summary": "Crop mapping models are often evaluated using field labels that may not accurately represent the areas where the models are ultimately deployed. Labels collected along roads, near settlements, or in more accessible locations can introduce sampling biases that lead to misleading estimates of model performance. In this…",
       "thumb": "https://i4.ytimg.com/vi/w8f_bjrvUsg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=w8f_bjrvUsg"
-    },
-    {
-      "id": "PG61RxSb-Sk",
-      "title": "Behind the scenes of Dear Upstairs Neighbors",
-      "channel": "Google DeepMind",
-      "channelSlug": "deepmind",
-      "date": "2026-12-14",
-      "summary": "Explore the creative process behind an animated film created by Pixar and DreamWorks alums, an Academy award-winner and AI researchers at Google DeepMind. ___ Keep an eye on socials for more information on Dear Upstairs Neighbor. Subscribe to our channel https://www.youtube.com/@googledeepmind Find us on X https://twi…",
-      "thumb": "https://i1.ytimg.com/vi/PG61RxSb-Sk/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=PG61RxSb-Sk"
-    },
-    {
-      "id": "jff02Et8VvA",
-      "title": "Multiplayer Software Factories — Patrick Debois, Tessl",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-14",
-      "summary": "When every teammate runs coding agents, one main branch and one shared backlog become coordination problems. Patrick Debois maps the shift from solo coding to multiplayer software factories: dividing ownership, isolating context, resolving conflicting intent and testing combinations of changes. He connects those techn…",
-      "thumb": "https://i3.ytimg.com/vi/jff02Et8VvA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=jff02Et8VvA"
-    },
-    {
-      "id": "G5HSZdJKzCQ",
-      "title": "Do it All with Devin — Charlie Meyer & Giovanni D'Antonio, Cognition",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-14",
-      "summary": "Too much of an engineer’s day can disappear into relaying messages and chasing reviews. Charlie Meyer shows how he uses Devin in Slack to maintain context, triage work and coordinate with teammates. Giovanni D’Antonio then examines the research underneath that experience: faster models, training on proprietary data, d…",
-      "thumb": "https://i4.ytimg.com/vi/G5HSZdJKzCQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=G5HSZdJKzCQ"
     }
   ]
 }

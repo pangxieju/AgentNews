@@ -34,6 +34,11 @@
     "source": "https://github.com/MiniMaxAI",
     "login": "MiniMaxAI"
   },
+  "mistralai": {
+    "file": "mistralai.png",
+    "source": "https://github.com/mistralai",
+    "login": "mistralai"
+  },
   "moonshotai": {
     "file": "moonshotai.png",
     "source": "https://github.com/MoonshotAI",
