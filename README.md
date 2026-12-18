@@ -99,18 +99,25 @@ pnpm bench:icons                          # 同步 Arena harness logo → public
 
 AI 加速卡按 GPU·小时计的云端租赁价格与每日涨跌：主价格为 Vast.ai 可核验按需报价的中位数
 （按 GPU 数归一化、过滤低可靠主机），RunPod 最低按需标价作为参照。覆盖 B300 / B200 / H200 /
-H100 / A100 / L40S / RTX PRO 6000 / RTX 5090 / RTX 4090。
+H100 / A100 / MI350X / MI300X / L40S / L40 / RTX PRO 6000 / RTX 6000 Ada / A40 / RTX 5090 /
+RTX 5080 / RTX 4090。
+
+同一份 Vast.ai 报价还聚合出云主机的内存、存储与网络配置中位数（每 GPU 分摊），页面另含
+人工维护的 AI 硬件参考规格目录：AI 笔记本、内存（HBM / GDDR / DDR5 / LPDDR5X）、存储
+（NVMe / HDD）与 AI 芯片规格。
 
 | 页面 / 数据 | 说明 |
 |---|---|
-| `/hardware/` | 价格榜：中位价、1/7/30 日涨跌、区间、竞价、RunPod 参照与走势 |
-| `/data/hardware.json` | 最新硬件行情快照（含各型号报价与样本数） |
+| `/hardware/` | 价格榜、云主机配置、AI 笔记本、内存、存储、AI 芯片规格与走势 |
+| `/data/hardware.json` | 最新硬件行情快照（含各型号报价、规格与云主机配置） |
+| `/data/hardware-catalog.json` | 人工维护的参考规格目录（`data/hardware/catalog.json`） |
 
 ```bash
 pnpm hardware:refresh   # 抓取当日行情 → data/hardware/YYYY-MM-DD.json
 ```
 
-口径：只反映云端租赁挂牌价，不含税费 / 存储 / 流量，不是硬件零售价；历史不足 1/7/30 天时
+口径：云租赁价格只反映挂牌价，不含税费 / 存储 / 流量，不是硬件零售价；云主机配置为实例配置中位数，
+不是内存或硬盘零售价；笔记本 / 内存 / 存储 / 芯片为参考规格，起售价为官方参考价。历史不足 1/7/30 天时
 涨跌显示「—」，不伪造 0。每日由 `.github/workflows/daily.yml` 在北京时间 01:30 自动采集。
 
 ## 系统提示词档案（Phistory）

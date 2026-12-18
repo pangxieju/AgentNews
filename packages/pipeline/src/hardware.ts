@@ -22,6 +22,10 @@ export type HardwareModelSpec = {
   vendor: string;
   category: HardwareCategory;
   memoryGb: number | null;
+  memoryType: string | null;
+  memoryBandwidthGbs: number | null;
+  tdpW: number | null;
+  releaseYear: number | null;
   vastNames: string[];
   runpodIds: string[];
 };
@@ -34,6 +38,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'datacenter',
     memoryGb: 288,
+    memoryType: 'HBM3e',
+    memoryBandwidthGbs: 8000,
+    tdpW: 1400,
+    releaseYear: 2025,
     vastNames: ['B300'],
     runpodIds: ['NVIDIA B300 SXM6 AC', 'NVIDIA B300 SXM6 PC'],
   },
@@ -43,6 +51,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'datacenter',
     memoryGb: 180,
+    memoryType: 'HBM3e',
+    memoryBandwidthGbs: 8000,
+    tdpW: 1000,
+    releaseYear: 2024,
     vastNames: ['B200'],
     runpodIds: ['NVIDIA B200'],
   },
@@ -52,6 +64,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'datacenter',
     memoryGb: 141,
+    memoryType: 'HBM3e',
+    memoryBandwidthGbs: 4800,
+    tdpW: 700,
+    releaseYear: 2024,
     vastNames: ['H200'],
     runpodIds: ['NVIDIA H200'],
   },
@@ -61,6 +77,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'datacenter',
     memoryGb: 80,
+    memoryType: 'HBM3',
+    memoryBandwidthGbs: 3350,
+    tdpW: 700,
+    releaseYear: 2022,
     vastNames: ['H100 SXM'],
     runpodIds: ['NVIDIA H100 80GB HBM3'],
   },
@@ -70,6 +90,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'datacenter',
     memoryGb: 80,
+    memoryType: 'HBM2e',
+    memoryBandwidthGbs: 2000,
+    tdpW: 350,
+    releaseYear: 2022,
     vastNames: ['H100 PCIE'],
     runpodIds: ['NVIDIA H100 PCIe'],
   },
@@ -79,6 +103,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'datacenter',
     memoryGb: 80,
+    memoryType: 'HBM2e',
+    memoryBandwidthGbs: 2000,
+    tdpW: 400,
+    releaseYear: 2020,
     vastNames: ['A100 SXM4'],
     runpodIds: ['NVIDIA A100-SXM4-80GB'],
   },
@@ -88,8 +116,38 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'datacenter',
     memoryGb: 80,
+    memoryType: 'HBM2e',
+    memoryBandwidthGbs: 1935,
+    tdpW: 250,
+    releaseYear: 2020,
     vastNames: ['A100 PCIE'],
     runpodIds: ['NVIDIA A100 80GB PCIe'],
+  },
+  {
+    id: 'mi350x',
+    name: 'MI350X',
+    vendor: 'AMD',
+    category: 'datacenter',
+    memoryGb: 288,
+    memoryType: 'HBM3e',
+    memoryBandwidthGbs: 8000,
+    tdpW: 1000,
+    releaseYear: 2025,
+    vastNames: [],
+    runpodIds: ['AMD Instinct MI350 OAM'],
+  },
+  {
+    id: 'mi300x',
+    name: 'MI300X',
+    vendor: 'AMD',
+    category: 'datacenter',
+    memoryGb: 192,
+    memoryType: 'HBM3',
+    memoryBandwidthGbs: 5300,
+    tdpW: 750,
+    releaseYear: 2023,
+    vastNames: [],
+    runpodIds: ['AMD Instinct MI300X OAM'],
   },
   {
     id: 'l40s',
@@ -97,8 +155,25 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'workstation',
     memoryGb: 48,
+    memoryType: 'GDDR6',
+    memoryBandwidthGbs: 864,
+    tdpW: 350,
+    releaseYear: 2023,
     vastNames: ['L40S'],
     runpodIds: ['NVIDIA L40S'],
+  },
+  {
+    id: 'l40',
+    name: 'L40',
+    vendor: 'NVIDIA',
+    category: 'workstation',
+    memoryGb: 48,
+    memoryType: 'GDDR6',
+    memoryBandwidthGbs: 864,
+    tdpW: 300,
+    releaseYear: 2022,
+    vastNames: ['L40'],
+    runpodIds: ['NVIDIA L40'],
   },
   {
     id: 'rtx-pro-6000',
@@ -106,6 +181,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'workstation',
     memoryGb: 96,
+    memoryType: 'GDDR7',
+    memoryBandwidthGbs: 1792,
+    tdpW: 600,
+    releaseYear: 2025,
     vastNames: ['RTX PRO 6000 WS'],
     runpodIds: [
       'NVIDIA RTX PRO 6000 Blackwell Workstation Edition',
@@ -113,13 +192,56 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     ],
   },
   {
+    id: 'rtx-6000-ada',
+    name: 'RTX 6000 Ada',
+    vendor: 'NVIDIA',
+    category: 'workstation',
+    memoryGb: 48,
+    memoryType: 'GDDR6',
+    memoryBandwidthGbs: 960,
+    tdpW: 300,
+    releaseYear: 2022,
+    vastNames: ['RTX 6000Ada'],
+    runpodIds: ['NVIDIA RTX 6000 Ada Generation'],
+  },
+  {
+    id: 'a40',
+    name: 'A40',
+    vendor: 'NVIDIA',
+    category: 'workstation',
+    memoryGb: 48,
+    memoryType: 'GDDR6',
+    memoryBandwidthGbs: 696,
+    tdpW: 300,
+    releaseYear: 2021,
+    vastNames: ['A40'],
+    runpodIds: ['NVIDIA A40'],
+  },
+  {
     id: 'rtx-5090',
     name: 'RTX 5090',
     vendor: 'NVIDIA',
     category: 'consumer',
     memoryGb: 32,
+    memoryType: 'GDDR7',
+    memoryBandwidthGbs: 1792,
+    tdpW: 575,
+    releaseYear: 2025,
     vastNames: ['RTX 5090'],
     runpodIds: ['NVIDIA GeForce RTX 5090'],
+  },
+  {
+    id: 'rtx-5080',
+    name: 'RTX 5080',
+    vendor: 'NVIDIA',
+    category: 'consumer',
+    memoryGb: 16,
+    memoryType: 'GDDR7',
+    memoryBandwidthGbs: 960,
+    tdpW: 360,
+    releaseYear: 2025,
+    vastNames: ['RTX 5080'],
+    runpodIds: ['NVIDIA GeForce RTX 5080'],
   },
   {
     id: 'rtx-4090',
@@ -127,6 +249,10 @@ export const HARDWARE_MODELS: HardwareModelSpec[] = [
     vendor: 'NVIDIA',
     category: 'consumer',
     memoryGb: 24,
+    memoryType: 'GDDR6X',
+    memoryBandwidthGbs: 1008,
+    tdpW: 450,
+    releaseYear: 2022,
     vastNames: ['RTX 4090'],
     runpodIds: ['NVIDIA GeForce RTX 4090'],
   },
@@ -140,6 +266,12 @@ export type VastOffer = {
   reliability?: number;
   verification?: string;
   rented?: boolean;
+  cpu_ram?: number;
+  disk_space?: number;
+  disk_bw?: number;
+  cpu_cores?: number;
+  inet_down?: number;
+  inet_up?: number;
 };
 
 export type HardwareQuote = {
@@ -153,14 +285,35 @@ export type HardwareQuote = {
   spotCount: number;
 };
 
+export type HardwareHost = {
+  ramGb: number | null;
+  diskGb: number | null;
+  diskBwMbs: number | null;
+  cpuCores: number | null;
+  netDownMbps: number | null;
+  netUpMbps: number | null;
+};
+
 export type HardwareModelSnapshot = {
   id: string;
   name: string;
   vendor: string;
   category: HardwareCategory;
   memoryGb: number | null;
+  memoryType: string | null;
+  memoryBandwidthGbs: number | null;
+  tdpW: number | null;
+  releaseYear: number | null;
   quote: HardwareQuote | null;
   runpod: number | null;
+  host: HardwareHost | null;
+};
+
+export type HardwareCloud = {
+  ramGbPerGpu: number | null;
+  diskGbPerGpu: number | null;
+  diskBwMbs: number | null;
+  netDownMbps: number | null;
 };
 
 export type HardwareSnapshot = {
@@ -170,6 +323,7 @@ export type HardwareSnapshot = {
     url: string;
     note: string;
   };
+  cloud: HardwareCloud;
   models: HardwareModelSnapshot[];
 };
 
@@ -232,6 +386,52 @@ export function summarizeVastOffers(offers: VastOffer[]): HardwareQuote | null {
   };
 }
 
+export function summarizeVastHost(offers: VastOffer[]): HardwareHost | null {
+  const usable = usableOffers(offers);
+  if (!usable.length) return null;
+  const perGpu = (pick: (o: VastOffer) => number | undefined, scale = 1): number[] =>
+    usable
+      .map((o) => {
+        const v = pick(o);
+        return typeof v === 'number' && Number.isFinite(v) && v > 0 ? v / scale / o.num_gpus! : null;
+      })
+      .filter((v): v is number => v != null);
+  const plain = (pick: (o: VastOffer) => number | undefined): number[] =>
+    usable
+      .map((o) => pick(o))
+      .filter((v): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0);
+  const median = (values: number[], digits = 1): number | null => {
+    const m = quantile([...values].sort((a, b) => a - b), 0.5);
+    return m == null ? null : round(m, digits);
+  };
+  return {
+    ramGb: median(perGpu((o) => o.cpu_ram, 1024)),
+    diskGb: median(perGpu((o) => o.disk_space)),
+    diskBwMbs: median(plain((o) => o.disk_bw), 0),
+    cpuCores: median(perGpu((o) => o.cpu_cores)),
+    netDownMbps: median(plain((o) => o.inet_down), 0),
+    netUpMbps: median(plain((o) => o.inet_up), 0),
+  };
+}
+
+function summarizeCloud(models: HardwareModelSnapshot[]): HardwareCloud {
+  const pick = (get: (h: HardwareHost) => number | null): number | null => {
+    const vals = models
+      .filter((m) => m.quote != null && m.host != null)
+      .map((m) => get(m.host!))
+      .filter((v): v is number => v != null)
+      .sort((a, b) => a - b);
+    const m = quantile(vals, 0.5);
+    return m == null ? null : round(m, 1);
+  };
+  return {
+    ramGbPerGpu: pick((h) => h.ramGb),
+    diskGbPerGpu: pick((h) => h.diskGb),
+    diskBwMbs: pick((h) => h.diskBwMbs),
+    netDownMbps: pick((h) => h.netDownMbps),
+  };
+}
+
 export function summarizeHardwareModel(
   spec: HardwareModelSpec,
   offers: VastOffer[],
@@ -247,8 +447,13 @@ export function summarizeHardwareModel(
     vendor: spec.vendor,
     category: spec.category,
     memoryGb: spec.memoryGb,
+    memoryType: spec.memoryType,
+    memoryBandwidthGbs: spec.memoryBandwidthGbs,
+    tdpW: spec.tdpW,
+    releaseYear: spec.releaseYear,
     quote: summarizeVastOffers(offers),
     runpod,
+    host: summarizeVastHost(offers),
   };
 }
 
@@ -267,6 +472,7 @@ export function buildHardwareSnapshotFrom(
       url: 'https://vast.ai/',
       note: 'Median ask price of verified Vast.ai on-demand GPU offers, normalized per GPU-hour. RunPod is the lowest on-demand list price. USD, excludes taxes, storage and egress; not a retail purchase price.',
     },
+    cloud: summarizeCloud(models),
     models,
   };
 }

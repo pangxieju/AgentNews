@@ -1,0 +1,251 @@
+{
+  "updated_at": "2026-12-18",
+  "note": "人工维护的 AI 硬件参考规格：内存、存储、AI 笔记本与数据中心 AI 芯片。规格来自厂商公开资料；起售价为官方参考价，随配置与渠道变动。",
+  "memory": [
+    {
+      "id": "hbm3e-36gb",
+      "name": "HBM3E 36GB",
+      "vendor": "SK hynix / Micron / Samsung",
+      "type": "HBM3E",
+      "capacityGb": 36,
+      "bandwidthGbs": 1200,
+      "useCase": { "zh": "AI 训练 / 推理加速卡", "en": "AI training & inference accelerators" },
+      "note": { "zh": "8–12 层堆叠，9.6 Gbps/pin；Blackwell Ultra、MI350X 等采用", "en": "8–12-high stack, 9.6 Gbps/pin; used by Blackwell Ultra, MI350X" }
+    },
+    {
+      "id": "hbm3-24gb",
+      "name": "HBM3 24GB",
+      "vendor": "SK hynix / Micron / Samsung",
+      "type": "HBM3",
+      "capacityGb": 24,
+      "bandwidthGbs": 819,
+      "useCase": { "zh": "H100 / H200 / MI300X", "en": "H100 / H200 / MI300X" },
+      "note": { "zh": "6.4 Gbps/pin，1024-bit 接口", "en": "6.4 Gbps/pin over a 1024-bit interface" }
+    },
+    {
+      "id": "gddr7-32gb",
+      "name": "GDDR7 32GB",
+      "vendor": "Samsung / SK hynix / Micron",
+      "type": "GDDR7",
+      "capacityGb": 32,
+      "bandwidthGbs": 1792,
+      "useCase": { "zh": "消费级 / 工作站加速卡", "en": "Consumer & workstation GPUs" },
+      "note": { "zh": "28 Gbps，512-bit 位宽；RTX 5090、RTX PRO 6000 采用", "en": "28 Gbps on a 512-bit bus; used by RTX 5090, RTX PRO 6000" }
+    },
+    {
+      "id": "ddr5-rdimm-128gb",
+      "name": "DDR5 RDIMM 128GB",
+      "vendor": "Samsung / SK hynix / Micron",
+      "type": "DDR5 RDIMM",
+      "capacityGb": 128,
+      "bandwidthGbs": 51.2,
+      "useCase": { "zh": "服务器内存 / 数据预处理", "en": "Server RAM & data preprocessing" },
+      "note": { "zh": "6400 MT/s 单条理论带宽，支持 ECC", "en": "6400 MT/s per-module theoretical bandwidth, ECC" }
+    },
+    {
+      "id": "lpddr5x-64gb",
+      "name": "LPDDR5X 64GB",
+      "vendor": "Samsung / SK hynix / Micron",
+      "type": "LPDDR5X",
+      "capacityGb": 64,
+      "bandwidthGbs": 68.3,
+      "useCase": { "zh": "AI PC / 笔记本统一内存", "en": "AI PC & laptop unified memory" },
+      "note": { "zh": "8533 MT/s，64-bit 位宽；低功耗封装", "en": "8533 MT/s over 64-bit; low-power packaging" }
+    }
+  ],
+  "storage": [
+    {
+      "id": "samsung-9100-pro-2tb",
+      "name": "Samsung 9100 PRO 2TB",
+      "vendor": "Samsung",
+      "formFactor": "M.2 2280",
+      "interface": "PCIe 5.0 x4",
+      "capacityTb": 2,
+      "seqReadMbs": 14800,
+      "seqWriteMbs": 13400,
+      "enduranceTbw": 1200,
+      "useCase": { "zh": "本地模型权重 / 数据集高速盘", "en": "Local model weights & datasets" }
+    },
+    {
+      "id": "crucial-t705-2tb",
+      "name": "Crucial T705 2TB",
+      "vendor": "Crucial",
+      "formFactor": "M.2 2280",
+      "interface": "PCIe 5.0 x4",
+      "capacityTb": 2,
+      "seqReadMbs": 14500,
+      "seqWriteMbs": 12700,
+      "enduranceTbw": 1200,
+      "useCase": { "zh": "本地模型权重 / 数据集高速盘", "en": "Local model weights & datasets" }
+    },
+    {
+      "id": "samsung-990-pro-2tb",
+      "name": "Samsung 990 PRO 2TB",
+      "vendor": "Samsung",
+      "formFactor": "M.2 2280",
+      "interface": "PCIe 4.0 x4",
+      "capacityTb": 2,
+      "seqReadMbs": 7450,
+      "seqWriteMbs": 6900,
+      "enduranceTbw": 1200,
+      "useCase": { "zh": "主流 AI PC 系统盘", "en": "Mainstream AI PC system drive" }
+    },
+    {
+      "id": "wd-sn850x-2tb",
+      "name": "WD Black SN850X 2TB",
+      "vendor": "Western Digital",
+      "formFactor": "M.2 2280",
+      "interface": "PCIe 4.0 x4",
+      "capacityTb": 2,
+      "seqReadMbs": 7300,
+      "seqWriteMbs": 6600,
+      "enduranceTbw": 1200,
+      "useCase": { "zh": "主流 AI PC 系统盘", "en": "Mainstream AI PC system drive" }
+    },
+    {
+      "id": "seagate-exos-x24-24tb",
+      "name": "Seagate Exos X24 24TB",
+      "vendor": "Seagate",
+      "formFactor": "3.5\" HDD",
+      "interface": "SATA 6Gb/s",
+      "capacityTb": 24,
+      "seqReadMbs": 285,
+      "seqWriteMbs": 285,
+      "enduranceTbw": null,
+      "useCase": { "zh": "冷数据 / 数据集归档", "en": "Cold data & dataset archive" }
+    }
+  ],
+  "laptops": [
+    {
+      "id": "macbook-pro-16-m4-max",
+      "name": "MacBook Pro 16\" (M4 Max)",
+      "vendor": "Apple",
+      "gpu": "Apple M4 Max 40-core",
+      "gpuMemoryGb": null,
+      "npuTops": 38,
+      "memoryGb": 128,
+      "memoryType": "Unified LPDDR5X",
+      "storageTb": 8,
+      "weightKg": 2.14,
+      "priceFromUsd": 3499,
+      "releaseYear": 2024,
+      "note": { "zh": "546 GB/s 内存带宽；最高 128GB 统一内存", "en": "546 GB/s memory bandwidth; up to 128GB unified memory" }
+    },
+    {
+      "id": "macbook-pro-14-m4-max",
+      "name": "MacBook Pro 14\" (M4 Max)",
+      "vendor": "Apple",
+      "gpu": "Apple M4 Max 40-core",
+      "gpuMemoryGb": null,
+      "npuTops": 38,
+      "memoryGb": 128,
+      "memoryType": "Unified LPDDR5X",
+      "storageTb": 8,
+      "weightKg": 1.62,
+      "priceFromUsd": 3199,
+      "releaseYear": 2024,
+      "note": { "zh": "546 GB/s 内存带宽；最高 128GB 统一内存", "en": "546 GB/s memory bandwidth; up to 128GB unified memory" }
+    },
+    {
+      "id": "macbook-air-13-m4",
+      "name": "MacBook Air 13\" (M4)",
+      "vendor": "Apple",
+      "gpu": "Apple M4 10-core",
+      "gpuMemoryGb": null,
+      "npuTops": 38,
+      "memoryGb": 32,
+      "memoryType": "Unified LPDDR5X",
+      "storageTb": 2,
+      "weightKg": 1.24,
+      "priceFromUsd": 999,
+      "releaseYear": 2025,
+      "note": { "zh": "120 GB/s 内存带宽；无风扇设计", "en": "120 GB/s memory bandwidth; fanless" }
+    },
+    {
+      "id": "surface-laptop-7-13",
+      "name": "Surface Laptop 7 13.8\"",
+      "vendor": "Microsoft",
+      "gpu": "Adreno X1-85",
+      "gpuMemoryGb": null,
+      "npuTops": 45,
+      "memoryGb": 64,
+      "memoryType": "LPDDR5X",
+      "storageTb": 1,
+      "weightKg": 1.34,
+      "priceFromUsd": 999,
+      "releaseYear": 2024,
+      "note": { "zh": "Copilot+ PC；Snapdragon X Elite / X Plus，NPU 45 TOPS", "en": "Copilot+ PC; Snapdragon X Elite / X Plus, 45 TOPS NPU" }
+    },
+    {
+      "id": "rog-flow-z13-2025",
+      "name": "ROG Flow Z13 (2025)",
+      "vendor": "ASUS",
+      "gpu": "Radeon 8060S",
+      "gpuMemoryGb": null,
+      "npuTops": 50,
+      "memoryGb": 128,
+      "memoryType": "Unified LPDDR5X",
+      "storageTb": 1,
+      "weightKg": 1.2,
+      "priceFromUsd": null,
+      "releaseYear": 2025,
+      "note": { "zh": "Ryzen AI Max+ 395；最高 128GB 统一内存，二合一平板", "en": "Ryzen AI Max+ 395; up to 128GB unified memory, 2-in-1 tablet" }
+    },
+    {
+      "id": "razer-blade-16-2025",
+      "name": "Razer Blade 16 (2025)",
+      "vendor": "Razer",
+      "gpu": "RTX 5090 Laptop",
+      "gpuMemoryGb": 24,
+      "npuTops": 13,
+      "memoryGb": 64,
+      "memoryType": "DDR5",
+      "storageTb": 4,
+      "weightKg": 2.14,
+      "priceFromUsd": 4499,
+      "releaseYear": 2025,
+      "note": { "zh": "24GB GDDR7；整机 AI 算力 1824 TOPS", "en": "24GB GDDR7; 1824 TOPS total AI compute" }
+    }
+  ],
+  "accelerators": [
+    {
+      "id": "intel-gaudi-3",
+      "name": "Gaudi 3",
+      "vendor": "Intel",
+      "category": "datacenter",
+      "memoryGb": 128,
+      "memoryType": "HBM2E",
+      "memoryBandwidthGbs": 3700,
+      "fp16Tflops": null,
+      "tdpW": 600,
+      "releaseYear": 2024,
+      "note": { "zh": "128GB HBM2E，3.7 TB/s 带宽，BF16 1835 TFLOPS", "en": "128GB HBM2E, 3.7 TB/s bandwidth, 1835 BF16 TFLOPS" }
+    },
+    {
+      "id": "google-tpu-v6e",
+      "name": "TPU v6e (Trillium)",
+      "vendor": "Google",
+      "category": "datacenter",
+      "memoryGb": 32,
+      "memoryType": "HBM",
+      "memoryBandwidthGbs": 1638,
+      "fp16Tflops": 918,
+      "tdpW": null,
+      "releaseYear": 2024,
+      "note": { "zh": "单芯片 32GB HBM，BF16 918 TFLOPS，Google Cloud 自研", "en": "32GB HBM per chip, 918 BF16 TFLOPS, Google Cloud custom silicon" }
+    },
+    {
+      "id": "apple-m4-max",
+      "name": "M4 Max",
+      "vendor": "Apple",
+      "category": "workstation",
+      "memoryGb": 128,
+      "memoryType": "Unified LPDDR5X",
+      "memoryBandwidthGbs": 546,
+      "fp16Tflops": null,
+      "tdpW": null,
+      "releaseYear": 2024,
+      "note": { "zh": "最高 128GB 统一内存，16 核 Neural Engine 38 TOPS", "en": "Up to 128GB unified memory, 16-core Neural Engine 38 TOPS" }
+    }
+  ]
+}

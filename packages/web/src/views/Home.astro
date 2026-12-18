@@ -7,6 +7,8 @@ import {
   loadLatestScores,
   loadAgentsMeta,
   loadEvents,
+  loadHardware,
+  loadHardwareCatalog,
   rankBaselines,
   type AgentEvent,
   fmtPct,
@@ -150,6 +152,19 @@ const eventNote = (e: AgentEvent): string => {
   }
 };
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const hardware = loadHardware();
+const hardwareCatalog = loadHardwareCatalog();
+const hwModels = (hardware?.models ?? []).filter((m) => m.quote != null || m.runpod != null);
+const hwQuoted = hwModels.filter((m) => m.quote != null);
+const hwH100 = hwQuoted.find((m) => m.id === 'h100-sxm');
+const hwSamples = hwQuoted.reduce((s, m) => s + (m.quote?.count ?? 0), 0);
+const hwLaptops = hardwareCatalog?.laptops.length ?? 0;
+const fmtHwRate = (v: number | null | undefined): string =>
+  v == null ? '—' : `$${v >= 1 ? v.toFixed(2) : v.toFixed(3)}`;
+const fmtHwCap = (v: number | null | undefined): string =>
+  v == null ? '—' : v >= 1024 ? `${(v / 1024).toFixed(1)} TB` : `${Math.round(v)} GB`;
+const fmtHwMbs = (v: number | null | undefined): string =>
+  v == null ? '—' : v >= 1000 ? `${(v / 1000).toFixed(1)} GB/s` : `${Math.round(v)} MB/s`;
 const description =
   lang === 'en'
     ? `Pick the right AI agent with evidence. ${listedRows.length} agents across terminal, IDE plugin, AI IDE, desktop, browser, framework, platform, autonomous and assistant forms — adoption data, in-form scores and measured pass rates. Snapshot ${fmtDate(date, true)}.`
@@ -506,6 +521,41 @@ const jsonLd = [
   </section>
   <section class="section">
     <div class="section-title">
+      <h2><a href={H('/hardware/')}>{t(lang, 'home.hardwareTitle')}</a></h2>
+      <span class="muted">{t(lang, 'home.hardwareHint', { date: fmtDate(hardware?.generated_at ?? date) })}</span>
+      <a class="blog-home-all" href={H('/hardware/')}>{t(lang, 'app.more')}</a>
+    </div>
+    <div class="hw-home-grid">
+      <a class="hw-home-card" href={H('/hardware/#prices')}>
+        <span class="hw-home-k">{lang === 'en' ? 'H100 SXM · median' : 'H100 SXM · 中位价'}</span>
+        <b class="hw-home-v">{hwH100?.quote ? `${fmtHwRate(hwH100.quote.median)}/h` : '—'}</b>
+        <span class="hw-home-sub">
+          {hwModels.length} {lang === 'en' ? 'accelerators' : '款加速卡'} · {hwSamples} {lang === 'en' ? 'offers' : '条报价'}
+        </span>
+      </a>
+      <a class="hw-home-card" href={H('/hardware/#cloud')}>
+        <span class="hw-home-k">{lang === 'en' ? 'RAM / GPU' : '内存 / GPU'}</span>
+        <b class="hw-home-v">{fmtHwCap(hardware?.cloud?.ramGbPerGpu)}</b>
+        <span class="hw-home-sub">{lang === 'en' ? 'Cloud host median' : '云主机实例中位数'}</span>
+      </a>
+      <a class="hw-home-card" href={H('/hardware/#cloud')}>
+        <span class="hw-home-k">{lang === 'en' ? 'Disk / GPU' : '存储 / GPU'}</span>
+        <b class="hw-home-v">{fmtHwCap(hardware?.cloud?.diskGbPerGpu)}</b>
+        <span class="hw-home-sub">
+          {lang === 'en' ? 'Disk bandwidth' : '磁盘带宽'} {fmtHwMbs(hardware?.cloud?.diskBwMbs)}
+        </span>
+      </a>
+      <a class="hw-home-card" href={H('/hardware/#laptops')}>
+        <span class="hw-home-k">{lang === 'en' ? 'AI laptops' : 'AI 笔记本'}</span>
+        <b class="hw-home-v">{hwLaptops}</b>
+        <span class="hw-home-sub">
+          {lang === 'en' ? 'Memory, storage & AI chip specs' : '含内存、存储与 AI 芯片规格'}
+        </span>
+      </a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-title">
       <h2><a href={H('/blog/')}>{t(lang, 'blog.homeTitle')}</a></h2>
       <span class="muted">{t(lang, 'blog.homeHint')}</span>
       <a class="blog-home-all" href={H('/blog/')}>{t(lang, 'blog.homeAll')}</a>
@@ -660,5 +710,23 @@ const jsonLd = [
       .home-media { margin-top: 24px; }
       .vid-mini { grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
       .vid-mini img { width: 104px; height: 59px; }
+}
+.hw-home-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hw-home-card { display: flex; flex-direction: column; gap: 6px; min-height: 112px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 3%, var(--paper-2))); color: var(--ink); text-decoration: none; transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out; }
+.hw-home-card:hover { transform: translateY(-1px); border-color: var(--accent-line); box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--ink) 24%, transparent); text-decoration: none; }
+.hw-home-card:active { transform: translateY(0) scale(.995); }
+.hw-home-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hw-home-k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.hw-home-v { font-family: var(--sans); font-size: clamp(19px, 2vw, 23px); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.hw-home-sub { margin-top: auto; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+      .hw-home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+      .hw-home-card { min-height: 0; padding: 14px; }
+      .hw-home-v { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+      .hw-home-card:hover, .hw-home-card:active { transform: none; }
 }
     </style>

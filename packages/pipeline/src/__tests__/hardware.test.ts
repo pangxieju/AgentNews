@@ -3,6 +3,7 @@ import {
   buildHardwareSnapshotFrom,
   HARDWARE_MODELS,
   quantile,
+  summarizeVastHost,
   summarizeVastOffers,
 } from '../hardware.js';
 
@@ -64,5 +65,36 @@ describe('hardware', () => {
     const b200 = snapshot.models.find((m) => m.id === 'b200')!;
     expect(b200.quote).toBeNull();
     expect(b200.runpod).toBeNull();
+  });
+
+  it('快照包含显存规格与云主机配置中位数', () => {
+    const spec = HARDWARE_MODELS.find((m) => m.id === 'h100-sxm')!;
+    const snapshot = buildHardwareSnapshotFrom(
+      '2026-12-18',
+      new Map([
+        [
+          spec.id,
+          [
+            { dph_total: 2, num_gpus: 1, reliability: 0.99, cpu_ram: 65536, disk_space: 200, disk_bw: 2000, cpu_cores: 32, inet_down: 1000, inet_up: 500 },
+            { dph_total: 4, num_gpus: 2, reliability: 0.99, cpu_ram: 262144, disk_space: 1000, disk_bw: 4000, cpu_cores: 64, inet_down: 3000, inet_up: 1500 },
+          ],
+        ],
+      ]),
+      new Map(),
+    );
+    const h100 = snapshot.models.find((m) => m.id === 'h100-sxm')!;
+    expect(h100.memoryType).toBe('HBM3');
+    expect(h100.memoryBandwidthGbs).toBe(3350);
+    expect(h100.tdpW).toBe(700);
+    // 每 GPU：RAM 64GB / 128GB → 中位 96GB；磁盘 200GB / 500GB → 350GB
+    expect(h100.host?.ramGb).toBe(96);
+    expect(h100.host?.diskGb).toBe(350);
+    expect(h100.host?.diskBwMbs).toBe(3000);
+    expect(snapshot.cloud.ramGbPerGpu).toBe(96);
+  });
+
+  it('主机配置忽略不可用报价并返回 null', () => {
+    expect(summarizeVastHost([])).toBeNull();
+    expect(summarizeVastHost([{ dph_total: 1, num_gpus: 1, rented: true, cpu_ram: 65536 }])).toBeNull();
   });
 });

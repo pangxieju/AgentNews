@@ -310,26 +310,109 @@ export type HardwareQuote = {
   spotMedian: number | null;
   spotCount: number;
 };
+export type HardwareHost = {
+  ramGb: number | null;
+  diskGb: number | null;
+  diskBwMbs: number | null;
+  cpuCores: number | null;
+  netDownMbps: number | null;
+  netUpMbps: number | null;
+};
+export type HardwareCloud = {
+  ramGbPerGpu: number | null;
+  diskGbPerGpu: number | null;
+  diskBwMbs: number | null;
+  netDownMbps: number | null;
+};
 export type HardwareModelSnapshot = {
   id: string;
   name: string;
   vendor: string;
   category: string;
   memoryGb: number | null;
+  memoryType?: string | null;
+  memoryBandwidthGbs?: number | null;
+  tdpW?: number | null;
+  releaseYear?: number | null;
   quote: HardwareQuote | null;
   runpod: number | null;
+  host?: HardwareHost | null;
 };
 export type HardwareSnapshot = {
   generated_at: string;
   source: { name: string; url: string; note: string };
+  cloud?: HardwareCloud;
   models: HardwareModelSnapshot[];
 };
+export type Bilingual = { zh: string; en: string };
+export type HardwareMemoryItem = {
+  id: string;
+  name: string;
+  vendor: string;
+  type: string;
+  capacityGb: number | null;
+  bandwidthGbs: number | null;
+  useCase: Bilingual;
+  note?: Bilingual;
+};
+export type HardwareStorageItem = {
+  id: string;
+  name: string;
+  vendor: string;
+  formFactor: string;
+  interface: string;
+  capacityTb: number | null;
+  seqReadMbs: number | null;
+  seqWriteMbs: number | null;
+  enduranceTbw: number | null;
+  useCase: Bilingual;
+};
+export type HardwareLaptopItem = {
+  id: string;
+  name: string;
+  vendor: string;
+  gpu: string;
+  gpuMemoryGb: number | null;
+  npuTops: number | null;
+  memoryGb: number | null;
+  memoryType: string;
+  storageTb: number | null;
+  weightKg: number | null;
+  priceFromUsd: number | null;
+  releaseYear: number | null;
+  note?: Bilingual;
+};
+export type HardwareAcceleratorItem = {
+  id: string;
+  name: string;
+  vendor: string;
+  category: string;
+  memoryGb: number | null;
+  memoryType: string;
+  memoryBandwidthGbs: number | null;
+  fp16Tflops: number | null;
+  tdpW: number | null;
+  releaseYear: number | null;
+  note?: Bilingual;
+};
+export type HardwareCatalog = {
+  updated_at: string;
+  note?: string;
+  memory: HardwareMemoryItem[];
+  storage: HardwareStorageItem[];
+  laptops: HardwareLaptopItem[];
+  accelerators: HardwareAcceleratorItem[];
+};
 export function loadHardware(): HardwareSnapshot | null {
-  const files = existsSync(HARDWARE_DIR)
-    ? readdirSync(HARDWARE_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort()
-    : [];
-  const f = files[files.length - 1] ?? latestFile(HARDWARE_DIR);
+  if (!existsSync(HARDWARE_DIR)) return null;
+  const files = readdirSync(HARDWARE_DIR)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort();
+  const f = files[files.length - 1];
   return f ? readJson<HardwareSnapshot>(join(HARDWARE_DIR, f)) : null;
+}
+export function loadHardwareCatalog(): HardwareCatalog | null {
+  return readJson<HardwareCatalog>(join(HARDWARE_DIR, 'catalog.json'));
 }
 export function loadHardwareHistory(limit = 90): HardwareSnapshot[] {
   if (!existsSync(HARDWARE_DIR)) return [];
