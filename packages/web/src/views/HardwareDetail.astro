@@ -1,0 +1,745 @@
+---
+import Base from '../layouts/Base.astro';
+import LineChart from '../components/charts/LineChart.astro';
+import {
+  loadHardware,
+  loadHardwareCatalog,
+  loadHardwareHistory,
+} from '../lib/data';
+import { changeFor, HARDWARE_SECTION, loadHardwareItem, priceHistoryFor } from '../lib/hardware';
+import { type Lang, pathFor } from '../i18n/dict';
+import { fmtDate } from '../lib/fmt';
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const en = lang === 'en';
+const H = (p: string) => pathFor(lang, p);
+const item = loadHardwareItem(id);
+const hardware = loadHardware();
+const catalog = loadHardwareCatalog();
+const history = loadHardwareHistory(180);
+const fmtRate = (v: number | null | undefined): string =>
+  v == null ? '—' : `$${v >= 1 ? v.toFixed(2) : v.toFixed(3)}`;
+const fmtPct = (v: number | null | undefined): string => {
+  if (v == null) return '—';
+  const p = v * 100;
+  if (Math.abs(p) < 0.05) return '0.0%';
+  return `${p > 0 ? '+' : ''}${p.toFixed(1)}%`;
+};
+const fmtGbs = (v: number | null | undefined): string => {
+  if (v == null) return '—';
+  return v >= 1000 ? `${(v / 1000).toFixed(1)} TB/s` : `${Math.round(v)} GB/s`;
+};
+const fmtCap = (v: number | null | undefined): string => {
+  if (v == null) return '—';
+  return v >= 1024 ? `${(v / 1024).toFixed(1)} TB` : `${Math.round(v)} GB`;
+};
+const fmtMbs = (v: number | null | undefined): string => {
+  if (v == null) return '—';
+  return v >= 1000 ? `${(v / 1000).toFixed(1)} GB/s` : `${Math.round(v)} MB/s`;
+};
+const fmtMbps = (v: number | null | undefined): string => {
+  if (v == null) return '—';
+  return v >= 1000 ? `${(v / 1000).toFixed(1)} Gbps` : `${Math.round(v)} Mbps`;
+};
+const fmtTdp = (v: number | null | undefined): string => (v == null ? '—' : `${v} W`);
+const fmtTflops = (v: number | null | undefined): string =>
+  v == null ? '—' : `${v.toLocaleString('en-US')} TFLOPS`;
+const fmtUsd = (v: number | null | undefined): string =>
+  v == null ? '—' : `$${v.toLocaleString('en-US')}`;
+const pick = (v: { zh: string; en: string } | undefined): string => (v ? v[lang] : '');
+const accel = item?.kind === 'accelerator' ? item : null;
+const spec = accel?.spec ?? null;
+const model = accel?.model ?? null;
+const points = accel ? priceHistoryFor(id, history) : [];
+const medians = points.map((p) => p.median).filter((v): v is number => v != null);
+const latest = points[points.length - 1] ?? null;
+const change1 = accel ? changeFor(id, 1, history) : null;
+const change7 = accel ? changeFor(id, 7, history) : null;
+const change30 = accel ? changeFor(id, 30, history) : null;
+const tracked = model?.quote != null;
+const series =
+  points.length >= 2
+    ? [
+        {
+          name: en ? 'Median ask' : '中位价',
+          tone: 'accent' as const,
+          points: points.filter((p) => p.median != null).map((p) => ({ x: p.date, y: p.median! })),
+        },
+        {
+          name: 'Spot',
+          tone: 'attention' as const,
+          points: points.filter((p) => p.spot != null).map((p) => ({ x: p.date, y: p.spot! })),
+        },
+        {
+          name: 'RunPod',
+          tone: 'success' as const,
+          points: points.filter((p) => p.runpod != null).map((p) => ({ x: p.date, y: p.runpod! })),
+        },
+      ].filter((s) => s.points.length >= 2)
+    : [];
+const recent = [...points].reverse().slice(0, 12);
+const peak = medians.length ? Math.max(...medians) : null;
+const low = medians.length ? Math.min(...medians) : null;
+const allAccels = [
+  ...(hardware?.models ?? []).map((m) => ({
+    id: m.id,
+    name: m.name,
+    vendor: m.vendor,
+    category: m.category,
+    memoryGb: m.memoryGb,
+    bandwidth: m.memoryBandwidthGbs ?? null,
+    tracked: m.quote != null,
+  })),
+  ...(catalog?.accelerators ?? []).map((a) => ({
+    id: a.id,
+    name: a.name,
+    vendor: a.vendor,
+    category: a.category,
+    memoryGb: a.memoryGb,
+    bandwidth: a.memoryBandwidthGbs,
+    tracked: false,
+  })),
+];
+const relatedAccels = spec
+  ? allAccels
+      .filter((x) => x.id !== id)
+      .map((x) => ({
+        ...x,
+        score:
+          (x.category === spec.category ? 1000 : 0) +
+          (x.vendor === spec.vendor ? 120 : 0) -
+          Math.abs((x.bandwidth ?? 0) - (spec.memoryBandwidthGbs ?? 0)) / 80,
+      }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+  : [];
+const laptop = item?.kind === 'laptop' ? item.item : null;
+const memory = item?.kind === 'memory' ? item.item : null;
+const storage = item?.kind === 'storage' ? item.item : null;
+const relatedLaptops = laptop
+  ? (catalog?.laptops ?? []).filter((l) => l.id !== laptop.id).slice(0, 4)
+  : [];
+const relatedMemory = memory
+  ? (catalog?.memory ?? []).filter((m) => m.id !== memory.id).slice(0, 5)
+  : [];
+const relatedStorage = storage
+  ? (catalog?.storage ?? []).filter((s) => s.id !== storage.id).slice(0, 5)
+  : [];
+const name = spec?.name ?? laptop?.name ?? memory?.name ?? storage?.name ?? '';
+const kindLabel = accel
+  ? en
+    ? 'Accelerator'
+    : '加速卡'
+  : laptop
+    ? en
+      ? 'AI laptop'
+      : 'AI 笔记本'
+    : memory
+      ? en
+        ? 'AI memory'
+        : 'AI 内存'
+      : en
+        ? 'AI storage'
+        : 'AI 存储';
+const CATEGORY_LABEL: Record<string, string> = en
+  ? { datacenter: 'Datacenter', workstation: 'Workstation', consumer: 'Consumer' }
+  : { datacenter: '数据中心', workstation: '工作站', consumer: '消费级' };
+const categoryLabel = accel ? (CATEGORY_LABEL[accel.spec.category] ?? accel.spec.category) : kindLabel;
+const lede = accel
+  ? tracked
+    ? en
+      ? `${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? 'memory'} · ${fmtGbs(accel.spec.memoryBandwidthGbs)} bandwidth · ${fmtTdp(accel.spec.tdpW)}. Median verified Vast.ai on-demand ask, updated daily.`
+      : `显存 ${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? ''} · 带宽 ${fmtGbs(accel.spec.memoryBandwidthGbs)} · 功耗 ${fmtTdp(accel.spec.tdpW)}。主价格为 Vast.ai 可核验按需报价中位数，每日更新。`
+    : model
+      ? model.runpod != null
+        ? en
+          ? `${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? 'memory'} · ${fmtGbs(accel.spec.memoryBandwidthGbs)} bandwidth. RunPod lowest on-demand price only — no usable Vast.ai quotes today.`
+          : `显存 ${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? ''} · 带宽 ${fmtGbs(accel.spec.memoryBandwidthGbs)}。仅跟踪 RunPod 最低按需价，今日无可用 Vast.ai 报价。`
+        : en
+          ? `${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? 'memory'} · ${fmtGbs(accel.spec.memoryBandwidthGbs)} bandwidth. No usable cloud quote in this snapshot; specs shown below.`
+          : `显存 ${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? ''} · 带宽 ${fmtGbs(accel.spec.memoryBandwidthGbs)}。本快照无可用云报价，下方展示规格。`
+      : en
+        ? `${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? 'memory'} · ${fmtGbs(accel.spec.memoryBandwidthGbs)} bandwidth. Reference spec sheet — not tracked in the daily cloud rental feed.`
+        : `显存 ${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? ''} · 带宽 ${fmtGbs(accel.spec.memoryBandwidthGbs)}。参考规格，不在每日云租赁行情跟踪范围内。`
+  : laptop
+    ? en
+      ? `${laptop.gpu} · up to ${laptop.memoryGb ?? '—'}GB ${laptop.memoryType} · ${laptop.npuTops ?? '—'} TOPS NPU. Reference specs and official starting price.`
+      : `${laptop.gpu} · 最高 ${laptop.memoryGb ?? '—'}GB ${laptop.memoryType} · NPU ${laptop.npuTops ?? '—'} TOPS。参考规格与官方起售价。`
+    : memory
+      ? en
+        ? `${memory.capacityGb ?? '—'}GB ${memory.type} · ${fmtGbs(memory.bandwidthGbs)} bandwidth. Reference capacity and bandwidth spec.`
+        : `${memory.capacityGb ?? '—'}GB ${memory.type} · 带宽 ${fmtGbs(memory.bandwidthGbs)}。参考容量与带宽规格。`
+      : storage
+        ? en
+          ? `${storage.capacityTb ?? '—'}TB ${storage.interface} · ${storage.seqReadMbs ? `${storage.seqReadMbs.toLocaleString('en-US')} MB/s read` : '—'}. Reference throughput spec.`
+          : `${storage.capacityTb ?? '—'}TB ${storage.interface} · 顺序读 ${storage.seqReadMbs ? `${storage.seqReadMbs.toLocaleString('en-US')} MB/s` : '—'}。参考读写规格。`
+        : '';
+const pageTitle = name ? `${name} · ${kindLabel}` : en ? 'Hardware' : '硬件';
+const description = lede;
+const jsonLd =
+  tracked && model?.quote
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name,
+          brand: { '@type': 'Brand', name: spec?.vendor ?? '' },
+          description,
+          offers: {
+            '@type': 'Offer',
+            price: model.quote.median,
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+          },
+        },
+      ]
+    : undefined;
+const backHref = H(`/hardware/#${item ? HARDWARE_SECTION[item.kind] : 'prices'}`);
+---
+<Base lang={lang} pageTitle={pageTitle} description={description} jsonLd={jsonLd}>
+  <div class="hw">
+    {!item ? (
+      <div class="hw-empty hw-empty-page" role="status">
+        <span class="hw-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="4" y="4" width="8" height="8" rx="1.2" />
+            <path d="M6.2 1.8v2.2M9.8 1.8v2.2M6.2 12v2.2M9.8 12v2.2M1.8 6.2H4M1.8 9.8H4M12 6.2h2.2M12 9.8h2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="hw-empty-body">
+          <strong>{en ? 'Hardware not found' : '没有这个硬件'}</strong>
+          <p><a href={H('/hardware/')}>{en ? 'Back to hardware' : '返回硬件页'}</a></p>
+        </div>
+      </div>
+    ) : (
+      <>
+        <div class="page-head hw-head">
+          <div class="hw-head-top">
+            <div class="crumbs">
+              <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span>
+              <a href={H('/hardware/')}>{en ? 'Hardware' : '硬件'}</a><span aria-hidden="true">/</span>
+              <span>{name}</span>
+            </div>
+            <a class="hw-btn" href={backHref}>← {en ? 'Back to board' : '返回列表'}</a>
+          </div>
+          <span class="eyebrow">{kindLabel}{accel ? ` · ${categoryLabel}` : ''}{spec?.releaseYear ? ` · ${spec.releaseYear}` : ''}</span>
+          <h1>{name}</h1>
+          <p class="lede">{lede}</p>
+          <div class="hw-meta">
+            <span>{spec?.vendor ?? laptop?.vendor ?? memory?.vendor ?? storage?.vendor}</span>
+            <span class="hw-meta-sep" aria-hidden="true">·</span>
+            <span>{en ? 'Snapshot' : '快照'} {en ? fmtDate(hardware?.generated_at ?? '') : fmtDate(hardware?.generated_at ?? '')}</span>
+            <span class="hw-meta-sep" aria-hidden="true">·</span>
+            <span>{en ? 'Spec catalog updated' : '规格目录更新'} {catalog?.updated_at ?? '—'}</span>
+          </div>
+        </div>
+
+        {accel && !tracked && model?.runpod != null && (
+          <section class="section">
+            <div class="hw-stats">
+              <div class="hw-stat">
+                <span class="hw-stat-label">RunPod · {en ? 'lowest on-demand' : '最低按需价'}</span>
+                <b class="hw-stat-value">{fmtRate(model.runpod)}/h</b>
+                <span class="hw-stat-sub">{en ? 'Reference only' : '仅作参照'}</span>
+              </div>
+              <div class="hw-stat">
+                <span class="hw-stat-label">{en ? 'Vast.ai quotes' : 'Vast.ai 报价'}</span>
+                <b class="hw-stat-value">—</b>
+                <span class="hw-stat-sub">{en ? 'No usable on-demand asks' : '暂无可用按需报价'}</span>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {accel && (
+          <>
+            {tracked && (
+            <section class="section">
+              <div class="hw-stats">
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Median ask' : '中位价'}</span>
+                  <b class="hw-stat-value">{latest?.median == null ? '—' : `${fmtRate(latest.median)}/h`}</b>
+                  <span class="hw-stat-sub">
+                    {change1 ? (
+                      <>
+                        <span class={`hw-delta ${change1.pct > 0 ? 'is-up' : change1.pct < 0 ? 'is-down' : 'is-flat'}`}>
+                          {change1.pct > 0 ? '▲' : change1.pct < 0 ? '▼' : '•'} {fmtPct(change1.pct)}
+                        </span>
+                        <span>1d</span>
+                      </>
+                    ) : (
+                      <span>{en ? 'Awaiting 2nd snapshot' : '等待次日快照'}</span>
+                    )}
+                  </span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? '7d / 30d' : '7 日 / 30 日'}</span>
+                  <b class="hw-stat-value">{change7 ? fmtPct(change7.pct) : '—'}</b>
+                  <span class="hw-stat-sub">
+                    <span>{en ? '30d' : '30 日'} {change30 ? fmtPct(change30.pct) : '—'}</span>
+                  </span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Range · tracked days' : '区间 · 跟踪天数'}</span>
+                  <b class="hw-stat-value">{fmtRate(low)} – {fmtRate(peak)}</b>
+                  <span class="hw-stat-sub">{points.length} {en ? (points.length === 1 ? 'day' : 'days') : '天'}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">RunPod · {en ? 'Spot' : '竞价'}</span>
+                  <b class="hw-stat-value">{latest?.runpod == null ? '—' : `${fmtRate(latest.runpod)}/h`}</b>
+                  <span class="hw-stat-sub">
+                    <span>{latest?.spot == null ? '—' : `${fmtRate(latest.spot)}/h`}</span>
+                    <span>{latest?.count == null ? '—' : `${latest.count} ${en ? 'offers' : '条报价'}`}</span>
+                  </span>
+                </div>
+              </div>
+            </section>
+            )}
+
+            {tracked && (
+            <section class="section">
+              <div class="section-title">
+                <h2>{en ? 'Price trend' : '价格走势'}</h2>
+                <span class="muted">{en ? 'USD / GPU-hour · daily medians' : '美元 / GPU·小时 · 每日中位数'}</span>
+              </div>
+              {series.length >= 1 ? (
+                <div class="hw-chart">
+                  <LineChart series={series} unit={en ? ' USD/h' : ' 美元/时'} height={240} />
+                </div>
+              ) : (
+                <div class="hw-empty hw-empty-page" role="status">
+                  <span class="hw-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                      <path d="M2.2 11.8 5.6 8.4l2.5 2.1 5.7-6.1" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M10.8 4.4h3v3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <div class="hw-empty-body">
+                    <strong>{en ? 'History starts from the second snapshot' : '走势从第二个快照开始'}</strong>
+                    <p>
+                      {en
+                        ? 'Price history is collected daily. Chart and 1/7/30-day change appear automatically once at least two snapshots exist.'
+                        : '价格历史每日采集，至少两个快照后才会出现走势图与 1/7/30 日涨跌。'}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </section>
+            )}
+
+            {recent.length > 0 && (
+              <section class="section">
+                <div class="section-title">
+                  <h2>{en ? 'Recent quotes' : '近期报价'}</h2>
+                  <span class="muted">{en ? 'Last 12 tracked days' : '最近 12 个采集日'}</span>
+                </div>
+                <div class="box hw-table-box">
+                  <p class="table-hint">{en ? 'Swipe horizontally for all metrics' : '左右滑动查看完整指标'}</p>
+                  <div class="table-wrap" tabindex="0" role="region" aria-label={en ? 'Recent quote history' : '近期报价历史'}>
+                    <table class="hw-table hw-table-sm" aria-label={en ? 'Daily median, spot and RunPod prices' : '每日中位价、竞价与 RunPod 价格'}>
+                      <thead>
+                        <tr>
+                          <th scope="col">{en ? 'Date' : '日期'}</th>
+                          <th scope="col" class="num">{en ? 'Median' : '中位价'}</th>
+                          <th scope="col" class="num">{en ? 'Spot' : '竞价'}</th>
+                          <th scope="col" class="num">RunPod</th>
+                          <th scope="col" class="num">{en ? 'Samples' : '样本'}</th>
+                          <th scope="col" class="num">{en ? 'Change' : '涨跌'}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {recent.map((p, i) => {
+                          const prev = recent[i + 1];
+                          const pct =
+                            prev?.median != null && p.median != null && prev.median > 0
+                              ? (p.median - prev.median) / prev.median
+                              : null;
+                          return (
+                            <tr class="hw-row">
+                              <td>{fmtDate(p.date)}</td>
+                              <td class="num"><strong class="hw-price">{fmtRate(p.median)}</strong></td>
+                              <td class="num">{fmtRate(p.spot)}</td>
+                              <td class="num">{fmtRate(p.runpod)}</td>
+                              <td class="num">{p.count ?? '—'}</td>
+                              <td class="num">
+                                {pct == null ? (
+                                  <span class="hw-na">—</span>
+                                ) : (
+                                  <span class={`hw-delta ${pct > 0 ? 'is-up' : pct < 0 ? 'is-down' : 'is-flat'}`}>
+                                    {pct > 0 ? '▲' : pct < 0 ? '▼' : '•'} {fmtPct(pct)}
+                                  </span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {model?.host && (
+              <section class="section">
+                <div class="section-title">
+                  <h2>{en ? 'Cloud host config' : '云主机配置'}</h2>
+                  <span class="muted">{en ? 'Vast.ai median per GPU' : 'Vast.ai 可用报价中位数 · 每 GPU 分摊'}</span>
+                </div>
+                <div class="hw-stats">
+                  <div class="hw-stat">
+                    <span class="hw-stat-label">{en ? 'RAM / GPU' : '内存 / GPU'}</span>
+                    <b class="hw-stat-value">{fmtCap(model.host.ramGb)}</b>
+                    <span class="hw-stat-sub">{en ? 'Shared instance memory' : '实例内存按 GPU 分摊'}</span>
+                  </div>
+                  <div class="hw-stat">
+                    <span class="hw-stat-label">{en ? 'Disk / GPU' : '存储 / GPU'}</span>
+                    <b class="hw-stat-value">{fmtCap(model.host.diskGb)}</b>
+                    <span class="hw-stat-sub">{fmtMbs(model.host.diskBwMbs)} {en ? 'disk bandwidth' : '磁盘带宽'}</span>
+                  </div>
+                  <div class="hw-stat">
+                    <span class="hw-stat-label">{en ? 'CPU cores / GPU' : 'CPU 核 / GPU'}</span>
+                    <b class="hw-stat-value">{model.host.cpuCores == null ? '—' : Math.round(model.host.cpuCores)}</b>
+                    <span class="hw-stat-sub">{en ? 'Shared instance cores' : '实例 CPU 核分摊'}</span>
+                  </div>
+                  <div class="hw-stat">
+                    <span class="hw-stat-label">{en ? 'Network down / up' : '网络 下行 / 上行'}</span>
+                    <b class="hw-stat-value">{fmtMbps(model.host.netDownMbps)}</b>
+                    <span class="hw-stat-sub">{fmtMbps(model.host.netUpMbps)} {en ? 'up' : '上行'}</span>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            <section class="section">
+              <div class="section-title">
+                <h2>{en ? 'Specifications' : '规格参数'}</h2>
+                <span class="muted">{en ? 'Vendor published specs' : '厂商公开规格'}</span>
+              </div>
+              <div class="box hw-spec-table">
+                <dl class="hw-spec-rows">
+                  <div><dt>{en ? 'Vendor' : '厂商'}</dt><dd>{spec?.vendor ?? '—'}</dd></div>
+                  <div><dt>{en ? 'Category' : '类别'}</dt><dd>{categoryLabel}</dd></div>
+                  <div><dt>{en ? 'Memory' : '显存'}</dt><dd>{spec?.memoryGb == null ? '—' : `${spec.memoryGb} GB`}</dd></div>
+                  <div><dt>{en ? 'Memory type' : '显存类型'}</dt><dd>{spec?.memoryType ?? '—'}</dd></div>
+                  <div><dt>{en ? 'Memory bandwidth' : '显存带宽'}</dt><dd>{fmtGbs(spec?.memoryBandwidthGbs)}</dd></div>
+                  <div><dt>FP16 / BF16</dt><dd>{fmtTflops(spec?.fp16Tflops)}</dd></div>
+                  <div><dt>{en ? 'TDP' : '功耗'}</dt><dd>{fmtTdp(spec?.tdpW)}</dd></div>
+                  <div><dt>{en ? 'Released' : '发布年份'}</dt><dd>{spec?.releaseYear ?? '—'}</dd></div>
+                </dl>
+                {spec?.note && <p class="hw-spec-table-note">{pick(spec.note)}</p>}
+              </div>
+            </section>
+          </>
+        )}
+
+        {laptop && (
+          <>
+            <section class="section">
+              <div class="hw-stats">
+                <div class="hw-stat">
+                  <span class="hw-stat-label">GPU</span>
+                  <b class="hw-stat-value">{laptop.gpu}</b>
+                  <span class="hw-stat-sub">{laptop.gpuMemoryGb == null ? (en ? 'Unified memory' : '统一内存') : `${laptop.gpuMemoryGb}GB GDDR`}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">NPU</span>
+                  <b class="hw-stat-value">{laptop.npuTops == null ? '—' : `${laptop.npuTops} TOPS`}</b>
+                  <span class="hw-stat-sub">{en ? 'On-device AI' : '端侧 AI 算力'}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Memory' : '内存'}</span>
+                  <b class="hw-stat-value">{laptop.memoryGb == null ? '—' : `${laptop.memoryGb}GB`}</b>
+                  <span class="hw-stat-sub">{laptop.memoryType}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Starting price' : '起售价'}</span>
+                  <b class="hw-stat-value">{fmtUsd(laptop.priceFromUsd)}</b>
+                  <span class="hw-stat-sub">{en ? 'Official reference price' : '官方参考价'}</span>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-title">
+                <h2>{en ? 'Specifications' : '规格参数'}</h2>
+                <span class="muted">{en ? 'Reference specs · catalog updated' : '参考规格 · 目录更新'} {catalog?.updated_at ?? '—'}</span>
+              </div>
+              <div class="box hw-spec-table">
+                <dl class="hw-spec-rows">
+                  <div><dt>{en ? 'Vendor' : '厂商'}</dt><dd>{laptop.vendor}</dd></div>
+                  <div><dt>GPU</dt><dd>{laptop.gpu}{laptop.gpuMemoryGb == null ? '' : ` · ${laptop.gpuMemoryGb}GB`}</dd></div>
+                  <div><dt>NPU</dt><dd>{laptop.npuTops == null ? '—' : `${laptop.npuTops} TOPS`}</dd></div>
+                  <div><dt>{en ? 'Memory' : '内存'}</dt><dd>{laptop.memoryGb == null ? '—' : `${laptop.memoryGb}GB`} · {laptop.memoryType}</dd></div>
+                  <div><dt>{en ? 'Storage' : '存储'}</dt><dd>{laptop.storageTb == null ? '—' : `${laptop.storageTb}TB`}</dd></div>
+                  <div><dt>{en ? 'Weight' : '重量'}</dt><dd>{laptop.weightKg == null ? '—' : `${laptop.weightKg} kg`}</dd></div>
+                  <div><dt>{en ? 'Starting price' : '起售价'}</dt><dd>{fmtUsd(laptop.priceFromUsd)}</dd></div>
+                  <div><dt>{en ? 'Released' : '发布年份'}</dt><dd>{laptop.releaseYear ?? '—'}</dd></div>
+                </dl>
+                {laptop.note && <p class="hw-spec-table-note">{pick(laptop.note)}</p>}
+              </div>
+            </section>
+          </>
+        )}
+
+        {memory && (
+          <>
+            <section class="section">
+              <div class="hw-stats">
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Capacity' : '容量'}</span>
+                  <b class="hw-stat-value">{memory.capacityGb == null ? '—' : `${memory.capacityGb} GB`}</b>
+                  <span class="hw-stat-sub">{memory.type}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Bandwidth' : '带宽'}</span>
+                  <b class="hw-stat-value">{fmtGbs(memory.bandwidthGbs)}</b>
+                  <span class="hw-stat-sub">{en ? 'Per module / stack' : '单条 / 单堆栈'}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Type' : '类型'}</span>
+                  <b class="hw-stat-value">{memory.type}</b>
+                  <span class="hw-stat-sub">{memory.vendor}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Use' : '用途'}</span>
+                  <b class="hw-stat-value">{pick(memory.useCase)}</b>
+                  <span class="hw-stat-sub">{en ? 'Reference use case' : '参考使用场景'}</span>
+                </div>
+              </div>
+            </section>
+            {memory.note && (
+              <section class="section">
+                <div class="section-title">
+                  <h2>{en ? 'Notes' : '补充说明'}</h2>
+                </div>
+                <div class="box hw-spec-table">
+                  <p class="hw-spec-table-note">{pick(memory.note)}</p>
+                </div>
+              </section>
+            )}
+          </>
+        )}
+
+        {storage && (
+          <>
+            <section class="section">
+              <div class="hw-stats">
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Capacity' : '容量'}</span>
+                  <b class="hw-stat-value">{storage.capacityTb == null ? '—' : `${storage.capacityTb} TB`}</b>
+                  <span class="hw-stat-sub">{storage.formFactor} · {storage.interface}</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Sequential read' : '顺序读'}</span>
+                  <b class="hw-stat-value">{storage.seqReadMbs == null ? '—' : `${storage.seqReadMbs.toLocaleString('en-US')}`}</b>
+                  <span class="hw-stat-sub">MB/s</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Sequential write' : '顺序写'}</span>
+                  <b class="hw-stat-value">{storage.seqWriteMbs == null ? '—' : `${storage.seqWriteMbs.toLocaleString('en-US')}`}</b>
+                  <span class="hw-stat-sub">MB/s</span>
+                </div>
+                <div class="hw-stat">
+                  <span class="hw-stat-label">{en ? 'Endurance' : '耐久'}</span>
+                  <b class="hw-stat-value">{storage.enduranceTbw == null ? '—' : `${storage.enduranceTbw} TBW`}</b>
+                  <span class="hw-stat-sub">{pick(storage.useCase)}</span>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-title">
+                <h2>{en ? 'Specifications' : '规格参数'}</h2>
+              </div>
+              <div class="box hw-spec-table">
+                <dl class="hw-spec-rows">
+                  <div><dt>{en ? 'Vendor' : '厂商'}</dt><dd>{storage.vendor}</dd></div>
+                  <div><dt>{en ? 'Form factor' : '形态'}</dt><dd>{storage.formFactor}</dd></div>
+                  <div><dt>{en ? 'Interface' : '接口'}</dt><dd>{storage.interface}</dd></div>
+                  <div><dt>{en ? 'Capacity' : '容量'}</dt><dd>{storage.capacityTb == null ? '—' : `${storage.capacityTb} TB`}</dd></div>
+                  <div><dt>{en ? 'Sequential read' : '顺序读'}</dt><dd>{storage.seqReadMbs == null ? '—' : `${storage.seqReadMbs.toLocaleString('en-US')} MB/s`}</dd></div>
+                  <div><dt>{en ? 'Sequential write' : '顺序写'}</dt><dd>{storage.seqWriteMbs == null ? '—' : `${storage.seqWriteMbs.toLocaleString('en-US')} MB/s`}</dd></div>
+                  <div><dt>{en ? 'Endurance' : '耐久'}</dt><dd>{storage.enduranceTbw == null ? '—' : `${storage.enduranceTbw} TBW`}</dd></div>
+                  <div><dt>{en ? 'Use' : '用途'}</dt><dd>{pick(storage.useCase)}</dd></div>
+                </dl>
+              </div>
+            </section>
+          </>
+        )}
+
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'Related hardware' : '相关硬件'}</h2>
+            <span class="muted">{en ? 'Same category or similar bandwidth' : '同类别或相近带宽'}</span>
+          </div>
+          <div class="hw-related">
+            {(accel ? relatedAccels : []).map((r) => (
+              <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
+                <span class="hw-related-k">{r.vendor} · {r.category}</span>
+                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-meta">
+                  {r.memoryGb == null ? '—' : `${r.memoryGb}GB`} · {fmtGbs(r.bandwidth)}
+                </span>
+                {r.tracked && <span class="hw-related-tracked">{en ? 'Daily price' : '每日价格'}</span>}
+              </a>
+            ))}
+            {(laptop ? relatedLaptops : []).map((r) => (
+              <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
+                <span class="hw-related-k">{r.vendor} · AI laptop</span>
+                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-meta">{r.gpu} · {r.memoryGb ?? '—'}GB</span>
+              </a>
+            ))}
+            {(memory ? relatedMemory : []).map((r) => (
+              <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
+                <span class="hw-related-k">{r.type} · {r.vendor}</span>
+                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-meta">{r.capacityGb ?? '—'}GB · {fmtGbs(r.bandwidthGbs)}</span>
+              </a>
+            ))}
+            {(storage ? relatedStorage : []).map((r) => (
+              <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
+                <span class="hw-related-k">{r.interface} · {r.vendor}</span>
+                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-meta">{r.capacityTb ?? '—'}TB · {r.seqReadMbs == null ? '—' : `${r.seqReadMbs.toLocaleString('en-US')} MB/s`}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="box hw-notes">
+            <div class="hw-notes-grid">
+              <div class="hw-note">
+                <span class="hw-note-k"><i>01</i> · {en ? 'Source' : '数据来源'}</span>
+                <p>
+                  {accel && tracked
+                    ? en
+                      ? 'Cloud rental quotes come from Vast.ai on-demand asks (verified, reliability ≥ 0.9), with RunPod lowest on-demand list price as a cross-check. USD per GPU-hour, excluding taxes, storage and egress.'
+                      : '云租赁报价来自 Vast.ai 按需挂牌（可核验、可靠性 ≥ 0.9），RunPod 最低按需标价作交叉参照。美元 / GPU·小时，不含税费、存储与流量。'
+                    : accel && model
+                      ? en
+                        ? 'RunPod lowest on-demand list price is shown as a reference only; there are no usable Vast.ai quotes for this model today.'
+                        : '仅展示 RunPod 最低按需标价作参照；该型号今日无可用 Vast.ai 报价。'
+                      : en
+                        ? 'This entry is a curated reference spec sheet, not part of the daily cloud rental feed. Specs come from vendor public material; prices are official starting prices where shown.'
+                        : '该条目为人工维护的参考规格，不在每日云租赁行情跟踪范围内。规格来自厂商公开资料；价格（如有）为官方起售价。'}
+                </p>
+              </div>
+              <div class="hw-note">
+                <span class="hw-note-k"><i>02</i> · {en ? 'Missing data' : '缺失数据'}</span>
+                <p>
+                  {en
+                    ? 'Missing history or specs show —, never a fake 0. Price changes are only shown when a baseline snapshot exists.'
+                    : '历史或规格缺失时显示「—」，不伪造 0；只有存在基准快照时才展示涨跌。'}
+                </p>
+              </div>
+            </div>
+            <div class="hw-notes-foot">
+              <a href={backHref}>← {en ? 'All hardware' : '全部硬件'}</a>
+              <span aria-hidden="true">·</span>
+              <a href="/data/hardware.json" download>{en ? 'Snapshot JSON' : '行情 JSON'}</a>
+              <span aria-hidden="true">·</span>
+              <a href="/data/hardware-catalog.json" download>{en ? 'Spec catalog' : '规格目录'}</a>
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+  </div>
+</Base>
+<style>
+.hw {
+  --hw-ease: cubic-bezier(.22, .61, .36, 1);
+  --hw-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent), 0 16px 36px -28px color-mix(in srgb, var(--ink) 18%, transparent);
+  --hw-shadow-hover: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.hw-head { gap: 10px; }
+.hw-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hw-btn { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: color-mix(in srgb, var(--paper-2) 88%, transparent); color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; line-height: 1; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--hw-ease), border-color 160ms var(--hw-ease), color 160ms var(--hw-ease), background-color 160ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
+.hw-btn:active { transform: translateY(0) scale(.97); }
+.hw-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hw-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 2px; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-3); }
+.hw-meta-sep { color: var(--ink-4); }
+.hw-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hw-stat { display: flex; flex-direction: column; gap: 6px; min-height: 112px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 3%, var(--paper-2))); box-shadow: var(--hw-shadow); transition: border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
+.hw-stat-label { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.hw-stat-value { font-family: var(--sans); font-size: clamp(18px, 1.9vw, 22px); font-weight: 600; letter-spacing: -.03em; line-height: 1.25; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hw-stat-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.hw-chart { padding: 18px 20px 14px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-2); box-shadow: var(--hw-shadow); }
+.hw-table-box { box-shadow: var(--hw-shadow); }
+.hw-table-box .table-wrap { scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent; overscroll-behavior-x: contain; }
+.hw-table { min-width: 720px; }
+.hw-table-sm { min-width: 620px; }
+.hw-table thead th { padding-top: 11px; padding-bottom: 11px; background: color-mix(in srgb, var(--paper-3) 55%, var(--paper-2)); border-bottom: 1px solid var(--rule); }
+.hw-table td { padding-top: 11px; padding-bottom: 11px; }
+.table-hint { display: none; padding: 8px 14px; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-3) 45%, var(--paper-2)); color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .03em; }
+.hw-row td { transition: background-color 160ms var(--hw-ease); }
+.hw-row:last-child td { border-bottom: 0; }
+.hw-price { font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hw-delta { display: inline-flex; align-items: center; gap: 3px; min-height: 20px; padding: 0 7px; border-radius: var(--r-pill); font-family: var(--mono); font-size: 10.5px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hw-delta.is-up { color: var(--ok); background: color-mix(in srgb, var(--ok) 11%, transparent); }
+.hw-delta.is-down { color: var(--bad); background: color-mix(in srgb, var(--bad) 11%, transparent); }
+.hw-delta.is-flat { color: var(--ink-3); background: var(--paper-3); }
+.hw-na { color: var(--ink-3); }
+.hw-empty { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; border: 1px dashed var(--rule-2); border-radius: var(--r); background: color-mix(in srgb, var(--paper-2) 72%, var(--paper)); }
+.hw-empty-page { padding: 28px 24px; }
+.hw-empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border: 1px solid var(--accent-line); border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); }
+.hw-empty-icon svg { width: 18px; height: 18px; }
+.hw-empty-body { min-width: 0; }
+.hw-empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.hw-empty p { color: var(--ink-3); font-size: 12.8px; line-height: 1.65; }
+.hw-empty a { color: var(--accent); }
+.hw-spec-table { padding: 4px 20px 16px; box-shadow: var(--hw-shadow); }
+.hw-spec-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.hw-spec-rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.hw-spec-rows dt { color: var(--ink-3); font-size: 12px; }
+.hw-spec-rows dd { color: var(--ink); font-size: 12.5px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.hw-spec-table-note { margin-top: 14px; color: var(--ink-3); font-size: 12.5px; line-height: 1.65; }
+.hw-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.hw-related-card { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); color: var(--ink); text-decoration: none; box-shadow: var(--hw-shadow); transition: transform 180ms var(--hw-ease), border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
+.hw-related-card:active { transform: scale(.99); }
+.hw-related-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hw-related-k { font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.hw-related-name { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.hw-related-meta { color: var(--ink-3); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.hw-related-tracked { margin-top: 2px; color: var(--accent); font-family: var(--mono); font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase; }
+.hw-notes { box-shadow: var(--hw-shadow); }
+.hw-notes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; padding: 22px 20px 14px; }
+.hw-note-k { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.hw-note-k i { font-style: normal; color: var(--accent); }
+.hw-note p { color: var(--ink-2); font-size: 12.8px; line-height: 1.68; }
+.hw-notes-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 20px 18px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; }
+.hw-notes-foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; transition: color 160ms var(--hw-ease), border-color 160ms var(--hw-ease); }
+.hw-notes-foot a:hover { color: var(--accent); border-color: var(--accent-line); text-decoration: none; }
+@media (hover: hover) {
+  .hw-btn:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-2); box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 8%, transparent); transform: translateY(-1px); text-decoration: none; }
+  .hw-stat:hover { border-color: var(--accent-line); box-shadow: var(--hw-shadow-hover); }
+  .hw-related-card:hover { transform: translateY(-1px); border-color: var(--accent-line); box-shadow: var(--hw-shadow-hover); }
+  .hw-row:hover td { background: color-mix(in srgb, var(--accent) 4%, var(--paper-2)); }
+}
+@media (max-width: 900px) {
+  .hw-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hw-spec-rows { grid-template-columns: 1fr; }
+  .hw-notes-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 820px) {
+  .table-hint { display: block; }
+}
+@media (max-width: 480px) {
+  .hw-stat { min-height: 0; padding: 14px; }
+  .hw-stat-value { font-size: 16px; }
+  .hw-head-top { align-items: flex-start; }
+  .hw-btn { height: 30px; padding: 0 12px; font-size: 10px; }
+  .hw-chart { padding: 14px; }
+  .hw-spec-table { padding: 4px 16px 14px; }
+  .hw-empty { padding: 16px; }
+  .hw-empty-page { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-btn, .hw-stat, .hw-related-card, .hw-row td { transition: none; }
+  .hw-btn:hover, .hw-btn:active, .hw-related-card:hover, .hw-related-card:active { transform: none; }
+}
+</style>

@@ -139,7 +139,7 @@ const trendModels = quoted.filter((m) => seriesFor(m.id).length >= 2).slice(0, 8
 const cloud = hardware?.cloud ?? null;
 const hostModels = models.filter((m) => m.host != null);
 type ChipSpec = {
-  key: string;
+  id: string;
   name: string;
   vendor: string;
   memoryGb: number | null;
@@ -151,7 +151,7 @@ type ChipSpec = {
 };
 const chipSpecs: ChipSpec[] = [
   ...models.map((m) => ({
-    key: `m-${m.id}`,
+    id: m.id,
     name: m.name,
     vendor: m.vendor,
     memoryGb: m.memoryGb,
@@ -162,7 +162,7 @@ const chipSpecs: ChipSpec[] = [
     releaseYear: m.releaseYear ?? null,
   })),
   ...accelItems.map((a) => ({
-    key: `a-${a.id}`,
+    id: a.id,
     name: a.name,
     vendor: a.vendor,
     memoryGb: a.memoryGb,
@@ -367,7 +367,7 @@ const stats: Stat[] = [
                         <td class="pos">{i + 1}</td>
                         <td>
                           <div class="hw-cell">
-                            <span class="hw-model-name">{m.name}</span>
+                            <a class="hw-model-name hw-name-link" href={H(`/hardware/${m.id}/`)}>{m.name}</a>
                             <span class="tag">{m.vendor}</span>
                             {!q && m.runpod != null && <span class="tag">{en ? 'RunPod ref' : 'RunPod 参照'}</span>}
                             <span class="author">
@@ -486,7 +486,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
-                            <span class="hw-model-name">{m.name}</span>
+                            <a class="hw-model-name hw-name-link" href={H(`/hardware/${m.id}/`)}>{m.name}</a>
                             <span class="tag">{m.vendor}</span>
                           </div>
                         </td>
@@ -589,7 +589,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
-                            <span class="hw-model-name">{l.name}</span>
+                            <a class="hw-model-name hw-name-link" href={H(`/hardware/${l.id}/`)}>{l.name}</a>
                             <span class="tag">{l.vendor}</span>
                           </div>
                           {l.note && <span class="hw-sub">{pick(l.note)}</span>}
@@ -622,7 +622,7 @@ const stats: Stat[] = [
             </div>
             <div class="hw-spec-grid">
               {memoryItems.map((m) => (
-                <div class="hw-spec-card">
+                <a class="hw-spec-card" href={H(`/hardware/${m.id}/`)}>
                   <span class="hw-spec-k">{m.type}</span>
                   <span class="hw-spec-name">{m.name}</span>
                   <span class="hw-spec-v">{m.capacityGb == null ? '—' : `${m.capacityGb} GB`}</span>
@@ -636,7 +636,7 @@ const stats: Stat[] = [
                   </div>
                   {m.note && <p class="hw-spec-note">{pick(m.note)}</p>}
                   <span class="hw-spec-vendor">{m.vendor}</span>
-                </div>
+                </a>
               ))}
             </div>
           </section>
@@ -667,7 +667,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
-                            <span class="hw-model-name">{s.name}</span>
+                            <a class="hw-model-name hw-name-link" href={H(`/hardware/${s.id}/`)}>{s.name}</a>
                             <span class="tag">{s.vendor}</span>
                           </div>
                           <span class="hw-sub">{s.formFactor}</span>
@@ -716,7 +716,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
-                            <span class="hw-model-name">{c.name}</span>
+                            <a class="hw-model-name hw-name-link" href={H(`/hardware/${c.id}/`)}>{c.name}</a>
                             <span class="tag">{c.vendor}</span>
                           </div>
                         </td>
@@ -832,6 +832,8 @@ const stats: Stat[] = [
 .hw-row:last-child td { border-bottom: 0; }
 .hw-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .hw-model-name { font-weight: 600; color: var(--ink); }
+.hw-name-link { text-decoration: none; transition: color 160ms var(--hw-ease); }
+.hw-name-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 .hw-price { font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
 .hw-sub { display: block; margin-top: 2px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; line-height: 1.45; }
 .author { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
@@ -870,7 +872,7 @@ const stats: Stat[] = [
 .hw-trend-body { padding: 12px 16px 14px; }
 .hw-spark-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; font-variant-numeric: tabular-nums; }
 .hw-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.hw-spec-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 2%, var(--paper-2))); box-shadow: var(--hw-shadow); transition: border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
+.hw-spec-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 2%, var(--paper-2))); color: var(--ink); text-decoration: none; box-shadow: var(--hw-shadow); transition: border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
 .hw-spec-k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .hw-spec-name { color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
 .hw-spec-v { color: var(--ink); font-size: 22px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -900,6 +902,8 @@ const stats: Stat[] = [
   .hw-row:hover td { background: color-mix(in srgb, var(--accent) 4%, var(--paper-2)); }
   .hw-row:hover .hw-spark { opacity: 1; }
   .hw-meta a:hover, .hw-notes-foot a:hover { color: var(--accent); border-color: var(--accent-line); text-decoration: none; }
+  .hw-name-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .hw-spec-card:hover { border-color: var(--accent-line); box-shadow: var(--hw-shadow-hover); }
 }
 @media (max-width: 900px) {
   .hw-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

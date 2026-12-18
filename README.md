@@ -109,6 +109,7 @@ RTX 5080 / RTX 4090。
 | 页面 / 数据 | 说明 |
 |---|---|
 | `/hardware/` | 价格榜、云主机配置、AI 笔记本、内存、存储、AI 芯片规格与走势 |
+| `/hardware/<id>/` | 单个硬件详情：规格、价格走势与近期报价、云主机配置、相关硬件（中英文各一份） |
 | `/data/hardware.json` | 最新硬件行情快照（含各型号报价、规格与云主机配置） |
 | `/data/hardware-catalog.json` | 人工维护的参考规格目录（`data/hardware/catalog.json`） |
 

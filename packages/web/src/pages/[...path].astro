@@ -10,6 +10,7 @@ import Bench from '../views/Bench.astro';
 import Usage from '../views/Usage.astro';
 import UsageModels from '../views/UsageModels.astro';
 import Hardware from '../views/Hardware.astro';
+import HardwareDetail from '../views/HardwareDetail.astro';
 import Vs from '../views/Vs.astro';
 import Best from '../views/Best.astro';
 import News from '../views/News.astro';
@@ -28,6 +29,7 @@ import { FOCUS_FORMS, GRANS_UI, isListed } from '../lib/shared';
 import { JOB_IDS, isJobId } from '../lib/jobs';
 import { buildPairs, pairSlug, parsePair } from '../lib/pairs';
 import type { Lang } from '../i18n/dict';
+import { hardwareIds } from '../lib/hardware';
 export function getStaticPaths() {
   const BUCKETS = ['open', 'closed'];
   const FORMS = ['all', ...FOCUS_FORMS];
@@ -51,6 +53,7 @@ export function getStaticPaths() {
     'usage',
     'usage/models',
     'hardware',
+    ...hardwareIds().map((id) => `hardware/${id}`),
     'news',
     ...NEWS_CATEGORIES.map((c) => `news/${c}`),
     'blog',
@@ -72,6 +75,7 @@ const seg = raw.split('/').filter(Boolean);
 const lang: Lang = seg[0] === 'zh' ? 'zh' : 'en';
 const parts = lang === 'zh' ? seg.slice(1) : seg;
 const [a, b, c, d] = parts;
+const HARDWARE_IDS = new Set(hardwareIds());
 const pair = a === 'vs' && b ? parsePair(b) : null;
 const IS_UNKNOWN =
   (a !== undefined &&
@@ -92,7 +96,7 @@ const IS_UNKNOWN =
     a !== 'video' &&
     a !== 'sponsor') ||
   (a === 'usage' && b !== undefined && b !== 'models') ||
-  (a === 'hardware' && b !== undefined) ||
+  (a === 'hardware' && b !== undefined && !HARDWARE_IDS.has(b)) ||
   (a === 'best' && !isJobId(b)) ||
   (a === 'news' && b !== undefined && !(NEWS_CATEGORIES as readonly string[]).includes(b)) ||
   (a === 'podcast' && b !== undefined && !PODCASTS.some((s) => s.slug === b)) ||
@@ -117,6 +121,7 @@ const IS_UNKNOWN =
 {a === 'usage' && b === undefined && <Usage lang={lang} />}
 {a === 'usage' && b === 'models' && <UsageModels lang={lang} />}
 {a === 'hardware' && b === undefined && <Hardware lang={lang} />}
+{a === 'hardware' && b !== undefined && HARDWARE_IDS.has(b) && <HardwareDetail lang={lang} id={b} />}
 {a === 'news' && b === undefined && <News lang={lang} />}
 {a === 'news' && b !== undefined && (NEWS_CATEGORIES as readonly string[]).includes(b) && (
   <News lang={lang} category={b as NewsCategory} />
