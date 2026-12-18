@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HardwareImage from '../components/HardwareImage.astro';
 import LineChart from '../components/charts/LineChart.astro';
 import {
   loadHardware,
@@ -91,6 +92,7 @@ const allAccels = [
     category: m.category,
     memoryGb: m.memoryGb,
     bandwidth: m.memoryBandwidthGbs ?? null,
+    type: m.memoryType ?? null,
     tracked: m.quote != null,
   })),
   ...(catalog?.accelerators ?? []).map((a) => ({
@@ -100,6 +102,7 @@ const allAccels = [
     category: a.category,
     memoryGb: a.memoryGb,
     bandwidth: a.memoryBandwidthGbs,
+    type: a.memoryType,
     tracked: false,
   })),
 ];
@@ -129,6 +132,16 @@ const relatedStorage = storage
   ? (catalog?.storage ?? []).filter((s) => s.id !== storage.id).slice(0, 5)
   : [];
 const name = spec?.name ?? laptop?.name ?? memory?.name ?? storage?.name ?? '';
+const vendor = spec?.vendor ?? laptop?.vendor ?? memory?.vendor ?? storage?.vendor ?? '';
+const artKind: 'accelerator' | 'laptop' | 'memory' | 'storage' = accel
+  ? 'accelerator'
+  : laptop
+    ? 'laptop'
+    : memory
+      ? 'memory'
+      : 'storage';
+const artType = spec?.memoryType ?? memory?.type ?? null;
+const artForm = storage?.formFactor ?? null;
 const kindLabel = accel
   ? en
     ? 'Accelerator'
@@ -225,15 +238,30 @@ const backHref = H(`/hardware/#${item ? HARDWARE_SECTION[item.kind] : 'prices'}`
             </div>
             <a class="hw-btn" href={backHref}>← {en ? 'Back to board' : '返回列表'}</a>
           </div>
-          <span class="eyebrow">{kindLabel}{accel ? ` · ${categoryLabel}` : ''}{spec?.releaseYear ? ` · ${spec.releaseYear}` : ''}</span>
-          <h1>{name}</h1>
-          <p class="lede">{lede}</p>
-          <div class="hw-meta">
-            <span>{spec?.vendor ?? laptop?.vendor ?? memory?.vendor ?? storage?.vendor}</span>
-            <span class="hw-meta-sep" aria-hidden="true">·</span>
-            <span>{en ? 'Snapshot' : '快照'} {en ? fmtDate(hardware?.generated_at ?? '') : fmtDate(hardware?.generated_at ?? '')}</span>
-            <span class="hw-meta-sep" aria-hidden="true">·</span>
-            <span>{en ? 'Spec catalog updated' : '规格目录更新'} {catalog?.updated_at ?? '—'}</span>
+          <div class="hw-head-grid">
+            <div class="hw-head-copy">
+              <span class="eyebrow">{kindLabel}{accel ? ` · ${categoryLabel}` : ''}{spec?.releaseYear ? ` · ${spec.releaseYear}` : ''}</span>
+              <h1>{name}</h1>
+              <p class="lede">{lede}</p>
+              <div class="hw-meta">
+                <span>{vendor}</span>
+                <span class="hw-meta-sep" aria-hidden="true">·</span>
+                <span>{en ? 'Snapshot' : '快照'} {en ? fmtDate(hardware?.generated_at ?? '') : fmtDate(hardware?.generated_at ?? '')}</span>
+                <span class="hw-meta-sep" aria-hidden="true">·</span>
+                <span>{en ? 'Spec catalog updated' : '规格目录更新'} {catalog?.updated_at ?? '—'}</span>
+              </div>
+            </div>
+            <div class="hw-head-art">
+              <HardwareImage
+                id={id}
+                kind={artKind}
+                name={name}
+                vendor={vendor}
+                type={artType}
+                formFactor={artForm}
+                variant="hero"
+              />
+            </div>
           </div>
         </div>
 
@@ -577,8 +605,13 @@ const backHref = H(`/hardware/#${item ? HARDWARE_SECTION[item.kind] : 'prices'}`
           <div class="hw-related">
             {(accel ? relatedAccels : []).map((r) => (
               <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
-                <span class="hw-related-k">{r.vendor} · {r.category}</span>
-                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-row">
+                  <HardwareImage id={r.id} kind="accelerator" name={r.name} vendor={r.vendor} type={r.type} size={28} />
+                  <span class="hw-related-titles">
+                    <span class="hw-related-k">{r.vendor} · {r.category}</span>
+                    <span class="hw-related-name">{r.name}</span>
+                  </span>
+                </span>
                 <span class="hw-related-meta">
                   {r.memoryGb == null ? '—' : `${r.memoryGb}GB`} · {fmtGbs(r.bandwidth)}
                 </span>
@@ -587,22 +620,37 @@ const backHref = H(`/hardware/#${item ? HARDWARE_SECTION[item.kind] : 'prices'}`
             ))}
             {(laptop ? relatedLaptops : []).map((r) => (
               <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
-                <span class="hw-related-k">{r.vendor} · AI laptop</span>
-                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-row">
+                  <HardwareImage id={r.id} kind="laptop" name={r.name} vendor={r.vendor} size={28} />
+                  <span class="hw-related-titles">
+                    <span class="hw-related-k">{r.vendor} · AI laptop</span>
+                    <span class="hw-related-name">{r.name}</span>
+                  </span>
+                </span>
                 <span class="hw-related-meta">{r.gpu} · {r.memoryGb ?? '—'}GB</span>
               </a>
             ))}
             {(memory ? relatedMemory : []).map((r) => (
               <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
-                <span class="hw-related-k">{r.type} · {r.vendor}</span>
-                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-row">
+                  <HardwareImage id={r.id} kind="memory" name={r.name} vendor={r.vendor} type={r.type} size={28} />
+                  <span class="hw-related-titles">
+                    <span class="hw-related-k">{r.type} · {r.vendor}</span>
+                    <span class="hw-related-name">{r.name}</span>
+                  </span>
+                </span>
                 <span class="hw-related-meta">{r.capacityGb ?? '—'}GB · {fmtGbs(r.bandwidthGbs)}</span>
               </a>
             ))}
             {(storage ? relatedStorage : []).map((r) => (
               <a class="hw-related-card" href={H(`/hardware/${r.id}/`)}>
-                <span class="hw-related-k">{r.interface} · {r.vendor}</span>
-                <span class="hw-related-name">{r.name}</span>
+                <span class="hw-related-row">
+                  <HardwareImage id={r.id} kind="storage" name={r.name} vendor={r.vendor} formFactor={r.formFactor} size={28} />
+                  <span class="hw-related-titles">
+                    <span class="hw-related-k">{r.interface} · {r.vendor}</span>
+                    <span class="hw-related-name">{r.name}</span>
+                  </span>
+                </span>
                 <span class="hw-related-meta">{r.capacityTb ?? '—'}TB · {r.seqReadMbs == null ? '—' : `${r.seqReadMbs.toLocaleString('en-US')} MB/s`}</span>
               </a>
             ))}
@@ -657,6 +705,9 @@ const backHref = H(`/hardware/#${item ? HARDWARE_SECTION[item.kind] : 'prices'}`
   --hw-shadow-hover: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--ink) 24%, transparent);
 }
 .hw-head { gap: 10px; }
+.hw-head-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; margin-top: 4px; }
+.hw-head-copy { min-width: 0; }
+.hw-head-art { padding-top: 2px; }
 .hw-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .hw-btn { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: color-mix(in srgb, var(--paper-2) 88%, transparent); color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; line-height: 1; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--hw-ease), border-color 160ms var(--hw-ease), color 160ms var(--hw-ease), background-color 160ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
 .hw-btn:active { transform: translateY(0) scale(.97); }
@@ -699,6 +750,8 @@ const backHref = H(`/hardware/#${item ? HARDWARE_SECTION[item.kind] : 'prices'}`
 .hw-spec-rows dd { color: var(--ink); font-size: 12.5px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
 .hw-spec-table-note { margin-top: 14px; color: var(--ink-3); font-size: 12.5px; line-height: 1.65; }
 .hw-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.hw-related-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.hw-related-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hw-related-card { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); color: var(--ink); text-decoration: none; box-shadow: var(--hw-shadow); transition: transform 180ms var(--hw-ease), border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
 .hw-related-card:active { transform: scale(.99); }
 .hw-related-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -721,6 +774,8 @@ const backHref = H(`/hardware/#${item ? HARDWARE_SECTION[item.kind] : 'prices'}`
   .hw-row:hover td { background: color-mix(in srgb, var(--accent) 4%, var(--paper-2)); }
 }
 @media (max-width: 900px) {
+  .hw-head-grid { grid-template-columns: 1fr; gap: 18px; }
+  .hw-head-art { max-width: 420px; }
   .hw-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hw-spec-rows { grid-template-columns: 1fr; }
   .hw-notes-grid { grid-template-columns: 1fr; gap: 16px; }

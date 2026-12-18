@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HardwareImage from '../components/HardwareImage.astro';
 import {
   loadHardware,
   loadHardwareHistory,
@@ -367,6 +368,7 @@ const stats: Stat[] = [
                         <td class="pos">{i + 1}</td>
                         <td>
                           <div class="hw-cell">
+                            <HardwareImage id={m.id} kind="accelerator" name={m.name} vendor={m.vendor} type={m.memoryType} size={30} />
                             <a class="hw-model-name hw-name-link" href={H(`/hardware/${m.id}/`)}>{m.name}</a>
                             <span class="tag">{m.vendor}</span>
                             {!q && m.runpod != null && <span class="tag">{en ? 'RunPod ref' : 'RunPod 参照'}</span>}
@@ -486,6 +488,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
+                            <HardwareImage id={m.id} kind="accelerator" name={m.name} vendor={m.vendor} type={m.memoryType} size={30} />
                             <a class="hw-model-name hw-name-link" href={H(`/hardware/${m.id}/`)}>{m.name}</a>
                             <span class="tag">{m.vendor}</span>
                           </div>
@@ -589,6 +592,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
+                            <HardwareImage id={l.id} kind="laptop" name={l.name} vendor={l.vendor} size={30} />
                             <a class="hw-model-name hw-name-link" href={H(`/hardware/${l.id}/`)}>{l.name}</a>
                             <span class="tag">{l.vendor}</span>
                           </div>
@@ -623,6 +627,7 @@ const stats: Stat[] = [
             <div class="hw-spec-grid">
               {memoryItems.map((m) => (
                 <a class="hw-spec-card" href={H(`/hardware/${m.id}/`)}>
+                  <HardwareImage id={m.id} kind="memory" name={m.name} vendor={m.vendor} type={m.type} variant="card" />
                   <span class="hw-spec-k">{m.type}</span>
                   <span class="hw-spec-name">{m.name}</span>
                   <span class="hw-spec-v">{m.capacityGb == null ? '—' : `${m.capacityGb} GB`}</span>
@@ -667,6 +672,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
+                            <HardwareImage id={s.id} kind="storage" name={s.name} vendor={s.vendor} formFactor={s.formFactor} size={30} />
                             <a class="hw-model-name hw-name-link" href={H(`/hardware/${s.id}/`)}>{s.name}</a>
                             <span class="tag">{s.vendor}</span>
                           </div>
@@ -716,6 +722,7 @@ const stats: Stat[] = [
                       <tr class="hw-row">
                         <td>
                           <div class="hw-cell">
+                            <HardwareImage id={c.id} kind="accelerator" name={c.name} vendor={c.vendor} type={c.memoryType} size={30} />
                             <a class="hw-model-name hw-name-link" href={H(`/hardware/${c.id}/`)}>{c.name}</a>
                             <span class="tag">{c.vendor}</span>
                           </div>
@@ -830,7 +837,7 @@ const stats: Stat[] = [
 .hw-table td { padding-top: 11px; padding-bottom: 11px; }
 .hw-row td { transition: background-color 160ms var(--hw-ease); }
 .hw-row:last-child td { border-bottom: 0; }
-.hw-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.hw-cell { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 .hw-model-name { font-weight: 600; color: var(--ink); }
 .hw-name-link { text-decoration: none; transition: color 160ms var(--hw-ease); }
 .hw-name-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
@@ -873,6 +880,7 @@ const stats: Stat[] = [
 .hw-spark-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; font-variant-numeric: tabular-nums; }
 .hw-spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .hw-spec-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 2%, var(--paper-2))); color: var(--ink); text-decoration: none; box-shadow: var(--hw-shadow); transition: border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
+.hw-spec-card :global(.hw-art) { margin: -4px -4px 2px; }
 .hw-spec-k { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .hw-spec-name { color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
 .hw-spec-v { color: var(--ink); font-size: 22px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -925,6 +933,7 @@ const stats: Stat[] = [
   .hw-empty-page { padding: 20px 16px; }
   .hw-empty-icon { width: 32px; height: 32px; }
   .hw-spec-grid { grid-template-columns: 1fr; }
+  .hw-spec-card :global(.hw-art) { aspect-ratio: 21 / 9; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hw-btn, .hw-stat, .hw-stat::before, .hw-trend, .hw-spec-card, .hw-jump a, .hw-row td, .hw-spark, .hw-delta, .hw-meta a, .hw-notes-foot a { transition: none; }

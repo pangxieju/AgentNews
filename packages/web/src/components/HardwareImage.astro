@@ -1,0 +1,234 @@
+---
+interface Props {
+  id: string;
+  kind: 'accelerator' | 'laptop' | 'memory' | 'storage';
+  name: string;
+  vendor: string;
+  variant?: 'thumb' | 'card' | 'hero';
+  type?: string | null;
+  formFactor?: string | null;
+  size?: number;
+}
+const { id, kind, name, vendor, variant = 'thumb', type = null, formFactor = null, size = 34 } = Astro.props;
+const VENDOR_TINT: Record<string, string> = {
+  NVIDIA: '#3f7d3a',
+  AMD: '#b3402a',
+  Intel: '#3a6ea5',
+  Google: '#3f6dc4',
+  Apple: '#6b6f76',
+  Samsung: '#3a5bbf',
+  Crucial: '#6a5acd',
+  'Western Digital': '#3f3f46',
+  Seagate: '#3f6b5a',
+  'SK hynix': '#b3402a',
+  Micron: '#3a6ea5',
+  Microsoft: '#3a6ea5',
+  ASUS: '#3a3f47',
+  Razer: '#2f9e44',
+};
+const tint = VENDOR_TINT[vendor] ?? '#8a97a6';
+const isHbm = /hbm/i.test(type ?? '');
+const isGddr = /gddr/i.test(type ?? '');
+const isHdd = /hdd|3\.5/i.test(formFactor ?? '');
+const fingers = Array.from({ length: 13 }, (_, i) => 30 + i * 9);
+const dimmContacts = Array.from({ length: 20 }, (_, i) => 18 + i * 6.2);
+const hbmLayers = Array.from({ length: 6 }, (_, i) => 70 - i * 6);
+const keys = Array.from({ length: 3 }, (_, row) =>
+  Array.from({ length: 11 }, (_, col) => ({ x: 40 + col * 6.6, y: 83 + row * 4.2 })),
+);
+const label = `${name} · ${vendor}`;
+---
+<span
+  class={`hw-art hw-art-${variant} hw-art-${kind}${isHbm ? ' is-hbm' : ''}${isGddr ? ' is-gddr' : ''}${isHdd ? ' is-hdd' : ''}`}
+  style={`--hw-art-tint:${tint};--hw-art-size:${size}px`}
+  role="img"
+  aria-label={variant === 'hero' ? label : ''}
+  aria-hidden={variant === 'hero' ? undefined : 'true'}
+>
+  <span class="hw-art-svg">
+    <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <ellipse class="art-shadow" cx="80" cy="106" rx="50" ry="5" />
+      {kind === 'accelerator' && (
+        <g>
+          <rect class="art-pcb" x="16" y="62" width="128" height="30" rx="3" />
+          <g class="art-gold">
+            {fingers.map((x) => <rect x={x} y="88" width="4.5" height="8" rx="1" />)}
+          </g>
+          <rect class="art-nvlink" x="44" y="23" width="20" height="6" rx="1.5" />
+          <rect class="art-nvlink" x="96" y="23" width="20" height="6" rx="1.5" />
+          <rect class="art-shell" x="22" y="29" width="116" height="36" rx="6" />
+          <g class="art-fins">
+            {Array.from({ length: 9 }, (_, i) => (
+              <line x1={28 + i * 13} y1="31" x2={28 + i * 13} y2="63" />
+            ))}
+          </g>
+          <g class="art-fan" transform="translate(52,47)">
+            <circle r="13" class="art-fan-ring" />
+            {Array.from({ length: 7 }, (_, i) => (
+              <path d="M0-11 C4.5-6 4.5-2 0 0 C-4.5-2 -4.5-6 0-11Z" transform={`rotate(${i * (360 / 7)})`} />
+            ))}
+            <circle r="3" class="art-fan-hub" />
+          </g>
+          <g class="art-fan" transform="translate(108,47)">
+            <circle r="13" class="art-fan-ring" />
+            {Array.from({ length: 7 }, (_, i) => (
+              <path d="M0-11 C4.5-6 4.5-2 0 0 C-4.5-2 -4.5-6 0-11Z" transform={`rotate(${i * (360 / 7)})`} />
+            ))}
+            <circle r="3" class="art-fan-hub" />
+          </g>
+          <rect class="art-shell-2" x="126" y="35" width="14" height="11" rx="2" />
+          <rect class="art-badge" x="26" y="70" width="34" height="9" rx="2" />
+          <rect class="art-led" x="136" y="70" width="4" height="4" rx="1" />
+        </g>
+      )}
+      {kind === 'laptop' && (
+        <g>
+          <rect class="art-shell" x="34" y="16" width="92" height="62" rx="5" />
+          <rect class="art-screen" x="40" y="23" width="80" height="48" rx="2" />
+          <rect class="art-screen-glow" x="40" y="23" width="80" height="48" rx="2" />
+          <circle class="art-cam" cx="80" cy="19.5" r="1.2" />
+          <rect class="art-shell-2" x="22" y="78" width="116" height="10" rx="3" />
+          <g class="art-keys">
+            {keys.flat().map((k) => <rect x={k.x} y={k.y} width="4.6" height="2.6" rx="0.7" />)}
+          </g>
+          <rect class="art-trackpad" x="66" y="83" width="28" height="2.6" rx="1.3" />
+          <rect class="art-hinge" x="58" y="74" width="44" height="3" rx="1.5" />
+          <rect class="art-port" x="24" y="81" width="5" height="3" rx="1" />
+          <rect class="art-port" x="131" y="81" width="5" height="3" rx="1" />
+        </g>
+      )}
+      {kind === 'memory' && !isHbm && (
+        <g>
+          {isGddr ? (
+            <g>
+              <rect class="art-chip-body" x="44" y="34" width="72" height="52" rx="4" />
+              <g class="art-pins">
+                {Array.from({ length: 9 }, (_, i) => (
+                  <g>
+                    <rect x={48 + i * 7.6} y="37" width="3.4" height="4" rx="1" />
+                    <rect x={48 + i * 7.6} y="79" width="3.4" height="4" rx="1" />
+                  </g>
+                ))}
+              </g>
+              <rect class="art-die" x="58" y="46" width="44" height="28" rx="2" />
+              <rect class="art-die-inner" x="64" y="51" width="32" height="18" rx="1.5" />
+            </g>
+          ) : (
+            <g>
+              <rect class="art-pcb" x="14" y="42" width="132" height="38" rx="2" />
+              <g class="art-gold">
+                {dimmContacts.map((x) => <rect x={x} y="74" width="4" height="9" rx="0.8" />)}
+              </g>
+              <g class="art-chip">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <rect x={52 + i * 11} y="48" width="9" height="18" rx="1.2" />
+                ))}
+              </g>
+              <rect class="art-sticker" x="18" y="48" width="28" height="18" rx="1.5" />
+              <rect class="art-notch" x="80" y="74" width="4" height="9" rx="1" />
+            </g>
+          )}
+        </g>
+      )}
+      {kind === 'memory' && isHbm && (
+        <g>
+          <rect class="art-pcb" x="28" y="78" width="104" height="10" rx="2" />
+          {hbmLayers.map((y, i) => (
+            <g>
+              <rect class="art-hbm-layer" x={38 + (i % 3) * 1.5} y={y} width={84 - (i % 2) * 3} height="5.4" rx="1.2" />
+              <line class="art-tsv" x1="52" y1={y} x2="52" y2={y + 5.4} />
+              <line class="art-tsv" x1="80" y1={y} x2="80" y2={y + 5.4} />
+              <line class="art-tsv" x1="108" y1={y} x2="108" y2={y + 5.4} />
+            </g>
+          ))}
+          <rect class="art-badge" x="62" y="88" width="36" height="7" rx="2" />
+        </g>
+      )}
+      {kind === 'storage' && !isHdd && (
+        <g>
+          <rect class="art-pcb" x="22" y="47" width="116" height="26" rx="2" />
+          <rect class="art-gold" x="22" y="49" width="14" height="22" rx="1" />
+          <rect class="art-chip" x="50" y="52" width="28" height="16" rx="1.4" />
+          <rect class="art-chip" x="83" y="52" width="28" height="16" rx="1.4" />
+          <rect class="art-chip-2" x="115" y="55" width="11" height="10" rx="1" />
+          <circle class="art-hole" cx="131" cy="60" r="2.6" />
+          <rect class="art-sticker" x="50" y="69" width="22" height="4" rx="1" />
+        </g>
+      )}
+      {kind === 'storage' && isHdd && (
+        <g>
+          <rect class="art-shell" x="34" y="26" width="92" height="72" rx="4" />
+          <circle class="art-platter" cx="74" cy="60" r="25" />
+          <circle class="art-platter-ring" cx="74" cy="60" r="17" />
+          <circle class="art-platter-hub" cx="74" cy="60" r="6" />
+          <path class="art-arm" d="M108 34 L90 56" />
+          <circle class="art-arm-pivot" cx="108" cy="34" r="3" />
+          <rect class="art-chip-2" x="96" y="78" width="20" height="12" rx="1.4" />
+          <g class="art-screws">
+            {[[42, 34], [118, 34], [42, 90], [118, 90]].map(([cx, cy]) => (
+              <circle cx={cx} cy={cy} r="1.6" />
+            ))}
+          </g>
+        </g>
+      )}
+    </svg>
+  </span>
+  {variant === 'hero' && <span class="hw-art-hero-label" aria-hidden="true">{vendor}</span>}
+</span>
+<style>
+.hw-art {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  background:
+    radial-gradient(120% 100% at 28% 0%, color-mix(in srgb, var(--hw-art-tint, #8a97a6) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--paper-2), var(--paper-3));
+}
+.hw-art-thumb { width: var(--hw-art-size, 34px); height: var(--hw-art-size, 34px); border-radius: 9px; }
+.hw-art-thumb .hw-art-svg { padding: 2px; }
+.hw-art-card { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r); }
+.hw-art-hero { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-lg); box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent), 0 16px 36px -28px color-mix(in srgb, var(--ink) 18%, transparent); }
+.hw-art-hero .hw-art-svg svg { transform: scale(1.15); transform-origin: 50% 50%; }
+.hw-art-hero-label { position: absolute; right: 14px; top: 12px; color: var(--ink-3); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.hw-art-svg { position: absolute; inset: 0; display: block; }
+.hw-art-svg svg { display: block; width: 100%; height: 100%; }
+.art-shadow { fill: rgba(12, 17, 23, .12); }
+.art-pcb { fill: #242b33; }
+.art-shell { fill: #e9e4dc; stroke: #cfc7bb; stroke-width: .8; }
+.art-shell-2 { fill: #b6afa4; }
+.art-gold { fill: #d7b35b; }
+.art-nvlink { fill: #3e4a56; }
+.art-fins line { stroke: rgba(54, 62, 70, .38); stroke-width: .8; }
+.art-fan-ring { fill: #333b44; stroke: #4a545e; stroke-width: .8; }
+.art-fan path { fill: #59636d; }
+.art-fan-hub { fill: #c9c3b9; }
+.art-badge { fill: color-mix(in srgb, var(--hw-art-tint, #8a97a6) 42%, #e9e4dc); }
+.art-led { fill: #4dbf7a; }
+.art-screen { fill: #1b2128; }
+.art-screen-glow { fill: color-mix(in srgb, var(--hw-art-tint, #8a97a6) 34%, transparent); }
+.art-cam { fill: #6b747d; }
+.art-keys rect { fill: #8b857b; }
+.art-trackpad { fill: #d3cec5; }
+.art-hinge { fill: #9a938a; }
+.art-port { fill: #6b747d; }
+.art-chip rect, .art-chip { fill: #414a53; stroke: #5a636c; stroke-width: .5; }
+.art-sticker { fill: color-mix(in srgb, var(--hw-art-tint, #8a97a6) 30%, #e9e4dc); }
+.art-notch { fill: #242b33; }
+.art-chip-body { fill: #2c343c; }
+.art-pins rect { fill: #d7b35b; }
+.art-die { fill: color-mix(in srgb, var(--hw-art-tint, #8a97a6) 44%, #59626b); }
+.art-die-inner { fill: color-mix(in srgb, var(--hw-art-tint, #8a97a6) 62%, #7a838c); }
+.art-hbm-layer { fill: #3b444d; stroke: #59626b; stroke-width: .5; }
+.art-tsv { stroke: rgba(215, 179, 91, .8); stroke-width: .6; }
+.art-chip-2 { fill: #4d565f; }
+.art-hole { fill: #e9e4dc; stroke: #cfc7bb; }
+.art-platter { fill: #cfc7bb; stroke: #a89f93; }
+.art-platter-ring { fill: none; stroke: rgba(90, 99, 108, .4); stroke-width: .8; }
+.art-platter-hub { fill: #3b444d; }
+.art-arm { stroke: #8b857b; stroke-width: 2.4; stroke-linecap: round; }
+.art-arm-pivot { fill: #59626b; }
+.art-screws circle { fill: #7c858e; }
+</style>
