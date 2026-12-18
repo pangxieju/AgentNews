@@ -9,8 +9,14 @@
       "type": "HBM3E",
       "capacityGb": 36,
       "bandwidthGbs": 1200,
-      "useCase": { "zh": "AI 训练 / 推理加速卡", "en": "AI training & inference accelerators" },
-      "note": { "zh": "8–12 层堆叠，9.6 Gbps/pin；Blackwell Ultra、MI350X 等采用", "en": "8–12-high stack, 9.6 Gbps/pin; used by Blackwell Ultra, MI350X" }
+      "useCase": {
+        "zh": "AI 训练 / 推理加速卡",
+        "en": "AI training & inference accelerators"
+      },
+      "note": {
+        "zh": "8–12 层堆叠，9.6 Gbps/pin；Blackwell Ultra、MI350X 等采用",
+        "en": "8–12-high stack, 9.6 Gbps/pin; used by Blackwell Ultra, MI350X"
+      }
     },
     {
       "id": "hbm3-24gb",
@@ -19,8 +25,14 @@
       "type": "HBM3",
       "capacityGb": 24,
       "bandwidthGbs": 819,
-      "useCase": { "zh": "H100 / H200 / MI300X", "en": "H100 / H200 / MI300X" },
-      "note": { "zh": "6.4 Gbps/pin，1024-bit 接口", "en": "6.4 Gbps/pin over a 1024-bit interface" }
+      "useCase": {
+        "zh": "H100 / H200 / MI300X",
+        "en": "H100 / H200 / MI300X"
+      },
+      "note": {
+        "zh": "6.4 Gbps/pin，1024-bit 接口",
+        "en": "6.4 Gbps/pin over a 1024-bit interface"
+      }
     },
     {
       "id": "gddr7-32gb",
@@ -29,8 +41,14 @@
       "type": "GDDR7",
       "capacityGb": 32,
       "bandwidthGbs": 1792,
-      "useCase": { "zh": "消费级 / 工作站加速卡", "en": "Consumer & workstation GPUs" },
-      "note": { "zh": "28 Gbps，512-bit 位宽；RTX 5090、RTX PRO 6000 采用", "en": "28 Gbps on a 512-bit bus; used by RTX 5090, RTX PRO 6000" }
+      "useCase": {
+        "zh": "消费级 / 工作站加速卡",
+        "en": "Consumer & workstation GPUs"
+      },
+      "note": {
+        "zh": "28 Gbps，512-bit 位宽；RTX 5090、RTX PRO 6000 采用",
+        "en": "28 Gbps on a 512-bit bus; used by RTX 5090, RTX PRO 6000"
+      }
     },
     {
       "id": "ddr5-rdimm-128gb",
@@ -39,8 +57,14 @@
       "type": "DDR5 RDIMM",
       "capacityGb": 128,
       "bandwidthGbs": 51.2,
-      "useCase": { "zh": "服务器内存 / 数据预处理", "en": "Server RAM & data preprocessing" },
-      "note": { "zh": "6400 MT/s 单条理论带宽，支持 ECC", "en": "6400 MT/s per-module theoretical bandwidth, ECC" }
+      "useCase": {
+        "zh": "服务器内存 / 数据预处理",
+        "en": "Server RAM & data preprocessing"
+      },
+      "note": {
+        "zh": "6400 MT/s 单条理论带宽，支持 ECC",
+        "en": "6400 MT/s per-module theoretical bandwidth, ECC"
+      }
     },
     {
       "id": "lpddr5x-64gb",
@@ -49,8 +73,14 @@
       "type": "LPDDR5X",
       "capacityGb": 64,
       "bandwidthGbs": 68.3,
-      "useCase": { "zh": "AI PC / 笔记本统一内存", "en": "AI PC & laptop unified memory" },
-      "note": { "zh": "8533 MT/s，64-bit 位宽；低功耗封装", "en": "8533 MT/s over 64-bit; low-power packaging" }
+      "useCase": {
+        "zh": "AI PC / 笔记本统一内存",
+        "en": "AI PC & laptop unified memory"
+      },
+      "note": {
+        "zh": "8533 MT/s，64-bit 位宽；低功耗封装",
+        "en": "8533 MT/s over 64-bit; low-power packaging"
+      }
     }
   ],
   "storage": [
@@ -64,7 +94,10 @@
       "seqReadMbs": 14800,
       "seqWriteMbs": 13400,
       "enduranceTbw": 1200,
-      "useCase": { "zh": "本地模型权重 / 数据集高速盘", "en": "Local model weights & datasets" }
+      "useCase": {
+        "zh": "本地模型权重 / 数据集高速盘",
+        "en": "Local model weights & datasets"
+      }
     },
     {
       "id": "crucial-t705-2tb",
@@ -76,7 +109,10 @@
       "seqReadMbs": 14500,
       "seqWriteMbs": 12700,
       "enduranceTbw": 1200,
-      "useCase": { "zh": "本地模型权重 / 数据集高速盘", "en": "Local model weights & datasets" }
+      "useCase": {
+        "zh": "本地模型权重 / 数据集高速盘",
+        "en": "Local model weights & datasets"
+      }
     },
     {
       "id": "samsung-990-pro-2tb",
@@ -88,7 +124,10 @@
       "seqReadMbs": 7450,
       "seqWriteMbs": 6900,
       "enduranceTbw": 1200,
-      "useCase": { "zh": "主流 AI PC 系统盘", "en": "Mainstream AI PC system drive" }
+      "useCase": {
+        "zh": "主流 AI PC 系统盘",
+        "en": "Mainstream AI PC system drive"
+      }
     },
     {
       "id": "wd-sn850x-2tb",
@@ -100,7 +139,10 @@
       "seqReadMbs": 7300,
       "seqWriteMbs": 6600,
       "enduranceTbw": 1200,
-      "useCase": { "zh": "主流 AI PC 系统盘", "en": "Mainstream AI PC system drive" }
+      "useCase": {
+        "zh": "主流 AI PC 系统盘",
+        "en": "Mainstream AI PC system drive"
+      }
     },
     {
       "id": "seagate-exos-x24-24tb",
@@ -112,54 +154,84 @@
       "seqReadMbs": 285,
       "seqWriteMbs": 285,
       "enduranceTbw": null,
-      "useCase": { "zh": "冷数据 / 数据集归档", "en": "Cold data & dataset archive" }
+      "useCase": {
+        "zh": "冷数据 / 数据集归档",
+        "en": "Cold data & dataset archive"
+      }
     }
   ],
   "laptops": [
     {
-      "id": "macbook-pro-16-m4-max",
-      "name": "MacBook Pro 16\" (M4 Max)",
+      "id": "macbook-pro-14-m6",
+      "name": "MacBook Pro 14\" (M6)",
       "vendor": "Apple",
-      "gpu": "Apple M4 Max 40-core",
+      "gpu": "Apple M6 12-core",
       "gpuMemoryGb": null,
-      "npuTops": 38,
+      "npuTops": null,
+      "memoryGb": 32,
+      "memoryType": "Unified LPDDR5X",
+      "storageTb": 4,
+      "weightKg": 1.54,
+      "priceFromUsd": 1999,
+      "releaseYear": 2026,
+      "note": {
+        "zh": "2nm；170 GB/s 内存带宽；双 16 核 Neural Engine；1TB 起步存储",
+        "en": "2nm; 170 GB/s memory bandwidth; dual 16-core Neural Engine; 1TB base storage"
+      }
+    },
+    {
+      "id": "macbook-pro-14-m5-pro",
+      "name": "MacBook Pro 14\" (M5 Pro)",
+      "vendor": "Apple",
+      "gpu": "Apple M5 Pro 20-core",
+      "gpuMemoryGb": null,
+      "npuTops": 42,
+      "memoryGb": 64,
+      "memoryType": "Unified LPDDR5X",
+      "storageTb": 4,
+      "weightKg": 1.54,
+      "priceFromUsd": 2499,
+      "releaseYear": 2026,
+      "note": {
+        "zh": "307 GB/s 内存带宽；最高 64GB 统一内存；Thunderbolt 5",
+        "en": "307 GB/s memory bandwidth; up to 64GB unified memory; Thunderbolt 5"
+      }
+    },
+    {
+      "id": "macbook-pro-16-m5-max",
+      "name": "MacBook Pro 16\" (M5 Max)",
+      "vendor": "Apple",
+      "gpu": "Apple M5 Max 40-core",
+      "gpuMemoryGb": null,
+      "npuTops": 42,
       "memoryGb": 128,
       "memoryType": "Unified LPDDR5X",
       "storageTb": 8,
-      "weightKg": 2.14,
-      "priceFromUsd": 3499,
-      "releaseYear": 2024,
-      "note": { "zh": "546 GB/s 内存带宽；最高 128GB 统一内存", "en": "546 GB/s memory bandwidth; up to 128GB unified memory" }
+      "weightKg": 2.13,
+      "priceFromUsd": 4399,
+      "releaseYear": 2026,
+      "note": {
+        "zh": "614 GB/s 内存带宽；最高 128GB 统一内存；Thunderbolt 5",
+        "en": "614 GB/s memory bandwidth; up to 128GB unified memory; Thunderbolt 5"
+      }
     },
     {
-      "id": "macbook-pro-14-m4-max",
-      "name": "MacBook Pro 14\" (M4 Max)",
+      "id": "macbook-air-13-m5",
+      "name": "MacBook Air 13\" (M5)",
       "vendor": "Apple",
-      "gpu": "Apple M4 Max 40-core",
+      "gpu": "Apple M5 10-core",
       "gpuMemoryGb": null,
-      "npuTops": 38,
-      "memoryGb": 128,
-      "memoryType": "Unified LPDDR5X",
-      "storageTb": 8,
-      "weightKg": 1.62,
-      "priceFromUsd": 3199,
-      "releaseYear": 2024,
-      "note": { "zh": "546 GB/s 内存带宽；最高 128GB 统一内存", "en": "546 GB/s memory bandwidth; up to 128GB unified memory" }
-    },
-    {
-      "id": "macbook-air-13-m4",
-      "name": "MacBook Air 13\" (M4)",
-      "vendor": "Apple",
-      "gpu": "Apple M4 10-core",
-      "gpuMemoryGb": null,
-      "npuTops": 38,
+      "npuTops": 42,
       "memoryGb": 32,
       "memoryType": "Unified LPDDR5X",
       "storageTb": 2,
       "weightKg": 1.24,
-      "priceFromUsd": 999,
-      "releaseYear": 2025,
-      "note": { "zh": "120 GB/s 内存带宽；无风扇设计", "en": "120 GB/s memory bandwidth; fanless" }
+      "priceFromUsd": 1299,
+      "releaseYear": 2026,
+      "note": {
+        "zh": "153.6 GB/s 内存带宽；512GB 起步存储",
+        "en": "153.6 GB/s memory bandwidth; 512GB base storage"
+      }
     },
     {
       "id": "surface-laptop-7-13",
@@ -174,7 +246,10 @@
       "weightKg": 1.34,
       "priceFromUsd": 999,
       "releaseYear": 2024,
-      "note": { "zh": "Copilot+ PC；Snapdragon X Elite / X Plus，NPU 45 TOPS", "en": "Copilot+ PC; Snapdragon X Elite / X Plus, 45 TOPS NPU" }
+      "note": {
+        "zh": "Copilot+ PC；Snapdragon X Elite / X Plus，NPU 45 TOPS",
+        "en": "Copilot+ PC; Snapdragon X Elite / X Plus, 45 TOPS NPU"
+      }
     },
     {
       "id": "rog-flow-z13-2025",
@@ -189,7 +264,10 @@
       "weightKg": 1.2,
       "priceFromUsd": null,
       "releaseYear": 2025,
-      "note": { "zh": "Ryzen AI Max+ 395；最高 128GB 统一内存，二合一平板", "en": "Ryzen AI Max+ 395; up to 128GB unified memory, 2-in-1 tablet" }
+      "note": {
+        "zh": "Ryzen AI Max+ 395；最高 128GB 统一内存，二合一平板",
+        "en": "Ryzen AI Max+ 395; up to 128GB unified memory, 2-in-1 tablet"
+      }
     },
     {
       "id": "razer-blade-16-2025",
@@ -204,7 +282,10 @@
       "weightKg": 2.14,
       "priceFromUsd": 4499,
       "releaseYear": 2025,
-      "note": { "zh": "24GB GDDR7；整机 AI 算力 1824 TOPS", "en": "24GB GDDR7; 1824 TOPS total AI compute" }
+      "note": {
+        "zh": "24GB GDDR7；整机 AI 算力 1824 TOPS",
+        "en": "24GB GDDR7; 1824 TOPS total AI compute"
+      }
     }
   ],
   "accelerators": [
@@ -219,7 +300,10 @@
       "fp16Tflops": null,
       "tdpW": 600,
       "releaseYear": 2024,
-      "note": { "zh": "128GB HBM2E，3.7 TB/s 带宽，BF16 1835 TFLOPS", "en": "128GB HBM2E, 3.7 TB/s bandwidth, 1835 BF16 TFLOPS" }
+      "note": {
+        "zh": "128GB HBM2E，3.7 TB/s 带宽，BF16 1835 TFLOPS",
+        "en": "128GB HBM2E, 3.7 TB/s bandwidth, 1835 BF16 TFLOPS"
+      }
     },
     {
       "id": "google-tpu-v6e",
@@ -232,20 +316,74 @@
       "fp16Tflops": 918,
       "tdpW": null,
       "releaseYear": 2024,
-      "note": { "zh": "单芯片 32GB HBM，BF16 918 TFLOPS，Google Cloud 自研", "en": "32GB HBM per chip, 918 BF16 TFLOPS, Google Cloud custom silicon" }
+      "note": {
+        "zh": "单芯片 32GB HBM，BF16 918 TFLOPS，Google Cloud 自研",
+        "en": "32GB HBM per chip, 918 BF16 TFLOPS, Google Cloud custom silicon"
+      }
     },
     {
-      "id": "apple-m4-max",
-      "name": "M4 Max",
+      "id": "apple-m5",
+      "name": "M5",
+      "vendor": "Apple",
+      "category": "workstation",
+      "memoryGb": 32,
+      "memoryType": "Unified LPDDR5X",
+      "memoryBandwidthGbs": 154,
+      "fp16Tflops": null,
+      "tdpW": null,
+      "releaseYear": 2025,
+      "note": {
+        "zh": "10 核 CPU + 10 核 GPU，16 核 Neural Engine 42 TOPS，最高 32GB 统一内存",
+        "en": "10-core CPU + 10-core GPU, 16-core Neural Engine 42 TOPS, up to 32GB unified memory"
+      }
+    },
+    {
+      "id": "apple-m6",
+      "name": "M6",
+      "vendor": "Apple",
+      "category": "workstation",
+      "memoryGb": 32,
+      "memoryType": "Unified LPDDR5X",
+      "memoryBandwidthGbs": 170,
+      "fp16Tflops": null,
+      "tdpW": null,
+      "releaseYear": 2026,
+      "note": {
+        "zh": "2nm；12 核 CPU + 12 核 GPU，双 16 核 Neural Engine，最高 32GB 统一内存",
+        "en": "2nm; 12-core CPU + 12-core GPU, dual 16-core Neural Engine, up to 32GB unified memory"
+      }
+    },
+    {
+      "id": "apple-m5-max",
+      "name": "M5 Max",
       "vendor": "Apple",
       "category": "workstation",
       "memoryGb": 128,
       "memoryType": "Unified LPDDR5X",
-      "memoryBandwidthGbs": 546,
+      "memoryBandwidthGbs": 614,
       "fp16Tflops": null,
       "tdpW": null,
-      "releaseYear": 2024,
-      "note": { "zh": "最高 128GB 统一内存，16 核 Neural Engine 38 TOPS", "en": "Up to 128GB unified memory, 16-core Neural Engine 38 TOPS" }
+      "releaseYear": 2026,
+      "note": {
+        "zh": "18 核 CPU + 40 核 GPU，最高 128GB 统一内存，614 GB/s 带宽",
+        "en": "18-core CPU + 40-core GPU, up to 128GB unified memory, 614 GB/s bandwidth"
+      }
+    },
+    {
+      "id": "apple-m5-ultra",
+      "name": "M5 Ultra",
+      "vendor": "Apple",
+      "category": "workstation",
+      "memoryGb": 512,
+      "memoryType": "Unified LPDDR5X",
+      "memoryBandwidthGbs": 1200,
+      "fp16Tflops": null,
+      "tdpW": null,
+      "releaseYear": 2026,
+      "note": {
+        "zh": "四 die UltraFusion，最高 36 核 CPU + 80 核 GPU，512GB 统一内存，1.2 TB/s 带宽",
+        "en": "Quad-die UltraFusion, up to 36-core CPU + 80-core GPU, 512GB unified memory, 1.2 TB/s bandwidth"
+      }
     }
   ]
 }

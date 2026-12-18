@@ -179,8 +179,8 @@ const lede = accel
         : `显存 ${accel.spec.memoryGb ?? '—'}GB ${accel.spec.memoryType ?? ''} · 带宽 ${fmtGbs(accel.spec.memoryBandwidthGbs)}。参考规格，不在每日云租赁行情跟踪范围内。`
   : laptop
     ? en
-      ? `${laptop.gpu} · up to ${laptop.memoryGb ?? '—'}GB ${laptop.memoryType} · ${laptop.npuTops ?? '—'} TOPS NPU. Reference specs and official starting price.`
-      : `${laptop.gpu} · 最高 ${laptop.memoryGb ?? '—'}GB ${laptop.memoryType} · NPU ${laptop.npuTops ?? '—'} TOPS。参考规格与官方起售价。`
+      ? `${laptop.gpu} · up to ${laptop.memoryGb ?? '—'}GB ${laptop.memoryType}${laptop.npuTops != null ? ` · ${laptop.npuTops} TOPS NPU` : ''}. Reference specs and official starting price.`
+      : `${laptop.gpu} · 最高 ${laptop.memoryGb ?? '—'}GB ${laptop.memoryType}${laptop.npuTops != null ? ` · NPU ${laptop.npuTops} TOPS` : ''}。参考规格与官方起售价。`
     : memory
       ? en
         ? `${memory.capacityGb ?? '—'}GB ${memory.type} · ${fmtGbs(memory.bandwidthGbs)} bandwidth. Reference capacity and bandwidth spec.`
