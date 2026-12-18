@@ -22,6 +22,7 @@ const models = (hardware?.models ?? []).filter(
   (m): m is HardwareModelSnapshot & { quote: HardwareQuote } => m.quote != null,
 );
 const totalSamples = models.reduce((s, m) => s + m.quote.count, 0);
+const hasHistory = history.length >= 2;
 const fmtRate = (v: number | null | undefined): string =>
   v == null ? '—' : `$${v >= 1 ? v.toFixed(2) : v.toFixed(3)}`;
 const fmtPct = (v: number | null | undefined): string => {
@@ -52,9 +53,10 @@ function changeFor(id: string, days: number): Change | null {
   if (to == null || from == null || from <= 0) return null;
   return { abs: to - from, pct: (to - from) / from, from, to };
 }
-function changeClass(pct: number | null): string {
-  if (pct == null || Math.abs(pct) < 0.0005) return 'same';
-  return pct > 0 ? 'up' : 'down';
+function deltaClass(pct: number | null): string {
+  if (pct == null) return 'hw-delta is-empty';
+  if (Math.abs(pct) < 0.0005) return 'hw-delta is-flat';
+  return `hw-delta ${pct > 0 ? 'is-up' : 'is-down'}`;
 }
 function changeLabel(pct: number | null): string {
   if (pct == null) return '—';
@@ -63,7 +65,8 @@ function changeLabel(pct: number | null): string {
 }
 function changeTitle(c: Change | null): string | undefined {
   if (!c) return undefined;
-  return `${c.abs > 0 ? '+' : ''}$${c.abs.toFixed(3)}`;
+  const sign = c.abs > 0 ? '+' : c.abs < 0 ? '-' : '';
+  return `${sign}$${Math.abs(c.abs).toFixed(3)}`;
 }
 type SeriesPoint = { date: string; price: number };
 function seriesFor(id: string): SeriesPoint[] {
@@ -88,6 +91,11 @@ function sparkPoints(points: SeriesPoint[]): string {
     })
     .join(' ');
 }
+function sparkArea(points: SeriesPoint[]): string {
+  const line = sparkPoints(points);
+  if (!line) return '';
+  return `M0,30 L${line.replace(/ /g, ' L')} L100,30 Z`;
+}
 const movers = models
   .map((m) => ({ m, c: changeFor(m.id, 1) }))
   .filter((x): x is { m: HardwareModelSnapshot & { quote: HardwareQuote }; c: Change } => x.c != null);
@@ -102,265 +110,452 @@ const title = en ? 'AI hardware prices' : 'AI 硬件价格行情';
 const description = en
   ? `Daily cloud GPU rental prices for AI accelerators: H100, H200, B200, RTX 5090 and more, with 1/7/30-day change. Data through ${date}.`
   : `AI 加速卡每日云端租赁价格：H100、H200、B200、RTX 5090 等，附 1/7/30 日涨跌。数据截至 ${date}。`;
+const noBaseline = en ? 'Awaiting 2nd snapshot' : '等待次日快照';
+const noRise = hasHistory ? (en ? 'No rise today' : '今日无上涨') : noBaseline;
+const noDrop = hasHistory ? (en ? 'No drop today' : '今日无下跌') : noBaseline;
+const noH100Baseline = hasHistory ? (en ? 'No 1d baseline' : '暂无 1 日基准') : noBaseline;
+type StatDelta = { pct: number; title?: string; note?: string };
+type Stat = { label: string; value: string; delta?: StatDelta; fallback?: string };
+const stats: Stat[] = [
+  {
+    label: en ? 'Models tracked' : '跟踪型号',
+    value: String(models.length),
+    fallback: `${totalSamples} ${en ? 'offers' : '条报价'}`,
+  },
+  {
+    label: en ? 'H100 SXM · median' : 'H100 SXM · 中位价',
+    value: h100 ? `${fmtRate(h100.quote.median)}/h` : '—',
+    delta: h100Change ? { pct: h100Change.pct, title: changeTitle(h100Change), note: '1d' } : undefined,
+    fallback: noH100Baseline,
+  },
+  {
+    label: en ? 'Biggest 1d rise' : '1 日最大涨幅',
+    value: topRiser ? topRiser.m.name : '—',
+    delta: topRiser
+      ? { pct: topRiser.c.pct, title: changeTitle(topRiser.c), note: `${fmtRate(topRiser.c.from)} → ${fmtRate(topRiser.c.to)}` }
+      : undefined,
+    fallback: noRise,
+  },
+  {
+    label: en ? 'Biggest 1d drop' : '1 日最大跌幅',
+    value: topFaller ? topFaller.m.name : '—',
+    delta: topFaller
+      ? { pct: topFaller.c.pct, title: changeTitle(topFaller.c), note: `${fmtRate(topFaller.c.from)} → ${fmtRate(topFaller.c.to)}` }
+      : undefined,
+    fallback: noDrop,
+  },
+];
 ---
 <Base lang={lang} pageTitle={title} description={description}>
-  <div class="page-head">
-    <div class="crumbs">
-      <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{en ? 'Hardware' : '硬件'}</span>
-    </div>
-    <span class="eyebrow">{en ? 'AI hardware prices · daily' : 'AI 硬件行情 · 每日'} · {date}</span>
-    <h1>{title}</h1>
-    <p class="lede">
-      {en
-        ? 'What AI accelerators cost to rent by the GPU-hour, and how the market moved. Median Vast.ai on-demand asks with RunPod list prices as a cross-check.'
-        : 'AI 加速卡按 GPU·小时租赁的价格与每日涨跌。主价格为 Vast.ai 按需报价中位数，RunPod 标价作参照。'}
-      {' '}
-      <a href="https://vast.ai/" target="_blank" rel="noopener">{en ? 'Vast.ai' : 'Vast.ai'}</a>
-      {' · '}
-      <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener">RunPod</a>
-    </p>
-  </div>
-  {!hardware && (
-    <div class="warn">
-      {en ? 'No hardware snapshot yet. Run ' : '暂无硬件行情快照，请先运行 '}<code translate="no">pnpm hardware:refresh</code>{en ? '.' : '。'}
-    </div>
-  )}
-  {hardware && (
-    <>
-      <section class="section">
-        <div class="stat-rail model-summary">
-          <div>
-            <span data-k>{en ? 'Models tracked' : '跟踪型号'}</span>
-            <b>{models.length}</b>
-          </div>
-          <div>
-            <span data-k>{en ? 'H100 SXM · median' : 'H100 SXM · 中位价'}</span>
-            <b>{h100 ? `${fmtRate(h100.quote.median)}/h` : '—'}</b>
-          </div>
-          <div>
-            <span data-k>{en ? 'Biggest 1d rise' : '1 日最大涨幅'}</span>
-            <b>{topRiser ? `${topRiser.m.name} ${fmtPct(topRiser.c.pct)}` : '—'}</b>
-          </div>
-          <div>
-            <span data-k>{en ? 'Biggest 1d drop' : '1 日最大跌幅'}</span>
-            <b>{topFaller ? `${topFaller.m.name} ${fmtPct(topFaller.c.pct)}` : '—'}</b>
-          </div>
+  <div class="hw">
+    <div class="page-head hw-head">
+      <div class="hw-head-top">
+        <div class="crumbs">
+          <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{en ? 'Hardware' : '硬件'}</span>
         </div>
-      </section>
-      <section class="section">
-        <div class="section-title">
-          <h2>{en ? 'Price board' : '价格榜'}</h2>
-          <span class="muted">
-            {en ? 'USD / GPU-hour · median ask' : '美元 / GPU·小时 · 报价中位数'} · {totalSamples} {en ? 'offers' : '条报价'}
+        {hardware ? (
+          <a class="hw-btn" href="/data/hardware.json" download>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M8 2.2v7.6M5.2 7.3 8 10.1l2.8-2.8M2.8 12.8h10.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {en ? 'Download JSON' : '下载 JSON'}
+          </a>
+        ) : (
+          <span class="hw-btn is-disabled" aria-disabled="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M8 2.2v7.6M5.2 7.3 8 10.1l2.8-2.8M2.8 12.8h10.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {en ? 'Download JSON' : '下载 JSON'}
           </span>
-        </div>
-        <div class="box">
-          <p class="table-hint">{en ? 'Swipe horizontally for all metrics' : '左右滑动查看完整指标'}</p>
-          <div class="table-wrap" tabindex="0">
-            <table class="hw-table">
-              <thead>
-                <tr>
-                  <th class="pos">#</th>
-                  <th>{en ? 'Accelerator' : '加速卡'}</th>
-                  <th class="num">{en ? 'Median' : '中位价'}</th>
-                  <th class="num">1d</th>
-                  <th class="num">7d</th>
-                  <th class="num hide-sm">30d</th>
-                  <th class="num hide-sm">{en ? 'Range' : '区间'}</th>
-                  <th class="num hide-sm">{en ? 'Spot' : '竞价'}</th>
-                  <th class="num hide-sm">RunPod</th>
-                  <th class="num hide-sm">{en ? 'Samples' : '样本'}</th>
-                  <th class="hide-sm">{en ? 'Trend' : '走势'}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {models.map((m, i) => {
-                  const q = m.quote;
-                  const c1 = changeFor(m.id, 1);
-                  const c7 = changeFor(m.id, 7);
-                  const c30 = changeFor(m.id, 30);
-                  const series = seriesFor(m.id);
-                  return (
-                    <tr>
-                      <td class="pos">{i + 1}</td>
-                      <td>
-                        <div class="hw-cell">
-                          <strong>{m.name}</strong>
-                          <span class="tag">{m.vendor}</span>
-                          <span class="author">
-                            {m.memoryGb ? `${m.memoryGb}GB` : ''}{' · '}{m.category}
-                          </span>
-                        </div>
-                      </td>
-                      <td class="num"><strong>{fmtRate(q.median)}</strong></td>
-                      <td class="num">
-                        <span class={changeClass(c1?.pct ?? null)} title={changeTitle(c1)}>
-                          {changeLabel(c1?.pct ?? null)}
-                        </span>
-                      </td>
-                      <td class="num">
-                        <span class={changeClass(c7?.pct ?? null)} title={changeTitle(c7)}>
-                          {changeLabel(c7?.pct ?? null)}
-                        </span>
-                      </td>
-                      <td class="num hide-sm">
-                        <span class={changeClass(c30?.pct ?? null)} title={changeTitle(c30)}>
-                          {changeLabel(c30?.pct ?? null)}
-                        </span>
-                      </td>
-                      <td class="num hide-sm" title={`p25 ${fmtRate(q.p25)} · p75 ${fmtRate(q.p75)}`}>
-                        {fmtRate(q.min)}–{fmtRate(q.max)}
-                      </td>
-                      <td class="num hide-sm" title={q.spotCount ? `${q.spotCount} ${en ? 'bids' : '条出价'}` : undefined}>
-                        {fmtRate(q.spotMedian)}
-                      </td>
-                      <td class="num hide-sm">{fmtRate(m.runpod)}</td>
-                      <td class="num hide-sm">{q.count}</td>
-                      <td class="hide-sm">
-                        {series.length >= 2 ? (
-                          <svg
-                            class="hw-spark"
-                            viewBox="0 0 100 30"
-                            preserveAspectRatio="none"
-                            role="img"
-                            aria-label={`${m.name} ${en ? 'price trend' : '价格走势'}`}
-                          >
-                            <polyline
-                              points={sparkPoints(series)}
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.5"
-                              vector-effect="non-scaling-stroke"
-                            />
-                          </svg>
-                        ) : (
-                          <span class="muted">—</span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-        {history.length < 2 && (
-          <div class="notice" style="margin-top:12px">
-            {en
-              ? 'This is the first daily snapshot. 1d / 7d / 30d change and trend lines appear once more days are collected — missing history is shown as —, never a fake 0.'
-              : '这是第一天的行情快照。1/7/30 日涨跌与走势会在积累更多天后出现 —— 历史不足显示「—」，不伪造 0。'}
-          </div>
         )}
-      </section>
-      {trendModels.length > 0 && (
+      </div>
+      <span class="eyebrow">{en ? 'AI hardware prices · daily' : 'AI 硬件行情 · 每日'} · {date}</span>
+      <h1>{title}</h1>
+      <p class="lede">
+        {en
+          ? 'What AI accelerators cost to rent by the GPU-hour, and how the market moved. Median Vast.ai on-demand asks with RunPod list prices as a cross-check.'
+          : 'AI 加速卡按 GPU·小时租赁的价格与每日涨跌。主价格为 Vast.ai 按需报价中位数，RunPod 标价作参照。'}
+      </p>
+      <div class="hw-meta">
+        <span>{en ? 'Sources' : '数据源'}</span>
+        <a href="https://vast.ai/" target="_blank" rel="noopener">Vast.ai</a>
+        <span class="hw-meta-sep" aria-hidden="true">·</span>
+        <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener">RunPod</a>
+        <span class="hw-meta-sep" aria-hidden="true">·</span>
+        <span>{en ? 'USD / GPU-hour' : '美元 / GPU·小时'}</span>
+      </div>
+    </div>
+    {!hardware && (
+      <div class="hw-empty hw-empty-page" role="status">
+        <span class="hw-empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="4" y="4" width="8" height="8" rx="1.2" />
+            <path d="M6.2 1.8v2.2M9.8 1.8v2.2M6.2 12v2.2M9.8 12v2.2M1.8 6.2H4M1.8 9.8H4M12 6.2h2.2M12 9.8h2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <div class="hw-empty-body">
+          <strong>{en ? 'No hardware snapshot yet' : '暂无硬件行情快照'}</strong>
+          <p>
+            {en ? 'Run ' : '请先运行 '}<code translate="no">pnpm hardware:refresh</code>{en ? ' to collect the first daily snapshot.' : ' 采集第一份日快照。'}
+          </p>
+        </div>
+      </div>
+    )}
+    {hardware && (
+      <>
         <section class="section">
-          <div class="section-title">
-            <h2>{en ? '30-day trend' : '30 日走势'}</h2>
-            <span class="muted">{en ? 'Median ask · USD / GPU-hour' : '报价中位数 · 美元 / GPU·小时'}</span>
-          </div>
-          <div class="hw-trends">
-            {trendModels.map((m) => {
-              const pts = seriesFor(m.id);
-              const vals = pts.map((p) => p.price);
-              const lo = Math.min(...vals);
-              const hi = Math.max(...vals);
-              return (
-                <div class="box hw-trend">
-                  <div class="box-header">
-                    <span>{m.name}</span>
-                    <span class="mono subtle">{fmtRate(m.quote.median)}/h</span>
-                  </div>
-                  <div class="box-body">
-                    <svg
-                      class="hw-spark hw-spark-lg"
-                      viewBox="0 0 100 30"
-                      preserveAspectRatio="none"
-                      role="img"
-                      aria-label={`${m.name} ${en ? 'price trend' : '价格走势'}`}
-                    >
-                      <polyline
-                        points={sparkPoints(pts)}
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.5"
-                        vector-effect="non-scaling-stroke"
-                      />
-                    </svg>
-                    <div class="hw-spark-meta">
-                      <span>{fmtDate(pts[0]?.date ?? '')}</span>
-                      <span>{fmtRate(lo)} – {fmtRate(hi)}</span>
-                      <span>{fmtDate(pts[pts.length - 1]?.date ?? '')}</span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+          <div class="hw-stats">
+            {stats.map((s, i) => (
+              <div class="hw-stat" style={`--i:${i}`}>
+                <span class="hw-stat-label">{s.label}</span>
+                <b class="hw-stat-value">{s.value}</b>
+                <span class="hw-stat-sub">
+                  {s.delta ? (
+                    <>
+                      <span class={deltaClass(s.delta.pct)} title={s.delta.title}>{changeLabel(s.delta.pct)}</span>
+                      {s.delta.note && <span>{s.delta.note}</span>}
+                    </>
+                  ) : (
+                    <span>{s.fallback}</span>
+                  )}
+                </span>
+              </div>
+            ))}
           </div>
         </section>
-      )}
-      <section class="section">
-        <div class="section-title">
-          <h2>{en ? 'How to read this' : '口径说明'}</h2>
-        </div>
-        <div class="box prose-box">
-          <p>
-            {en
-              ? 'Main price is the median of verified Vast.ai on-demand asks, normalized per GPU-hour and filtered to hosts with reliability ≥ 0.9. Spot is the median of interruptible min bids.'
-              : '主价格为 Vast.ai 可核验按需报价的中位数，按每 GPU·小时归一化，并过滤可靠性低于 0.9 的主机。Spot 为可中断最低出价的中位数。'}
-          </p>
-          <p>
-            {en
-              ? 'RunPod shows the lowest on-demand list price and is a cross-reference only. Prices exclude taxes, storage and egress; they are cloud rental asks, not retail hardware purchase prices.'
-              : 'RunPod 展示最低按需标价，仅作参照。价格不含税费、存储与流量；这是云端租赁挂牌价，不是硬件零售价。'}
-          </p>
-          <p>
-            {en
-              ? 'Daily change compares with the latest snapshot on or before 1 / 7 / 30 days ago; missing history shows — instead of a fake 0. Snapshots are taken once a day around 01:30 Beijing time.'
-              : '日涨跌对比 1/7/30 天前最近的快照；历史不足显示「—」，不伪造 0。每日约北京时间 01:30 采集一次。'}
-          </p>
-          <p>
-            <a href="https://vast.ai/" target="_blank" rel="noopener">Vast.ai</a>
-            {' · '}
-            <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener">RunPod</a>
-            {' · '}
-            <a href={H('/data/')}>{en ? 'Download data' : '下载数据'}</a>
-            {' · '}
-            <a href="https://github.com/pangxieju/AgentNews" target="_blank" rel="noopener">{en ? 'Source' : '数据仓库'}</a>
-          </p>
-        </div>
-      </section>
-    </>
-  )}
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'Price board' : '价格榜'}</h2>
+            <span class="muted">
+              {en ? 'USD / GPU-hour · median ask' : '美元 / GPU·小时 · 报价中位数'} · {totalSamples} {en ? 'offers' : '条报价'}
+            </span>
+          </div>
+          <div class="box hw-table-box">
+            <p class="table-hint">{en ? 'Swipe horizontally for all metrics' : '左右滑动查看完整指标'}</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label={en ? 'GPU price table' : 'GPU 价格表'}>
+              <table class="hw-table" aria-label={en ? 'AI accelerator cloud rental prices' : 'AI 加速卡云端租赁价格'}>
+                <thead>
+                  <tr>
+                    <th scope="col" class="pos">#</th>
+                    <th scope="col">{en ? 'Accelerator' : '加速卡'}</th>
+                    <th scope="col" class="num">{en ? 'Median' : '中位价'}</th>
+                    <th scope="col" class="num">1d</th>
+                    <th scope="col" class="num">7d</th>
+                    <th scope="col" class="num hide-sm">30d</th>
+                    <th scope="col" class="num hide-sm">{en ? 'Range' : '区间'}</th>
+                    <th scope="col" class="num hide-sm">{en ? 'Spot' : '竞价'}</th>
+                    <th scope="col" class="num hide-sm">RunPod</th>
+                    <th scope="col" class="num hide-sm">{en ? 'Samples' : '样本'}</th>
+                    <th scope="col" class="hide-sm">{en ? 'Trend' : '走势'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {models.map((m, i) => {
+                    const q = m.quote;
+                    const c1 = changeFor(m.id, 1);
+                    const c7 = changeFor(m.id, 7);
+                    const c30 = changeFor(m.id, 30);
+                    const series = seriesFor(m.id);
+                    return (
+                      <tr class="hw-row">
+                        <td class="pos">{i + 1}</td>
+                        <td>
+                          <div class="hw-cell">
+                            <span class="hw-model-name">{m.name}</span>
+                            <span class="tag">{m.vendor}</span>
+                            <span class="author">
+                              {m.memoryGb ? `${m.memoryGb}GB` : ''}{' · '}{m.category}
+                            </span>
+                          </div>
+                        </td>
+                        <td class="num"><strong class="hw-price">{fmtRate(q.median)}</strong></td>
+                        <td class="num">
+                          <span class={deltaClass(c1?.pct ?? null)} title={changeTitle(c1)}>
+                            {changeLabel(c1?.pct ?? null)}
+                          </span>
+                        </td>
+                        <td class="num">
+                          <span class={deltaClass(c7?.pct ?? null)} title={changeTitle(c7)}>
+                            {changeLabel(c7?.pct ?? null)}
+                          </span>
+                        </td>
+                        <td class="num hide-sm">
+                          <span class={deltaClass(c30?.pct ?? null)} title={changeTitle(c30)}>
+                            {changeLabel(c30?.pct ?? null)}
+                          </span>
+                        </td>
+                        <td class="num hide-sm hw-range" title={`p25 ${fmtRate(q.p25)} · p75 ${fmtRate(q.p75)}`}>
+                          {fmtRate(q.min)}<span class="hw-range-sep">–</span>{fmtRate(q.max)}
+                        </td>
+                        <td class="num hide-sm" title={q.spotCount ? `${q.spotCount} ${en ? 'bids' : '条出价'}` : undefined}>
+                          {q.spotMedian == null ? <span class="hw-na">—</span> : fmtRate(q.spotMedian)}
+                        </td>
+                        <td class="num hide-sm">
+                          {m.runpod == null ? <span class="hw-na">—</span> : fmtRate(m.runpod)}
+                        </td>
+                        <td class="num hide-sm"><span class="hw-count">{q.count}</span></td>
+                        <td class="hide-sm">
+                          {series.length >= 2 ? (
+                            <svg
+                              class="hw-spark"
+                              viewBox="0 0 100 30"
+                              preserveAspectRatio="none"
+                              role="img"
+                              aria-label={`${m.name} ${en ? 'price trend' : '价格走势'}`}
+                            >
+                              <path class="hw-spark-area" d={sparkArea(series)} />
+                              <polyline class="hw-spark-line" points={sparkPoints(series)} />
+                            </svg>
+                          ) : (
+                            <span class="hw-na">—</span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          {history.length < 2 && (
+            <div class="hw-empty hw-empty-compact" role="status">
+              <span class="hw-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M2.2 11.8 5.6 8.4l2.5 2.1 5.7-6.1" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M10.8 4.4h3v3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div class="hw-empty-body">
+                <strong>{en ? 'Trend lines appear from the second daily snapshot' : '走势将在第二个日快照后出现'}</strong>
+                <p>
+                  {en
+                    ? '1d / 7d / 30d change and trend charts fill in automatically as history accumulates. Missing history is shown as —, never a fake 0.'
+                    : '1/7/30 日涨跌与走势图会随历史积累自动出现；历史不足显示「—」，不伪造 0。'}
+                </p>
+              </div>
+            </div>
+          )}
+        </section>
+        {trendModels.length > 0 && (
+          <section class="section">
+            <div class="section-title">
+              <h2>{en ? '30-day trend' : '30 日走势'}</h2>
+              <span class="muted">{en ? 'Median ask · USD / GPU-hour' : '报价中位数 · 美元 / GPU·小时'}</span>
+            </div>
+            <div class="hw-trends">
+              {trendModels.map((m, i) => {
+                const pts = seriesFor(m.id);
+                const vals = pts.map((p) => p.price);
+                const lo = Math.min(...vals);
+                const hi = Math.max(...vals);
+                const c1 = changeFor(m.id, 1);
+                const gradId = `hw-trend-fill-${m.id}`;
+                return (
+                  <div class="box hw-trend" style={`--i:${i}`}>
+                    <div class="hw-trend-head">
+                      <div>
+                        <span class="hw-trend-name">{m.name}</span>
+                        <span class="hw-trend-meta">
+                          {m.memoryGb ? `${m.memoryGb}GB` : ''}{' · '}{m.category}
+                        </span>
+                      </div>
+                      <div class="hw-trend-price">
+                        <span><strong>{fmtRate(m.quote.median)}</strong>/h</span>
+                        {c1 && <span class={deltaClass(c1.pct)}>{changeLabel(c1.pct)}</span>}
+                      </div>
+                    </div>
+                    <div class="hw-trend-body">
+                      <svg
+                        class="hw-spark hw-spark-lg"
+                        viewBox="0 0 100 30"
+                        preserveAspectRatio="none"
+                        role="img"
+                        aria-label={`${m.name} ${en ? 'price trend' : '价格走势'}`}
+                      >
+                        <defs>
+                          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="currentColor" stop-opacity=".16" />
+                            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <path class="hw-spark-area" style={`fill:url(#${gradId})`} d={sparkArea(pts)} />
+                        <polyline class="hw-spark-line" points={sparkPoints(pts)} />
+                      </svg>
+                      <div class="hw-spark-meta">
+                        <span>{fmtDate(pts[0]?.date ?? '')}</span>
+                        <span>{fmtRate(lo)} – {fmtRate(hi)}</span>
+                        <span>{fmtDate(pts[pts.length - 1]?.date ?? '')}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
+        <section class="section">
+          <div class="section-title">
+            <h2>{en ? 'How to read this' : '口径说明'}</h2>
+          </div>
+          <div class="box hw-notes">
+            <div class="hw-notes-grid">
+              <div class="hw-note">
+                <span class="hw-note-k"><i>01</i> · {en ? 'Main price' : '主价格'}</span>
+                <p>
+                  {en
+                    ? 'Median of verified Vast.ai on-demand asks, normalized per GPU-hour and filtered to hosts with reliability ≥ 0.9.'
+                    : 'Vast.ai 可核验按需报价的中位数，按每 GPU·小时归一化，并过滤可靠性低于 0.9 的主机。'}
+                </p>
+              </div>
+              <div class="hw-note">
+                <span class="hw-note-k"><i>02</i> · {en ? 'Cross-check' : '交叉参照'}</span>
+                <p>
+                  {en
+                    ? 'Spot is the median of interruptible min bids. RunPod shows its lowest on-demand list price and is a reference only.'
+                    : 'Spot 为可中断最低出价的中位数；RunPod 展示最低按需标价，仅作参照。'}
+                </p>
+              </div>
+              <div class="hw-note">
+                <span class="hw-note-k"><i>03</i> · {en ? 'Scope' : '范围'}</span>
+                <p>
+                  {en
+                    ? 'Cloud rental asks in USD, excluding taxes, storage and egress — not retail hardware purchase prices. Missing history shows —, never a fake 0.'
+                    : '美元计的云端租赁挂牌价，不含税费、存储与流量，不是硬件零售价。历史不足显示「—」，不伪造 0。'}
+                </p>
+              </div>
+            </div>
+            <div class="hw-notes-foot">
+              <a href="https://vast.ai/" target="_blank" rel="noopener">Vast.ai</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://www.runpod.io/pricing" target="_blank" rel="noopener">RunPod</a>
+              <span aria-hidden="true">·</span>
+              <a href={H('/data/')}>{en ? 'Download data' : '下载数据'}</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/pangxieju/AgentNews" target="_blank" rel="noopener">{en ? 'Source' : '数据仓库'}</a>
+              <span class="hw-notes-foot-end">{en ? 'Updated daily around 01:30 Beijing time' : '每日约北京时间 01:30 更新'}</span>
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+  </div>
 </Base>
 <style>
-.model-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; border: 0; background: transparent; }
-.model-summary > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--paper-2); }
-.model-summary b { font-family: var(--sans); font-size: 21px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.hw-table { min-width: 820px; }
-.hw-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.hw-cell strong { font-weight: 600; }
-.author { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
-.tag { font-family: var(--mono); font-size: 10px; letter-spacing: .02em; padding: 1px 5px; border: 1px solid var(--rule); border-radius: var(--r-xs); background: var(--paper-3); color: var(--ink-3); text-transform: none; }
-.table-hint { display: none; padding: 6px 12px; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 10px; letter-spacing: .03em; color: var(--ink-3); }
-.table-wrap:focus-visible { outline-offset: -3px; }
-.same { color: var(--ink-3); }
-.hw-spark { display: block; width: 92px; height: 30px; color: var(--accent); }
-.hw-spark-lg { width: 100%; height: 76px; }
-.hw-trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.hw-trend .box-header { text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 12.5px; }
-.hw-trend .box-body { padding: 14px 16px 12px; }
-.hw-spark-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
-.prose-box { padding: 20px; }
-.prose-box p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.65; }
-.prose-box p:last-child { margin-bottom: 0; }
-@media (max-width: 820px) {
-  .model-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .model-summary b { font-size: 15px; white-space: normal; }
-  .hw-table { min-width: 560px; }
-  .table-hint { display: block; }
+.hw {
+  --hw-ease: cubic-bezier(.22, .61, .36, 1);
+  --hw-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent), 0 16px 36px -28px color-mix(in srgb, var(--ink) 18%, transparent);
+  --hw-shadow-hover: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--ink) 24%, transparent);
+  --hw-shadow-press: 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent);
 }
-@media (max-width: 360px) {
-  .model-summary { grid-template-columns: 1fr; }
-  .model-summary b { font-size: 14px; }
+.hw-head { gap: 10px; }
+.hw-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hw-btn { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); background: color-mix(in srgb, var(--paper-2) 88%, transparent); color: var(--ink-2); font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .06em; line-height: 1; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--hw-ease), border-color 160ms var(--hw-ease), color 160ms var(--hw-ease), background-color 160ms var(--hw-ease), box-shadow 180ms var(--hw-ease); }
+.hw-btn svg { width: 13px; height: 13px; flex: none; }
+.hw-btn:active { transform: translateY(0) scale(.97); box-shadow: var(--hw-shadow-press); }
+.hw-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hw-btn.is-disabled { color: var(--ink-3); border-color: var(--rule); background: transparent; box-shadow: none; opacity: .6; pointer-events: none; }
+.hw-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 2px; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--ink-3); }
+.hw-meta a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; transition: color 160ms var(--hw-ease), border-color 160ms var(--hw-ease); }
+.hw-meta a:focus-visible, .hw-notes-foot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.hw-meta-sep { color: var(--ink-4); }
+.hw-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hw-stat { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 118px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r); background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 3%, var(--paper-2))); box-shadow: var(--hw-shadow); transition: border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); animation: hw-rise 280ms var(--hw-ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.hw-stat::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; border-radius: inherit; background: linear-gradient(90deg, transparent, var(--accent-line), transparent); opacity: 0; transition: opacity 180ms var(--hw-ease); }
+.hw-stat-label { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.hw-stat-value { font-family: var(--sans); font-size: clamp(19px, 2vw, 23px); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+.hw-stat-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; font-size: 11.5px; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.hw-table-box { box-shadow: var(--hw-shadow); }
+.hw-table-box .table-wrap { scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent; overscroll-behavior-x: contain; }
+.hw-table-box .table-wrap::-webkit-scrollbar { height: 8px; }
+.hw-table-box .table-wrap::-webkit-scrollbar-thumb { background: var(--rule-2); border-radius: var(--r-pill); }
+.hw-table-box .table-wrap::-webkit-scrollbar-track { background: transparent; }
+.hw-table { min-width: 860px; }
+.hw-table thead th { padding-top: 11px; padding-bottom: 11px; background: color-mix(in srgb, var(--paper-3) 55%, var(--paper-2)); border-bottom: 1px solid var(--rule); }
+.hw-table td { padding-top: 11px; padding-bottom: 11px; }
+.hw-row td { transition: background-color 160ms var(--hw-ease); }
+.hw-row:last-child td { border-bottom: 0; }
+.hw-cell { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.hw-model-name { font-weight: 600; color: var(--ink); }
+.hw-price { font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.author { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+.tag { padding: 1px 5px; border: 1px solid var(--rule); border-radius: var(--r-xs); background: var(--paper-3); color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .02em; text-transform: none; }
+.table-hint { display: none; padding: 8px 14px; border-bottom: 1px solid var(--rule); background: color-mix(in srgb, var(--paper-3) 45%, var(--paper-2)); color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .03em; }
+.table-wrap:focus-visible { outline-offset: -3px; border-radius: inherit; }
+.hw-range { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hw-range-sep { margin: 0 2px; color: var(--ink-4); }
+.hw-count { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hw-na { color: var(--ink-3); }
+.hw-delta { display: inline-flex; align-items: center; gap: 3px; min-height: 20px; padding: 0 7px; border-radius: var(--r-pill); font-family: var(--mono); font-size: 10.5px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background-color 160ms var(--hw-ease), color 160ms var(--hw-ease); }
+.hw-delta.is-up { color: var(--ok); background: color-mix(in srgb, var(--ok) 11%, transparent); }
+.hw-delta.is-down { color: var(--bad); background: color-mix(in srgb, var(--bad) 11%, transparent); }
+.hw-delta.is-flat { color: var(--ink-3); background: var(--paper-3); }
+.hw-delta.is-empty { min-height: 0; padding: 0; color: var(--ink-3); background: transparent; }
+.hw-spark { display: block; width: 92px; height: 30px; color: var(--accent); opacity: .8; transition: opacity 160ms var(--hw-ease); }
+.hw-spark-lg { width: 100%; height: 76px; opacity: 1; }
+.hw-spark-area { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
+.hw-spark-line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hw-empty { display: flex; align-items: flex-start; gap: 14px; padding: 18px 20px; border: 1px dashed var(--rule-2); border-radius: var(--r); background: color-mix(in srgb, var(--paper-2) 72%, var(--paper)); }
+.hw-empty-page { padding: 28px 24px; }
+.hw-empty-compact { margin-top: 12px; padding: 16px 18px; }
+.hw-empty-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border: 1px solid var(--accent-line); border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); }
+.hw-empty-icon svg { width: 18px; height: 18px; }
+.hw-empty-body { min-width: 0; }
+.hw-empty strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.hw-empty p { color: var(--ink-3); font-size: 12.8px; line-height: 1.65; }
+.hw-empty code { padding: 1px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper-3); color: var(--ink-2); font-family: var(--mono); font-size: 11.5px; }
+.hw-trends { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.hw-trend { border-radius: var(--r); overflow: hidden; background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 2%, var(--paper-2))); box-shadow: var(--hw-shadow); transition: border-color 180ms var(--hw-ease), box-shadow 180ms var(--hw-ease); animation: hw-rise 280ms var(--hw-ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.hw-trend-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 16px 0; }
+.hw-trend-name { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
+.hw-trend-meta { display: block; margin-top: 2px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; }
+.hw-trend-price { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: var(--ink-3); font-family: var(--mono); font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hw-trend-price strong { color: var(--ink); font-size: 13px; font-weight: 600; }
+.hw-trend-body { padding: 12px 16px 14px; }
+.hw-spark-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; font-variant-numeric: tabular-nums; }
+.hw-notes { box-shadow: var(--hw-shadow); }
+.hw-notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 22px 20px 14px; }
+.hw-note-k { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.hw-note-k i { font-style: normal; color: var(--accent); }
+.hw-note p { color: var(--ink-2); font-size: 12.8px; line-height: 1.68; }
+.hw-notes-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 20px 18px; color: var(--ink-3); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; }
+.hw-notes-foot a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; transition: color 160ms var(--hw-ease), border-color 160ms var(--hw-ease); }
+.hw-notes-foot-end { margin-left: auto; }
+@keyframes hw-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (hover: hover) {
+  .hw-btn:hover { color: var(--ink); border-color: var(--ink-3); background: var(--paper-2); box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 8%, transparent); transform: translateY(-1px); text-decoration: none; }
+  .hw-stat:hover { border-color: var(--accent-line); box-shadow: var(--hw-shadow-hover); }
+  .hw-stat:hover::before { opacity: 1; }
+  .hw-trend:hover { border-color: var(--accent-line); box-shadow: var(--hw-shadow-hover); }
+  .hw-row:hover td { background: color-mix(in srgb, var(--accent) 4%, var(--paper-2)); }
+  .hw-row:hover .hw-spark { opacity: 1; }
+  .hw-meta a:hover, .hw-notes-foot a:hover { color: var(--accent); border-color: var(--accent-line); text-decoration: none; }
+}
+@media (max-width: 900px) {
+  .hw-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hw-notes-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 820px) {
+  .hw-table { min-width: 620px; }
+  .table-hint { display: block; }
+  .hw-stat { min-height: 104px; }
+  .hw-stat-value { font-size: 17px; }
+  .hw-notes-foot-end { margin-left: 0; width: 100%; }
+}
+@media (max-width: 480px) {
+  .hw-stat { min-height: 0; padding: 14px; gap: 5px; }
+  .hw-stat-value { font-size: 16px; }
+  .hw-head-top { align-items: flex-start; }
+  .hw-btn { height: 30px; padding: 0 12px; font-size: 10px; }
+  .hw-empty { padding: 16px; }
+  .hw-empty-page { padding: 20px 16px; }
+  .hw-empty-icon { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-btn, .hw-stat, .hw-stat::before, .hw-trend, .hw-row td, .hw-spark, .hw-delta, .hw-meta a, .hw-notes-foot a { transition: none; }
+  .hw-stat, .hw-trend { animation: none; }
+  .hw-btn:hover, .hw-btn:active { transform: none; }
 }
 </style>
