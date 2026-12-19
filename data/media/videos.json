@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T17:04:08.937Z",
+  "updated": "2026-12-19T17:04:07.204Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -17,17 +17,97 @@
       "count": 6
     },
     {
+      "slug": "latent-space",
+      "name": "Latent Space",
+      "count": 1
+    },
+    {
       "slug": "ai-engineer",
       "name": "AI Engineer",
       "count": 5
-    },
-    {
-      "slug": "msr",
-      "name": "Microsoft Research",
-      "count": 1
     }
   ],
   "items": [
+    {
+      "id": "EwzbLgHGjj8",
+      "title": "What would you build inside ChatGPT in one day?",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-19",
+      "summary": "82 projects. One day at OpenAI HQ. Developers built ChatGPT plugins that can compare the cost of owning two cars, figure out whether a desk fits in your apartment and even turn MRI scans into interactive 3D models of the brain. Meet the builders behind the Built for ChatGPT Hackathon. #ChatGPT #Codex #Hackathon",
+      "thumb": "https://i2.ytimg.com/vi/EwzbLgHGjj8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=EwzbLgHGjj8"
+    },
+    {
+      "id": "Ucpm6iBgqHI",
+      "title": "Scaling Discovery Requires Forgetting: Resetting Research Agents | Paper Club",
+      "channel": "Latent Space",
+      "channelSlug": "latent-space",
+      "date": "2026-12-19",
+      "summary": "Latent Space Paper Club — October 28, 2026 Sparsh Jain presents “Scaling Discovery Requires Forgetting.” The group examines why automated research agents plateau, how periodic resets retain the best candidate while discarding accumulated search history, and what the reported benchmarks do—and do not—establish. Discuss…",
+      "thumb": "https://i2.ytimg.com/vi/Ucpm6iBgqHI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ucpm6iBgqHI"
+    },
+    {
+      "id": "2Lx_Bgd7ILo",
+      "title": "What’s new with GPT-6.3 Astra?",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "GPT‑6.3 Astra is now available in ChatGPT, Codex, and the API. It follows your feedback more closely over long conversations, weighs conflicting evidence, and interprets sound and motion in video. GPT‑6.3 Astra is also better at designing interactive websites and coding advanced visualizations. We even used it to crea…",
+      "thumb": "https://i3.ytimg.com/vi/2Lx_Bgd7ILo/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo"
+    },
+    {
+      "id": "dsZYoxcd_zQ",
+      "title": "Lay down your own greatest hits with ChatGPT Voice.",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "",
+      "thumb": "https://i1.ytimg.com/vi/dsZYoxcd_zQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=dsZYoxcd_zQ"
+    },
+    {
+      "id": "5QSvEFeWSXc",
+      "title": "Plan your next group trip with ChatGPT Sites",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "Operators are standing by! Included in ChatGPT Plus and Pro.",
+      "thumb": "https://i2.ytimg.com/vi/5QSvEFeWSXc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5QSvEFeWSXc"
+    },
+    {
+      "id": "QPYTYjiotXQ",
+      "title": "5 ChatGPT plugins from OpenAI’s one-day hackathon",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "What would you build if your product could live inside ChatGPT? We brought founders and developers together at OpenAI HQ in San Francisco for the Built for ChatGPT Hackathon. By the end of the day, teams had submitted 82 projects. Meet five of the builders and see what they created 👇 🏆 AskMRI — Xiya Tang of Moya Hea…",
+      "thumb": "https://i2.ytimg.com/vi/QPYTYjiotXQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=QPYTYjiotXQ"
+    },
+    {
+      "id": "-R7LTOhCTrg",
+      "title": "How GPT-6.3 Astra catches bugs across files",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "A seemingly harmless change in one file can break something in another. CodeRabbit co-founder and CEO Harjot Gill shares how GPT-6.3 Astra handled one of the hardest parts of AI code review, spotting connections across files that other models often miss.",
+      "thumb": "https://i2.ytimg.com/vi/-R7LTOhCTrg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-R7LTOhCTrg"
+    },
+    {
+      "id": "3ZQbp3FMCyA",
+      "title": "ChatGPT for Marketing | Market beyond your means",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-18",
+      "summary": "This was going to be an email. With ChatGPT for Marketing, teams of any size can turn a single idea into an entire campaign. Our new Marketing plugin draws on your customer research and brand guidelines, while partner plugins connect the tools you already use to create ads, draft emails, and measure results. Market be…",
+      "thumb": "https://i4.ytimg.com/vi/3ZQbp3FMCyA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3ZQbp3FMCyA"
+    },
     {
       "id": "WRarB-E3Yyw",
       "title": "Meet Live Video in ChatGPT Voice",
@@ -129,36 +209,6 @@
       "url": "https://www.youtube.com/watch?v=ATvEGA9jpeM"
     },
     {
-      "id": "OdtnEOckO10",
-      "title": "How CodeRabbit tested GPT-6.3 Astra on thousands of pull requests",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-17",
-      "summary": "CodeRabbit replayed thousands of pull requests from open-source projects to see how well GPT-6.3 Astra could catch bugs that span multiple files. In early testing, Astra generated roughly 20% more code review comments than the previous generation of Astra and Sol, with fewer duplicates. CodeRabbit co-founder and CEO H…",
-      "thumb": "https://i4.ytimg.com/vi/OdtnEOckO10/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=OdtnEOckO10"
-    },
-    {
-      "id": "orzfno7-BBo",
-      "title": "How PerfectTed is making AI everyone’s advantage with ChatGPT and Codex",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-17",
-      "summary": "Meet co-founder Marisa Poster and the team at PerfectTed, who are using ChatGPT to bring bigger ideas to life—from custom 3D-printed designs to nationwide campaigns. Discover how the growing matcha brand is helping people across the business build new skills, solve problems and take their ideas further. Read the full…",
-      "thumb": "https://i4.ytimg.com/vi/orzfno7-BBo/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=orzfno7-BBo"
-    },
-    {
-      "id": "UOM938uBhm0",
-      "title": "How MIXI uses Codex to test games and help employees build software",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-17",
-      "summary": "MIXI uses Codex to playtest mobile games like Monster Strike and help employees across the company build software. See how a business team member with no programming experience prototyped software for MIXI’s conversational robot, Romi, in a day. Read the full story: https://openai.com/business/customer-stories/mixi-co…",
-      "thumb": "https://i2.ytimg.com/vi/UOM938uBhm0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=UOM938uBhm0"
-    },
-    {
       "id": "l3FJZzTTXl0",
       "title": "A look back at AI in 2026 with Hannah Fry",
       "channel": "Google DeepMind",
@@ -197,46 +247,6 @@
       "summary": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. Listen to Inside Anthropic wherever you get your podcasts. https://www.anthropic.com/podcast",
       "thumb": "https://i2.ytimg.com/vi/1I5ty4lQl2c/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c"
-    },
-    {
-      "id": "7XmtxeF4mck",
-      "title": "Messi asks ChatGPT to plan a family vacation",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "Messi is planning a family vacation and ChatGPT helped pull together a jam packed itinerary. He made one change: a day with absolutely nothing planned. Try it yourself: “Help us plan a trip with something fun for everyone.”",
-      "thumb": "https://i4.ytimg.com/vi/7XmtxeF4mck/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=7XmtxeF4mck"
-    },
-    {
-      "id": "qGPcbMvx6ew",
-      "title": "How Brex is testing OpenAI Daybreak for security reviews",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "Eileen Filmus, Head of Trust at Brex, explains how her team tested OpenAI Daybreak to flag findings for review. Brex’s engineers still decide what needs a fix, with more time for complex investigations. https://openai.com/business/customer-stories/brex-daybreak-security-reviews/",
-      "thumb": "https://i2.ytimg.com/vi/qGPcbMvx6ew/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=qGPcbMvx6ew"
-    },
-    {
-      "id": "QVjQIHkpx1I",
-      "title": "How Brex is testing OpenAI Daybreak to speed up security reviews",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "Eileen Filmus, Head of Trust at Brex, explains how her team tested OpenAI Daybreak in application security. With fewer false alarms to review, experienced engineers could spend more time on complex investigations. They still decide which findings need a fix. Explore how Brex is testing Daybreak to speed up security re…",
-      "thumb": "https://i2.ytimg.com/vi/QVjQIHkpx1I/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=QVjQIHkpx1I"
-    },
-    {
-      "id": "dh-zHx-YEYU",
-      "title": "Breaking down language barriers | Deutsche Telekom’s Julia Blankenheim",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-16",
-      "summary": "Deutsche Telekom is using OpenAI models to help people communicate across languages through everyday phone calls. Julia Blankenheim, Product Director at Deutsche Telekom, explains how her team puts human needs at the heart of product development, making AI feel like a natural part of a conversation while maintaining t…",
-      "thumb": "https://i1.ytimg.com/vi/dh-zHx-YEYU/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=dh-zHx-YEYU"
     },
     {
       "id": "a22ukUDFHgY",
@@ -317,16 +327,6 @@
       "summary": "A passing test is useful evidence only when it applies to the code being submitted. Stephen Chin and Cassandra Chin show how Tracetoon reconstructs agent sessions to produce pull request descriptions and comics grounded in real work. They introduce Relate as a way to connect changes, decisions and checks, then compare…",
       "thumb": "https://i1.ytimg.com/vi/8DEN90VhnRo/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=8DEN90VhnRo"
-    },
-    {
-      "id": "w8f_bjrvUsg",
-      "title": "On How to Evaluate Crop Maps When Farm Labels are Biased",
-      "channel": "Microsoft Research",
-      "channelSlug": "msr",
-      "date": "2026-12-15",
-      "summary": "Crop mapping models are often evaluated using field labels that may not accurately represent the areas where the models are ultimately deployed. Labels collected along roads, near settlements, or in more accessible locations can introduce sampling biases that lead to misleading estimates of model performance. In this…",
-      "thumb": "https://i4.ytimg.com/vi/w8f_bjrvUsg/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=w8f_bjrvUsg"
     }
   ]
 }

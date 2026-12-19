@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-18T17:03:54.454Z",
+  "updated": "2026-12-19T17:03:52.574Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-18T17:03:54.276Z",
+      "updated": "2026-12-19T17:03:52.116Z",
       "episodes": [
         {
           "id": "01a2890c-6139-7204-a422-e9326d03a2f4",
@@ -117,7 +117,7 @@
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-18T17:03:54.076Z",
+      "updated": "2026-12-19T17:03:52.089Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-18T17:03:54.180Z",
+      "updated": "2026-12-19T17:03:52.158Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-18T17:03:54.454Z",
+      "updated": "2026-12-19T17:03:52.033Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,8 +459,17 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-18T17:03:54.304Z",
+      "updated": "2026-12-19T17:03:52.433Z",
       "episodes": [
+        {
+          "id": "be4b97b0-fb19-11f1-99d8-e7201fa254d1",
+          "title": "AI:AM: The Network Will Know You: Agent Frontiers, 6.3's Taste, Anthropic PR, Glass–Steagall for AI?",
+          "date": "2026-12-18",
+          "summary": "Hosts Nathan Labenz and Prakash Narayanan examine the frontiers of autonomous agent development with guests Daniel Miessler, Zach Lloyd, Scott Stephenson, and Tim Duignan. The conversations explore how open-source personal agents, automated software factories, sub-hundred-millisecond voice systems, and chemistry-train…",
+          "duration": 7080,
+          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP7041237352.mp3",
+          "link": "https://www.cognitiverevolution.ai/ai-am-the-network-will-know-you-agent-frontiers-6-3-s-taste-anthropic-pr-glass-steagall-for-ai/"
+        },
         {
           "id": "12d39272-f4a0-11f1-adf9-1f2b66ebb4b0",
           "title": "The Zero-Day Close: Rillet's Stephen Hedlund on Agentic ERP, Real-Time Books & Outcome Pricing",
@@ -559,21 +568,12 @@
           "duration": 5251,
           "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6319125014.mp3",
           "link": "https://www.cognitiverevolution.ai/ai-am-is-this-the-ai-we-want-alarming-acceleration-ai-election-bets-gpu-trading-ai-native-vc/"
-        },
-        {
-          "id": "2471d438-d95e-11f1-afb0-1b94bbbc8e51",
-          "title": "KYC Becomes KYA: Sentinel Bio's Joshua Monrad on DNA Screening, Uplift Studies & Agent Monitoring",
-          "date": "2026-11-05",
-          "summary": "Sentinel Bio co-founder and managing director Joshua Monrad joins Nathan Labenz to examine the evolving biosecurity risks posed by frontier artificial intelligence and autonomous agents. Drawing on recent in-lab uplift trials and multimodal troubleshooting benchmarks, Monrad explains how emerging models are rapidly di…",
-          "duration": 6309,
-          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6275291421.mp3",
-          "link": "https://www.cognitiverevolution.ai/kyc-becomes-kya-sentinel-bio-s-joshua-monrad-on-dna-screening-uplift-studies-agent-monitoring/"
         }
       ]
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-18T17:03:54.419Z",
+      "updated": "2026-12-19T17:03:52.574Z",
       "episodes": [
         {
           "id": "43cb441f-5aae-4314-8d7d-b428ad3fe175",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-18T17:03:54.214Z",
+      "updated": "2026-12-19T17:03:52.274Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-18T17:03:54.132Z",
+      "updated": "2026-12-19T17:03:52.260Z",
       "episodes": [
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",

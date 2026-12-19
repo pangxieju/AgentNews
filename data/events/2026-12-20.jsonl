@@ -1,0 +1,17 @@
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-20","title":"OpenHands 更新到 v1.57.0","detail":"v1.55.0 → v1.57.0"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-20","title":"Claude Code 更新到 2.1.353","detail":"2.1.352 → 2.1.353"}
+{"slug":"claude-code","name":"Claude Code","kind":"prompt","date":"2026-12-20","title":"Claude Code 系统提示词更新到 2.1.353","detail":"2.1.352 → 2.1.353"}
+{"slug":"mini-swe-agent","name":"mini-SWE-agent","kind":"version","date":"2026-12-20","title":"mini-SWE-agent 更新到 v3.1.0","detail":"v2.4.6 → v3.1.0"}
+{"slug":"mistral-vibe","name":"Mistral Vibe","kind":"version","date":"2026-12-20","title":"Mistral Vibe 更新到 v3.2.7","detail":"v3.2.6 → v3.2.7"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-20","title":"Amp 更新到 0.0.1797681644-gfa46c7","detail":"0.0.1797609642-ga1092b → 0.0.1797681644-gfa46c7"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-20","title":"Factory Droid 更新到 1.38.0","detail":"1.37.0 → 1.38.0"}
+{"slug":"grok-build","name":"Grok Build","kind":"prompt","date":"2026-12-20","title":"Grok Build 系统提示词更新到 2.0.25","detail":"2.0.21 → 2.0.25"}
+{"slug":"void-editor","name":"Void","kind":"version","date":"2026-12-20","title":"Void 更新到 v0.2.43","detail":"v1.3.4 → v0.2.43"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-20","title":"Orca 更新到 v1.4.315","detail":"v1.4.314 → v1.4.315"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-20","title":"Vercel AI SDK 更新到 7.1.15","detail":"7.1.14 → 7.1.15"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-20","title":"CrewAI 更新到 1.15.54","detail":"1.15.52 → 1.15.54"}
+{"slug":"agno","name":"Agno","kind":"version","date":"2026-12-20","title":"Agno 更新到 3.3.5","detail":"3.3.4 → 3.3.5"}
+{"slug":"openai-agents","name":"OpenAI Agents SDK","kind":"version","date":"2026-12-20","title":"OpenAI Agents SDK 更新到 0.28.0","detail":"0.27.0 → 0.28.0"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"version","date":"2026-12-20","title":"Pydantic AI 更新到 2.83.0","detail":"2.82.0 → 2.83.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-20","title":"OpenHarness 更新到 v0.7.74_cli","detail":"v0.7.71_cli → v0.7.74_cli"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-20","title":"Claude Agent SDK 更新到 0.3.353","detail":"0.3.352 → 0.3.353"}
