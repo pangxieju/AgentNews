@@ -201,6 +201,14 @@
       "first_listed": "2026-11-15",
       "last_seen": "2026-12-21"
     },
+    "deepseek": {
+      "first_listed": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    "deepseek-harness": {
+      "first_listed": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
     "deerflow": {
       "first_listed": "2026-11-14",
       "last_seen": "2026-12-21"
@@ -301,6 +309,14 @@
       "first_listed": "2026-11-14",
       "last_seen": "2026-12-21"
     },
+    "honor-yoyo": {
+      "first_listed": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    "honor-yoyo-claw": {
+      "first_listed": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
     "iflow-cli": {
       "first_listed": "2026-11-09",
       "last_seen": "2026-12-21"
@@ -361,6 +377,10 @@
       "first_listed": "2026-11-14",
       "last_seen": "2026-12-21"
     },
+    "lingguang": {
+      "first_listed": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
     "lingma": {
       "first_listed": "2026-11-09",
       "last_seen": "2026-12-21"
@@ -399,6 +419,10 @@
     },
     "minimax-agent": {
       "first_listed": "2026-11-15",
+      "last_seen": "2026-12-21"
+    },
+    "minimax-design": {
+      "first_listed": "2026-12-21",
       "last_seen": "2026-12-21"
     },
     "mistral-vibe": {
@@ -597,8 +621,20 @@
       "first_listed": "2026-11-15",
       "last_seen": "2026-12-21"
     },
+    "wenxin-agentbuilder": {
+      "first_listed": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
     "windsurf": {
       "first_listed": "2026-11-09",
+      "last_seen": "2026-12-21"
+    },
+    "workbuddy": {
+      "first_listed": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    "wps-lingxi": {
+      "first_listed": "2026-12-21",
       "last_seen": "2026-12-21"
     },
     "xagent": {
@@ -607,6 +643,10 @@
     },
     "xiaoai": {
       "first_listed": "2026-11-15",
+      "last_seen": "2026-12-21"
+    },
+    "xiaobu": {
+      "first_listed": "2026-12-21",
       "last_seen": "2026-12-21"
     },
     "youtu-agent": {

@@ -74,8 +74,3 @@
   form: autonomous
   homepage: https://openclaw.ai
   github: openclaw/openclaw
-
-- name: DeepSeek Harness
-  form: cli
-  github: deepseek-ai/deepseek-harness
-  note: 27.7 万 star 但 README 缺失、形态待确认（cli 还是 ide-plugin），确认后再收录

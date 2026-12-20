@@ -448,6 +448,22 @@
       "malicious": 0,
       "latest": "2026-07-23T15:11:25.265852Z",
       "url": "https://osv.dev/list?q=langbot&ecosystem=PyPI"
+    },
+    "minimax-agent": {
+      "package": "@minimax-ai/code",
+      "ecosystem": "npm",
+      "advisories": 0,
+      "malicious": 0,
+      "latest": null,
+      "url": "https://osv.dev/list?q=%40minimax-ai%2Fcode&ecosystem=npm"
+    },
+    "deepseek-harness": {
+      "package": "@deepseek-ai/dsh",
+      "ecosystem": "npm",
+      "advisories": 0,
+      "malicious": 0,
+      "latest": null,
+      "url": "https://osv.dev/list?q=%40deepseek-ai%2Fdsh&ecosystem=npm"
     }
   }
 }

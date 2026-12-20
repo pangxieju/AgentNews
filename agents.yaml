@@ -130,14 +130,16 @@
     - { kind: manual, identifier: cursor-cli, is_primary: true }
 
 - slug: kimi-cli
-  name: Kimi CLI
-  vendor: Moonshot AI
+  name: Kimi Code CLI
+  vendor: Moonshot AI (月之暗面)
   form: cli
-  oss_bucket: closed
-  license_id: proprietary
-  homepage: https://platform.moonshot.cn
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://www.kimi.com/code/docs/
+  note: 原 Kimi CLI；MIT 开源的终端编码 agent（Kimi Code CLI）
   sources:
-    - { kind: npm, identifier: "@moonshot-ai/kimi-code", is_primary: true }
+    - { kind: github, identifier: MoonshotAI/kimi-code, is_primary: true }
+    - { kind: npm, identifier: "@moonshot-ai/kimi-code" }
     - { kind: phistory, identifier: kimi }
 
 - slug: warp-agent
@@ -979,13 +981,13 @@
     - { kind: npm, identifier: "@qoder-ai/qodercli" }
 
 - slug: codebuddy
-  name: CodeBuddy
+  name: WorkBuddy Code
   vendor: Tencent
   form: ide-app
   oss_bucket: closed
   license_id: proprietary
-  homepage: https://copilot.tencent.com
-  note: 无公开安装数据（L3）
+  homepage: https://www.codebuddy.cn/
+  note: 原 CodeBuddy；腾讯云代码助手
   sources:
     - { kind: manual, identifier: codebuddy, is_primary: true }
     - { kind: vscode, identifier: Tencent-Cloud.coding-copilot }
@@ -1463,15 +1465,16 @@
 
 # ---------- 闭源：自主 agent ----------
 - slug: minimax-agent
-  name: MiniMax Agent
+  name: MiniMax Code
   vendor: MiniMax
-  form: autonomous
-  oss_bucket: closed
-  license_id: proprietary
-  homepage: https://www.minimax.io/agent
-  note: 无公开安装数据（L3）
+  form: cli
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://code.minimax.cn/
+  note: 原 MiniMax Agent；MIT 开源编码 / 办公 agent（CLI + 桌面端 + SDK）
   sources:
-    - { kind: manual, identifier: minimax-agent, is_primary: true }
+    - { kind: github, identifier: MiniMax-AI/minimax-code, is_primary: true }
+    - { kind: npm, identifier: "@minimax-ai/code" }
 
 - slug: genspark
   name: Genspark
@@ -1557,24 +1560,24 @@
     - { kind: manual, identifier: yuanbao, is_primary: true }
 
 - slug: tongyi
-  name: 通义
+  name: 千问 Qwen
   vendor: Alibaba
   form: assistant
   oss_bucket: closed
   license_id: proprietary
-  homepage: https://tongyi.aliyun.com
-  note: 通用对话助手；无公开安装数据（L3）
+  homepage: https://www.qianwen.com/
+  note: 原通义；阿里 AI 助手（App / Web）；无公开安装数据（L3）
   sources:
     - { kind: manual, identifier: tongyi, is_primary: true }
 
 - slug: ernie-bot
-  name: 文心一言 ERNIE Bot
+  name: 百度文心助手
   vendor: Baidu
   form: assistant
   oss_bucket: closed
   license_id: proprietary
-  homepage: https://yiyan.baidu.com
-  note: 通用对话助手；无公开安装数据（L3）
+  homepage: https://wenxin.baidu.com/
+  note: 原文心一言 ERNIE Bot；百度 AI 助手；无公开安装数据（L3）
   sources:
     - { kind: manual, identifier: ernie-bot, is_primary: true }
 
@@ -1596,7 +1599,7 @@
   oss_bucket: closed
   license_id: proprietary
   homepage: https://chatglm.cn
-  note: 通用对话助手；无公开安装数据（L3）
+  note: 智谱清言 / AgentMore 多 Agent 云端协作平台；无公开安装数据（L3）
   sources:
     - { kind: manual, identifier: chatglm, is_primary: true }
 
@@ -1891,3 +1894,120 @@
   note: AI 编程工作台：桌面 / 浏览器 / 终端多端；Z.ai 官方 GLM Agent Harness
   sources:
     - { kind: github, identifier: zai-org/ZCode, is_primary: true }
+
+# =============================================================
+# 第十一批扩充（2026-12-21）：补录中国主流 AI agent / 助手 / 平台
+# 官方产品页核验；闭源无公开采用度指标 → manual 渠道、L3 收录区不排名；
+# 开源源码与分发渠道均经 GitHub / npm 核验。
+# =============================================================
+
+- slug: workbuddy
+  name: WorkBuddy
+  vendor: Tencent Cloud (腾讯云)
+  form: desktop
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://www.workbuddy.cn
+  note: 腾讯云 AI Agent 办公工具；桌面端（Windows / macOS / Linux），支持多 Agent、定时任务、MCP / Skills；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: workbuddy, is_primary: true }
+
+- slug: deepseek
+  name: DeepSeek
+  vendor: DeepSeek (深度求索)
+  form: assistant
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://www.deepseek.com
+  note: 通用 AI 助手 / 智能搜索（App 与网页版）；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: deepseek, is_primary: true }
+
+- slug: deepseek-harness
+  name: DeepSeek Harness
+  vendor: DeepSeek (深度求索)
+  form: desktop
+  oss_bucket: open
+  license_id: MIT
+  homepage: https://www.deepseek.com/harness/
+  note: MIT 开源 agent harness；桌面端 / Web UI / CLI（dsh），插件化扩展
+  sources:
+    - { kind: github, identifier: deepseek-ai/deepseek-harness, is_primary: true }
+    - { kind: npm, identifier: "@deepseek-ai/dsh" }
+
+- slug: minimax-design
+  name: MiniMax Design
+  vendor: MiniMax
+  form: desktop
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://design.minimax.cn/
+  note: 多模态创作 Agent；桌面端 / Web，Agent 全流程创作（Skills / 工作流）；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: minimax-design, is_primary: true }
+
+- slug: lingguang
+  name: 灵光 AI
+  vendor: Ant Group (蚂蚁集团)
+  form: assistant
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://www.lingguang.com
+  note: 蚂蚁集团全模态 AI 助手（App / Web）；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: lingguang, is_primary: true }
+
+- slug: wenxin-agentbuilder
+  name: 文心智能体平台 AgentBuilder
+  vendor: Baidu
+  form: platform
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://agents.baidu.com
+  note: 零代码智能体创建与分发平台；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: wenxin-agentbuilder, is_primary: true }
+
+- slug: wps-lingxi
+  name: WPS 灵犀
+  vendor: Kingsoft Office (金山办公)
+  form: assistant
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://lingxi.kdocs.cn
+  note: WPS AI 办公助手 / Agent；Web 与桌面端；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: wps-lingxi, is_primary: true }
+
+- slug: honor-yoyo
+  name: 荣耀 YOYO 助理
+  vendor: Honor (荣耀)
+  form: assistant
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://www.honor.com/cn/tech/pc-yoyo-assistant-2/
+  note: 荣耀系统级 AI 助手（PC / 手机）；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: honor-yoyo, is_primary: true }
+
+- slug: honor-yoyo-claw
+  name: YOYO Claw
+  vendor: Honor (荣耀)
+  form: desktop
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://www.honor.com/cn/tech/yoyo-claw/
+  note: 荣耀 PC 端 AI 智能体；自主规划 / 调度 / 执行，支持 Skills 与 IM 直连；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: honor-yoyo-claw, is_primary: true }
+
+- slug: xiaobu
+  name: 小布助手
+  vendor: OPPO
+  form: assistant
+  oss_bucket: closed
+  license_id: proprietary
+  homepage: https://xiaobu.coloros.com/
+  note: OPPO 官方 AI 智能助手（网页 / PC 版，融合 DeepSeek）；无公开安装数据（L3）
+  sources:
+    - { kind: manual, identifier: xiaobu, is_primary: true }
