@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-19T17:03:52.574Z",
+  "updated": "2026-12-20T17:03:38.314Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-19T17:03:52.116Z",
+      "updated": "2026-12-20T17:03:38.114Z",
       "episodes": [
         {
           "id": "01a2890c-6139-7204-a422-e9326d03a2f4",
@@ -117,7 +117,7 @@
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-19T17:03:52.089Z",
+      "updated": "2026-12-20T17:03:38.009Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-19T17:03:52.158Z",
+      "updated": "2026-12-20T17:03:38.078Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-19T17:03:52.033Z",
+      "updated": "2026-12-20T17:03:38.151Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,7 +459,7 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-19T17:03:52.433Z",
+      "updated": "2026-12-20T17:03:38.269Z",
       "episodes": [
         {
           "id": "be4b97b0-fb19-11f1-99d8-e7201fa254d1",
@@ -573,7 +573,7 @@
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-19T17:03:52.574Z",
+      "updated": "2026-12-20T17:03:38.314Z",
       "episodes": [
         {
           "id": "43cb441f-5aae-4314-8d7d-b428ad3fe175",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-19T17:03:52.274Z",
+      "updated": "2026-12-20T17:03:38.125Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-19T17:03:52.260Z",
+      "updated": "2026-12-20T17:03:38.060Z",
       "episodes": [
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",

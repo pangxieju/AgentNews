@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T17:04:07.204Z",
+  "updated": "2026-12-20T17:03:52.728Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -28,6 +28,16 @@
     }
   ],
   "items": [
+    {
+      "id": "rULRmRt6UT0",
+      "title": "GPT-6.3 Astra for Developers",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-19",
+      "summary": "Romain Huet, Head of Developer Experience at OpenAI, walks you through what’s new in GPT-6.3 Astra and how to use it in Codex and the OpenAI API. See Astra’s frontier coding capabilities in action and learn how the new Persistent mode in Codex helps you tackle ambitious projects like 3D modeling. Explore the model’s s…",
+      "thumb": "https://i3.ytimg.com/vi/rULRmRt6UT0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=rULRmRt6UT0"
+    },
     {
       "id": "EwzbLgHGjj8",
       "title": "What would you build inside ChatGPT in one day?",
@@ -197,16 +207,6 @@
       "summary": "When the corner store where they work goes up for sale, Trey and his co-workers have a wild idea: what if they buy it themselves? With ChatGPT, you can take on things you've never done before and use your dot to break down new concepts, handle the paperwork, and guide your next steps. Make a Day Do Anything with ChatG…",
       "thumb": "https://i3.ytimg.com/vi/vLfgtS5Kr7U/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=vLfgtS5Kr7U"
-    },
-    {
-      "id": "ATvEGA9jpeM",
-      "title": "Calling your dot from Apple CarPlay",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-17",
-      "summary": "On his drive home, Romain calls his dot, Croissant, through Apple CarPlay to get ready for a talk. Who’s in the audience, and what would they want to hear? Before they hang up, Croissant spots a demo and two developer docs that still use an older model. Romain asks it to update them for GPT Live 1.1, test the demo, an…",
-      "thumb": "https://i2.ytimg.com/vi/ATvEGA9jpeM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=ATvEGA9jpeM"
     },
     {
       "id": "l3FJZzTTXl0",
