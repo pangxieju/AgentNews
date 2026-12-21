@@ -841,10 +841,10 @@
   },
   "orca": {
     "file": "orca.e38b8433.png",
-    "source": "html",
+    "source": "manifest",
     "w": 512,
     "h": 512,
-    "url": "https://orca.dev/icon.png?icon.1e_4jw24bwnvz.png"
+    "url": "https://orca.dev/icon.png"
   },
   "pi": {
     "file": "pi.1bb847e0.svg",
@@ -938,11 +938,11 @@
     "url": "https://www.atlassian.com/apple-touch-icon.png"
   },
   "self-operating-computer": {
-    "file": "self-operating-computer.151be572.png",
-    "source": "logo",
+    "file": "self-operating-computer.245fc6ba.webp",
+    "source": "html",
     "w": 256,
     "h": 256,
-    "url": "https://icon.horse/icon/www.hyperwriteai.com"
+    "url": "https://cdn.prod.website-files.com/63fcd79d410b22ddf397e1b8/654272554402410a71c84ab9_6405c1cabdf9c69f05b1080e_otherside_logo_symbol.webp"
   },
   "semantic-kernel": {
     "file": "semantic-kernel.6bb00c38.png",

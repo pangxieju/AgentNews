@@ -1,0 +1,1243 @@
+{
+  "generated_at": "2026-12-22",
+  "source": {
+    "name": "OpenRouter",
+    "url": "https://openrouter.ai/rankings",
+    "note": "Only traffic routed through OpenRouter. BYOK / direct provider traffic is not included. Shares are within the top list, not the whole market."
+  },
+  "windows": {
+    "day": {
+      "total_tokens": 10426766906789,
+      "count": 200,
+      "top": [
+        {
+          "rank": 3,
+          "appId": 2853275,
+          "slug": "pi",
+          "title": "pi",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 1915290499663,
+          "requests": 15751523,
+          "share": 0.18368977812440884,
+          "change": null
+        },
+        {
+          "rank": 4,
+          "appId": 2627404,
+          "slug": "claude-code",
+          "title": "Claude Code",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 1472780075203,
+          "requests": 10182541,
+          "share": 0.14124992803320982,
+          "change": null
+        },
+        {
+          "rank": 5,
+          "appId": 3067167,
+          "slug": "hermes-agent",
+          "title": "Hermes Agent",
+          "categories": [
+            "personal-agent",
+            "cli-agent"
+          ],
+          "tokens": 1970328987074,
+          "requests": 17004290,
+          "share": 0.18896835468634998,
+          "change": null
+        },
+        {
+          "rank": 6,
+          "appId": 2262242,
+          "slug": "kilo-code",
+          "title": "Kilo Code",
+          "categories": [
+            "cli-agent",
+            "ide-extension"
+          ],
+          "tokens": 884753092733,
+          "requests": 9855032,
+          "share": 0.08485402048806961,
+          "change": null
+        },
+        {
+          "rank": 8,
+          "appId": 2668297,
+          "slug": "codex",
+          "title": "Codex",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 438111014191,
+          "requests": 5941489,
+          "share": 0.0420179158225682,
+          "change": null
+        },
+        {
+          "rank": 9,
+          "appId": 4706207,
+          "slug": null,
+          "title": "DeepSeek Harness",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 406889091545,
+          "requests": 2286582,
+          "share": 0.03902351468891756,
+          "change": null
+        },
+        {
+          "rank": 10,
+          "appId": 3003505,
+          "slug": null,
+          "title": "Strix",
+          "categories": [
+            "cli-agent",
+            "security",
+            "agent-framework"
+          ],
+          "tokens": 388911004102,
+          "requests": 3979303,
+          "share": 0.03729929014225638,
+          "change": null
+        },
+        {
+          "rank": 11,
+          "appId": 3682314,
+          "slug": null,
+          "title": "omp",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 321107224063,
+          "requests": 2749077,
+          "share": 0.030796432579107816,
+          "change": null
+        },
+        {
+          "rank": 13,
+          "appId": 2725608,
+          "slug": "openclaw",
+          "title": "OpenClaw",
+          "categories": [
+            "personal-agent",
+            "cli-agent"
+          ],
+          "tokens": 214590104006,
+          "requests": 2250192,
+          "share": 0.020580694468798153,
+          "change": null
+        },
+        {
+          "rank": 14,
+          "appId": 189563,
+          "slug": "openhands",
+          "title": "OpenHands",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 182754367706,
+          "requests": 1334705,
+          "share": 0.017527424305132044,
+          "change": null
+        },
+        {
+          "rank": 15,
+          "appId": 2699842,
+          "slug": "isekai-zero",
+          "title": "ISEKAI ZERO",
+          "categories": [
+            "game"
+          ],
+          "tokens": 142256090282,
+          "requests": 1806319,
+          "share": 0.013643355754828973,
+          "change": null
+        },
+        {
+          "rank": 16,
+          "appId": 2938662,
+          "slug": "nous-research-api",
+          "title": "Nous Research API",
+          "categories": [
+            "general-chat"
+          ],
+          "tokens": 116803467007,
+          "requests": 1561468,
+          "share": 0.011202270852621418,
+          "change": null
+        },
+        {
+          "rank": 17,
+          "appId": 4126029,
+          "slug": null,
+          "title": "TB4.1 SFT Quality Eval Proxy",
+          "categories": [],
+          "tokens": 114493228756,
+          "requests": 564725,
+          "share": 0.010980702817999318,
+          "change": null
+        },
+        {
+          "rank": 18,
+          "appId": 4580044,
+          "slug": null,
+          "title": "HighLevel",
+          "categories": [],
+          "tokens": 106671370068,
+          "requests": 1302290,
+          "share": 0.010230531767095026,
+          "change": null
+        },
+        {
+          "rank": 19,
+          "appId": 171054,
+          "slug": null,
+          "title": "HackerAI",
+          "categories": [
+            "security"
+          ],
+          "tokens": 83830802122,
+          "requests": 626812,
+          "share": 0.00803996127192761,
+          "change": null
+        },
+        {
+          "rank": 21,
+          "appId": 4132065,
+          "slug": null,
+          "title": "Hello Minds, powered by Ethoswarm",
+          "categories": [
+            "roleplay",
+            "personal-agent",
+            "creative-writing"
+          ],
+          "tokens": 80364556173,
+          "requests": 458861,
+          "share": 0.007707523999666054,
+          "change": null
+        },
+        {
+          "rank": 23,
+          "appId": 4137556,
+          "slug": null,
+          "title": "Freebuff",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 76039006523,
+          "requests": 961797,
+          "share": 0.007292673481891116,
+          "change": null
+        },
+        {
+          "rank": 25,
+          "appId": 3660852,
+          "slug": null,
+          "title": "Sekai Agent",
+          "categories": [],
+          "tokens": 50080992353,
+          "requests": 17853945,
+          "share": 0.004803118051904626,
+          "change": null
+        },
+        {
+          "rank": 26,
+          "appId": 2308106,
+          "slug": "descript",
+          "title": "Descript",
+          "categories": [
+            "video-gen"
+          ],
+          "tokens": 47919418982,
+          "requests": 584760,
+          "share": 0.004595808020873571,
+          "change": null
+        },
+        {
+          "rank": 28,
+          "appId": 169295,
+          "slug": "portkey-ai",
+          "title": "Portkey AI",
+          "categories": [
+            "programming-app"
+          ],
+          "tokens": 40073983286,
+          "requests": 12932082,
+          "share": 0.0038433757697131717,
+          "change": null
+        }
+      ]
+    },
+    "week": {
+      "total_tokens": 90378504493114,
+      "count": 200,
+      "top": [
+        {
+          "rank": 3,
+          "appId": 2627404,
+          "slug": "claude-code",
+          "title": "Claude Code",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 15883916039057,
+          "requests": 116278949,
+          "share": 0.17574882576494952,
+          "change": null
+        },
+        {
+          "rank": 4,
+          "appId": 2853275,
+          "slug": "pi",
+          "title": "pi",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 13753048977671,
+          "requests": 117083065,
+          "share": 0.1521716812510308,
+          "change": null
+        },
+        {
+          "rank": 5,
+          "appId": 3067167,
+          "slug": "hermes-agent",
+          "title": "Hermes Agent",
+          "categories": [
+            "personal-agent",
+            "cli-agent"
+          ],
+          "tokens": 14709928060664,
+          "requests": 129610054,
+          "share": 0.16275914436916533,
+          "change": null
+        },
+        {
+          "rank": 6,
+          "appId": 2262242,
+          "slug": "kilo-code",
+          "title": "Kilo Code",
+          "categories": [
+            "cli-agent",
+            "ide-extension"
+          ],
+          "tokens": 7901620386324,
+          "requests": 80564523,
+          "share": 0.08742809399912155,
+          "change": null
+        },
+        {
+          "rank": 7,
+          "appId": 3003505,
+          "slug": null,
+          "title": "Strix",
+          "categories": [
+            "cli-agent",
+            "security",
+            "agent-framework"
+          ],
+          "tokens": 5134556500865,
+          "requests": 47717698,
+          "share": 0.05681170018979685,
+          "change": null
+        },
+        {
+          "rank": 9,
+          "appId": 2668297,
+          "slug": "codex",
+          "title": "Codex",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 4295476076848,
+          "requests": 45595568,
+          "share": 0.04752762950592168,
+          "change": null
+        },
+        {
+          "rank": 10,
+          "appId": 4706207,
+          "slug": null,
+          "title": "DeepSeek Harness",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 3460218534316,
+          "requests": 19765871,
+          "share": 0.03828585739189385,
+          "change": null
+        },
+        {
+          "rank": 11,
+          "appId": 3682314,
+          "slug": null,
+          "title": "omp",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 3011229439171,
+          "requests": 28306032,
+          "share": 0.03331798258954847,
+          "change": null
+        },
+        {
+          "rank": 13,
+          "appId": 2725608,
+          "slug": "openclaw",
+          "title": "OpenClaw",
+          "categories": [
+            "personal-agent",
+            "cli-agent"
+          ],
+          "tokens": 1787652381926,
+          "requests": 18667492,
+          "share": 0.0197796189697098,
+          "change": null
+        },
+        {
+          "rank": 14,
+          "appId": 169295,
+          "slug": "portkey-ai",
+          "title": "Portkey AI",
+          "categories": [
+            "programming-app"
+          ],
+          "tokens": 1751584032895,
+          "requests": 267190572,
+          "share": 0.019380537913508564,
+          "change": null
+        },
+        {
+          "rank": 15,
+          "appId": 189563,
+          "slug": "openhands",
+          "title": "OpenHands",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 1328254944827,
+          "requests": 10775276,
+          "share": 0.01469658025740181,
+          "change": null
+        },
+        {
+          "rank": 16,
+          "appId": 4580044,
+          "slug": null,
+          "title": "HighLevel",
+          "categories": [],
+          "tokens": 993023799143,
+          "requests": 12748474,
+          "share": 0.01098738914427002,
+          "change": null
+        },
+        {
+          "rank": 17,
+          "appId": 2699842,
+          "slug": "isekai-zero",
+          "title": "ISEKAI ZERO",
+          "categories": [
+            "game"
+          ],
+          "tokens": 962604773804,
+          "requests": 11984597,
+          "share": 0.010650815469925612,
+          "change": null
+        },
+        {
+          "rank": 21,
+          "appId": 3248223,
+          "slug": null,
+          "title": "goose",
+          "categories": [
+            "cloud-agent",
+            "cli-agent",
+            "programming-app"
+          ],
+          "tokens": 770415040277,
+          "requests": 21840280,
+          "share": 0.008524317199071362,
+          "change": null
+        },
+        {
+          "rank": 23,
+          "appId": 4132065,
+          "slug": null,
+          "title": "Hello Minds, powered by Ethoswarm",
+          "categories": [
+            "roleplay",
+            "personal-agent",
+            "creative-writing"
+          ],
+          "tokens": 565550835585,
+          "requests": 3331505,
+          "share": 0.0062575812551544235,
+          "change": null
+        },
+        {
+          "rank": 24,
+          "appId": 2938662,
+          "slug": "nous-research-api",
+          "title": "Nous Research API",
+          "categories": [
+            "general-chat"
+          ],
+          "tokens": 547384954174,
+          "requests": 7893920,
+          "share": 0.006056583445853606,
+          "change": null
+        },
+        {
+          "rank": 25,
+          "appId": 171054,
+          "slug": null,
+          "title": "HackerAI",
+          "categories": [
+            "security"
+          ],
+          "tokens": 499804498074,
+          "requests": 4060777,
+          "share": 0.005530125784633673,
+          "change": null
+        },
+        {
+          "rank": 26,
+          "appId": 2308106,
+          "slug": "descript",
+          "title": "Descript",
+          "categories": [
+            "video-gen"
+          ],
+          "tokens": 463807438970,
+          "requests": 6551485,
+          "share": 0.005131833521380494,
+          "change": null
+        },
+        {
+          "rank": 27,
+          "appId": 4137556,
+          "slug": null,
+          "title": "Freebuff",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 449711754522,
+          "requests": 6705268,
+          "share": 0.0049758707232897825,
+          "change": null
+        },
+        {
+          "rank": 28,
+          "appId": 2524738,
+          "slug": "langchain",
+          "title": "LangChain",
+          "categories": [
+            "agent-framework"
+          ],
+          "tokens": 449298787730,
+          "requests": 14000014,
+          "share": 0.004971301420065347,
+          "change": null
+        }
+      ]
+    },
+    "month": {
+      "total_tokens": 326514778862694,
+      "count": 200,
+      "top": [
+        {
+          "rank": 3,
+          "appId": 2627404,
+          "slug": "claude-code",
+          "title": "Claude Code",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 65075950395246,
+          "requests": 547030366,
+          "share": 0.19930476232015135,
+          "change": null
+        },
+        {
+          "rank": 4,
+          "appId": 3067167,
+          "slug": "hermes-agent",
+          "title": "Hermes Agent",
+          "categories": [
+            "personal-agent",
+            "cli-agent"
+          ],
+          "tokens": 55555734229634,
+          "requests": 502956623,
+          "share": 0.17014768649414272,
+          "change": null
+        },
+        {
+          "rank": 5,
+          "appId": 2853275,
+          "slug": "pi",
+          "title": "pi",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 38827512574771,
+          "requests": 402619281,
+          "share": 0.11891502341797137,
+          "change": null
+        },
+        {
+          "rank": 6,
+          "appId": 2262242,
+          "slug": "kilo-code",
+          "title": "Kilo Code",
+          "categories": [
+            "cli-agent",
+            "ide-extension"
+          ],
+          "tokens": 32091730010830,
+          "requests": 323914555,
+          "share": 0.09828568900498441,
+          "change": null
+        },
+        {
+          "rank": 7,
+          "appId": 2668297,
+          "slug": "codex",
+          "title": "Codex",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 15358677360173,
+          "requests": 178619970,
+          "share": 0.047038230286757195,
+          "change": null
+        },
+        {
+          "rank": 9,
+          "appId": 3003505,
+          "slug": null,
+          "title": "Strix",
+          "categories": [
+            "cli-agent",
+            "security",
+            "agent-framework"
+          ],
+          "tokens": 13902236330514,
+          "requests": 141968391,
+          "share": 0.042577663341726316,
+          "change": null
+        },
+        {
+          "rank": 10,
+          "appId": 4706207,
+          "slug": null,
+          "title": "DeepSeek Harness",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 11874768302109,
+          "requests": 76196973,
+          "share": 0.036368241411524525,
+          "change": null
+        },
+        {
+          "rank": 11,
+          "appId": 3682314,
+          "slug": null,
+          "title": "omp",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 10825690533149,
+          "requests": 105928194,
+          "share": 0.0331552849486835,
+          "change": null
+        },
+        {
+          "rank": 12,
+          "appId": 169295,
+          "slug": "portkey-ai",
+          "title": "Portkey AI",
+          "categories": [
+            "programming-app"
+          ],
+          "tokens": 7450476320818,
+          "requests": 586204554,
+          "share": 0.02281819018045451,
+          "change": null
+        },
+        {
+          "rank": 13,
+          "appId": 2725608,
+          "slug": "openclaw",
+          "title": "OpenClaw",
+          "categories": [
+            "personal-agent",
+            "cli-agent"
+          ],
+          "tokens": 7392266233527,
+          "requests": 78270992,
+          "share": 0.022639913143519902,
+          "change": null
+        },
+        {
+          "rank": 15,
+          "appId": 189563,
+          "slug": "openhands",
+          "title": "OpenHands",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 5008448700470,
+          "requests": 46495724,
+          "share": 0.01533911793492249,
+          "change": null
+        },
+        {
+          "rank": 16,
+          "appId": 2699842,
+          "slug": "isekai-zero",
+          "title": "ISEKAI ZERO",
+          "categories": [
+            "game"
+          ],
+          "tokens": 3805263583615,
+          "requests": 48257630,
+          "share": 0.011654184833131824,
+          "change": null
+        },
+        {
+          "rank": 21,
+          "appId": 4580044,
+          "slug": null,
+          "title": "HighLevel",
+          "categories": [],
+          "tokens": 2762303703128,
+          "requests": 40271031,
+          "share": 0.00845996531228868,
+          "change": null
+        },
+        {
+          "rank": 22,
+          "appId": 4132065,
+          "slug": null,
+          "title": "Hello Minds, powered by Ethoswarm",
+          "categories": [
+            "roleplay",
+            "personal-agent",
+            "creative-writing"
+          ],
+          "tokens": 2219752211561,
+          "requests": 14433093,
+          "share": 0.006798320796665838,
+          "change": null
+        },
+        {
+          "rank": 23,
+          "appId": 4137556,
+          "slug": null,
+          "title": "Freebuff",
+          "categories": [
+            "cli-agent"
+          ],
+          "tokens": 1992070116568,
+          "requests": 27216542,
+          "share": 0.006101010568362988,
+          "change": null
+        },
+        {
+          "rank": 25,
+          "appId": 2308106,
+          "slug": "descript",
+          "title": "Descript",
+          "categories": [
+            "video-gen"
+          ],
+          "tokens": 1761074618678,
+          "requests": 26290091,
+          "share": 0.005393552551624522,
+          "change": null
+        },
+        {
+          "rank": 26,
+          "appId": 2938662,
+          "slug": "nous-research-api",
+          "title": "Nous Research API",
+          "categories": [
+            "general-chat"
+          ],
+          "tokens": 1633409809761,
+          "requests": 29302609,
+          "share": 0.005002560115197363,
+          "change": null
+        },
+        {
+          "rank": 27,
+          "appId": 171054,
+          "slug": null,
+          "title": "HackerAI",
+          "categories": [
+            "security"
+          ],
+          "tokens": 1612543089625,
+          "requests": 14400700,
+          "share": 0.004938652685926681,
+          "change": null
+        },
+        {
+          "rank": 29,
+          "appId": 2524738,
+          "slug": "langchain",
+          "title": "LangChain",
+          "categories": [
+            "agent-framework"
+          ],
+          "tokens": 1562022313752,
+          "requests": 53274151,
+          "share": 0.004783925307126333,
+          "change": null
+        },
+        {
+          "rank": 30,
+          "appId": 4927060,
+          "slug": null,
+          "title": "Orbio",
+          "categories": [],
+          "tokens": 1418758909137,
+          "requests": 5927941,
+          "share": 0.004345159854873266,
+          "change": null
+        }
+      ]
+    }
+  },
+  "agents": {
+    "pi": {
+      "slug": "pi",
+      "name": "Pi",
+      "form": "cli",
+      "oss_bucket": "open",
+      "appId": 2853275,
+      "appSlug": "pi",
+      "title": "pi",
+      "categories": [
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 1915290499663,
+        "week": 13753048977671,
+        "month": 38827512574771
+      },
+      "requests": {
+        "day": 15751523,
+        "week": 117083065,
+        "month": 402619281
+      },
+      "rank": {
+        "day": 3,
+        "week": 4,
+        "month": 5
+      },
+      "share": {
+        "day": 0.18368977812440884,
+        "week": 0.1521716812510308,
+        "month": 0.11891502341797137
+      }
+    },
+    "goose": {
+      "slug": "goose",
+      "name": "Goose",
+      "form": "cli",
+      "oss_bucket": "open",
+      "appId": 3248223,
+      "appSlug": null,
+      "title": "goose",
+      "categories": [
+        "cloud-agent",
+        "cli-agent",
+        "programming-app"
+      ],
+      "tokens": {
+        "day": 19634638106,
+        "week": 770415040277,
+        "month": 1402490038578
+      },
+      "requests": {
+        "day": 255087,
+        "week": 21840280,
+        "month": 36342192
+      },
+      "rank": {
+        "day": 47,
+        "week": 21,
+        "month": 31
+      },
+      "share": {
+        "day": 0.0018830993616262427,
+        "week": 0.008524317199071362,
+        "month": 0.004295334022745032
+      }
+    },
+    "openhands": {
+      "slug": "openhands",
+      "name": "OpenHands",
+      "form": "cli",
+      "oss_bucket": "open",
+      "appId": 189563,
+      "appSlug": "openhands",
+      "title": "OpenHands",
+      "categories": [
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 182754367706,
+        "week": 1328254944827,
+        "month": 5008448700470
+      },
+      "requests": {
+        "day": 1334705,
+        "week": 10775276,
+        "month": 46495724
+      },
+      "rank": {
+        "day": 14,
+        "week": 15,
+        "month": 15
+      },
+      "share": {
+        "day": 0.017527424305132044,
+        "week": 0.01469658025740181,
+        "month": 0.01533911793492249
+      }
+    },
+    "codex-cli": {
+      "slug": "codex-cli",
+      "name": "Codex CLI",
+      "form": "cli",
+      "oss_bucket": "open",
+      "appId": 2668297,
+      "appSlug": "codex",
+      "title": "Codex",
+      "categories": [
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 438111014191,
+        "week": 4295476076848,
+        "month": 15358677360173
+      },
+      "requests": {
+        "day": 5941489,
+        "week": 45595568,
+        "month": 178619970
+      },
+      "rank": {
+        "day": 8,
+        "week": 9,
+        "month": 7
+      },
+      "share": {
+        "day": 0.0420179158225682,
+        "week": 0.04752762950592168,
+        "month": 0.047038230286757195
+      }
+    },
+    "qwen-code": {
+      "slug": "qwen-code",
+      "name": "Qwen Code",
+      "form": "cli",
+      "oss_bucket": "open",
+      "appId": 2354934,
+      "appSlug": "qwen-code",
+      "title": "Qwen Code",
+      "categories": [
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 3653273079,
+        "week": 35635066686,
+        "month": 111559515555
+      },
+      "requests": {
+        "day": 30696,
+        "week": 290208,
+        "month": 874133
+      },
+      "rank": {
+        "day": 169,
+        "week": 142,
+        "month": 174
+      },
+      "share": {
+        "day": 0.00035037448440717586,
+        "week": 0.0003942869699588253,
+        "month": 0.0003416675837570985
+      }
+    },
+    "claude-code": {
+      "slug": "claude-code",
+      "name": "Claude Code",
+      "form": "cli",
+      "oss_bucket": "closed",
+      "appId": 2627404,
+      "appSlug": "claude-code",
+      "title": "Claude Code",
+      "categories": [
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 1472780075203,
+        "week": 15883916039057,
+        "month": 65075950395246
+      },
+      "requests": {
+        "day": 10182541,
+        "week": 116278949,
+        "month": 547030366
+      },
+      "rank": {
+        "day": 4,
+        "week": 3,
+        "month": 3
+      },
+      "share": {
+        "day": 0.14124992803320982,
+        "week": 0.17574882576494952,
+        "month": 0.19930476232015135
+      }
+    },
+    "cline": {
+      "slug": "cline",
+      "name": "Cline",
+      "form": "ide-plugin",
+      "oss_bucket": "open",
+      "appId": 190604,
+      "appSlug": "cline",
+      "title": "Cline",
+      "categories": [
+        "ide-extension",
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 3467479858,
+        "week": 52230381419,
+        "month": 713388307213
+      },
+      "requests": {
+        "day": 42375,
+        "week": 369425,
+        "month": 5315599
+      },
+      "rank": {
+        "day": 173,
+        "week": 108,
+        "month": 46
+      },
+      "share": {
+        "day": 0.0003325556127798618,
+        "week": 0.0005779071219637128,
+        "month": 0.0021848576340031275
+      }
+    },
+    "roo-code": {
+      "slug": "roo-code",
+      "name": "Roo Code",
+      "form": "ide-plugin",
+      "oss_bucket": "open",
+      "appId": 831074,
+      "appSlug": "roo-code",
+      "title": "Roo Code",
+      "categories": [
+        "ide-extension",
+        "cloud-agent"
+      ],
+      "tokens": {
+        "day": 4821344372,
+        "week": 37443540949,
+        "month": 170843694214
+      },
+      "requests": {
+        "day": 24046,
+        "week": 265185,
+        "month": 976665
+      },
+      "rank": {
+        "day": 129,
+        "week": 132,
+        "month": 114
+      },
+      "share": {
+        "day": 0.0004624007053289703,
+        "week": 0.0004142969742529082,
+        "month": 0.0005232341850163028
+      }
+    },
+    "kilo-code": {
+      "slug": "kilo-code",
+      "name": "Kilo Code",
+      "form": "ide-plugin",
+      "oss_bucket": "open",
+      "appId": 2262242,
+      "appSlug": "kilo-code",
+      "title": "Kilo Code",
+      "categories": [
+        "cli-agent",
+        "ide-extension"
+      ],
+      "tokens": {
+        "day": 884753092733,
+        "week": 7901620386324,
+        "month": 32091730010830
+      },
+      "requests": {
+        "day": 9855032,
+        "week": 80564523,
+        "month": 323914555
+      },
+      "rank": {
+        "day": 6,
+        "week": 6,
+        "month": 6
+      },
+      "share": {
+        "day": 0.08485402048806961,
+        "week": 0.08742809399912155,
+        "month": 0.09828568900498441
+      }
+    },
+    "cursor": {
+      "slug": "cursor",
+      "name": "Cursor",
+      "form": "ide-app",
+      "oss_bucket": "closed",
+      "appId": 2237546,
+      "appSlug": null,
+      "title": "Cursor",
+      "categories": [
+        "programming-app",
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 37261261824,
+        "week": 326508642819,
+        "month": 1250429901188
+      },
+      "requests": {
+        "day": 197091,
+        "week": 1988428,
+        "month": 15872563
+      },
+      "rank": {
+        "day": 29,
+        "week": 31,
+        "month": 33
+      },
+      "share": {
+        "day": 0.0035736160745800044,
+        "week": 0.0036126803010319442,
+        "month": 0.00382962726999206
+      }
+    },
+    "crush": {
+      "slug": "crush",
+      "name": "Crush",
+      "form": "cli",
+      "oss_bucket": "semi",
+      "appId": 2351296,
+      "appSlug": null,
+      "title": "Crush",
+      "categories": [
+        "cli-agent"
+      ],
+      "tokens": {
+        "day": 5712935136,
+        "week": 67962912840,
+        "month": 197163594483
+      },
+      "requests": {
+        "day": 32064,
+        "week": 446305,
+        "month": 1202906
+      },
+      "rank": {
+        "day": 115,
+        "week": 86,
+        "month": 103
+      },
+      "share": {
+        "day": 0.0005479105063987031,
+        "week": 0.000751980940835087,
+        "month": 0.000603842788279765
+      }
+    },
+    "langchain": {
+      "slug": "langchain",
+      "name": "LangChain",
+      "form": "framework",
+      "oss_bucket": "open",
+      "appId": 2524738,
+      "appSlug": "langchain",
+      "title": "LangChain",
+      "categories": [
+        "agent-framework"
+      ],
+      "tokens": {
+        "day": 22803848964,
+        "week": 449298787730,
+        "month": 1562022313752
+      },
+      "requests": {
+        "day": 1296298,
+        "week": 14000014,
+        "month": 53274151
+      },
+      "rank": {
+        "day": 45,
+        "week": 28,
+        "month": 29
+      },
+      "share": {
+        "day": 0.0021870488875273624,
+        "week": 0.004971301420065347,
+        "month": 0.004783925307126333
+      }
+    },
+    "agent-zero": {
+      "slug": "agent-zero",
+      "name": "Agent Zero",
+      "form": "autonomous",
+      "oss_bucket": "open",
+      "appId": 2293498,
+      "appSlug": "agent-zero",
+      "title": "Agent Zero",
+      "categories": [
+        "cloud-agent"
+      ],
+      "tokens": {
+        "day": 2730636456,
+        "week": 19040762533,
+        "month": 77182238850
+      },
+      "requests": {
+        "day": 50306,
+        "week": 399022,
+        "month": 1755985
+      },
+      "rank": {
+        "day": 202,
+        "week": 232,
+        "month": 233
+      },
+      "share": {
+        "day": 0.00026188716794100847,
+        "week": 0.00021067799959503344,
+        "month": 0.00023638206858151643
+      }
+    }
+  }
+}
