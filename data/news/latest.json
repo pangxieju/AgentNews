@@ -1,6 +1,94 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "items": [
+    {
+      "source": "OpenAI",
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "title": "Opening an OpenAI Office in Canada",
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-22",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+      "summary": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and spotted by Search…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-22",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "summary": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+      "category": "agents"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-22",
+      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+      "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+      "summary": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+      "category": "agents"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-22",
+      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+      "title": "Are we in the middle of the next crypto war?",
+      "summary": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a longstanding fight over who controls encryption.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-22",
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "summary": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+      "category": "industry"
+    },
+    {
+      "source": "MIT Technology Review",
+      "date": "2026-12-22",
+      "url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/",
+      "title": "AI in science: 5 existential questions, answered",
+      "summary": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the…",
+      "category": "research"
+    },
+    {
+      "source": "GitHub",
+      "date": "2026-12-22",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "summary": "This is a first step toward a self-improving analytics agent.",
+      "category": "agents"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.31364",
+      "title": "AI-resistance of materials science: the ch\\^ateau fort in the AI era",
+      "summary": "arXiv:2612.31364v1 Announce Type: new Abstract: Artificial intelligence (AI) has achieved remarkable success across multiple academic fields, particularly in mathematics and other abstract disciplines. In experimental sciences such as…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.31382",
+      "title": "Better Reviews, Busier Area Chairs: Why a Little Human Judgment Matters in AI-Assisted Review",
+      "summary": "arXiv:2612.31382v1 Announce Type: new Abstract: Growing submission volumes have intensified interest in AI-assisted peer review, but its benefits depend on the expert effort required to turn reviews into reliable decisions. We study the…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.31455",
+      "title": "DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation",
+      "summary": "arXiv:2612.31455v1 Announce Type: new Abstract: Large language model (LLM) agents are increasingly used in office workflows, where generating reliable and usable artifacts is essential. Presentation generation exemplifies this…",
+      "category": "research"
+    },
     {
       "source": "OpenAI",
       "date": "2026-12-21",
@@ -120,6 +208,94 @@
       "title": "Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval",
       "summary": "arXiv:2612.29693v1 Announce Type: new Abstract: Generative retrieval (GR) quantizes items into discrete Semantic IDs (SIDs) and autoregressively decodes targets without nearest neighbor search. Echoing LLMs, prevailing GR frameworks…",
       "category": "research"
+    },
+    {
+      "source": "OpenAI",
+      "date": "2026-12-21",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "category": "models"
+    },
+    {
+      "source": "OpenAI",
+      "date": "2026-12-21",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "category": "models"
+    },
+    {
+      "source": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "title": "Updating Claude’s constitution",
+      "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
+      "category": "industry"
+    },
+    {
+      "source": "Anthropic",
+      "date": "2026-12-21",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "summary": "",
+      "category": "industry"
+    },
+    {
+      "source": "Google",
+      "date": "2026-12-21",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+      "title": "70 of our most helpful tips and prompts of 2026",
+      "summary": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-21",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+      "title": "Anthropic debuts new models with controversial restrictions on AI research",
+      "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably…",
+      "category": "models"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+      "summary": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+      "summary": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
+      "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
+      "category": "industry"
+    },
+    {
+      "source": "MIT Technology Review",
+      "date": "2026-12-21",
+      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "title": "Why biologists sense an AI reckoning ahead",
+      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on…",
+      "category": "industry"
+    },
+    {
+      "source": "Hugging Face",
+      "date": "2026-12-21",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "summary": "",
+      "category": "agents"
     },
     {
       "source": "The Verge",
@@ -1340,30 +1516,6 @@
       "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
       "summary": "",
       "category": "research"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-08",
-      "url": "https://openai.com/index/vulnerability-response-with-ai",
-      "title": "Scaling a coordinated response to critical vulnerabilities",
-      "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
-      "category": "research"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-08",
-      "url": "https://openai.com/index/millennium-expands-openai-access",
-      "title": "Millennium expands access to OpenAI models and expertise",
-      "summary": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
-      "category": "industry"
-    },
-    {
-      "source": "MIT Technology Review",
-      "date": "2026-12-08",
-      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
-      "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
-      "summary": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular…",
-      "category": "models"
     },
     {
       "source": "Anthropic",

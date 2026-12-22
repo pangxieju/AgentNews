@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T17:04:06.619Z",
+  "updated": "2026-12-22T17:05:10.186Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -28,6 +28,26 @@
     }
   ],
   "items": [
+    {
+      "id": "Q1ZCj4CJ8-o",
+      "title": "How Qodo uses GPT-6 to improve AI code review",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-21",
+      "summary": "Qodo reviews millions of pull requests a month. One way the team measures success is by tracking the share of flagged bugs developers act on. When the team moved from GPT-5.6 Sol to GPT-6 Sol, the share of flagged bugs that developers acted on rose by about 20%. In this Startup Spotlight, Qodo co-founder and CPO Dedy…",
+      "thumb": "https://i2.ytimg.com/vi/Q1ZCj4CJ8-o/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Q1ZCj4CJ8-o"
+    },
+    {
+      "id": "xEXg5UPsouw",
+      "title": "Last One Out | A Skydive Holiday Short",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-21",
+      "summary": "Everyone’s ready to dive into 2027. Almost everyone. Happy holidays from OpenAI. Meet Skydive: https://openai.com/index/meet-skydive/",
+      "thumb": "https://i1.ytimg.com/vi/xEXg5UPsouw/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=xEXg5UPsouw"
+    },
     {
       "id": "Fe1KhJWR-UI",
       "title": "The future of game development",
@@ -100,7 +120,7 @@
     },
     {
       "id": "2Lx_Bgd7ILo",
-      "title": "What’s new with GPT-6.3 Astra?",
+      "title": "GPT-6.3 Astra explained for beginners",
       "channel": "OpenAI",
       "channelSlug": "openai",
       "date": "2026-12-18",
@@ -167,26 +187,6 @@
       "summary": "ChatGPT can now see, listen, and speak all at the same time. With live video in ChatGPT Voice, powered by GPT-Live-1.2, you can show ChatGPT what’s around you, ask questions, and tell it when to chime in. Start a voice conversation in the ChatGPT app on iOS or Android, then tap the live video icon in the top right. Tr…",
       "thumb": "https://i4.ytimg.com/vi/WRarB-E3Yyw/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=WRarB-E3Yyw"
-    },
-    {
-      "id": "gTyzGrtjL8Y",
-      "title": "GPT-Live 1.2 is here",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "The API now supports live video input, so you can build voice agents that see, listen, and speak at the same time. Also now powering voice in ChatGPT and Codex.",
-      "thumb": "https://i4.ytimg.com/vi/gTyzGrtjL8Y/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=gTyzGrtjL8Y"
-    },
-    {
-      "id": "c0lNaI0BaUM",
-      "title": "Access your dot on Apple Watch",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "Your dot is now on Apple Watch. On his way to a demo, Romain Huet asks his dot to find a door code in Slack. By the time he reaches the door, the code is on his wrist. To get started, update the ChatGPT app on your iPhone and add a shortcut to your dot on your favorite watch face. Learn more at https://chatgpt.com/dot…",
-      "thumb": "https://i4.ytimg.com/vi/c0lNaI0BaUM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=c0lNaI0BaUM"
     },
     {
       "id": "mY9lemOtqmU",

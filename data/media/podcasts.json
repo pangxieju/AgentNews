@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-21T17:03:52.010Z",
+  "updated": "2026-12-22T17:04:55.731Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-21T17:03:51.634Z",
+      "updated": "2026-12-22T17:04:55.731Z",
       "episodes": [
         {
           "id": "01a298e4-0569-7497-a487-d4a00115cc84",
@@ -117,7 +117,7 @@
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-21T17:03:51.496Z",
+      "updated": "2026-12-22T17:04:55.177Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-21T17:03:51.420Z",
+      "updated": "2026-12-22T17:04:55.191Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-21T17:03:51.467Z",
+      "updated": "2026-12-22T17:04:55.142Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,8 +459,17 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-21T17:03:51.527Z",
+      "updated": "2026-12-22T17:04:55.291Z",
       "episodes": [
+        {
+          "id": "9acb6216-fe07-11f1-8e4e-d7dd1e1bdedf",
+          "title": "From Cage to Kradle: Multi-Agent Real-Time Evals & Raising Independent AIs w/ Kemal El Moujahid",
+          "date": "2026-12-22",
+          "summary": "Kemal El Moujahid, co-founder and CEO of Kradle and former head of TensorFlow, joins the show to discuss testing frontier AI models inside live, multi-agent Minecraft environments. Through KradleBench, systems like GPT-6.2 Astra and Claude reveal stark behavioral differences in real-time planning, deception, and confl…",
+          "duration": 7180,
+          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP9935271375.mp3",
+          "link": "https://www.cognitiverevolution.ai/from-cage-to-kradle-multi-agent-real-time-evals-raising-independent-ais-w-kemal-el-moujahid/"
+        },
         {
           "id": "be4b97b0-fb19-11f1-99d8-e7201fa254d1",
           "title": "AI:AM: The Network Will Know You: Agent Frontiers, 6.3's Taste, Anthropic PR, Glass–Steagall for AI?",
@@ -559,21 +568,12 @@
           "duration": 6977,
           "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP9923523855.mp3",
           "link": "https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/"
-        },
-        {
-          "id": "6344fcd0-dae4-11f1-9ce7-d7be8be82e29",
-          "title": "AI:AM: Is THIS the AI We Want? Alarming Acceleration, AI Election Bets, GPU Trading & AI-Native VC",
-          "date": "2026-11-07",
-          "summary": "Nathan Labenz and Prakash Narayanan examine mounting evidence of rapid AI acceleration alongside guests Brian Zhou of Thoughtful, Mike San Miguel of Luxor Technology, and Bryan Bischof of Theory Ventures. The discussions unpack how frontier agents fared when trading real money on midterm election forecasts, the intens…",
-          "duration": 5251,
-          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6319125014.mp3",
-          "link": "https://www.cognitiverevolution.ai/ai-am-is-this-the-ai-we-want-alarming-acceleration-ai-election-bets-gpu-trading-ai-native-vc/"
         }
       ]
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-21T17:03:52.010Z",
+      "updated": "2026-12-22T17:04:55.324Z",
       "episodes": [
         {
           "id": "43cb441f-5aae-4314-8d7d-b428ad3fe175",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-21T17:03:51.399Z",
+      "updated": "2026-12-22T17:04:55.046Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-21T17:03:51.441Z",
+      "updated": "2026-12-22T17:04:55.090Z",
       "episodes": [
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",
