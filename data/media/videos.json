@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T17:05:10.186Z",
+  "updated": "2026-12-23T17:05:29.062Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -28,6 +28,46 @@
     }
   ],
   "items": [
+    {
+      "id": "Ja10jidCRf8",
+      "title": "Create live music videos with Skydive",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-22",
+      "summary": "A live visualizer that you can edit in the moment, with Skydive in ChatGPT",
+      "thumb": "https://i3.ytimg.com/vi/Ja10jidCRf8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ja10jidCRf8"
+    },
+    {
+      "id": "LTjFyjJPhA0",
+      "title": "Hebbia gets the same answer in 40% fewer steps with GPT-6.3 Astra",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-22",
+      "summary": "Andoni Tsougarakis, Head of GTM Strategy at Hebbia, shares how his team tests AI agents that help deal teams work across financial filings, credit agreements, and data rooms. On the financial analysis tasks Hebbia tested, GPT-6.3 Astra reached the same answers in about five steps, compared with nine for earlier OpenAI…",
+      "thumb": "https://i1.ytimg.com/vi/LTjFyjJPhA0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=LTjFyjJPhA0"
+    },
+    {
+      "id": "3Zat8CbqKqw",
+      "title": "What's new in ChatGPT for Financial Services",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-22",
+      "summary": "The next generation of ChatGPT for Financial Services is here, powered by GPT-6.3 Astra. With stronger financial reasoning, more precise search, and expanded financial data, investment teams can discover opportunities, understand what’s driving performance, and bring their analysis into Excel and PowerPoint. Learn mor…",
+      "thumb": "https://i4.ytimg.com/vi/3Zat8CbqKqw/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3Zat8CbqKqw"
+    },
+    {
+      "id": "XBz1yGo2NH4",
+      "title": "What happens when writing code gets easy?",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-22",
+      "summary": "Before ChatGPT launched, the founders of Qodo were already asking what would happen when AI wrote most of our software. Co-founder and CPO Dedy Kredo shares why they bet on code quality becoming one of the biggest challenges in software development.",
+      "thumb": "https://i1.ytimg.com/vi/XBz1yGo2NH4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XBz1yGo2NH4"
+    },
     {
       "id": "Q1ZCj4CJ8-o",
       "title": "How Qodo uses GPT-6 to improve AI code review",
@@ -147,46 +187,6 @@
       "summary": "Operators are standing by! Included in ChatGPT Plus and Pro.",
       "thumb": "https://i2.ytimg.com/vi/5QSvEFeWSXc/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=5QSvEFeWSXc"
-    },
-    {
-      "id": "QPYTYjiotXQ",
-      "title": "5 ChatGPT plugins from OpenAI’s one-day hackathon",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "What would you build if your product could live inside ChatGPT? We brought founders and developers together at OpenAI HQ in San Francisco for the Built for ChatGPT Hackathon. By the end of the day, teams had submitted 82 projects. Meet five of the builders and see what they created 👇 🏆 AskMRI — Xiya Tang of Moya Hea…",
-      "thumb": "https://i2.ytimg.com/vi/QPYTYjiotXQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=QPYTYjiotXQ"
-    },
-    {
-      "id": "-R7LTOhCTrg",
-      "title": "How GPT-6.3 Astra catches bugs across files",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "A seemingly harmless change in one file can break something in another. CodeRabbit co-founder and CEO Harjot Gill shares how GPT-6.3 Astra handled one of the hardest parts of AI code review, spotting connections across files that other models often miss.",
-      "thumb": "https://i2.ytimg.com/vi/-R7LTOhCTrg/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=-R7LTOhCTrg"
-    },
-    {
-      "id": "3ZQbp3FMCyA",
-      "title": "ChatGPT for Marketing | Market beyond your means",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "This was going to be an email. With ChatGPT for Marketing, teams of any size can turn a single idea into an entire campaign. Our new Marketing plugin draws on your customer research and brand guidelines, while partner plugins connect the tools you already use to create ads, draft emails, and measure results. Market be…",
-      "thumb": "https://i4.ytimg.com/vi/3ZQbp3FMCyA/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=3ZQbp3FMCyA"
-    },
-    {
-      "id": "WRarB-E3Yyw",
-      "title": "Meet Live Video in ChatGPT Voice",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "ChatGPT can now see, listen, and speak all at the same time. With live video in ChatGPT Voice, powered by GPT-Live-1.2, you can show ChatGPT what’s around you, ask questions, and tell it when to chime in. Start a voice conversation in the ChatGPT app on iOS or Android, then tap the live video icon in the top right. Tr…",
-      "thumb": "https://i4.ytimg.com/vi/WRarB-E3Yyw/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=WRarB-E3Yyw"
     },
     {
       "id": "mY9lemOtqmU",

@@ -1,0 +1,30 @@
+{"slug":"codex-cli","name":"Codex CLI","kind":"version","date":"2026-12-24","title":"Codex CLI 更新到 0.180.0","detail":"0.179.0 → 0.180.0"}
+{"slug":"codex-cli","name":"Codex CLI","kind":"prompt","date":"2026-12-24","title":"Codex CLI 系统提示词更新到 0.180.0","detail":"0.179.0 → 0.180.0"}
+{"slug":"pi","name":"Pi","kind":"prompt","date":"2026-12-24","title":"Pi 系统提示词更新到 1.11.0","detail":"1.10.0 → 1.11.0"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-24","title":"Claude Code 更新到 2.1.357","detail":"2.1.355 → 2.1.357"}
+{"slug":"claude-code","name":"Claude Code","kind":"prompt","date":"2026-12-24","title":"Claude Code 系统提示词更新到 2.1.357","detail":"2.1.353 → 2.1.357"}
+{"slug":"kimi-cli","name":"Kimi Code CLI","kind":"version","date":"2026-12-24","title":"Kimi Code CLI 更新到 2.11.0","detail":"2.10.2 → 2.11.0"}
+{"slug":"mistral-vibe","name":"Mistral Vibe","kind":"version","date":"2026-12-24","title":"Mistral Vibe 更新到 v3.2.9","detail":"v3.2.8 → v3.2.9"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-24","title":"Factory Droid 更新到 1.40.0","detail":"1.39.0 → 1.40.0"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-24","title":"Amp 更新到 0.0.1798041645-g10a51e","detail":"0.0.1797955246-g1cf822 → 0.0.1798041645-g10a51e"}
+{"slug":"kilo-code","name":"Kilo Code","kind":"version","date":"2026-12-24","title":"Kilo Code 更新到 7.11.2","detail":"7.10.0 → 7.11.2"}
+{"slug":"comate","name":"文心快码 Comate","kind":"version","date":"2026-12-24","title":"文心快码 Comate 更新到 4.17.0","detail":"4.16.0 → 4.17.0"}
+{"slug":"void-editor","name":"Void","kind":"version","date":"2026-12-24","title":"Void 更新到 v0.2.74","detail":"v0.2.53 → v0.2.74"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-24","title":"Qoder 更新到 1.2.4","detail":"1.2.3 → 1.2.4"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-24","title":"Orca 更新到 v1.4.321","detail":"v1.4.319 → v1.4.321"}
+{"slug":"cherry-studio","name":"Cherry Studio","kind":"version","date":"2026-12-24","title":"Cherry Studio 更新到 v2.2.11","detail":"v2.2.10 → v2.2.11"}
+{"slug":"open-interpreter","name":"Open Interpreter","kind":"version","date":"2026-12-24","title":"Open Interpreter 更新到 rust-v0.0.71","detail":"0.4.3 → rust-v0.0.71"}
+{"slug":"langgraph","name":"LangGraph","kind":"version","date":"2026-12-24","title":"LangGraph 更新到 1.3.6","detail":"1.3.5 → 1.3.6"}
+{"slug":"llamaindex","name":"LlamaIndex","kind":"version","date":"2026-12-24","title":"LlamaIndex 更新到 v0.14.26","detail":"0.14.26 → v0.14.26"}
+{"slug":"agno","name":"Agno","kind":"version","date":"2026-12-24","title":"Agno 更新到 v3.3.5","detail":"3.3.5 → v3.3.5"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"version","date":"2026-12-24","title":"Pydantic AI 更新到 2.84.0","detail":"2.83.0 → 2.84.0"}
+{"slug":"smolagents","name":"smolagents","kind":"version","date":"2026-12-24","title":"smolagents 更新到 v1.26.1","detail":"1.26.1 → v1.26.1"}
+{"slug":"autogen","name":"AutoGen","kind":"version","date":"2026-12-24","title":"AutoGen 更新到 python-v0.7.5","detail":"0.7.5 → python-v0.7.5"}
+{"slug":"cloudflare-agents","name":"Cloudflare Agents","kind":"version","date":"2026-12-24","title":"Cloudflare Agents 更新到 0.38.1","detail":"0.38.0 → 0.38.1"}
+{"slug":"omnigent","name":"Omnigent","kind":"version","date":"2026-12-24","title":"Omnigent 更新到 0.27.0","detail":"0.26.0 → 0.27.0"}
+{"slug":"atomic-agents","name":"Atomic Agents","kind":"version","date":"2026-12-24","title":"Atomic Agents 更新到 2.17.0","detail":"2.16.3 → 2.17.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-24","title":"OpenHarness 更新到 v1.4.90_desktop","detail":"v1.4.88_desktop → v1.4.90_desktop"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-24","title":"Claude Agent SDK 更新到 0.3.357","detail":"0.3.355 → 0.3.357"}
+{"slug":"fastgpt","name":"FastGPT","kind":"version","date":"2026-12-24","title":"FastGPT 更新到 v4.18.4","detail":"v4.18.3 → v4.18.4"}
+{"slug":"langbot","name":"LangBot","kind":"version","date":"2026-12-24","title":"LangBot 更新到 4.12.4","detail":"4.12.3 → 4.12.4"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-24","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.11","detail":"autogpt-platform-beta-v0.12.6 → autogpt-platform-beta-v0.12.11"}
