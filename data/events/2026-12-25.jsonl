@@ -1,0 +1,25 @@
+{"slug":"openhands","name":"OpenHands","kind":"version","date":"2026-12-25","title":"OpenHands 更新到 v1.60.0","detail":"v1.58.0 → v1.60.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-25","title":"Qwen Code 更新到 0.31.1","detail":"0.31.0 → 0.31.1"}
+{"slug":"claude-code","name":"Claude Code","kind":"version","date":"2026-12-25","title":"Claude Code 更新到 2.1.358","detail":"2.1.357 → 2.1.358"}
+{"slug":"claude-code","name":"Claude Code","kind":"prompt","date":"2026-12-25","title":"Claude Code 系统提示词更新到 2.1.358","detail":"2.1.357 → 2.1.358"}
+{"slug":"crush","name":"Crush","kind":"version","date":"2026-12-25","title":"Crush 更新到 1.2.0","detail":"1.1.0 → 1.2.0"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-25","title":"Amp 更新到 0.0.1798128047-g0bc393","detail":"0.0.1798041645-g10a51e → 0.0.1798128047-g0bc393"}
+{"slug":"droid","name":"Factory Droid","kind":"version","date":"2026-12-25","title":"Factory Droid 更新到 1.41.0","detail":"1.40.0 → 1.41.0"}
+{"slug":"kilo-code","name":"Kilo Code","kind":"version","date":"2026-12-25","title":"Kilo Code 更新到 7.11.3","detail":"7.11.2 → 7.11.3"}
+{"slug":"codebuddy","name":"WorkBuddy Code","kind":"version","date":"2026-12-25","title":"WorkBuddy Code 更新到 5.1.46889733","detail":"4.12.44272834 → 5.1.46889733"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-25","title":"Qoder 更新到 1.2.5","detail":"1.2.4 → 1.2.5"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-25","title":"Orca 更新到 v1.4.322","detail":"v1.4.321 → v1.4.322"}
+{"slug":"open-interpreter","name":"Open Interpreter","kind":"version","date":"2026-12-25","title":"Open Interpreter 更新到 0.4.3","detail":"rust-v0.0.71 → 0.4.3"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-25","title":"Vercel AI SDK 更新到 7.1.20","detail":"7.1.18 → 7.1.20"}
+{"slug":"llamaindex","name":"LlamaIndex","kind":"version","date":"2026-12-25","title":"LlamaIndex 更新到 0.14.26","detail":"v0.14.26 → 0.14.26"}
+{"slug":"agno","name":"Agno","kind":"version","date":"2026-12-25","title":"Agno 更新到 3.3.6","detail":"v3.3.5 → 3.3.6"}
+{"slug":"openai-agents","name":"OpenAI Agents SDK","kind":"version","date":"2026-12-25","title":"OpenAI Agents SDK 更新到 0.30.0","detail":"0.29.0 → 0.30.0"}
+{"slug":"smolagents","name":"smolagents","kind":"version","date":"2026-12-25","title":"smolagents 更新到 1.26.2","detail":"v1.26.1 → 1.26.2"}
+{"slug":"autogen","name":"AutoGen","kind":"version","date":"2026-12-25","title":"AutoGen 更新到 0.7.5","detail":"python-v0.7.5 → 0.7.5"}
+{"slug":"strands-agents","name":"Strands Agents","kind":"version","date":"2026-12-25","title":"Strands Agents 更新到 1.71.0","detail":"1.70.0 → 1.71.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-25","title":"OpenHarness 更新到 v0.7.91_cli","detail":"v1.4.90_desktop → v0.7.91_cli"}
+{"slug":"claude-agent-sdk","name":"Claude Agent SDK","kind":"version","date":"2026-12-25","title":"Claude Agent SDK 更新到 0.3.358","detail":"0.3.357 → 0.3.358"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-25","title":"Hermes Agent 更新到 v1.1.0","detail":"v1.0.8 → v1.1.0"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"prompt","date":"2026-12-25","title":"Hermes Agent 系统提示词更新到 v1.1.0","detail":"v1.0.8 → v1.1.0"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-25","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.17","detail":"autogpt-platform-beta-v0.12.11 → autogpt-platform-beta-v0.12.17"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-25","title":"Feynman 更新到 v0.5.90","detail":"v0.5.89 → v0.5.90"}

@@ -1,6 +1,70 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "items": [
+    {
+      "source": "The Verge",
+      "date": "2026-12-24",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+      "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that \"we're…",
+      "category": "industry"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-24",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "summary": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/",
+      "title": "Why tech made us feel insane this year",
+      "summary": "The eccentricities of the tech industry are getting a little less amusing each year, especially as AI becomes more ubiquitous offline.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "title": "Popular to-do app Things now works with ChatGPT and Claude",
+      "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+      "category": "industry"
+    },
+    {
+      "source": "MIT Technology Review",
+      "date": "2026-12-24",
+      "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "title": "AI is giving people an extreme case of future shock",
+      "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling…",
+      "category": "industry"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37768",
+      "title": "(Why) Are AI Models Dishonest?",
+      "summary": "arXiv:2612.37768v1 Announce Type: new Abstract: Large language models may generate \"dishonest\" claims that contradict their internal beliefs when pressured to do so. Prior work attributes model dishonesty to training that rewards…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "title": "Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems",
+      "summary": "arXiv:2612.37838v1 Announce Type: new Abstract: AI agents are increasingly used for complex, real-world engineering work. Yet current frontier benchmarks still grade them with fixed tests in frozen environments, leaving many…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-24",
+      "url": "https://arxiv.org/abs/2612.37840",
+      "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
+      "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet the systems that such claims are later used to justify keep…",
+      "category": "research"
+    },
     {
       "source": "OpenAI",
       "date": "2026-12-23",
@@ -64,6 +128,46 @@
       "title": "HERMES: A Pre-trained Foundation Model for Intraday Forecasting",
       "summary": "arXiv:2612.35709v1 Announce Type: new Abstract: Forecasts of intraday volatility and volume are central to trade execution and risk control, and one-minute bars are the most widely available data for such forecasts. At the same time,…",
       "category": "research"
+    },
+    {
+      "source": "OpenAI",
+      "date": "2026-12-23",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "title": "A Sonnet for Another Machine",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "category": "research"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-23",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "title": "Claude is refusing to do a ton of math now",
+      "summary": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throttle them.…",
+      "category": "models"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+      "summary": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+      "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+      "summary": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+      "category": "research"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+      "summary": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
+      "category": "industry"
     },
     {
       "source": "OpenAI",
@@ -1505,103 +1609,6 @@
       "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
       "summary": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.",
       "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-11",
-      "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
-      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
-      "summary": "Instinct isn't the only AI agent being pushed off WhatsApp; startups such as Twin are, too.",
-      "category": "agents"
-    },
-    {
-      "source": "Hugging Face",
-      "date": "2026-12-11",
-      "url": "https://huggingface.co/blog/hf-s3ream",
-      "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
-      "summary": "",
-      "category": "agents"
-    },
-    {
-      "source": "Google",
-      "date": "2026-12-10",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-      "title": "New updates to SynthID Detector",
-      "summary": "Google updates SynthID Detector to check C2PA Content Credentials and launches the Verify AI API. See what's new.",
-      "category": "research"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-10",
-      "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
-      "title": "The HomeView’s first big update lets you chat with AI assistants like ChatGPT and Claude",
-      "summary": "Apple now lets HomeView users talk with third-party AI chatbots like ChatGPT, Gemini, and Claude thanks to HomeView Software Version 27.3, which launched today as the first major software update for the recently-released smart display,…",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-10",
-      "url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
-      "title": "Google engineer resigns over ‘reckless pace of AI development’",
-      "summary": "After 14 years at Google, engineer Jeff Klingner has publicly resigned over the firm's break with its stance on building AI weapons and its \"reckless pace of AI development.\"",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-10",
-      "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/",
-      "title": "Gemini in Chrome can now automatically apply saved AI skills",
-      "summary": "You can now have Chrome automatically apply skills, chat with Gemini to create a skill, and add reference files alongside your instructions.",
-      "category": "agents"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-10",
-      "url": "https://techcrunch.com/2026/12/10/instinct-brings-its-ai-agent-to-google-messages-with-rcs-support/",
-      "title": "Instinct brings its AI agent to Google Messages with RCS support",
-      "summary": "The AI assistant is expanding its reach through a Google partnership that lets users interact with it via RCS, with no new app to download.",
-      "category": "agents"
-    },
-    {
-      "source": "Hugging Face",
-      "date": "2026-12-10",
-      "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
-      "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
-      "summary": "",
-      "category": "industry"
-    },
-    {
-      "source": "Google",
-      "date": "2026-12-09",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-      "title": "Google AI Ultra now works inside eligible coding agents",
-      "titleZh": "Google AI Ultra 订阅接入受支持的编码 agent",
-      "summary": "Ultra subscribers can use their plan inside third-party coding agents.",
-      "summaryZh": "Ultra 订阅用户可以在第三方编码 agent 里使用自己的套餐。",
-      "category": "agents",
-      "curated": true
-    },
-    {
-      "source": "Anthropic",
-      "date": "2026-11-20",
-      "url": "https://www.anthropic.com/news/ipo-close",
-      "title": "Anthropic closes its initial public offering",
-      "titleZh": "Anthropic 完成 IPO 交割",
-      "summary": "Anthropic announced the closing of its initial public offering.",
-      "summaryZh": "Anthropic 宣布完成首次公开募股的交割。",
-      "category": "industry",
-      "curated": true
-    },
-    {
-      "source": "Anthropic",
-      "date": "2026-10-22",
-      "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
-      "title": "Anthropic donates Agent Skills to the Agentic AI Foundation",
-      "titleZh": "Anthropic 将 Agent Skills 捐赠给 Agentic AI Foundation",
-      "summary": "Agent Skills moves to a vendor-neutral foundation.",
-      "summaryZh": "Agent Skills 交由厂商中立的基金会维护。",
-      "category": "agents",
-      "curated": true
     }
   ]
 }

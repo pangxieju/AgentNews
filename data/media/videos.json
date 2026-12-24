@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T17:05:29.062Z",
+  "updated": "2026-12-24T17:04:07.793Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -28,6 +28,26 @@
     }
   ],
   "items": [
+    {
+      "id": "wEkJ3qe5adM",
+      "title": "Holiday Fireplace with dots",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-23",
+      "summary": "A little company for your last few tasks of the year. Meet your dot in ChatGPT. https://chatgpt.com/get-dot/",
+      "thumb": "https://i4.ytimg.com/vi/wEkJ3qe5adM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=wEkJ3qe5adM"
+    },
+    {
+      "id": "HW7Z91FmVYU",
+      "title": "What did you ship in 2026 that you’re most proud of?",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-23",
+      "summary": "We passed the mic around our holiday party in San Francisco and asked four builders to brag a little. 🍕 Palona AI built a voice agent that answers calls for Chicago pizza chain Giordano’s. 💻 Theorem verified over 100 open-source projects for memory safety. 🌎 Accordance expanded its tax library to cover more than 16…",
+      "thumb": "https://i1.ytimg.com/vi/HW7Z91FmVYU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=HW7Z91FmVYU"
+    },
     {
       "id": "Ja10jidCRf8",
       "title": "Create live music videos with Skydive",
@@ -167,26 +187,6 @@
       "summary": "GPT‑6.3 Astra is now available in ChatGPT, Codex, and the API. It follows your feedback more closely over long conversations, weighs conflicting evidence, and interprets sound and motion in video. GPT‑6.3 Astra is also better at designing interactive websites and coding advanced visualizations. We even used it to crea…",
       "thumb": "https://i3.ytimg.com/vi/2Lx_Bgd7ILo/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo"
-    },
-    {
-      "id": "dsZYoxcd_zQ",
-      "title": "Lay down your own greatest hits with ChatGPT Voice.",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "",
-      "thumb": "https://i1.ytimg.com/vi/dsZYoxcd_zQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=dsZYoxcd_zQ"
-    },
-    {
-      "id": "5QSvEFeWSXc",
-      "title": "Plan your next group trip with ChatGPT Sites",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "Operators are standing by! Included in ChatGPT Plus and Pro.",
-      "thumb": "https://i2.ytimg.com/vi/5QSvEFeWSXc/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=5QSvEFeWSXc"
     },
     {
       "id": "mY9lemOtqmU",
