@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T17:04:07.793Z",
+  "updated": "2026-12-25T17:04:11.495Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -28,6 +28,16 @@
     }
   ],
   "items": [
+    {
+      "id": "0R96QvzoPfI",
+      "title": "Get the most out of GPT-6.3 Astra",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-24",
+      "summary": "GPT‑6.3 Astra can help you work through complex ideas, make sense of information across files, and turn what you describe into something interactive. It’s available in ChatGPT, Codex, and the API. Learn five ways to get more out of GPT‑6.3 Astra in ChatGPT, from talking through an idea to building an interactive websi…",
+      "thumb": "https://i1.ytimg.com/vi/0R96QvzoPfI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=0R96QvzoPfI"
+    },
     {
       "id": "wEkJ3qe5adM",
       "title": "Holiday Fireplace with dots",
@@ -177,16 +187,6 @@
       "summary": "Latent Space Paper Club — October 28, 2026 Sparsh Jain presents “Scaling Discovery Requires Forgetting.” The group examines why automated research agents plateau, how periodic resets retain the best candidate while discarding accumulated search history, and what the reported benchmarks do—and do not—establish. Discuss…",
       "thumb": "https://i2.ytimg.com/vi/Ucpm6iBgqHI/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Ucpm6iBgqHI"
-    },
-    {
-      "id": "2Lx_Bgd7ILo",
-      "title": "GPT-6.3 Astra explained for beginners",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-18",
-      "summary": "GPT‑6.3 Astra is now available in ChatGPT, Codex, and the API. It follows your feedback more closely over long conversations, weighs conflicting evidence, and interprets sound and motion in video. GPT‑6.3 Astra is also better at designing interactive websites and coding advanced visualizations. We even used it to crea…",
-      "thumb": "https://i3.ytimg.com/vi/2Lx_Bgd7ILo/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=2Lx_Bgd7ILo"
     },
     {
       "id": "mY9lemOtqmU",

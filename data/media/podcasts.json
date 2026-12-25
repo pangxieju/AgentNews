@@ -1,10 +1,19 @@
 {
-  "updated": "2026-12-24T17:03:53.323Z",
+  "updated": "2026-12-25T17:03:57.200Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-24T17:03:52.733Z",
+      "updated": "2026-12-25T17:03:56.873Z",
       "episodes": [
+        {
+          "id": "01a2a96e-0c78-73ba-b8ea-09837f002c14",
+          "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+          "date": "2026-12-24",
+          "summary": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to see Daksh’s slides, the review comments and Greptile’s flash mob at AI Engineer World’s Fair. We sat down with Daks…",
+          "duration": 5092,
+          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2a96e-0c78-7dbf-8d94-cdecf3eb5d89/01a2a96e-0e36-70dd-b626-8d8d70923380.mp3",
+          "link": "https://latent.space/p/greptile"
+        },
         {
           "id": "01a298e4-0569-7497-a487-d4a00115cc84",
           "title": "How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed",
@@ -103,21 +112,12 @@
           "duration": 4507,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2427a-14b8-7bf8-96c1-70391f3d6d84/01a2427a-1638-709f-b2d6-7d45009fe106.mp3",
           "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_ode_with_anthropic_s_1_5b_ai_services_bet_eddie_siegel_hugh_wimberly"
-        },
-        {
-          "id": "01a2423f-00a7-79b0-bbe7-94b86bb3c8ae",
-          "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
-          "date": "2026-12-04",
-          "summary": "When we first had Artificial Analysis on , we talked about how a side project in Sydney became a leaderboard that engineers check every time a new model drops. For the return visit, we asked cofounders Micah Hill-Smith (@_micah_h) and George Cameron (@grmcameron) what happens once the labs are training against the sam…",
-          "duration": 7423,
-          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2423f-00a7-7042-b956-6713ad184f55/01a2423f-05b8-7308-935e-96da0562ee6c.mp3",
-          "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt"
         }
       ]
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-24T17:03:52.614Z",
+      "updated": "2026-12-25T17:03:56.711Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-24T17:03:52.757Z",
+      "updated": "2026-12-25T17:03:56.886Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-24T17:03:53.282Z",
+      "updated": "2026-12-25T17:03:57.036Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,8 +459,17 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-24T17:03:53.323Z",
+      "updated": "2026-12-25T17:03:57.095Z",
       "episodes": [
+        {
+          "id": "301495b6-ffcc-11f1-9875-fbf3dcaad512",
+          "title": "AI:AM: GPT-Ada the Discovery Machine, Anthropic's Slide Into RSI & Rep. Liccardo Wants Pacing Ideas",
+          "date": "2026-12-24",
+          "summary": "Nathan Labenz and Prakash Narayanan examine OpenAI's GPT-Ada, a frontier model described inside the labs as a discovery machine but available only to select customers, and Anthropic's report that Claude now leads about half of its own AI research. Axiom Math's Carina Hong discusses formal verification and why AI agent…",
+          "duration": 6707,
+          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP5886362559.mp3",
+          "link": "https://www.cognitiverevolution.ai/ai-am-gpt-ada-the-discovery-machine-anthropic-s-slide-into-rsi-rep-liccardo-wants-pacing-ideas/"
+        },
         {
           "id": "9acb6216-fe07-11f1-8e4e-d7dd1e1bdedf",
           "title": "From Cage to Kradle: Multi-Agent Real-Time Evals & Raising Independent AIs w/ Kemal El Moujahid",
@@ -559,21 +568,12 @@
           "duration": 5500,
           "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP1214937196.mp3",
           "link": "https://www.cognitiverevolution.ai/agents-that-think-together-cisco-s-vijoy-pandey-on-semantic-alignment-scope-accord-concord/"
-        },
-        {
-          "id": "8d2f57ec-dc34-11f1-9b3c-3374c2ab7e91",
-          "title": "The Neuron Basis: Goodfire's Curt Tigges on Agentic Interp, Monosemanticity & Reverse Engineering",
-          "date": "2026-11-10",
-          "summary": "Goodfire technical staff member Curt Tigges discusses research revealing that individual MLP neurons in modern language models are far more interpretable and functionally bounded than previously thought. Using an automated agent to test hypotheses across architectures like Qwen3.6-35B-A3B, Tigges explains how modern g…",
-          "duration": 6977,
-          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP9923523855.mp3",
-          "link": "https://www.cognitiverevolution.ai/the-neuron-basis-goodfire-s-curt-tigges-on-agentic-interp-monosemanticity-reverse-engineering/"
         }
       ]
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-24T17:03:53.130Z",
+      "updated": "2026-12-25T17:03:57.200Z",
       "episodes": [
         {
           "id": "43cb441f-5aae-4314-8d7d-b428ad3fe175",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-24T17:03:52.771Z",
+      "updated": "2026-12-25T17:03:56.992Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,8 +801,17 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-24T17:03:52.682Z",
+      "updated": "2026-12-25T17:03:56.808Z",
       "episodes": [
+        {
+          "id": "b0f732fc-6f9b-4dd2-91de-502da01aef83",
+          "title": "How Deeply Human Is Language? — Yosef Grodzinsky",
+          "date": "2026-12-24",
+          "summary": "ChatGPT can produce fluent language. Does it understand any of it? I took that question to Prof. Yosef Grodzinsky, one of the founders of neurolinguistics and a longtime mentee of Noam Chomsky, at Forschungszentrum Jülich in Germany. SPONSOR: This episode is brought to you by GiveDirectly, a nonprofit that sends no-st…",
+          "duration": 4824,
+          "audio": "https://traffic.megaphone.fm/APO4355174941.mp3",
+          "link": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk/episodes/How-Deeply-Human-Is-Language---Yosef-Grodzinsky-e3uvaiu"
+        },
         {
           "id": "91d507be-0e7a-4822-8b8c-ab0d1344b2fe",
           "title": "AI Can Prove It. Does It Understand It? — Jeremy Avigad",
@@ -901,15 +910,6 @@
           "duration": 1557,
           "audio": "https://traffic.megaphone.fm/APO4863104315.mp3",
           "link": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk/episodes/How-Physical-AI-Learns-Across-Language--Video-and-Action--Ming-Yu-Liu-e3ospub"
-        },
-        {
-          "id": "05a9d7a4-9b0e-49ec-99c1-cb90da7a28fa",
-          "title": "Speech Recognition Is Not a Solved Problem — Pavan Kumar Reddy",
-          "date": "2026-09-14",
-          "summary": "Pavan Kumar Reddy leads audio research at Mistral AI. He joins Tim Scarfe for a deep technical tour of Voxtral — and explains why the frontier of deployed voice is still a cascade of specialised models rather than one end-to-end system. IN PARTNERSHIP WITH MISTRAL AI: --- This episode was produced in partnership with…",
-          "duration": 6142,
-          "audio": "https://traffic.megaphone.fm/APO7397293133.mp3",
-          "link": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk/episodes/Speech-Recognition-Is-Not-a-Solved-Problem--Pavan-Kumar-Reddy-e3orlk9"
         }
       ]
     }

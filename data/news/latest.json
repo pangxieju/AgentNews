@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "items": [
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-25",
+      "url": "https://arxiv.org/abs/2612.39780",
+      "title": "What Language Model Agents Can Infer from the Weights of DNA and Protein Models",
+      "summary": "arXiv:2612.39780v1 Announce Type: new Abstract: Recent work reports that language-model agents can infer properties of neural networks directly from their weights. For biological sequence models, we are often interested in what a model…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-25",
+      "url": "https://arxiv.org/abs/2612.39815",
+      "title": "Safe Automated Research",
+      "summary": "arXiv:2612.39815v1 Announce Type: new Abstract: As AI systems approach human-level capabilities in reasoning and problem-solving, we face an unprecedented opportunity: the automation of alignment research. This thesis reframes the…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-25",
+      "url": "https://arxiv.org/abs/2612.39837",
+      "title": "MateriAl: A virtual characterization engineer for short fiber-reinforced composites",
+      "summary": "arXiv:2612.39837v1 Announce Type: new Abstract: The composites community is increasingly exploring large language model-assisted knowledge retrieval and agentic simulations, yet much of its data is subject to ITAR/EAR, limiting the use…",
+      "category": "research"
+    },
     {
       "source": "The Verge",
       "date": "2026-12-24",
@@ -64,6 +88,22 @@
       "title": "The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs",
       "summary": "arXiv:2612.37840v1 Announce Type: new Abstract: Safety claims about the behavior of large language models (LLMs) are supported by evaluations of a specific system state, yet the systems that such claims are later used to justify keep…",
       "category": "research"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-24",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "summary": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic operating system\" - arrives on the R1…",
+      "category": "agents"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+      "summary": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+      "category": "industry"
     },
     {
       "source": "OpenAI",
@@ -1562,52 +1602,6 @@
       "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
       "title": "OpenAI reportedly sees major revenue slowdown",
       "summary": "OpenAI reportedly missed most of its revenue targets in November.",
-      "category": "industry"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-11",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-      "title": "Introducing GPT-6.3 Astra",
-      "titleZh": "OpenAI 发布 GPT-6.3 Astra",
-      "summary": "Astra is OpenAI's new flagship model for long-horizon coding, research and agentic work.",
-      "summaryZh": "Astra 是 OpenAI 面向长任务编码、研究与 agent 工作流的新旗舰模型。",
-      "category": "models",
-      "curated": true
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-11",
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-      "title": "Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-      "titleZh": "Mozilla 用 GPT-6 Cyber 找出 146 个 Firefox 漏洞",
-      "summary": "Mozilla's security team used GPT-6 Cyber across Firefox's codebase.",
-      "summaryZh": "Mozilla 安全团队用 GPT-6 Cyber 扫描 Firefox 代码库。",
-      "category": "research",
-      "curated": true
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-11",
-      "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
-      "title": "Elizabeth Warren is sharpening her knives for the AI industry",
-      "summary": "Sen. Elizabeth Warren (D-MA) is ready to use her power as incoming chair of the Senate Banking Committee to rein in AI - even if it means threatening executives with prison. \"Companies and executives shouldn't be able to escape civil…",
-      "category": "industry"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-11",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
-      "title": "After outcry, Chamberlain decides it doesn’t own your data",
-      "summary": "On Friday, we told you how garage door opener giant Chamberlain had seemingly given itself a forever license to do anything it wants with your data, including training AI, in new MyQ Terms of Service effective January 6th for…",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-11",
-      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
-      "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
-      "summary": "U.S. officials are exploring “soft nationalization” of AI, but foreign citizenship, drug use, and unconventional lifestyles could complicate security clearances for some of Silicon Valley’s most sought-after frontier AI researchers.",
       "category": "industry"
     }
   ]
