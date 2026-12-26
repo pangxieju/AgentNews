@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T17:04:11.495Z",
+  "updated": "2026-12-26T17:03:38.932Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -14,20 +14,50 @@
     {
       "slug": "deepmind",
       "name": "Google DeepMind",
-      "count": 6
+      "count": 5
     },
     {
       "slug": "latent-space",
       "name": "Latent Space",
-      "count": 1
+      "count": 3
     },
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 5
+      "count": 4
     }
   ],
   "items": [
+    {
+      "id": "71Vn2SIDHH0",
+      "title": "Intellect 4: Training Recursive Language Models | Paper Club",
+      "channel": "Latent Space",
+      "channelSlug": "latent-space",
+      "date": "2026-12-26",
+      "summary": "Latent Space Paper Club — December 23, 2026 Vibhu Sapra leads a discussion of Prime Intellect's Intellect 4, its recursive language model approach, training infrastructure, synthetic data and reinforcement learning. The group examines the agent harness, long-context workflows, data generation and the challenges of tra…",
+      "thumb": "https://i4.ytimg.com/vi/71Vn2SIDHH0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=71Vn2SIDHH0"
+    },
+    {
+      "id": "otiXuaf4XoA",
+      "title": "Finetuning with Sampling: Can SFT Learn Without Forgetting? | Paper Club",
+      "channel": "Latent Space",
+      "channelSlug": "latent-space",
+      "date": "2026-12-26",
+      "summary": "Latent Space Paper Club — December 9, 2026 We discuss “Finetuning with Sampling: SFT Learns Better Than You Think” by Aayush Karan, Sitan Chen, and Yilun Du. The paper proposes rewriting expert traces toward the base model's distribution before supervised fine-tuning. The group examines projection sampling, Metropolis…",
+      "thumb": "https://i4.ytimg.com/vi/otiXuaf4XoA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=otiXuaf4XoA"
+    },
+    {
+      "id": "CFDid-L4ZOE",
+      "title": "Eight Claude Code Sessions, One Conversation",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-26",
+      "summary": "Lydia Hallie (@theavocoder) shows how one Claude Code session can split up the work, launch the others and check their results. From @anthropic-ai. Full talk from AI Engineer Code Summit https://youtu.be/vlfCjWuv4es",
+      "thumb": "https://i4.ytimg.com/vi/CFDid-L4ZOE/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=CFDid-L4ZOE"
+    },
     {
       "id": "0R96QvzoPfI",
       "title": "Get the most out of GPT-6.3 Astra",
@@ -297,36 +327,6 @@
       "summary": "Chat is not always the right interface for an agent’s work. Arundeep Nagaraj and Dan Kiuna build a Kiro Crew app that turns a backlog into a board for triage, bug reproduction, fixes and review. The workshop connects a custom interface to parallel agents and a human merge decision, then shows how to package the workfl…",
       "thumb": "https://i2.ytimg.com/vi/5jxA7FRxFso/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=5jxA7FRxFso"
-    },
-    {
-      "id": "7xRooahzm-8",
-      "title": "Making a track with Mathame and Lyria 4",
-      "channel": "Google DeepMind",
-      "channelSlug": "deepmind",
-      "date": "2026-12-15",
-      "summary": "We invited electronic duo Mathame (Matteo and Amedeo), local session musicians, a creative technologist, and a research engineer to Milan for a creative session using Lyria 4. With no rigid goal other than seeing what they could build together, they started from rough fragments—a hummed phone melody and a lyric or two…",
-      "thumb": "https://i4.ytimg.com/vi/7xRooahzm-8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=7xRooahzm-8"
-    },
-    {
-      "id": "bQp756z71R0",
-      "title": "Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-15",
-      "summary": "Your product data can tell an agent what to fix before a customer files a ticket. Alex Lebedev shows PostHog agents moving from error tracking and session replay to prioritized reports, sandboxed pull requests and feature requests. Live audience submissions drive a demo of the workflow, followed by the engineering beh…",
-      "thumb": "https://i3.ytimg.com/vi/bQp756z71R0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=bQp756z71R0"
-    },
-    {
-      "id": "8DEN90VhnRo",
-      "title": "Warning: This Pull Request Contains Graphic Content — Stephen Chin & Cassandra Chin",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-15",
-      "summary": "A passing test is useful evidence only when it applies to the code being submitted. Stephen Chin and Cassandra Chin show how Tracetoon reconstructs agent sessions to produce pull request descriptions and comics grounded in real work. They introduce Relate as a way to connect changes, decisions and checks, then compare…",
-      "thumb": "https://i1.ytimg.com/vi/8DEN90VhnRo/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=8DEN90VhnRo"
     }
   ]
 }

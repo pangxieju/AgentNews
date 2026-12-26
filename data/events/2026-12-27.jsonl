@@ -1,0 +1,11 @@
+{"slug":"pi","name":"Pi","kind":"version","date":"2026-12-27","title":"Pi 更新到 1.12.0","detail":"1.11.0 → 1.12.0"}
+{"slug":"pi","name":"Pi","kind":"prompt","date":"2026-12-27","title":"Pi 系统提示词更新到 1.12.0","detail":"1.11.0 → 1.12.0"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-27","title":"Qwen Code 更新到 0.32.0","detail":"0.31.1 → 0.32.0"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-27","title":"Amp 更新到 0.0.1798300840-g386bcd","detail":"0.0.1798214447-ge7dc60 → 0.0.1798300840-g386bcd"}
+{"slug":"freebuff","name":"Freebuff","kind":"version","date":"2026-12-27","title":"Freebuff 更新到 v1.0.679","detail":"0.2.39 → v1.0.679"}
+{"slug":"void-editor","name":"Void","kind":"version","date":"2026-12-27","title":"Void 更新到 v0.2.80","detail":"v0.2.77 → v0.2.80"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-27","title":"Orca 更新到 v1.4.323","detail":"v1.4.322 → v1.4.323"}
+{"slug":"deepseek-harness","name":"DeepSeek Harness","kind":"version","date":"2026-12-27","title":"DeepSeek Harness 更新到 0.3.0-rc.5","detail":"0.3.0-rc.4 → 0.3.0-rc.5"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-27","title":"OpenHarness 更新到 v1.4.97_desktop","detail":"v1.4.96_desktop → v1.4.97_desktop"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-27","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.24","detail":"autogpt-platform-beta-v0.12.22 → autogpt-platform-beta-v0.12.24"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-27","title":"Feynman 更新到 v0.5.91","detail":"v0.5.90 → v0.5.91"}
