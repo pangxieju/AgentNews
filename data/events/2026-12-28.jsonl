@@ -1,0 +1,11 @@
+{"slug":"kimi-cli","name":"Kimi Code CLI","kind":"version","date":"2026-12-28","title":"Kimi Code CLI 更新到 2.11.1","detail":"2.11.0 → 2.11.1"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-28","title":"Amp 更新到 0.0.1798387238-g7f29fe","detail":"0.0.1798300840-g386bcd → 0.0.1798387238-g7f29fe"}
+{"slug":"freebuff","name":"Freebuff","kind":"version","date":"2026-12-28","title":"Freebuff 更新到 0.2.39","detail":"v1.0.679 → 0.2.39"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-28","title":"Orca 更新到 v1.4.324","detail":"v1.4.323 → v1.4.324"}
+{"slug":"deepseek-harness","name":"DeepSeek Harness","kind":"version","date":"2026-12-28","title":"DeepSeek Harness 更新到 0.4.0-rc.1","detail":"0.3.0-rc.5 → 0.4.0-rc.1"}
+{"slug":"autocua","name":"AutoCua","kind":"version","date":"2026-12-28","title":"AutoCua 更新到 4.2.0","detail":"4.1.0 → 4.2.0"}
+{"slug":"langchain","name":"LangChain","kind":"release","date":"2026-12-28","title":"LangChain 发布新版本","detail":"2026-12-26"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-28","title":"Vercel AI SDK 更新到 7.1.21","detail":"7.1.20 → 7.1.21"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-28","title":"CrewAI 更新到 1.15.55","detail":"1.15.54 → 1.15.55"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-28","title":"OpenHarness 更新到 v1.4.98_desktop","detail":"v1.4.97_desktop → v1.4.98_desktop"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-28","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.26","detail":"autogpt-platform-beta-v0.12.24 → autogpt-platform-beta-v0.12.26"}

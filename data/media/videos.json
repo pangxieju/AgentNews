@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T17:03:38.932Z",
+  "updated": "2026-12-27T17:03:58.656Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -28,6 +28,26 @@
     }
   ],
   "items": [
+    {
+      "id": "jz0tnXM9a0I",
+      "title": "One Bash Tool Can Replace a Stack of Agent Tools",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-27",
+      "summary": "Philipp Schmid (@googledeepmind) shows how a CLI agent can call itself and use files to track work. Full talk from AI Engineer Code Summit https://youtu.be/AnUH-wLTizU",
+      "thumb": "https://i3.ytimg.com/vi/jz0tnXM9a0I/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jz0tnXM9a0I"
+    },
+    {
+      "id": "DMhL3UD7x5I",
+      "title": "When Coding Agents Became an Everyday Tool",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-27",
+      "summary": "Simon Willison (@swillison) puts the turning point in November 2025. What changed with Claude Opus 4.5 from @anthropic-ai and GPT-5.1 from @OpenAI? Full talk from AI Engineer Code Summit https://youtu.be/9RKrSF9d2SE",
+      "thumb": "https://i1.ytimg.com/vi/DMhL3UD7x5I/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=DMhL3UD7x5I"
+    },
     {
       "id": "71Vn2SIDHH0",
       "title": "Intellect 4: Training Recursive Language Models | Paper Club",
@@ -307,26 +327,6 @@
       "summary": "Quantum computers are incredibly sensitive, spending 99.9% of their time correcting errors. A \"passive\" quantum memory, capable of storing fragile quantum bits (qubits) as reliably as a conventional hard drive stores classical bits, has been a dream in the field since the early days. In just six weeks, Stanford physic…",
       "thumb": "https://i4.ytimg.com/vi/gDcIGyv1BKI/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI"
-    },
-    {
-      "id": "d9EXwn1Eshs",
-      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-16",
-      "summary": "Code can pass a review and still violate the behavior a business needs. Taylor demonstrates Gitar with three pull requests in a ticketing application, moving from an initial review to contextual rules and automated fixes. Ticket transfers, hidden fees and repeat scans show why intent matters alongside tests. The works…",
-      "thumb": "https://i1.ytimg.com/vi/d9EXwn1Eshs/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs"
-    },
-    {
-      "id": "5jxA7FRxFso",
-      "title": "Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-16",
-      "summary": "Chat is not always the right interface for an agent’s work. Arundeep Nagaraj and Dan Kiuna build a Kiro Crew app that turns a backlog into a board for triage, bug reproduction, fixes and review. The workshop connects a custom interface to parallel agents and a human merge decision, then shows how to package the workfl…",
-      "thumb": "https://i2.ytimg.com/vi/5jxA7FRxFso/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=5jxA7FRxFso"
     }
   ]
 }
