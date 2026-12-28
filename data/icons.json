@@ -70,11 +70,11 @@
     "url": "https://antigravity.google/assets/image/antigravity-logo.png"
   },
   "astrbot": {
-    "file": "astrbot.f547bc7b.svg",
-    "source": "readme",
+    "file": "astrbot.e09864de.svg",
+    "source": "html",
     "w": 0,
     "h": 0,
-    "url": "https://rainyun-apps.cn-nb1.rains3.com/materials/deploy-on-rainyun-en.svg"
+    "url": "https://astrbot.app/assets/astrbot-mark.svg"
   },
   "atlas": {
     "file": "atlas.1d4021e9.png",

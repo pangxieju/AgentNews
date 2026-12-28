@@ -1,0 +1,494 @@
+{
+  "generated_at": "2026-12-29",
+  "source": {
+    "name": "Vast.ai · RunPod",
+    "url": "https://vast.ai/",
+    "note": "Median ask price of verified Vast.ai on-demand GPU offers, normalized per GPU-hour. RunPod is the lowest on-demand list price. USD, excludes taxes, storage and egress; not a retail purchase price."
+  },
+  "cloud": {
+    "ramGbPerGpu": 125.9,
+    "diskGbPerGpu": 541.8,
+    "diskBwMbs": 4685,
+    "netDownMbps": 4237
+  },
+  "models": [
+    {
+      "id": "b300",
+      "name": "B300",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 288,
+      "memoryType": "HBM3e",
+      "memoryBandwidthGbs": 8000,
+      "tdpW": 1400,
+      "releaseYear": 2025,
+      "quote": {
+        "median": 9.752,
+        "min": 6.8755,
+        "p25": 8.7552,
+        "p75": 9.9389,
+        "max": 12.5003,
+        "count": 50,
+        "spotMedian": 8.75,
+        "spotCount": 50
+      },
+      "runpod": 6.94,
+      "host": {
+        "ramGb": 283.4,
+        "diskGb": 2969,
+        "diskBwMbs": 38240,
+        "cpuCores": 64,
+        "netDownMbps": 7967,
+        "netUpMbps": 6963
+      }
+    },
+    {
+      "id": "b200",
+      "name": "B200",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 180,
+      "memoryType": "HBM3e",
+      "memoryBandwidthGbs": 8000,
+      "tdpW": 1000,
+      "releaseYear": 2024,
+      "quote": {
+        "median": 7.5021,
+        "min": 6.2382,
+        "p25": 7.5003,
+        "p75": 7.6321,
+        "max": 8.7401,
+        "count": 58,
+        "spotMedian": 7.5,
+        "spotCount": 58
+      },
+      "runpod": 5.98,
+      "host": {
+        "ramGb": 249.5,
+        "diskGb": 2126.7,
+        "diskBwMbs": 36709,
+        "cpuCores": 64,
+        "netDownMbps": 10923,
+        "netUpMbps": 3812
+      }
+    },
+    {
+      "id": "h200",
+      "name": "H200 SXM",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 141,
+      "memoryType": "HBM3e",
+      "memoryBandwidthGbs": 4800,
+      "tdpW": 700,
+      "releaseYear": 2024,
+      "quote": {
+        "median": 4.0149,
+        "min": 3.1588,
+        "p25": 3.9087,
+        "p75": 4.7958,
+        "max": 5.2642,
+        "count": 36,
+        "spotMedian": 3.4211,
+        "spotCount": 36
+      },
+      "runpod": 3.59,
+      "host": {
+        "ramGb": 251.9,
+        "diskGb": 541.8,
+        "diskBwMbs": 22733,
+        "cpuCores": 48,
+        "netDownMbps": 7911,
+        "netUpMbps": 4354
+      }
+    },
+    {
+      "id": "h100-sxm",
+      "name": "H100 SXM",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "memoryType": "HBM3",
+      "memoryBandwidthGbs": 3350,
+      "tdpW": 700,
+      "releaseYear": 2022,
+      "quote": {
+        "median": 2.334,
+        "min": 1.6006,
+        "p25": 1.7889,
+        "p75": 3.4007,
+        "max": 6.6742,
+        "count": 57,
+        "spotMedian": 1.7333,
+        "spotCount": 57
+      },
+      "runpod": 2.69,
+      "host": {
+        "ramGb": 157.1,
+        "diskGb": 479,
+        "diskBwMbs": 4685,
+        "cpuCores": 48,
+        "netDownMbps": 791,
+        "netUpMbps": 798
+      }
+    },
+    {
+      "id": "h100-pcie",
+      "name": "H100 PCIe",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "memoryType": "HBM2e",
+      "memoryBandwidthGbs": 2000,
+      "tdpW": 350,
+      "releaseYear": 2022,
+      "quote": {
+        "median": 2.5344,
+        "min": 2.003,
+        "p25": 2.3946,
+        "p75": 2.6894,
+        "max": 2.7378,
+        "count": 15,
+        "spotMedian": 2,
+        "spotCount": 15
+      },
+      "runpod": null,
+      "host": {
+        "ramGb": 125.9,
+        "diskGb": 1436.1,
+        "diskBwMbs": 10189,
+        "cpuCores": 64,
+        "netDownMbps": 2088,
+        "netUpMbps": 1427
+      }
+    },
+    {
+      "id": "a100-sxm",
+      "name": "A100 SXM",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "memoryType": "HBM2e",
+      "memoryBandwidthGbs": 2000,
+      "tdpW": 400,
+      "releaseYear": 2020,
+      "quote": {
+        "median": 0.9828,
+        "min": 0.4822,
+        "p25": 0.697,
+        "p75": 1.0693,
+        "max": 1.2434,
+        "count": 53,
+        "spotMedian": 0.973,
+        "spotCount": 53
+      },
+      "runpod": 1.39,
+      "host": {
+        "ramGb": 126,
+        "diskGb": 599.4,
+        "diskBwMbs": 4893,
+        "cpuCores": 38,
+        "netDownMbps": 5704,
+        "netUpMbps": 3963
+      }
+    },
+    {
+      "id": "a100-pcie",
+      "name": "A100 PCIe",
+      "vendor": "NVIDIA",
+      "category": "datacenter",
+      "memoryGb": 80,
+      "memoryType": "HBM2e",
+      "memoryBandwidthGbs": 1935,
+      "tdpW": 250,
+      "releaseYear": 2020,
+      "quote": {
+        "median": 0.7444,
+        "min": 0.3739,
+        "p25": 0.6011,
+        "p75": 0.8717,
+        "max": 1.3336,
+        "count": 59,
+        "spotMedian": 0.64,
+        "spotCount": 59
+      },
+      "runpod": null,
+      "host": {
+        "ramGb": 125.9,
+        "diskGb": 525.6,
+        "diskBwMbs": 3521,
+        "cpuCores": 64,
+        "netDownMbps": 3163,
+        "netUpMbps": 2984
+      }
+    },
+    {
+      "id": "mi350x",
+      "name": "MI350X",
+      "vendor": "AMD",
+      "category": "datacenter",
+      "memoryGb": 288,
+      "memoryType": "HBM3e",
+      "memoryBandwidthGbs": 8000,
+      "tdpW": 1000,
+      "releaseYear": 2025,
+      "quote": null,
+      "runpod": 0.5,
+      "host": null
+    },
+    {
+      "id": "mi300x",
+      "name": "MI300X",
+      "vendor": "AMD",
+      "category": "datacenter",
+      "memoryGb": 192,
+      "memoryType": "HBM3",
+      "memoryBandwidthGbs": 5300,
+      "tdpW": 750,
+      "releaseYear": 2023,
+      "quote": null,
+      "runpod": null,
+      "host": null
+    },
+    {
+      "id": "l40s",
+      "name": "L40S",
+      "vendor": "NVIDIA",
+      "category": "workstation",
+      "memoryGb": 48,
+      "memoryType": "GDDR6",
+      "memoryBandwidthGbs": 864,
+      "tdpW": 350,
+      "releaseYear": 2023,
+      "quote": {
+        "median": 0.7259,
+        "min": 0.4152,
+        "p25": 0.6348,
+        "p75": 0.7356,
+        "max": 0.8704,
+        "count": 45,
+        "spotMedian": 0.5333,
+        "spotCount": 45
+      },
+      "runpod": null,
+      "host": {
+        "ramGb": 125.9,
+        "diskGb": 500,
+        "diskBwMbs": 4317,
+        "cpuCores": 48,
+        "netDownMbps": 930,
+        "netUpMbps": 928
+      }
+    },
+    {
+      "id": "l40",
+      "name": "L40",
+      "vendor": "NVIDIA",
+      "category": "workstation",
+      "memoryGb": 48,
+      "memoryType": "GDDR6",
+      "memoryBandwidthGbs": 864,
+      "tdpW": 300,
+      "releaseYear": 2022,
+      "quote": {
+        "median": 0.5877,
+        "min": 0.4679,
+        "p25": 0.4704,
+        "p75": 0.7339,
+        "max": 0.7356,
+        "count": 14,
+        "spotMedian": 0.467,
+        "spotCount": 14
+      },
+      "runpod": null,
+      "host": {
+        "ramGb": 125.5,
+        "diskGb": 564.4,
+        "diskBwMbs": 2991,
+        "cpuCores": 32,
+        "netDownMbps": 665,
+        "netUpMbps": 650
+      }
+    },
+    {
+      "id": "rtx-pro-6000",
+      "name": "RTX PRO 6000",
+      "vendor": "NVIDIA",
+      "category": "workstation",
+      "memoryGb": 96,
+      "memoryType": "GDDR7",
+      "memoryBandwidthGbs": 1792,
+      "tdpW": 600,
+      "releaseYear": 2025,
+      "quote": {
+        "median": 1.4678,
+        "min": 1.2009,
+        "p25": 1.4264,
+        "p75": 1.5375,
+        "max": 2.0018,
+        "count": 46,
+        "spotMedian": 1.2,
+        "spotCount": 46
+      },
+      "runpod": 1.69,
+      "host": {
+        "ramGb": 125.9,
+        "diskGb": 1014.4,
+        "diskBwMbs": 4854,
+        "cpuCores": 64,
+        "netDownMbps": 5631,
+        "netUpMbps": 3703
+      }
+    },
+    {
+      "id": "rtx-6000-ada",
+      "name": "RTX 6000 Ada",
+      "vendor": "NVIDIA",
+      "category": "workstation",
+      "memoryGb": 48,
+      "memoryType": "GDDR6",
+      "memoryBandwidthGbs": 960,
+      "tdpW": 300,
+      "releaseYear": 2022,
+      "quote": {
+        "median": 0.6672,
+        "min": 0.5244,
+        "p25": 0.6531,
+        "p75": 0.7874,
+        "max": 1.0011,
+        "count": 49,
+        "spotMedian": 0.652,
+        "spotCount": 49
+      },
+      "runpod": null,
+      "host": {
+        "ramGb": 83.9,
+        "diskGb": 430.7,
+        "diskBwMbs": 4211,
+        "cpuCores": 32,
+        "netDownMbps": 1830,
+        "netUpMbps": 1630
+      }
+    },
+    {
+      "id": "a40",
+      "name": "A40",
+      "vendor": "NVIDIA",
+      "category": "workstation",
+      "memoryGb": 48,
+      "memoryType": "GDDR6",
+      "memoryBandwidthGbs": 696,
+      "tdpW": 300,
+      "releaseYear": 2021,
+      "quote": {
+        "median": 0.4822,
+        "min": 0.363,
+        "p25": 0.4808,
+        "p75": 0.5085,
+        "max": 0.5504,
+        "count": 27,
+        "spotMedian": 0.3333,
+        "spotCount": 27
+      },
+      "runpod": 0.35,
+      "host": {
+        "ramGb": 501,
+        "diskGb": 289.9,
+        "diskBwMbs": 2834,
+        "cpuCores": 64,
+        "netDownMbps": 8744,
+        "netUpMbps": 1578
+      }
+    },
+    {
+      "id": "rtx-5090",
+      "name": "RTX 5090",
+      "vendor": "NVIDIA",
+      "category": "consumer",
+      "memoryGb": 32,
+      "memoryType": "GDDR7",
+      "memoryBandwidthGbs": 1792,
+      "tdpW": 575,
+      "releaseYear": 2025,
+      "quote": {
+        "median": 0.6683,
+        "min": 0.4015,
+        "p25": 0.6495,
+        "p75": 0.8178,
+        "max": 1.3352,
+        "count": 28,
+        "spotMedian": 0.656,
+        "spotCount": 28
+      },
+      "runpod": 0.69,
+      "host": {
+        "ramGb": 78.7,
+        "diskGb": 539.2,
+        "diskBwMbs": 5406,
+        "cpuCores": 52,
+        "netDownMbps": 4237,
+        "netUpMbps": 3222
+      }
+    },
+    {
+      "id": "rtx-5080",
+      "name": "RTX 5080",
+      "vendor": "NVIDIA",
+      "category": "consumer",
+      "memoryGb": 16,
+      "memoryType": "GDDR7",
+      "memoryBandwidthGbs": 960,
+      "tdpW": 360,
+      "releaseYear": 2025,
+      "quote": {
+        "median": 0.2142,
+        "min": 0.1756,
+        "p25": 0.2031,
+        "p75": 0.2322,
+        "max": 0.2778,
+        "count": 48,
+        "spotMedian": 0.2,
+        "spotCount": 48
+      },
+      "runpod": 0.39,
+      "host": {
+        "ramGb": 31.4,
+        "diskGb": 361.6,
+        "diskBwMbs": 2292,
+        "cpuCores": 24,
+        "netDownMbps": 888,
+        "netUpMbps": 900
+      }
+    },
+    {
+      "id": "rtx-4090",
+      "name": "RTX 4090",
+      "vendor": "NVIDIA",
+      "category": "consumer",
+      "memoryGb": 24,
+      "memoryType": "GDDR6X",
+      "memoryBandwidthGbs": 1008,
+      "tdpW": 450,
+      "releaseYear": 2022,
+      "quote": {
+        "median": 0.4561,
+        "min": 0.3389,
+        "p25": 0.4061,
+        "p75": 0.5449,
+        "max": 1.1356,
+        "count": 36,
+        "spotMedian": 0.4,
+        "spotCount": 36
+      },
+      "runpod": null,
+      "host": {
+        "ramGb": 69.3,
+        "diskGb": 642,
+        "diskBwMbs": 3753,
+        "cpuCores": 56,
+        "netDownMbps": 5500,
+        "netUpMbps": 5379
+      }
+    }
+  ]
+}

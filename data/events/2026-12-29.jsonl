@@ -1,0 +1,13 @@
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-29","title":"Qwen Code 更新到 0.33.1","detail":"0.32.0 → 0.33.1"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-29","title":"Amp 更新到 0.0.1798473648-geae7ef","detail":"0.0.1798387238-g7f29fe → 0.0.1798473648-geae7ef"}
+{"slug":"minimax-agent","name":"MiniMax Code","kind":"version","date":"2026-12-29","title":"MiniMax Code 更新到 0.9.3","detail":"0.9.2 → 0.9.3"}
+{"slug":"kilo-code","name":"Kilo Code","kind":"release","date":"2026-12-29","title":"Kilo Code 发布新版本","detail":"2026-12-28"}
+{"slug":"void-editor","name":"Void","kind":"version","date":"2026-12-29","title":"Void 更新到 v0.2.81","detail":"v0.2.80 → v0.2.81"}
+{"slug":"qoder","name":"Qoder","kind":"version","date":"2026-12-29","title":"Qoder 更新到 1.2.7","detail":"1.2.6 → 1.2.7"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-29","title":"Orca 更新到 v1.4.325","detail":"v1.4.324 → v1.4.325"}
+{"slug":"crewai","name":"CrewAI","kind":"version","date":"2026-12-29","title":"CrewAI 更新到 1.15.56","detail":"1.15.55 → 1.15.56"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-29","title":"OpenHarness 更新到 v1.5.2_desktop","detail":"v1.4.98_desktop → v1.5.2_desktop"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"version","date":"2026-12-29","title":"Hermes Agent 更新到 v1.1.2","detail":"v1.1.1 → v1.1.2"}
+{"slug":"hermes-agent","name":"Hermes Agent","kind":"prompt","date":"2026-12-29","title":"Hermes Agent 系统提示词更新到 v1.1.2","detail":"v1.1.1 → v1.1.2"}
+{"slug":"autogpt","name":"AutoGPT","kind":"version","date":"2026-12-29","title":"AutoGPT 更新到 autogpt-platform-beta-v0.12.27","detail":"autogpt-platform-beta-v0.12.26 → autogpt-platform-beta-v0.12.27"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-29","title":"Feynman 更新到 v0.5.92","detail":"v0.5.91 → v0.5.92"}

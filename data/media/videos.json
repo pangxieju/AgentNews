@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T17:03:58.656Z",
+  "updated": "2026-12-28T17:04:16.945Z",
   "channels": [
     {
       "slug": "anthropic",
@@ -14,7 +14,7 @@
     {
       "slug": "deepmind",
       "name": "Google DeepMind",
-      "count": 5
+      "count": 2
     },
     {
       "slug": "latent-space",
@@ -24,10 +24,40 @@
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 4
+      "count": 7
     }
   ],
   "items": [
+    {
+      "id": "86bbfbOkC_Y",
+      "title": "AI Engineer Rewind 2026 — 24 Hours of the Best AI Engineering Talks of the Year",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-28",
+      "summary": "Which AI engineering talk did you send to a teammate this year? Join us on December 31 for a 24-hour countdown of AI Engineer talks from 2026. We’ll start with hidden gems and team favorites, then count down the year’s most-watched talks. Come guess which one takes the top spot before we ring in 2027. The talks are pr…",
+      "thumb": "https://i1.ytimg.com/vi/86bbfbOkC_Y/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=86bbfbOkC_Y"
+    },
+    {
+      "id": "sarJmP5fFbw",
+      "title": "Turn Your Last 1,000 Review Comments Into 20 Checks",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-28",
+      "summary": "Ankit Jain of Aviator explains how to mine recurring feedback and put it to work in CI. Full talk from AI Engineer Code Summit https://youtu.be/Hs6nyeN5-bw",
+      "thumb": "https://i4.ytimg.com/vi/sarJmP5fFbw/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=sarJmP5fFbw"
+    },
+    {
+      "id": "EBOcP1_LBjQ",
+      "title": "Who Reviews Hundreds of Pull Requests a Day?",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-28",
+      "summary": "Ross Cefalu of Factory walks through semantic diffs and the decisions a reviewer still has to make. Full talk from AI Engineer Code Summit https://youtu.be/OU0iA4Xo3Xw",
+      "thumb": "https://i2.ytimg.com/vi/EBOcP1_LBjQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=EBOcP1_LBjQ"
+    },
     {
       "id": "jz0tnXM9a0I",
       "title": "One Bash Tool Can Replace a Stack of Agent Tools",
@@ -297,36 +327,6 @@
       "summary": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. Listen to Inside Anthropic wherever you get your podcasts. https://www.anthropic.com/podcast",
       "thumb": "https://i2.ytimg.com/vi/1I5ty4lQl2c/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c"
-    },
-    {
-      "id": "a22ukUDFHgY",
-      "title": "Edit stems & extend tracks | How to with Lyria 4 (Ep. 2)",
-      "channel": "Google DeepMind",
-      "channelSlug": "deepmind",
-      "date": "2026-12-16",
-      "summary": "Learn how to edit stems, extend arrangements, and in-paint audio in Lyria 4 without destroying your mix. In Episode 2 of “How to with Lyria 4,” creative technologist Arlander and research engineer Andrea demonstrate how to isolate specific stem elements and make precise, targeted changes—giving creatives granular cont…",
-      "thumb": "https://i2.ytimg.com/vi/a22ukUDFHgY/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=a22ukUDFHgY"
-    },
-    {
-      "id": "kqsnjxIbCTg",
-      "title": "Build a track with audio & edit lyrics | How to with Lyria 4 (Ep. 1)",
-      "channel": "Google DeepMind",
-      "channelSlug": "deepmind",
-      "date": "2026-12-16",
-      "summary": "Learn how to build a track from audio, edit lyrics, and translate vocal lines in Lyria 4. In Episode 1 of “How to with Lyria 4,” creative technologist Arlander and research engineer Andrea show how to kick-start your production process using audio references and localized controls. Starting from an audio reference and…",
-      "thumb": "https://i4.ytimg.com/vi/kqsnjxIbCTg/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=kqsnjxIbCTg"
-    },
-    {
-      "id": "gDcIGyv1BKI",
-      "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
-      "channel": "Google DeepMind",
-      "channelSlug": "deepmind",
-      "date": "2026-12-16",
-      "summary": "Quantum computers are incredibly sensitive, spending 99.9% of their time correcting errors. A \"passive\" quantum memory, capable of storing fragile quantum bits (qubits) as reliably as a conventional hard drive stores classical bits, has been a dream in the field since the early days. In just six weeks, Stanford physic…",
-      "thumb": "https://i4.ytimg.com/vi/gDcIGyv1BKI/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI"
     }
   ]
 }
