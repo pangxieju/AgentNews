@@ -140,11 +140,11 @@
     "url": "https://github.com/yoheinakajima.png?size=192"
   },
   "baixiaoying": {
-    "file": "baixiaoying.97d8a3c2.png",
-    "source": "logo",
-    "w": 256,
-    "h": 256,
-    "url": "https://icon.horse/icon/ying.baichuan-ai.com"
+    "file": "baixiaoying.b58e08d5.png",
+    "source": "well-known",
+    "w": 180,
+    "h": 180,
+    "url": "https://ying.baichuan-ai.com/apple-touch-icon.png"
   },
   "beeai-framework": {
     "file": "beeai-framework.79e43675.png",
@@ -623,11 +623,11 @@
     "url": "https://kiro.dev/apple-icon.png?4cefa8c54a20b098"
   },
   "langbot": {
-    "file": "langbot.574218a8.svg",
-    "source": "readme",
+    "file": "langbot.f0d88b23.svg",
+    "source": "html",
     "w": 0,
     "h": 0,
-    "url": "https://raw.githubusercontent.com/langbot-app/LangBot/HEAD/res/langbot-cloud.svg"
+    "url": "https://langbot.app/brand/symbol-light.svg"
   },
   "langchain": {
     "file": "langchain.05da80e3.png",

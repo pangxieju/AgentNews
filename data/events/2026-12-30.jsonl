@@ -1,0 +1,15 @@
+{"slug":"opencode","name":"OpenCode","kind":"release","date":"2026-12-30","title":"OpenCode 发布新版本","detail":"2026-12-29"}
+{"slug":"qwen-code","name":"Qwen Code","kind":"version","date":"2026-12-30","title":"Qwen Code 更新到 0.34.0","detail":"0.33.1 → 0.34.0"}
+{"slug":"amp","name":"Amp","kind":"version","date":"2026-12-30","title":"Amp 更新到 0.0.1798560054-gadc556","detail":"0.0.1798473648-geae7ef → 0.0.1798560054-gadc556"}
+{"slug":"minimax-agent","name":"MiniMax Code","kind":"version","date":"2026-12-30","title":"MiniMax Code 更新到 0.9.4","detail":"0.9.3 → 0.9.4"}
+{"slug":"grok-build","name":"Grok Build","kind":"prompt","date":"2026-12-30","title":"Grok Build 系统提示词更新到 2.0.31","detail":"2.0.25 → 2.0.31"}
+{"slug":"orca","name":"Orca","kind":"version","date":"2026-12-30","title":"Orca 更新到 v1.4.326","detail":"v1.4.325 → v1.4.326"}
+{"slug":"deepseek-harness","name":"DeepSeek Harness","kind":"version","date":"2026-12-30","title":"DeepSeek Harness 更新到 0.4.0-rc.2","detail":"0.4.0-rc.1 → 0.4.0-rc.2"}
+{"slug":"skyvern","name":"Skyvern","kind":"version","date":"2026-12-30","title":"Skyvern 更新到 1.0.60","detail":"1.0.59 → 1.0.60"}
+{"slug":"langchain","name":"LangChain","kind":"release","date":"2026-12-30","title":"LangChain 发布新版本","detail":"2026-12-29"}
+{"slug":"vercel-ai-sdk","name":"Vercel AI SDK","kind":"version","date":"2026-12-30","title":"Vercel AI SDK 更新到 7.1.22","detail":"7.1.21 → 7.1.22"}
+{"slug":"langgraph","name":"LangGraph","kind":"release","date":"2026-12-30","title":"LangGraph 发布新版本","detail":"2026-12-29"}
+{"slug":"pydantic-ai","name":"Pydantic AI","kind":"version","date":"2026-12-30","title":"Pydantic AI 更新到 2.85.0","detail":"2.84.0 → 2.85.0"}
+{"slug":"openharness","name":"OpenHarness","kind":"version","date":"2026-12-30","title":"OpenHarness 更新到 v1.5.3_desktop","detail":"v1.5.2_desktop → v1.5.3_desktop"}
+{"slug":"ms-agent","name":"MS-Agent","kind":"version","date":"2026-12-30","title":"MS-Agent 更新到 1.7.1","detail":"1.7.0 → 1.7.1"}
+{"slug":"feynman","name":"Feynman","kind":"version","date":"2026-12-30","title":"Feynman 更新到 v0.5.93","detail":"v0.5.92 → v0.5.93"}

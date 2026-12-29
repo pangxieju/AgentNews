@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-28T17:04:16.945Z",
+  "updated": "2026-12-29T17:04:28.656Z",
   "channels": [
     {
       "slug": "anthropic",
       "name": "Anthropic",
-      "count": 3
+      "count": 2
     },
     {
       "slug": "openai",
@@ -24,10 +24,30 @@
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 7
+      "count": 8
     }
   ],
   "items": [
+    {
+      "id": "2xO9EckDzKE",
+      "title": "How to Stop an Agent From Taking Migration Shortcuts",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-29",
+      "summary": "Justin Poehnelt shows how to protect a public API with ast-grep rules and code owners. Full talk from AI Engineer Code Summit https://youtu.be/BLXKd0IUqM8",
+      "thumb": "https://i3.ytimg.com/vi/2xO9EckDzKE/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=2xO9EckDzKE"
+    },
+    {
+      "id": "CT_DhVgO4Y4",
+      "title": "The Agent Made Up an Email. The Judge Approved It.",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-29",
+      "summary": "Brian Kennedy of ZoomInfo checks the tool logs. The agent had no way to send the email it claimed to schedule. The @Salesforce record creation failed too. Full talk from AI Engineer Code Summit https://youtu.be/DQwcuXgAIA0",
+      "thumb": "https://i4.ytimg.com/vi/CT_DhVgO4Y4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=CT_DhVgO4Y4"
+    },
     {
       "id": "86bbfbOkC_Y",
       "title": "AI Engineer Rewind 2026 — 24 Hours of the Best AI Engineering Talks of the Year",
@@ -307,26 +327,6 @@
       "summary": "Learn how to swap genres, restyle arrangements, and transform tracks in Lyria 4 while preserving core musical ideas. In Episode 3 of “How to with Lyria 4,” creative technologist Arlander and research engineer Andrea demonstrate restyling by turning a track into early 2000s Jungle and a classical arrangement—showing ho…",
       "thumb": "https://i2.ytimg.com/vi/aCTQE97erXo/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=aCTQE97erXo"
-    },
-    {
-      "id": "ENfIOhcxbWg",
-      "title": "Build a Personal Agent with Exa Search — Jakub Hojsan, Exa",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-17",
-      "summary": "A personal agent needs web search, memory, browser access and a way to message its owner. Jakub Hojsan connects OpenRouter, Exa search highlights, Kernel and Mem0 in a local starter repository, then walks through Linq messaging and webhooks. When messaging onboarding hits a waitlist, he discusses terminal testing and…",
-      "thumb": "https://i2.ytimg.com/vi/ENfIOhcxbWg/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg"
-    },
-    {
-      "id": "1I5ty4lQl2c",
-      "title": "What could AI help us discover?",
-      "channel": "Anthropic",
-      "channelSlug": "anthropic",
-      "date": "2026-12-16",
-      "summary": "Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings. Listen to Inside Anthropic wherever you get your podcasts. https://www.anthropic.com/podcast",
-      "thumb": "https://i2.ytimg.com/vi/1I5ty4lQl2c/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=1I5ty4lQl2c"
     }
   ]
 }
