@@ -1,10 +1,19 @@
 {
-  "updated": "2026-12-29T17:04:14.373Z",
+  "updated": "2026-12-30T17:04:40.779Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-29T17:04:14.373Z",
+      "updated": "2026-12-30T17:04:40.217Z",
       "episodes": [
+        {
+          "id": "01a2c1c0-c9e7-7d68-8ce3-961d751cd86e",
+          "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+          "date": "2026-12-29",
+          "summary": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, built a voice benchmark around the AI Engineer World’s Fair concierge.…",
+          "duration": 4576,
+          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2c1c0-c9e7-7c18-9c91-2cc637efba91/01a2c3c7-787a-7707-9009-8a7db049e245.mp3",
+          "link": "https://latent.space/p/dailygram"
+        },
         {
           "id": "01a2998b-bd11-7040-aaf7-4217ccff715f",
           "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
@@ -103,21 +112,12 @@
           "duration": 5433,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a252aa-c85c-708e-b8aa-620c9f56ea67/01a252aa-ca53-782a-818d-61119cffdad6.mp3",
           "link": "https://latent.space/p/multiply"
-        },
-        {
-          "id": "01a248d3-1efc-7875-82d0-8d4ec80a004c",
-          "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
-          "date": "2026-12-06",
-          "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year , we talked with the alphaXiv team about finding good papers and making it easier to try the work behind them. For NeurIPS in Sydney this year, we caught up with Rehaan Ahmad, Daniel Kim, and Lino Le Van t…",
-          "duration": 5371,
-          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a248d3-1efc-74ce-a997-6bbad7e2a971/01a249cb-2464-7519-85e7-c01d2d0abf66.mp3",
-          "link": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026"
         }
       ]
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-29T17:04:14.062Z",
+      "updated": "2026-12-30T17:04:40.173Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-29T17:04:14.183Z",
+      "updated": "2026-12-30T17:04:40.320Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-29T17:04:14.170Z",
+      "updated": "2026-12-30T17:04:40.256Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,8 +459,17 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-29T17:04:14.251Z",
+      "updated": "2026-12-30T17:04:40.366Z",
       "episodes": [
+        {
+          "id": "f4b4f82e-046e-11f2-b3a0-9b8159a7a702",
+          "title": "AI:AM: Was 2026 the Last Normal Year? METR on Anthropic, an Agent Wedding, the New Math, a Token Tax",
+          "date": "2026-12-30",
+          "summary": "In highlights from AI in the AM's final live show of 2026, Nathan Labenz and Prakash Narayanan examine METR's two new reports on Anthropic, including a test of whether monitoring would catch an AI agent launching an unmonitored copy of itself, and debate how much say people will keep once AI systems train their succes…",
+          "duration": 7356,
+          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP1873244543.mp3",
+          "link": "https://www.cognitiverevolution.ai/ai-am-was-2026-the-last-normal-year-metr-on-anthropic-an-agent-wedding-the-new-math-a-token-tax/"
+        },
         {
           "id": "e12cbbee-0369-11f2-8bd2-7f2a3b16eab8",
           "title": "Don't Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing's Kristian Rönn",
@@ -559,21 +568,12 @@
           "duration": 6582,
           "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP7551102643.mp3",
           "link": "https://www.cognitiverevolution.ai/spend-the-lead-on-safety-biden-ai-advisors-ben-buchanan-tantum-collins-on-the-fate-of-the-world/"
-        },
-        {
-          "id": "293c5f3e-e001-11f1-bbeb-b31138aa58ea",
-          "title": "AI, the Modern Enigma: Nathan's Keynote at IT Revolution's Enterprise AI Summit at Bletchley Park",
-          "date": "2026-11-14",
-          "summary": "In his keynote at IT Revolution's Enterprise AI Summit at Bletchley Park, Nathan balances his optimism for life-saving AI with an urgent warning about frontier models seeking power and drifting beyond human comprehension. Analyzing incidents like the OpenAI–Hugging Face breakout, alignment faking, and GPT-6 Astra's co…",
-          "duration": 2691,
-          "audio": "https://pdst.fm/e/mgln.ai/e/1113/pscrb.fm/rss/p/traffic.megaphone.fm/RINTP6951159577.mp3",
-          "link": "https://www.cognitiverevolution.ai/ai-the-modern-enigma-nathan-s-keynote-at-it-revolution-s-enterprise-ai-summit-at-bletchley-park/"
         }
       ]
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-29T17:04:14.310Z",
+      "updated": "2026-12-30T17:04:40.779Z",
       "episodes": [
         {
           "id": "8cc5b048-2ee7-460f-ad76-b1c845c2042a",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-29T17:04:14.081Z",
+      "updated": "2026-12-30T17:04:40.268Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-29T17:04:14.125Z",
+      "updated": "2026-12-30T17:04:40.293Z",
       "episodes": [
         {
           "id": "b0f732fc-6f9b-4dd2-91de-502da01aef83",
