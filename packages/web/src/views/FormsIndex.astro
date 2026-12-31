@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadLatestScores } from '../lib/data';
+import { FOCUS_FORMS, isListed } from '../lib/shared';
+import { FORM_GUIDES } from '../i18n/guides';
+import { type Lang, formLabel, pathFor, t } from '../i18n/dict';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const H = (p: string) => pathFor(lang, p);
+const data = loadLatestScores();
+const rows = (data?.rows ?? []).filter(isListed);
+const date = data?.date ?? '—';
+const guides = FORM_GUIDES[lang];
+const cards = FOCUS_FORMS.map((f, i) => {
+  const list = rows.filter((r) => r.form === f);
+  const top = list
+    .filter((r) => r.score != null)
+    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
+  return {
+    f,
+    idx: String(i + 1).padStart(2, '0'),
+    label: formLabel(lang, f),
+    en: guides[f]?.en ?? '',
+    tagline: guides[f]?.tagline ?? '',
+    count: list.length,
+    top: top ? { name: top.name ?? top.slug, score: top.score } : null,
+  };
+});
+const title = lang === 'en' ? 'Form guides' : '形态指南';
+const lede =
+  lang === 'en'
+    ? 'Pick the right kind of AI agent first, then compare within it. Each guide covers who it fits, the trade-offs, and the ranked agents in that form.'
+    : '先选对形态，再在形态内比较。每个指南讲清适合谁、有哪些取舍，以及该形态的排名。';
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
+const description = lede;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: new URL(H('/forms/'), SITE).href,
+};
+---
+<Base lang={lang} pageTitle={title} description={description} jsonLd={jsonLd}>
+  <div class="page-head">
+    <div class="crumbs">
+      <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{t(lang, 'forms.crumb')}</span>
+    </div>
+    <span class="eyebrow">{t(lang, 'forms.eyebrow', { en: lang === 'en' ? 'Guides' : '指南' })}</span>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+  </div>
+  <div class="form-index">
+    {cards.map((c) => (
+      <a class="form-row" href={H(`/forms/${c.f}/`)}>
+        <span class="form-idx">{c.idx}</span>
+        <span class="form-name">
+          <b>{c.label}</b>
+          {c.en && c.en.toLowerCase() !== c.label.toLowerCase() && <em>{c.en}</em>}
+        </span>
+        <span class="form-count">
+          {c.count}
+          <i>{lang === 'en' ? 'listed' : '收录'}</i>
+        </span>
+        <span class="form-top">
+          {c.top ? c.top.name : t(lang, 'home.noData')}
+          {c.top && <b>{c.top.score}</b>}
+        </span>
+        <span class="form-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+  <p class="muted" style="margin-top:14px;font-size:12px">{lang === 'en' ? 'Snapshot' : '快照'} {date}</p>
+</Base>

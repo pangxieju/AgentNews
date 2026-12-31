@@ -67,6 +67,10 @@ const siblings = rows
   .filter((r) => isListed(r) && r.form === row?.form && r.slug !== slug && r.score != null)
   .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
   .slice(0, 4);
+const formFirst = rows
+  .filter((r) => isListed(r) && r.form === row?.form && r.score != null)
+  .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
+const comparePeer = formFirst && formFirst.slug !== slug ? formFirst : siblings[0];
 const popularPairs = buildPairs(rows.filter(isListed))
   .filter((p) => p.a === slug || p.b === slug)
   .slice(0, 4);
@@ -237,6 +241,20 @@ const jsonLd = row
             <div><span data-k>{t(lang, 'agent.statLevel')}</span><b>{factsOnly ? '—' : row.data_level}</b></div>
           </div>
         </aside>
+      </section>
+      <section class="agent-cta" aria-label={lang === 'en' ? 'Next steps' : '下一步'}>
+        {comparePeer && (
+          <a class="btn btn-sm btn-primary" href={`${H('/compare/')}?a=${row.slug}&b=${comparePeer.slug}`}>
+            {t(lang, 'agent.ctaCompare')}
+          </a>
+        )}
+        <a
+          class="btn btn-sm"
+          href={H(`/top/${row.oss_bucket === 'closed' ? 'closed' : 'open'}/${row.form}/month/`)}
+        >
+          {t(lang, 'agent.ctaBoard')}
+        </a>
+        <a class="btn btn-sm" href={H(`/forms/${row.form}/`)}>{t(lang, 'agent.ctaGuide')}</a>
       </section>
       {frozen && (
         <div class="warn" style="margin-top:16px">
@@ -1124,4 +1142,6 @@ const jsonLd = row
 .metric-grid b { font-family: var(--mono); font-size: 16px; font-weight: 500; }
 .table-wrap:focus-visible { outline-offset: -3px; }
 summary.box-header:hover { background: var(--paper-3); }
+.agent-cta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-2); }
+.agent-cta .btn { margin: 0; }
     </style>

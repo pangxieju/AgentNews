@@ -36,6 +36,7 @@ export type CompareItem = {
 interface Props {
   items: CompareItem[];
   lang: Lang;
+  initial?: string[];
 }
 type NumRow = {
   kind: 'num';
@@ -112,8 +113,11 @@ function blank(row: Row, item: CompareItem): boolean {
   const s = (row.get(item) ?? '').trim();
   return s === '' || s === '—';
 }
-export default function CompareBoard({ items, lang }: Props) {
-  const [slots, setSlots] = useState<string[]>(() => SLOT_KEYS.map(() => ''));
+export default function CompareBoard({ items, lang, initial }: Props) {
+  const [slots, setSlots] = useState<string[]>(() => {
+    const seed = initial ?? [];
+    return SLOT_KEYS.map((_, i) => seed[i] ?? '');
+  });
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [comboQ, setComboQ] = useState('');
   const [comboActive, setComboActive] = useState(0);
@@ -124,14 +128,13 @@ export default function CompareBoard({ items, lang }: Props) {
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const seen = new Set<string>();
-    setSlots(
-      SLOT_KEYS.map((k) => {
-        const v = p.get(k) ?? '';
-        if (!v || seen.has(v)) return '';
-        seen.add(v);
-        return v;
-      }),
-    );
+    const fromUrl = SLOT_KEYS.map((k) => {
+      const v = p.get(k) ?? '';
+      if (!v || seen.has(v)) return '';
+      seen.add(v);
+      return v;
+    });
+    if (fromUrl.some(Boolean)) setSlots(fromUrl);
   }, []);
   useEffect(() => {
     const p = new URLSearchParams();
@@ -150,6 +153,7 @@ export default function CompareBoard({ items, lang }: Props) {
   const active = picked.filter((x): x is CompareItem => x != null);
   const forms = new Set(active.map((x) => x.form));
   const mixedForms = forms.size > 1;
+  const guideForm = forms.size === 1 && active[0] ? active[0].form : FOCUS_FORMS[0];
   const nsOf = (i: CompareItem) => (i.oss_bucket === 'closed' ? 'closed' : 'open');
   const mixedNamespaces = new Set(active.map(nsOf)).size > 1;
   const tracked = useRef<Set<string>>(new Set());
@@ -224,11 +228,14 @@ export default function CompareBoard({ items, lang }: Props) {
     document.getElementById(`cmp-btn-${idx}`)?.focus();
   };
   const preset = (form: string) => {
-    const top = items
-      .filter((i) => i.form === form && i.score != null)
-      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
-      .slice(0, 2)
-      .map((i) => i.slug);
+    const openList = items
+      .filter((i) => i.form === form && i.oss_bucket !== 'closed' && i.score != null)
+      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+    const pool =
+      openList.length >= 2
+        ? openList
+        : items.filter((i) => i.form === form && i.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+    const top = pool.slice(0, 2).map((i) => i.slug);
     setSlots(SLOT_KEYS.map((_, i) => top[i] ?? ''));
   };
   const visibleRows = table.filter((row) => active.some((i) => !blank(row, i)));
@@ -461,16 +468,14 @@ export default function CompareBoard({ items, lang }: Props) {
           );
         })}
       </div>
-      {active.length < 2 && (
-        <div class="cmp-presets">
-          <span>{t(lang, 'compare.quick')}</span>
-          {FOCUS_FORMS.map((f) => (
-            <button key={f} type="button" class="chip" onClick={() => preset(f)}>
-              {t(lang, 'compare.preset', { form: formLabel(lang, f) })}
-            </button>
-          ))}
-        </div>
-      )}
+      <div class="cmp-presets">
+        <span>{t(lang, 'compare.quick')}</span>
+        {FOCUS_FORMS.map((f) => (
+          <button key={f} type="button" class="chip" onClick={() => preset(f)}>
+            {t(lang, 'compare.preset', { form: formLabel(lang, f) })}
+          </button>
+        ))}
+      </div>
       {mixedForms && (
         <div class="notice" style="margin:16px 0">
           <strong>{t(lang, 'compare.mixedTitle')}</strong>{' '}
@@ -575,6 +580,16 @@ export default function CompareBoard({ items, lang }: Props) {
           </div>
         </div>
       )}
+      <div class="cmp-next">
+        <div class="cmp-next-head">
+          <span class="eyebrow">{t(lang, 'compare.nextTitle')}</span>
+          <p class="muted">{t(lang, 'compare.nextBody')}</p>
+        </div>
+        <div class="cmp-next-links">
+          <a class="btn btn-sm" href={H(`/forms/${guideForm}/`)}>{t(lang, 'compare.nextGuide')}</a>
+          <a class="btn btn-sm" href={H('/top/open/all/month/')}>{t(lang, 'compare.nextBoard')}</a>
+        </div>
+      </div>
       <p class="cmp-foot">
         <i class="cmp-dot" /> {t(lang, 'compare.bestNote')} <a href={H('/about/')}>{t(lang, 'rank.method')}</a>.
       </p>

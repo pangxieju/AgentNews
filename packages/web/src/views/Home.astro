@@ -220,6 +220,67 @@ const jsonLd = [
       ))}
     </div>
   </aside>
+  {lang === 'en' && (
+    <>
+      <section class="en-hero" aria-label="AgentNews">
+        <div class="en-hero-main">
+          <span class="eyebrow">{t(lang, 'home.enHeroEyebrow')}</span>
+          <h1 class="en-hero-title">{t(lang, 'home.enHeroTitle')}</h1>
+          <p class="en-hero-lede">{t(lang, 'home.enHeroLede')}</p>
+          <div class="en-hero-cta">
+            <a class="btn btn-primary" href={H('/top/open/all/month/')}>{t(lang, 'home.enCtaBoard')}</a>
+            <a class="btn" href={H('/compare/')}>{t(lang, 'home.enCtaCompare')}</a>
+            <a class="en-hero-lang" href={pathFor('zh', '/')} data-lang="zh">{t(lang, 'home.enSwitchZh')}</a>
+          </div>
+        </div>
+        <div class="en-hero-side">
+          <div class="en-hero-panel">
+            <span class="en-hero-panel-head">
+              {t(lang, 'home.enTop3')}
+              <a href={H('/top/open/all/month/')}>{t(lang, 'app.more')}</a>
+            </span>
+            <div class="en-hero-top3">
+              {topOpen.slice(0, 3).map((r, i) => (
+                <a class="en-top3-row" href={H(`/agent/${r.slug}/`)}>
+                  <span class="en-top3-pos">{String(i + 1).padStart(2, '0')}</span>
+                  <AgentIcon
+                    slug={r.slug}
+                    name={r.name ?? r.slug}
+                    icon={meta[r.slug]?.icon}
+                    iconFallback={meta[r.slug]?.iconFallback}
+                    size={22}
+                  />
+                  <span class="en-top3-name">{r.name ?? r.slug}</span>
+                  <b>{r.score ?? '—'}</b>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section en-forms" aria-label={t(lang, 'home.enBrowseForm')}>
+        <div class="section-title">
+          <h2>{t(lang, 'home.enBrowseForm')}</h2>
+          <span class="muted">{t(lang, 'home.browseFormHint')}</span>
+        </div>
+        <div class="en-form-grid">
+          {formCards.slice(0, 5).map((c) => (
+            <a class="en-form-card" href={H(`/forms/${c.form}/`)}>
+              <span class="en-form-idx">{c.idx}</span>
+              <b>{c.label}</b>
+              <span class="en-form-fit">{c.fit}</span>
+              <span class="en-form-meta">
+                {c.count} {lang === 'en' ? 'listed' : '收录'}
+                {c.top ? ` · ${c.top.name}` : ''}
+                <span class="en-form-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </>
+  )}
+  {lang !== 'en' && (
   <header class="masthead">
     <div>
       <span class="eyebrow">{t(lang, 'home.eyebrow', { date: fmtDate(date, true) })}</span>
@@ -245,6 +306,7 @@ const jsonLd = [
       </div>
     </dl>
   </header>
+  )}
   <section class="section home-media" aria-label={lang === 'en' ? 'Video and podcast' : '视频与播客'}>
     <div class="media-grid">
       <div class="media-panel">
@@ -729,4 +791,43 @@ const jsonLd = [
 @media (prefers-reduced-motion: reduce) {
       .hw-home-card:hover, .hw-home-card:active { transform: none; }
 }
+/* English first-screen hero */
+.en-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.9fr); gap: 22px; align-items: stretch; margin: 6px 0 4px; padding: 20px 0 22px; border-bottom: 1px solid var(--rule); }
+.en-hero-title { font-family: var(--display); font-size: clamp(28px, 4vw, 46px); line-height: 1.02; letter-spacing: -0.02em; margin: 8px 0 10px; }
+.en-hero-lede { font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 56ch; }
+.en-hero-cta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.en-hero-lang { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--ink-3); padding: 6px 10px; border: 1px solid var(--rule-2); border-radius: var(--r-pill); }
+.en-hero-lang:hover { color: var(--ink); border-color: var(--ink); text-decoration: none; }
+.en-hero-side { display: flex; }
+.en-hero-panel { flex: 1; display: flex; flex-direction: column; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-2); }
+.en-hero-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.en-hero-panel-head a { color: var(--accent); }
+.en-hero-top3 { display: flex; flex-direction: column; margin-top: 10px; }
+.en-top3-row { display: grid; grid-template-columns: 24px 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--rule); color: var(--ink); }
+.en-top3-row:first-child { border-top: 0; }
+.en-top3-row:hover { text-decoration: none; color: var(--accent); }
+.en-top3-pos { font-family: var(--display); font-size: 17px; color: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
+.en-top3-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 13px; }
+.en-top3-row b { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+.en-forms { margin-top: 24px; }
+.en-form-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.en-form-card { display: flex; flex-direction: column; gap: 5px; min-height: 128px; padding: 14px 15px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: linear-gradient(180deg, var(--paper-2), color-mix(in srgb, var(--accent) 3%, var(--paper-2))); color: var(--ink); text-decoration: none; transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out; }
+.en-form-card:hover { transform: translateY(-1px); border-color: var(--accent-line); text-decoration: none; box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--ink) 24%, transparent); }
+.en-form-card:active { transform: translateY(0) scale(.995); }
+.en-form-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.en-form-idx { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; color: var(--ink-4); }
+.en-form-card b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.en-form-fit { font-size: 11.5px; line-height: 1.45; color: var(--ink-3); flex: 1; }
+.en-form-meta { display: flex; align-items: baseline; gap: 4px; margin-top: 4px; font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+.en-form-arrow { margin-left: auto; color: var(--accent); }
+@media (max-width: 1080px) { .en-form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .en-hero { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+      .en-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .en-hero { padding: 16px 0; }
+      .en-hero-title { font-size: 26px; }
+      .en-form-card { min-height: 0; }
+}
+@media (max-width: 390px) { .en-form-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .en-form-card:hover, .en-form-card:active { transform: none; } }
     </style>

@@ -3,6 +3,7 @@ import Home from '../views/Home.astro';
 import Rank from '../components/RankView.astro';
 import Agent from '../views/Agent.astro';
 import Forms from '../views/Forms.astro';
+import FormsIndex from '../views/FormsIndex.astro';
 import Compare from '../views/Compare.astro';
 import About from '../views/About.astro';
 import Data from '../views/Data.astro';
@@ -47,6 +48,7 @@ export function getStaticPaths() {
     ...pairs.map((p) => `vs/${pairSlug(p.a, p.b)}`),
     ...JOB_IDS.map((j) => `best/${j}`),
     'compare',
+    'forms',
     'about',
     'data',
     'bench',
@@ -112,6 +114,7 @@ const IS_UNKNOWN =
   <Rank lang={lang} bucket={b} form={c} g={d} />
 )}
 {a === 'agent' && b !== undefined && <Agent lang={lang} slug={b} />}
+{a === 'forms' && b === undefined && <FormsIndex lang={lang} />}
 {a === 'forms' && b !== undefined && <Forms lang={lang} form={b} />}
 {a === 'compare' && b === undefined && <Compare lang={lang} />}
 {a === 'best' && b !== undefined && isJobId(b) && <Best lang={lang} job={b} />}
