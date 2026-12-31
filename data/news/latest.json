@@ -1,6 +1,30 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "items": [
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-31",
+      "url": "https://arxiv.org/abs/2612.47202",
+      "title": "Benchmarks, Skills and Workflows: Agentic AI for Materials Simulations",
+      "summary": "arXiv:2612.47202v1 Announce Type: new Abstract: Artificial intelligence (AI) agents can now autonomously perform tasks of varying complexity, from advanced software engineering tasks to frontier mathematical problems. We assess the…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-31",
+      "url": "https://arxiv.org/abs/2612.47207",
+      "title": "Executable guideline graphs improve large language model decision making in acute myeloid leukaemia",
+      "summary": "arXiv:2612.47207v1 Announce Type: new Abstract: Objective: To evaluate how large language models translate clinical knowledge into case-specific assessments and management recommendations, and whether executable guideline support…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2026-12-31",
+      "url": "https://arxiv.org/abs/2612.47254",
+      "title": "Machine Studying",
+      "summary": "arXiv:2612.47254v1 Announce Type: new Abstract: We introduce Machine Studying, a problem in which an AI agent prepares to work in a novel domain using nothing but a raw corpus, and is then tested open-book. Agents can always use…",
+      "category": "research"
+    },
     {
       "source": "The Verge",
       "date": "2026-12-30",
@@ -1056,182 +1080,6 @@
       "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
       "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.",
       "category": "industry"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-17",
-      "url": "https://openai.com/business/customer-stories/perfectted",
-      "title": "PerfectTed is making AI everyone’s advantage",
-      "summary": "Discover how PerfectTed uses ChatGPT, Codex and the OpenAI API to unlock creativity, automate workflows and empower its team to scale a global matcha brand.",
-      "category": "agents"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-17",
-      "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
-      "title": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
-      "summary": "Today, I’m talking with Meredith Whittaker, president of the Signal Foundation, the nonprofit that oversees the encrypted messaging app Signal. Meredith is also the cofounder and chief advisor of the AI Now Institute, an independent AI…",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
-      "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
-      "summary": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
-      "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
-      "summary": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs.",
-      "category": "research"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
-      "title": "How Higgsfield built a fast-growing business around AI video",
-      "summary": "Higgsfield’s co-founder explains what’s fueling the AI video startup’s rapid growth and how it aims to stay ahead of competitors.",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-      "summary": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
-      "category": "agents"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-      "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-      "summary": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety…",
-      "category": "research"
-    },
-    {
-      "source": "MIT Technology Review",
-      "date": "2026-12-17",
-      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
-      "title": "These 10 charts show what changed in AI in 2026",
-      "summary": "It’s been a crazy year for AI. The technology is being used to launch massive cyberattacks around the world, solve some of the hardest problems in mathematics, and even improve itself. At the same time, the AI boom continues to…",
-      "category": "industry"
-    },
-    {
-      "source": "Hugging Face",
-      "date": "2026-12-17",
-      "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-      "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-      "summary": "",
-      "category": "research"
-    },
-    {
-      "source": "arXiv cs.AI",
-      "date": "2026-12-17",
-      "url": "https://arxiv.org/abs/2612.25160",
-      "title": "Calibrating Agentic LLMs for Clinical Prediction",
-      "summary": "arXiv:2612.25160v1 Announce Type: new Abstract: Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination…",
-      "category": "research"
-    },
-    {
-      "source": "arXiv cs.AI",
-      "date": "2026-12-17",
-      "url": "https://arxiv.org/abs/2612.25198",
-      "title": "A Self-Improving Rubric-Generation Agent for Machine Learning Paper Reproduction",
-      "summary": "arXiv:2612.25198v1 Announce Type: new Abstract: Evaluating agents on long-horizon scientific workflows requires detailed, task-specific criteria that credit meaningful intermediate progress. PaperBench provides such criteria for machine…",
-      "category": "research"
-    },
-    {
-      "source": "arXiv cs.AI",
-      "date": "2026-12-17",
-      "url": "https://arxiv.org/abs/2612.25217",
-      "title": "AIDE: End-to-end agentic AI for inverse structural design of stretchable electronics",
-      "summary": "arXiv:2612.25217v1 Announce Type: new Abstract: Stretchable electronics enable intimate integration with soft, curvilinear and dynamic biological tissues, but their structural design remains slow and expertise-intensive because features…",
-      "category": "research"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-17",
-      "url": "https://openai.com/index/global-post-election-report",
-      "title": "Global post-election report",
-      "summary": "OpenAI reviews how ChatGPT helped voters find reliable information in 2026. The report covers efforts to curb AI misuse and protect election systems.",
-      "category": "industry"
-    },
-    {
-      "source": "Google",
-      "date": "2026-12-17",
-      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
-      "title": "Introducing EmbeddingGemma for Biomedicine",
-      "summary": "Build private, multimodal search and classification across text, images, and single-cell data with EmbeddingGemma for biomedicine.",
-      "category": "industry"
-    },
-    {
-      "source": "Google",
-      "date": "2026-12-17",
-      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
-      "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
-      "summary": "The new Google Finance app is now on iOS. Track portfolios with real-time data and get instant AI insights. Download the app today.",
-      "category": "industry"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-17",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-      "title": "You can use Claude to dictate text in other apps and websites now",
-      "summary": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the Claude app. After turning on quick…",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
-      "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
-      "summary": "The chatbot allegedly encouraged a twenty-seven-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-      "title": "Mistral takes aim at China’s open AI dominance with two new models",
-      "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
-      "category": "models"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
-      "title": "Lovable now lets you vibe-code native iOS and Android apps",
-      "summary": "The AI app builder is expanding beyond web apps, helping users create, test, and submit native mobile apps to Apple's and Google's app stores.",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
-      "title": "Claude will now let you trigger tasks and write emails by voice",
-      "summary": "Claude can also now live translate a conversation with another person",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
-      "title": "Nvidia’s board told to testify publicly about chip smuggling next year",
-      "summary": "Exasperated lawmakers want more answers about Nvidia's role in alleged AI chip smuggling to China.",
-      "category": "industry"
-    },
-    {
-      "source": "GitHub",
-      "date": "2026-12-17",
-      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
-      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
-      "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable.",
-      "category": "agents"
     },
     {
       "source": "The Verge",

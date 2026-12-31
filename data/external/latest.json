@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-30",
+  "fetched_at": "2026-12-31",
   "sources": [
     {
       "id": "terminal-bench",
@@ -57,6 +57,18 @@
         "url": "https://www.swebench.com/"
       }
     ],
+    "openhands": [
+      {
+        "source": "swe-bench",
+        "label": "OpenHands",
+        "model": "OpenHands + Claude Opus 4.5",
+        "value": 0.7759999999999999,
+        "ci": null,
+        "date": "2025-11-27",
+        "entries": 10,
+        "url": "https://www.swebench.com/"
+      }
+    ],
     "rovo-dev": [
       {
         "source": "swe-bench",
@@ -77,7 +89,7 @@
         "value": 0.768,
         "ci": null,
         "date": "2026-02-17",
-        "entries": 47,
+        "entries": 46,
         "url": "https://www.swebench.com/"
       }
     ],
@@ -90,6 +102,18 @@
         "ci": null,
         "date": "2025-08-19",
         "entries": 1,
+        "url": "https://www.swebench.com/"
+      }
+    ],
+    "swe-agent": [
+      {
+        "source": "swe-bench",
+        "label": "SWE-agent",
+        "model": "KAT-Coder + TTS",
+        "value": 0.764,
+        "ci": null,
+        "date": "2025-09-16",
+        "entries": 9,
         "url": "https://www.swebench.com/"
       }
     ],
@@ -141,18 +165,6 @@
         "url": "https://www.swebench.com/"
       }
     ],
-    "openhands": [
-      {
-        "source": "swe-bench",
-        "label": "OpenHands",
-        "model": "OpenHands + GPT-5",
-        "value": 0.718,
-        "ci": null,
-        "date": "2025-08-07",
-        "entries": 9,
-        "url": "https://www.swebench.com/"
-      }
-    ],
     "qodo": [
       {
         "source": "swe-bench",
@@ -186,18 +198,6 @@
         "ci": null,
         "date": "2025-06-10",
         "entries": 2,
-        "url": "https://www.swebench.com/"
-      }
-    ],
-    "swe-agent": [
-      {
-        "source": "swe-bench",
-        "label": "SWE-agent",
-        "model": "SWE-agent + Claude 4 Sonnet",
-        "value": 0.6659999999999999,
-        "ci": null,
-        "date": "2025-05-22",
-        "entries": 8,
         "url": "https://www.swebench.com/"
       }
     ],
@@ -287,7 +287,9 @@
     ]
   },
   "unmatched": {
-    "swe-bench:EPAM AI/Run Developer Agent": 6,
+    "swe-bench:Lingxi": 1,
+    "swe-bench:InfCode": 1,
+    "swe-bench:EPAM AI/Run Developer Agent": 3,
     "swe-bench:Harness AI": 1,
     "swe-bench:Prometheus-v1.2.1": 1,
     "swe-bench:Salesforce AI Research SAGE": 2,
@@ -299,25 +301,24 @@
     "swe-bench:Nemotron-CORTEXA": 2,
     "swe-bench:Undisclosed": 2,
     "swe-bench:Aime-coder v1": 1,
+    "swe-bench:Kozuchi mini-swe-agent": 1,
     "swe-bench:W&B Programmer O1 crosscheck5": 1,
     "swe-bench:PatchPilot-v1.1": 1,
-    "swe-bench:CodeStory Midwit Agent": 1,
+    "swe-bench:Tingly": 1,
     "swe-bench:EntroPO + R2E": 2,
+    "swe-bench:harmony-agent": 2,
     "swe-bench:Learn-by-interact": 1,
     "swe-bench:DeepSWE-Preview": 1,
     "swe-bench:Emergent E1": 2,
     "swe-bench:Gru": 2,
-    "swe-bench:Artemis Agent v2": 1,
     "swe-bench:SWE-Rizzo": 1,
     "swe-bench:FrogBoss-32B-2510": 1,
     "swe-bench:CodeSweep - SWE-agent": 1,
-    "swe-bench:Bracket.sh": 1,
     "swe-bench:Google Jules": 1,
     "swe-bench:Engine Labs": 1,
     "swe-bench:AutoCodeRover-v2.1": 1,
     "swe-bench:Solver": 3,
     "swe-bench:Bytedance MarsCode Agent": 1,
-    "swe-bench:nFactorial": 4,
     "swe-bench:Composio SWE-Kit": 1,
     "swe-bench:AppMap Navie v2": 1,
     "swe-bench:Skywork-SWE-32B": 2,
@@ -329,15 +330,13 @@
     "swe-bench:Amazon Nova Premier 1.0": 1,
     "swe-bench:R2E-Gym": 1,
     "swe-bench:SWE-Exp": 1,
-    "swe-bench:ugaiforge": 1,
+    "swe-bench:nFactorial": 3,
     "swe-bench:Agentless Mini": 1,
     "swe-bench:Honeycomb": 1,
     "swe-bench:Composio SWEkit": 1,
     "swe-bench:Nebius AI": 1,
     "swe-bench:AutoCodeRover": 1,
-    "swe-bench:Factory Code Droid": 1,
     "swe-bench:MASAI": 1,
-    "swe-bench:Artemis Agent v1": 1,
     "swe-bench:AppMap Navie": 1,
     "swe-bench:MCTS-Refine-7B": 1,
     "swe-bench:RAG baseline": 6
@@ -345,12 +344,30 @@
   "candidates": [
     {
       "source": "swe-bench",
+      "label": "Lingxi",
+      "model": "Lingxi v2.0 x Minimax-m2.5",
+      "value": 0.812,
+      "ci": null,
+      "date": "2026-03-27",
+      "entries": 1
+    },
+    {
+      "source": "swe-bench",
+      "label": "InfCode",
+      "model": "InfCode",
+      "value": 0.794,
+      "ci": null,
+      "date": "2025-10-29",
+      "entries": 1
+    },
+    {
+      "source": "swe-bench",
       "label": "EPAM AI/Run Developer Agent",
       "model": "EPAM AI/Run Developer Agent v20250719 + Claude 4 Sonnet",
       "value": 0.768,
       "ci": null,
       "date": "2025-08-04",
-      "entries": 6
+      "entries": 3
     },
     {
       "source": "swe-bench",
@@ -453,6 +470,15 @@
     },
     {
       "source": "swe-bench",
+      "label": "Kozuchi mini-swe-agent",
+      "model": "Kozuchi mini-swe-agent + Qwen3.5-27B",
+      "value": 0.66,
+      "ci": null,
+      "date": "2026-03-26",
+      "entries": 1
+    },
+    {
+      "source": "swe-bench",
       "label": "W&B Programmer O1 crosscheck5",
       "model": "W&B Programmer O1 crosscheck5",
       "value": 0.6459999999999999,
@@ -471,11 +497,11 @@
     },
     {
       "source": "swe-bench",
-      "label": "CodeStory Midwit Agent",
-      "model": "CodeStory Midwit Agent + swe-search",
-      "value": 0.622,
+      "label": "Tingly",
+      "model": "Tingly + Qwen-Plus",
+      "value": 0.608,
       "ci": null,
-      "date": "2024-12-21",
+      "date": "2025-09-30",
       "entries": 1
     },
     {
@@ -485,6 +511,15 @@
       "value": 0.604,
       "ci": null,
       "date": "2025-09-01",
+      "entries": 2
+    },
+    {
+      "source": "swe-bench",
+      "label": "harmony-agent",
+      "model": "harmony-agent + gpt-oss-20b (high reasoning)",
+      "value": 0.604,
+      "ci": null,
+      "date": "2026-03-31",
       "entries": 2
     },
     {
@@ -525,15 +560,6 @@
     },
     {
       "source": "swe-bench",
-      "label": "Artemis Agent v2",
-      "model": "Artemis Agent v2 (2025-09-24)",
-      "value": 0.57,
-      "ci": null,
-      "date": "2025-09-24",
-      "entries": 1
-    },
-    {
-      "source": "swe-bench",
       "label": "SWE-Rizzo",
       "model": "SWE-Rizzo",
       "value": 0.5660000000000001,
@@ -557,15 +583,6 @@
       "value": 0.534,
       "ci": null,
       "date": "2025-08-04",
-      "entries": 1
-    },
-    {
-      "source": "swe-bench",
-      "label": "Bracket.sh",
-      "model": "Bracket.sh",
-      "value": 0.532,
-      "ci": null,
-      "date": "2025-01-20",
       "entries": 1
     },
     {
@@ -612,15 +629,6 @@
       "ci": null,
       "date": "2024-11-25",
       "entries": 1
-    },
-    {
-      "source": "swe-bench",
-      "label": "nFactorial",
-      "model": "nFactorial (2024-11-05)",
-      "value": 0.49200000000000005,
-      "ci": null,
-      "date": "2024-11-05",
-      "entries": 4
     },
     {
       "source": "swe-bench",
@@ -723,12 +731,12 @@
     },
     {
       "source": "swe-bench",
-      "label": "ugaiforge",
-      "model": "ugaiforge",
+      "label": "nFactorial",
+      "model": "nFactorial (2024-10-30)",
       "value": 0.41600000000000004,
       "ci": null,
-      "date": "2025-01-12",
-      "entries": 1
+      "date": "2024-10-30",
+      "entries": 3
     },
     {
       "source": "swe-bench",
@@ -777,29 +785,11 @@
     },
     {
       "source": "swe-bench",
-      "label": "Factory Code Droid",
-      "model": "Factory Code Droid",
-      "value": 0.37,
-      "ci": null,
-      "date": "2024-06-17",
-      "entries": 1
-    },
-    {
-      "source": "swe-bench",
       "label": "MASAI",
       "model": "MASAI + GPT 4o (2024-06-12)",
       "value": 0.326,
       "ci": null,
       "date": "2024-06-12",
-      "entries": 1
-    },
-    {
-      "source": "swe-bench",
-      "label": "Artemis Agent v1",
-      "model": "Artemis Agent v1 (2024-11-20)",
-      "value": 0.32,
-      "ci": null,
-      "date": "2024-11-20",
       "entries": 1
     },
     {

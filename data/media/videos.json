@@ -1,11 +1,6 @@
 {
-  "updated": "2026-12-30T17:04:56.350Z",
+  "updated": "2026-12-31T17:04:13.931Z",
   "channels": [
-    {
-      "slug": "anthropic",
-      "name": "Anthropic",
-      "count": 2
-    },
     {
       "slug": "openai",
       "name": "OpenAI",
@@ -19,10 +14,40 @@
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 10
+      "count": 12
     }
   ],
   "items": [
+    {
+      "id": "IVWK9njNV7o",
+      "title": "Why Search Breaks When an Agent Writes the Query",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-31",
+      "summary": "Jeffrey Pinner of Exa compares short @Google queries with the constraints agents pack into a single search. Full talk from AI Engineer Code Summit https://youtu.be/4P4T9fvAsmA",
+      "thumb": "https://i2.ytimg.com/vi/IVWK9njNV7o/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=IVWK9njNV7o"
+    },
+    {
+      "id": "ziDmifk9XRc",
+      "title": "An Agent Is a While Loop. What Goes Inside It?",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2026-12-31",
+      "summary": "Owen Kephart of Vercel walks through the loop that turns a model response into a tool call. Full talk from AI Engineer Code Summit https://youtu.be/8ySD9XA19_Y",
+      "thumb": "https://i3.ytimg.com/vi/ziDmifk9XRc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ziDmifk9XRc"
+    },
+    {
+      "id": "jL8TOX4IxLQ",
+      "title": "Preview iOS apps in Codex Cloud",
+      "channel": "OpenAI",
+      "channelSlug": "openai",
+      "date": "2026-12-30",
+      "summary": "You can now prototype and preview iPhone apps from your iPhone. On desktop or mobile, describe your iOS app idea in Codex Cloud, interact with a live preview right alongside your chat, and iterate as you go. No Xcode setup required. Previews support iPhone and iPad app development. On ChatGPT Plus, Pro, or Business pl…",
+      "thumb": "https://i3.ytimg.com/vi/jL8TOX4IxLQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=jL8TOX4IxLQ"
+    },
     {
       "id": "v8-AMSrHFc4",
       "title": "Never Let a Pull Request Rewrite Its Own Review Rules",
@@ -284,16 +309,6 @@
       "url": "https://www.youtube.com/watch?v=rULRmRt6UT0"
     },
     {
-      "id": "EwzbLgHGjj8",
-      "title": "What would you build inside ChatGPT in one day?",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-19",
-      "summary": "82 projects. One day at OpenAI HQ. Developers built ChatGPT plugins that can compare the cost of owning two cars, figure out whether a desk fits in your apartment and even turn MRI scans into interactive 3D models of the brain. Meet the builders behind the Built for ChatGPT Hackathon. #ChatGPT #Codex #Hackathon",
-      "thumb": "https://i2.ytimg.com/vi/EwzbLgHGjj8/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=EwzbLgHGjj8"
-    },
-    {
       "id": "Ucpm6iBgqHI",
       "title": "Scaling Discovery Requires Forgetting: Resetting Research Agents | Paper Club",
       "channel": "Latent Space",
@@ -302,26 +317,6 @@
       "summary": "Latent Space Paper Club — October 28, 2026 Sparsh Jain presents “Scaling Discovery Requires Forgetting.” The group examines why automated research agents plateau, how periodic resets retain the best candidate while discarding accumulated search history, and what the reported benchmarks do—and do not—establish. Discuss…",
       "thumb": "https://i2.ytimg.com/vi/Ucpm6iBgqHI/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=Ucpm6iBgqHI"
-    },
-    {
-      "id": "mY9lemOtqmU",
-      "title": "The latest from our biology team",
-      "channel": "Anthropic",
-      "channelSlug": "anthropic",
-      "date": "2026-12-17",
-      "summary": "Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement. What do you want to know about AI? Send your questions to podcast@anthropic.com. https://anthropic.com/podcast/the-latest-from-our-biology-team",
-      "thumb": "https://i2.ytimg.com/vi/mY9lemOtqmU/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=mY9lemOtqmU"
-    },
-    {
-      "id": "1tyywaRhWck",
-      "title": "Introducing Claude Conjectures",
-      "channel": "Anthropic",
-      "channelSlug": "anthropic",
-      "date": "2026-12-17",
-      "summary": "Our molecular biology team has worked with Claude to produce tens of thousands of candidate discoveries. Today, we’re sharing the first several hundred in an open catalog, Claude Conjectures, and providing up to $100 million in grants for scientists to test them. The conjectures are supported by strong evidence, but t…",
-      "thumb": "https://i2.ytimg.com/vi/1tyywaRhWck/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=1tyywaRhWck"
     }
   ]
 }
