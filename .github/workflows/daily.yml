@@ -75,26 +75,28 @@ jobs:
           # Actions 自动注入：5000 次/小时，足够覆盖当前 144 个 agent 的请求量（每个 repo 3 次）
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 外部公开评测（Terminal-Bench / SWE-bench）：失败不阻断，保留上次数据
-      - name: Collect external benchmarks
+      # 外部公开评测 / 图标体检 / 收录申请 / 新闻 / 媒体 / 硬件行情：
+      # 互相独立，并发跑，失败都不阻断（保留上一次数据，站点照常构建）
+      - name: Refresh auxiliary data (parallel)
         if: steps.pre.outputs.deployed != 'true'
         continue-on-error: true
-        run: pnpm collect:external
-
-      # 图标体检：只出报告，不阻断（缺图/低清时在 Summary 里提醒人工加 icon: 覆盖）
-      - name: Icon audit
-        if: steps.pre.outputs.deployed != 'true'
-        continue-on-error: true
-        run: pnpm icons:audit
-
-      # 收录申请：把 open 的 candidate issue 拉进候选清单（无新 issue 时不写盘）
-      # 失败不阻断：GitHub API 偶发限流时不能卡住每日采集
-      - name: Pull submissions
-        if: steps.pre.outputs.deployed != 'true'
-        continue-on-error: true
-        run: pnpm submissions
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          pids=()
+          pnpm collect:external > /tmp/ext.log 2>&1 & pids+=($!)
+          pnpm icons:audit     > /tmp/icons.log 2>&1 & pids+=($!)
+          pnpm submissions     > /tmp/sub.log 2>&1 & pids+=($!)
+          pnpm news:refresh    > /tmp/news.log 2>&1 & pids+=($!)
+          pnpm media:refresh   > /tmp/media.log 2>&1 & pids+=($!)
+          pnpm hardware:refresh > /tmp/hw.log 2>&1 & pids+=($!)
+          rc=0
+          for p in "${pids[@]}"; do wait "$p" || rc=1; done
+          for f in ext icons sub news media hw; do
+            echo "--- $f"; tail -20 "/tmp/$f.log"
+          done
+          exit $rc
 
       # 统一历史分数到当前算法（复用已冻结参考；幂等，不改原始指标）
       - name: Rescore history to current version
@@ -104,27 +106,6 @@ jobs:
       - name: Merge yaml-only agents (L3)
         if: steps.pre.outputs.deployed != 'true'
         run: pnpm merge:yaml
-
-      # 每日新闻：抓一手来源 RSS / 页面，写入 data/news/latest.json
-      # 失败不阻断：保留上一次的新闻，站点照常构建
-      - name: Refresh news feed
-        if: steps.pre.outputs.deployed != 'true'
-        continue-on-error: true
-        run: pnpm news:refresh
-
-      # 每日媒体：播客 RSS 取最近单集、YouTube 频道 RSS 取最新视频
-      # 失败不阻断：保留上一次的 data/media，站点照常构建
-      - name: Refresh podcast and video feeds
-        if: steps.pre.outputs.deployed != 'true'
-        continue-on-error: true
-        run: pnpm media:refresh
-
-      # 每日硬件行情：抓 Vast.ai / RunPod 的 GPU 云租赁价格，写入 data/hardware/YYYY-MM-DD.json
-      # 失败不阻断：保留上一次的行情快照，站点照常构建
-      - name: Refresh hardware prices
-        if: steps.pre.outputs.deployed != 'true'
-        continue-on-error: true
-        run: pnpm hardware:refresh
 
       - name: Commit snapshots
         if: steps.pre.outputs.deployed != 'true'

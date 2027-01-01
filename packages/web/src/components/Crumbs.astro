@@ -1,0 +1,11 @@
+---
+interface Props { items: Array<{ href?: string; label: string; }>; label?: string; } const { items, label } = Astro.props;
+---
+<nav class="crumbs" aria-label={label}>
+  {items.map((it, i) => (
+    <>
+      {i > 0 && <span aria-hidden="true">/</span>}
+      {it.href ? <a href={it.href}>{it.label}</a> : <span>{it.label}</span>}
+    </>
+  ))}
+</nav>

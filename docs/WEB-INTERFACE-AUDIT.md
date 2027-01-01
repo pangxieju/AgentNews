@@ -1,3 +1,5 @@
+> 状态：历史快照（2026-12-15 审查记录），非现行口径；现行约定见 `docs/INDEX.md`。
+
 # Web Interface Guidelines 审查清单
 
 - 审查范围：`packages/web`（layouts / views / components / pages / stats 函数）

@@ -5,158 +5,21 @@ import { loadLatestScores, loadAgentsMeta, fmt, fmtPct } from '../lib/data';
 import { FOCUS_FORMS, isListed } from '../lib/shared';
 import { FORM_GUIDES } from '../i18n/guides';
 import { type Lang, bucketText, formLabel, pathFor, t } from '../i18n/dict';
-interface Props {
-  lang: Lang;
-  form: string;
-}
-const { lang, form } = Astro.props;
-const H = (p: string) => pathFor(lang, p);
-const isFocusForm = (FOCUS_FORMS as readonly string[]).includes(form);
-const guide = isFocusForm ? FORM_GUIDES[lang][form] : undefined;
-const data = loadLatestScores();
-const rows = data?.rows ?? [];
-const date = data?.date ?? '—';
-const meta = loadAgentsMeta();
-const list = rows
-  .filter((r) => isListed(r) && r.form === form)
-  .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-const openCount = list.filter((r) => r.oss_bucket !== 'closed').length;
-const hasGrowth = list.some((r) => r.growth_30d_pct != null);
+interface Props { lang: Lang; form: string; } const { lang, form } = Astro.props; const H = (p: string) => pathFor(lang, p);
+const isFocusForm = (FOCUS_FORMS as readonly string[]).includes(form); const guide = isFocusForm ? FORM_GUIDES[lang][form] : undefined;
+const data = loadLatestScores(); const rows = data?.rows ?? []; const date = data?.date ?? '—'; const meta = loadAgentsMeta();
+const list = rows.filter((r) => isListed(r) && r.form === form).sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+const openCount = list.filter((r) => r.oss_bucket !== 'closed').length; const hasGrowth = list.some((r) => r.growth_30d_pct != null);
 const top2 = list.filter((r) => r.score != null).slice(0, 2);
 const bucketBadge = (b: string) => (b === 'open' ? 'b-open' : b === 'semi' ? 'b-semi' : 'b-closed');
-const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
-const formText = formLabel(lang, form);
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev'); const formText = formLabel(lang, form);
 const ranked = list.filter((r) => r.score != null).slice(0, 10);
-const description = guide
-  ? `${formText} guide — who it fits, trade-offs, what to watch, and ${ranked.length} ranked agents (of ${list.length} listed). Open and closed are separate namespaces. Snapshot ${date}.`
-  : `${formText} · AgentNews`;
-const jsonLd = guide
-  ? [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        name: `${formText} board`,
-        numberOfItems: ranked.length,
-        url: new URL(H(`/forms/${form}/`), SITE).href,
-        itemListElement: ranked.map((r, i) => ({
-          '@type': 'ListItem',
-          position: i + 1,
-          url: new URL(H(`/agent/${r.slug}/`), SITE).href,
-          name: r.name ?? r.slug,
-        })),
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'AgentNews', item: SITE.href },
-          { '@type': 'ListItem', position: 2, name: formText, item: new URL(H(`/forms/${form}/`), SITE).href },
-        ],
-      },
-    ]
-  : undefined;
+const description = guide ? `${formText} guide — who it fits, trade-offs, what to watch, and ${ranked.length} ranked agents (of ${list.length} listed). Open and closed are separate namespaces. Snapshot ${date}.` : `${formText} · AgentNews`;
+const jsonLd = guide ? [ { '@context': 'https://schema.org', '@type': 'ItemList', name: `${formText} board`, numberOfItems: ranked.length, url: new URL(H(`/forms/${form}/`), SITE).href, itemListElement: ranked.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(H(`/agent/${r.slug}/`), SITE).href, name: r.name ?? r.slug, })), }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'AgentNews', item: SITE.href }, { '@type': 'ListItem', position: 2, name: formText, item: new URL(H(`/forms/${form}/`), SITE).href }, ], }, ] : undefined;
 ---
-<Base lang={lang} noindex={!guide} pageTitle={formLabel(lang, form)} description={description} jsonLd={jsonLd}>
-  {!guide ? (
-    <div class="page-head"><h1>{t(lang, 'agent.notFound')}</h1></div>
-  ) : (
-    <>
-      <div class="page-head">
-        <div class="crumbs">
-          <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{t(lang, 'forms.crumb')}</span>
-        </div>
-        <span class="eyebrow">{t(lang, 'forms.eyebrow', { en: guide.en })}</span>
-        <h1>{formLabel(lang, form)}</h1>
-        <p class="lede">{guide.tagline}</p>
-      </div>
-      <div class="grid" style="margin-top:0">
-        <div class="card">
-          <h2>{t(lang, 'forms.fit')}</h2>
-          <ul class="guide-list" role="list">{guide.fit.map((x) => <li>{x}</li>)}</ul>
-        </div>
-        <div class="card">
-          <h2>{t(lang, 'forms.tradeoff')}</h2>
-          <ul class="guide-list" role="list">{guide.tradeoff.map((x) => <li>{x}</li>)}</ul>
-        </div>
-        <div class="card">
-          <h2>{t(lang, 'forms.watch')}</h2>
-          <div class="detail" style="font-size:13.5px;color:var(--ink-2);margin-top:10px">{guide.watch}</div>
-        </div>
-      </div>
-      <section class="section">
-        <div class="section-title">
-          <h2>{t(lang, 'forms.board')}</h2>
-          <span class="muted">{t(lang, 'forms.boardHint', { n: list.length, open: openCount, closed: list.length - openCount, date })}</span>
-        </div>
-        <div class="box">
-          <div class="table-wrap" tabindex="0" role="region" aria-label={formLabel(lang, form)}>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col" class="pos">#</th><th scope="col">Agent</th><th scope="col" class="hide-sm">{t(lang, 'metric.bucket')}</th>
-                  <th scope="col" class="num">{t(lang, 'metric.score')}</th><th scope="col" class="num">{t(lang, 'metric.stars')}</th>
-                  <th scope="col" class="num hide-sm">{t(lang, 'metric.installs')}</th>
-                  {hasGrowth && <th scope="col" class="num">{t(lang, 'metric.growth30d')}</th>}
-                  <th scope="col" class="hide-sm">{t(lang, 'forms.version')}</th>
-                  <th scope="col" class="hide-sm">{t(lang, 'forms.release')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {list.length === 0 && (
-                  <tr>
-                    <td colspan={hasGrowth ? 9 : 8} class="muted" style="text-align:center;padding:22px 12px">
-                      {lang === 'en' ? 'No listed agents in this form yet.' : '该形态暂无上榜条目。'}
-                    </td>
-                  </tr>
-                )}
-                {list.map((r) => (
-                  <tr>
-                    <td class="pos">{r.rank_in_form ?? '—'}</td>
-                    <td>
-                      <div class="agent-cell">
-                        <AgentIcon
-                          slug={r.slug}
-                          name={r.name ?? r.slug}
-                          icon={meta[r.slug]?.icon}
-                          iconFallback={meta[r.slug]?.iconFallback}
-                          size={26}
-                        />
-                        <a class="name" href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a>
-                      </div>
-                    </td>
-                    <td class="hide-sm"><span class={`badge ${bucketBadge(r.oss_bucket)}`}>{bucketText(lang, r.oss_bucket)}</span></td>
-                    <td class="num"><strong>{r.score ?? '—'}</strong></td>
-                    <td class="num">{fmt(r.metrics?.stars)}</td>
-                    <td class="num hide-sm">{fmt(r.metrics?.installs)}</td>
-                    {hasGrowth && <td class="num">{fmtPct(r.growth_30d_pct)}</td>}
-                    <td class="mono muted hide-sm" style="font-size:11px">
-                      {r.metrics?.version ?? '—'}
-                      {r.metrics?.version_at ? <span style="opacity:.6"> · {r.metrics.version_at.slice(0, 10)}</span> : ''}
-                    </td>
-                    <td class="mono muted hide-sm" style="font-size:11px">
-                      {r.metrics?.last_release ? r.metrics.last_release.slice(0, 10) : '—'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-      {top2.length >= 2 && (
-        <section class="section">
-          <div class="cta-band">
-            <div>
-              <span class="eyebrow">{lang === 'en' ? 'Compare' : '对比'}</span>
-              <h2>{t(lang, 'forms.compareTitle')}</h2>
-              <p>{t(lang, 'forms.compareDesc', { a: top2[0]!.name, b: top2[1]!.name })}</p>
-            </div>
-            <a class="btn btn-primary" href={`${H('/compare/')}?a=${top2[0]!.slug}&b=${top2[1]!.slug}`}>
-              {t(lang, 'forms.compareCta')}
-            </a>
-          </div>
-        </section>
-      )}
-    </>
-  )}
+<Base lang={lang} noindex={!guide} pageTitle={formLabel(lang, form)} description={description} jsonLd={jsonLd}> {!guide ? ( <div class="page-head"><h1>{t(lang, 'agent.notFound')}</h1></div> ) : ( <> <div class="page-head"> <div class="crumbs"> <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{t(lang, 'forms.crumb')}</span> </div> <span class="eyebrow">{t(lang, 'forms.eyebrow', { en: guide.en })}</span> <h1>{formLabel(lang, form)}</h1> <p class="lede">{guide.tagline}</p> </div> <div class="grid" style="margin-top:0"> <div class="card"> <h2>{t(lang, 'forms.fit')}</h2> <ul class="guide-list" role="list">{guide.fit.map((x) => <li>{x}</li>)}</ul> </div> <div class="card"> <h2>{t(lang, 'forms.tradeoff')}</h2> <ul class="guide-list" role="list">{guide.tradeoff.map((x) => <li>{x}</li>)}</ul> </div> <div class="card"> <h2>{t(lang, 'forms.watch')}</h2> <div class="detail" style="font-size:13.5px;color:var(--ink-2);margin-top:10px">{guide.watch}</div> </div> </div>
+<section class="section"> <div class="section-title"> <h2>{t(lang, 'forms.board')}</h2> <span class="muted">{t(lang, 'forms.boardHint', { n: list.length, open: openCount, closed: list.length - openCount, date })}</span> </div> <div class="box"> <div class="table-wrap" tabindex="0" role="region" aria-label={formLabel(lang, form)}> <table> <thead> <tr> <th scope="col" class="pos">#</th><th scope="col">Agent</th><th scope="col" class="hide-sm">{t(lang, 'metric.bucket')}</th> <th scope="col" class="num">{t(lang, 'metric.score')}</th><th scope="col" class="num">{t(lang, 'metric.stars')}</th> <th scope="col" class="num hide-sm">{t(lang, 'metric.installs')}</th> {hasGrowth && <th scope="col" class="num">{t(lang, 'metric.growth30d')}</th>} <th scope="col" class="hide-sm">{t(lang, 'forms.version')}</th> <th scope="col" class="hide-sm">{t(lang, 'forms.release')}</th> </tr> </thead> <tbody> {list.length === 0 && ( <tr> <td colspan={hasGrowth ? 9 : 8} class="muted" style="text-align:center;padding:22px 12px"> {lang === 'en' ? 'No listed agents in this form yet.' : '该形态暂无上榜条目。'} </td> </tr> )} {list.map((r) => ( <tr> <td class="pos">{r.rank_in_form ?? '—'}</td> <td> <div class="agent-cell"> <AgentIcon slug={r.slug} name={r.name ?? r.slug} icon={meta[r.slug]?.icon} iconFallback={meta[r.slug]?.iconFallback} size={26} /> <a class="name" href={H(`/agent/${r.slug}/`)}>{r.name ?? r.slug}</a> </div> </td> <td class="hide-sm"><span class={`badge ${bucketBadge(r.oss_bucket)}`}>{bucketText(lang, r.oss_bucket)}</span></td> <td class="num"><strong>{r.score ?? '—'}</strong></td> <td class="num">{fmt(r.metrics?.stars)}</td> <td class="num hide-sm">{fmt(r.metrics?.installs)}</td> {hasGrowth && <td class="num">{fmtPct(r.growth_30d_pct)}</td>} <td class="mono muted hide-sm" style="font-size:11px"> {r.metrics?.version ?? '—'} {r.metrics?.version_at ? <span style="opacity:.6"> · {r.metrics.version_at.slice(0, 10)}</span> : ''} </td> <td class="mono muted hide-sm" style="font-size:11px"> {r.metrics?.last_release ? r.metrics.last_release.slice(0, 10) : '—'} </td> </tr> ))} </tbody> </table> </div> </div>
+</section> {top2.length >= 2 && (
+<section class="section"> <div class="cta-band"> <div> <span class="eyebrow">{lang === 'en' ? 'Compare' : '对比'}</span> <h2>{t(lang, 'forms.compareTitle')}</h2> <p>{t(lang, 'forms.compareDesc', { a: top2[0]!.name, b: top2[1]!.name })}</p> </div> <a class="btn btn-primary" href={`${H('/compare/')}?a=${top2[0]!.slug}&b=${top2[1]!.slug}`}> {t(lang, 'forms.compareCta')} </a> </div>
+</section> )} </> )}
 </Base>

@@ -1,78 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import CompareBoard, { type CompareItem } from '../components/CompareBoard';
 import { loadLatestScores, loadAgentsMeta } from '../lib/data';
 import { FOCUS_FORMS, isListed } from '../lib/shared';
 import { planFor } from '../lib/plans';
 import { type Lang, pathFor, t } from '../i18n/dict';
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const H = (p: string) => pathFor(lang, p);
-const data = loadLatestScores();
+interface Props { lang: Lang; } const { lang } = Astro.props; const H = (p: string) => pathFor(lang, p); const data = loadLatestScores();
 const meta = loadAgentsMeta();
-const items: CompareItem[] = (data?.rows ?? []).filter(isListed).map((r) => ({
-  slug: r.slug,
-  name: r.name ?? r.slug,
-  vendor: meta[r.slug]?.vendor ?? null,
-  form: r.form,
-  oss_bucket: r.oss_bucket,
-  score: r.score,
-  rank_in_form: r.rank_in_form,
-  stars: r.metrics?.stars ?? null,
-  forks: r.metrics?.forks ?? null,
-  contributors: r.metrics?.contributors ?? null,
-  installs: r.metrics?.installs ?? null,
-  activity: r.metrics?.activity ?? null,
-  growth_30d_pct: r.growth_30d_pct,
-  license: meta[r.slug]?.license ?? null,
-  plan: planFor(r.slug, meta[r.slug]?.license, meta[r.slug]?.homepage),
-  last_release: r.metrics?.last_release ?? null,
-  version: r.metrics?.version ?? null,
-  version_at: r.metrics?.version_at ?? null,
-  data_level: r.data_level,
-  icon: meta[r.slug]?.icon ?? null,
-  iconFallback: meta[r.slug]?.iconFallback ?? null,
-}));
-const initial: string[] = (() => {
-  for (const f of FOCUS_FORMS) {
-    const list = items
-      .filter((i) => i.form === f && i.oss_bucket !== 'closed' && i.score != null)
-      .sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
-    if (list.length >= 2) return list.slice(0, 2).map((i) => i.slug);
-  }
-  return items
-    .filter((i) => i.score != null)
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
-    .slice(0, 2)
-    .map((i) => i.slug);
-})();
-const description = lang === 'en'
-  ? 'Compare AI agents side by side within the same form: score, stars, installs, activity, license, pricing and last release. Up to three at a time.'
-  : '同形态内并排对比 AI agent：综合分、Star、安装量、活跃度、License、定价与最近发版，最多三个。';
+const items: CompareItem[] = (data?.rows ?? []).filter(isListed).map((r) => ({ slug: r.slug, name: r.name ?? r.slug, vendor: meta[r.slug]?.vendor ?? null, form: r.form, oss_bucket: r.oss_bucket, score: r.score, rank_in_form: r.rank_in_form, stars: r.metrics?.stars ?? null, forks: r.metrics?.forks ?? null, contributors: r.metrics?.contributors ?? null, installs: r.metrics?.installs ?? null, activity: r.metrics?.activity ?? null, growth_30d_pct: r.growth_30d_pct, license: meta[r.slug]?.license ?? null, plan: planFor(r.slug, meta[r.slug]?.license, meta[r.slug]?.homepage), last_release: r.metrics?.last_release ?? null, version: r.metrics?.version ?? null, version_at: r.metrics?.version_at ?? null, data_level: r.data_level, icon: meta[r.slug]?.icon ?? null, iconFallback: meta[r.slug]?.iconFallback ?? null, }));
+const initial: string[] = (() => { for (const f of FOCUS_FORMS) { const list = items.filter((i) => i.form === f && i.oss_bucket !== 'closed' && i.score != null).sort((a, b) => (b.score ?? 0) - (a.score ?? 0)); if (list.length >= 2) return list.slice(0, 2).map((i) => i.slug); } return items .filter((i) => i.score != null) .sort((a, b) => (b.score ?? 0) - (a.score ?? 0)) .slice(0, 2) .map((i) => i.slug); })();
+const description = lang === 'en' ? 'Compare AI agents side by side within the same form: score, stars, installs, activity, license, pricing and last release. Up to three at a time.' : '同形态内并排对比 AI agent：综合分、Star、安装量、活跃度、License、定价与最近发版，最多三个。';
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: t(lang, 'compare.title'),
-  description,
-  url: new URL(pathFor(lang, '/compare/'), SITE).href,
-  isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href },
-};
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebPage', name: t(lang, 'compare.title'), description, url: new URL(pathFor(lang, '/compare/'), SITE).href, isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href }, };
 ---
 <Base lang={lang} pageTitle={t(lang, 'compare.title')} description={description} jsonLd={jsonLd}>
-  <div class="page-head">
-    <div class="crumbs"><a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{t(lang, 'compare.crumb')}</span></div>
-    <span class="eyebrow">{t(lang, 'compare.eyebrow')}</span>
-    <h1>{t(lang, 'compare.title')}</h1>
-    <p class="lede">{t(lang, 'compare.lede')}</p>
-  </div>
-  <CompareBoard client:load items={items} lang={lang} initial={initial} />
-  <noscript>
-    <div class="notice" style="margin-top:16px">
-      {t(lang, 'compare.noscript')}
-      <a href={H('/top/open/all/month/')}>{t(lang, 'rank.crumb')}</a>.
-    </div>
-  </noscript>
+<PageHead crumb={t(lang, 'compare.crumb')} crumbHref={H('/')} eyebrow={t(lang, 'compare.eyebrow')} title={t(lang, 'compare.title')} lede={t(lang, 'compare.lede')} /> <CompareBoard client:load items={items} lang={lang} initial={initial} /> <noscript> <div class="notice" style="margin-top:16px"> {t(lang, 'compare.noscript')} <a href={H('/top/open/all/month/')}>{t(lang, 'rank.crumb')}</a>. </div> </noscript>
 </Base>

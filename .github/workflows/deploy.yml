@@ -23,7 +23,7 @@ on:
 
 concurrency:
   group: pages-deploy
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -43,9 +43,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # 数据契约 + 回归：宁可不发布，也不要把坏榜单放出去
-      - run: pnpm validate
-      - run: pnpm test
+      # 数据契约 + 回归并行（宁可不发布，也不要把坏榜单放出去）
+      - run: node ops/verify.mjs --force --only=validate,test
 
       # 统一历史分数到当前算法（复用已冻结参考；幂等，不改原始指标）
       - run: pnpm rescore

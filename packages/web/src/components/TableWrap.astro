@@ -1,0 +1,11 @@
+---
+interface Props { tabindex?: string | number; role?: string; label?: string; class?: string; } const { tabindex, role, label, class: cls } = Astro.props;
+---
+<div
+  class={`table-wrap${cls ? ' ' + cls : ''}`}
+  tabindex={tabindex}
+  role={role}
+  aria-label={label}
+>
+  <slot />
+</div>

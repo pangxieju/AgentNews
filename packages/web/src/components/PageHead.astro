@@ -1,0 +1,19 @@
+---
+import Crumbs from './Crumbs.astro';
+interface Props { crumb?: string; crumbHref?: string; eyebrow: string; title: string; lede?: string; }
+const { crumb, crumbHref = '/', eyebrow, title, lede } = Astro.props;
+---
+<div class="page-head">
+  {crumb && (
+    <Crumbs items={[{ href: crumbHref, label: 'AgentNews' }, { label: crumb }]} />
+  )}
+  <span class="eyebrow">{eyebrow}</span>
+  <h1>{title}</h1>
+  {lede && (
+    <p class="lede">
+      {lede}
+      <slot name="lede" />
+    </p>
+  )}
+  <slot />
+</div>

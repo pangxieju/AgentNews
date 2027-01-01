@@ -1,273 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/Section.astro';
+import Box from '../components/Box.astro';
 import { CHANGELOG } from '../i18n/content';
 import { type Lang, pathFor, t } from '../i18n/dict';
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const h = (p: string) => pathFor(lang, p);
-const weights: Array<[string, string]> = [
-  [t(lang, 'about.w1'), '20%'],
-  [t(lang, 'about.w2'), '25%'],
-  [t(lang, 'about.w3'), '15%'],
-  [t(lang, 'about.w4'), '20%'],
-  [t(lang, 'about.w5'), '10%'],
-  [t(lang, 'about.w6'), '5%'],
-  [t(lang, 'about.w7'), '5%'],
-];
-const description = lang === 'en'
-  ? 'Methodology for the AgentNews index: scoring weights, in-form percentiles, open/closed namespaces, data levels, dormant gate, install basis, citations and corrections policy.'
-  : 'AgentNews 榜单口径：权重、组内分位、开源/闭源命名空间、数据完整度、停更闸门、安装量口径、引用与纠错政策。';
+interface Props { lang: Lang; } const { lang } = Astro.props; const h = (p: string) => pathFor(lang, p);
+const weights: Array<[ string, string ]> = [ [t(lang, 'about.w1'), '20%'], [t(lang, 'about.w2'), '25%'], [t(lang, 'about.w3'), '15%'], [t(lang, 'about.w4'), '20%'], [t(lang, 'about.w5'), '10%'], [t(lang, 'about.w6'), '5%'], [t(lang, 'about.w7'), '5%'], ];
+const description = lang === 'en' ? 'Methodology for the AgentNews index: scoring weights, in-form percentiles, open/closed namespaces, data levels, dormant gate, install basis, citations and corrections policy.' : 'AgentNews 榜单口径：权重、组内分位、开源/闭源命名空间、数据完整度、停更闸门、安装量口径、引用与纠错政策。';
 const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: t(lang, 'about.title'),
-  description,
-  url: new URL(pathFor(lang, '/about/'), SITE).href,
-  isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href },
-};
+const jsonLd = { '@context': 'https://schema.org', '@type': 'WebPage', name: t(lang, 'about.title'), description, url: new URL(pathFor(lang, '/about/'), SITE).href, isPartOf: { '@type': 'WebSite', name: 'AgentNews · AI Agent Index', url: SITE.href }, };
 ---
 <Base lang={lang} pageTitle={t(lang, 'about.title')} description={description} jsonLd={jsonLd}>
-  <div class="page-head">
-    <div class="crumbs"><a href={h('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{t(lang, 'about.crumb')}</span></div>
-    <span class="eyebrow">{lang === 'en' ? 'Method · Weights & Rules' : '口径 · 权重与规则'}</span>
-    <h1>{t(lang, 'about.title')}</h1>
-    <p class="lede">{t(lang, 'about.lede')}</p>
-  </div>
-  <div class="grid" style="margin-top:0">
-    <div class="box">
-      <div class="box-header">{t(lang, 'about.score')}</div>
-      <div class="box-body muted">
-        <ol style="padding-left:20px">
-          <li>{t(lang, 'about.step1')}</li>
-          <li>{t(lang, 'about.step2')}</li>
-          <li>{t(lang, 'about.step3')}</li>
-          <li>{t(lang, 'about.step4')}</li>
-        </ol>
-      </div>
-    </div>
-    <div class="box">
-      <div class="box-header">{t(lang, 'about.weights')}</div>
-      <div class="box-body muted">
-        {weights.map(([label, pct]) => (
-          <div class="spread"><span>{label}</span><span class="mono">{pct}</span></div>
-        ))}
-      </div>
-    </div>
-    <div class="box">
-      <div class="box-header">{t(lang, 'about.oss')}</div>
-      <div class="box-body muted">{t(lang, 'about.ossText')}</div>
-    </div>
-    <div class="box">
-      <div class="box-header">{t(lang, 'about.sources')}</div>
-      <div class="box-body muted">{t(lang, 'about.sourcesText')}</div>
-    </div>
-  </div>
-  <section class="section">
-    <div class="section-title"><h2>{t(lang, 'about.anti')}</h2></div>
-    <div class="box">
-      <div class="box-body muted">
-        <ul style="padding-left:20px">
-          <li>{t(lang, 'about.anti1')}</li>
-          <li>{t(lang, 'about.anti2')}</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title"><h2>{t(lang, 'about.disclaimer')}</h2></div>
-    <div class="box">
-      <div class="box-body muted">{t(lang, 'about.disclaimerText')}</div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title">
-      <h2>{lang === 'en' ? 'Usage & prompt data' : '用量与提示词数据'}</h2>
-      <span class="muted">OpenRouter · Phistory</span>
-    </div>
-    <div class="box">
-      <div class="box-body muted">
-        <p style="margin:0 0 10px">
-          {lang === 'en'
-            ? 'Usage comes from OpenRouter: app usage and model usage. It counts only traffic routed through OpenRouter; BYOK and direct provider traffic is invisible. Shares use the returned top list as denominator, not the whole market. Usage is evidence, not a scoring input.'
-            : '用量来自 OpenRouter：只统计经 OpenRouter 转发的请求，BYOK 与直连不可见；份额分母是 Top 榜内 token 总量，不是全站。用量是证据，不进综合分。'}
-        </p>
-        <p style="margin:0">
-          {lang === 'en'
-            ? 'Prompt versions come from Phistory metadata only. We link to the original prompt / diff and do not mirror the text. A prompt change is a factual event, not a capability or security rating.'
-            : '提示词版本只取 Phistory 元数据与结构级 diff 摘要（行数、小节、关键词）：正文与完整 diff 留在原站，我们不镜像。提示词变化是事实事件，不代表能力或安全评级。'}
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title">
-      <h2>{t(lang, 'changelog.algo')}</h2>
-      <span class="muted">score_version v3 · {t(lang, 'changelog.current')}</span>
-    </div>
-    <div class="box">
-      <div class="box-header">{lang === 'en' ? 'Weights (v3)' : '权重（v3）'}</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{lang === 'en' ? 'Metric' : '指标'}</th>
-              <th scope="col" class="num">{lang === 'en' ? 'Weight' : '权重'}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {weights.map(([label, pct]) => (
-              <tr>
-                <td>{label}</td>
-                <td class="num">{pct}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="box-body">
-        <div class="notice">{t(lang, 'changelog.normalize')}</div>
-        <div class="notice" style="margin-top:8px">
-          {lang === 'en'
-            ? 'Install basis: npm / PyPI weekly downloads and store cumulative installs (VS Code / JetBrains) are different units. Rows measured by store installs carry a “Store installs” badge; cross-basis score comparisons are order-of-magnitude only.'
-            : '安装量口径：npm / PyPI 周下载与商店累计安装（VS Code / JetBrains）不是同一单位。商店口径的条目带「商店累计安装」标记，跨口径的分数比较仅供量级参考。'}
-        </div>
-        <div class="notice" style="margin-top:8px">
-          {lang === 'en'
-            ? 'Dormant: an entry with no commit or release in 180 days is removed from the ranking and kept as a reference page.'
-            : '停更闸门：近 180 天既无提交也无发版的条目移出排名，仅保留详情页。'}
-        </div>
-        <div class="notice" style="margin-top:8px">
-          {lang === 'en'
-            ? 'Score v3: each score is a percentile against a frozen reference cohort (not the current cohort), so adding or removing entries never moves an existing score. Scores are whole numbers; equal scores share a rank (shown as “=”). Growth uses the longest available window (30d → 14d → 7d) and is always labelled; if 30 days of history are not yet available, the 25% growth weight is redistributed across the metrics that are available (each page shows “Evidence n/5”).'
-            : '评分 v3：分数是相对「冻结参考分布」的分位（不再用当日 cohort），新增或下榜不会推动已有条目。分数取整，同分并列（显示为「=」）。增速使用可得的最长窗口（30d → 14d → 7d）并始终标注；历史不足 30 天时，25% 的增速权重按可得指标重分配（每页标注「证据 n/5 项」）。'}
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="changelog">
-    <div class="section-title">
-      <h2>{t(lang, 'changelog.title')}</h2>
-      <span class="muted">score_version v3</span>
-    </div>
-    <p class="muted" style="margin:0 0 14px;font-size:13px">{t(lang, 'changelog.lede')}</p>
-    {[
-      { title: t(lang, 'changelog.spec'), rows: CHANGELOG[lang].spec },
-      { title: t(lang, 'changelog.product'), rows: CHANGELOG[lang].product },
-      { title: t(lang, 'changelog.entries'), rows: CHANGELOG[lang].entries },
-    ].map((block) => (
-      <div class="box" style="margin-bottom:14px">
-        <div class="box-header">{block.title}</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{t(lang, 'changelog.date')}</th>
-                <th scope="col">{t(lang, 'changelog.change')}</th>
-                <th scope="col">{t(lang, 'changelog.reason')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {block.rows.map((r) => (
-                <tr>
-                  <td class="mono" style="white-space:nowrap">{r.date}</td>
-                  <td set:html={r.change}></td>
-                  <td set:html={r.reason}></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    ))}
-  </section>
-  <section class="section" id="security">
-    <div class="section-title"><h2>{t(lang, 'security.warnTitle')}</h2></div>
-    <div class="box">
-      <div class="box-body muted">
-        <p style="margin:0 0 10px">
-          {lang === 'en'
-            ? 'We do not endorse any project and we do not issue security ratings. The “Security advisories” block on a detail page only aggregates public OSV.dev advisories and links to the original reports; it cannot tell you whether a flaw is actually fixed, or whether your usage is affected.'
-            : '我们不背书任何项目，也不做安全评级。详情页的「安全公告」只聚合 OSV.dev 的公开公告并附原文链接；公告本身不能说明漏洞是否已修复，也不能说明你的使用方式是否受影响。'}
-        </p>
-        <p style="margin:0;font-size:12.5px">
-          {lang === 'en'
-            ? 'No package channel means no OSV lookup — “nothing found” is not a clean bill of health. Follow the source link and verify yourself.'
-            : '没有包管理渠道就没有 OSV 查询 —— 「查不到」不等于安全。请点原文链接自行核实。'}
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="corrections">
-    <div class="section-title"><h2>{lang === 'en' ? 'Corrections & claims' : '纠错与认领'}</h2></div>
-    <div class="box">
-      <div class="box-body muted">
-        <p style="margin:0 0 10px">{t(lang, 'changelog.fixNoteBody')}</p>
-        <p style="margin:0 0 10px">
-          {lang === 'en'
-            ? 'Open a GitHub issue with the slug, the wrong field and the evidence (repo, package page, release notes). We triage within 3 business days; confirmed errors are fixed in the next snapshot.'
-            : '在 GitHub 提 issue，写清 slug、出错的字段与证据（仓库、包主页、发布记录）。3 个工作日内给出处理结论，确认有误的条目在下一个快照修正。'}
-        </p>
-        <p style="margin:0 0 10px">
-          {lang === 'en'
-            ? 'Maintainers: claim a listing from the project’s official account. A claim affects contact and copy only — never scores or ranks.'
-            : '项目方认领：请用项目官方账号提 issue。认领只影响联系信息与文案，不影响分数与排名。'}
-        </p>
-        <p style="margin:0">
-          <a href={h('/data/')}>{t(lang, 'data.title')}</a>
-          <span>· {lang === 'en' ? 'raw snapshots and citation formats' : '原始快照与引用格式'}</span>
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title"><h2>{lang === 'en' ? 'Citation & reuse' : '引用与转载'}</h2></div>
-    <div class="box">
-      <div class="box-body muted">
-        <p style="margin:0 0 10px">
-          {lang === 'en'
-            ? 'Reuse the numbers freely, but keep the source link and the snapshot date — a rank without a date is a different claim. Do not alter the numbers; quote the snapshot instead.'
-            : '数字可自由转载，但请保留来源链接与快照日期 —— 没有日期的名次是另一句话。请不要改动数字，直接引用快照。'}
-        </p>
-        <div class="notice mono" style="font-size:12px;line-height:1.7">
-          AgentNews. (YYYY-MM-DD). “AI Agent Leaderboard — CLI · open · 30 days”. /top/open/cli/month/.
-          {' '}{lang === 'en' ? 'Accessed' : '访问于'} YYYY-MM-DD.
-        </div>
-        <p style="margin:10px 0 0;font-size:12.5px">
-          <a href={h('/data/')}>{t(lang, 'data.title')}</a>
-          <span>· {lang === 'en' ? 'per-snapshot exports and the machine-readable citation' : '按快照导出与机器可读引用'}</span>
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title">
-      <h2>{lang === 'en' ? 'Flag legend' : '标记图例'}</h2>
-      <span class="muted">{lang === 'en' ? 'Badges shown on boards and detail pages' : '榜单与详情页上的徽章含义'}</span>
-    </div>
-    <div class="box">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{lang === 'en' ? 'Flag' : '标记'}</th>
-              <th scope="col">{lang === 'en' ? 'Meaning' : '含义'}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>partial_data</td><td>{lang === 'en' ? 'Some channels failed to collect this run' : '本轮部分渠道采集失败'}</td></tr>
-            <tr><td>no_data</td><td>{lang === 'en' ? 'No public install or star data (listed, not ranked)' : '无公开安装/星标数据（收录但不排名）'}</td></tr>
-            <tr><td>installs_may_include_ci</td><td>{lang === 'en' ? 'npm/PyPI downloads ≥ 1M/week — CI and dependency installs inflate the number' : 'npm/PyPI 周下载 ≥ 100 万 —— 含 CI 与依赖安装'}</td></tr>
-            <tr><td>small_group</td><td>{lang === 'en' ? 'Fewer than 3 comparable entries in the form × namespace group' : '该形态 × 命名空间组内可比样本不足 3 个'}</td></tr>
-            <tr><td>newcomer</td><td>{lang === 'en' ? 'Listed within the last 180 days' : '近 180 天内首次收录'}</td></tr>
-            <tr><td>dormant</td><td>{lang === 'en' ? 'No commit or release in 180 days — excluded from ranking' : '近 180 天无提交/发版 —— 移出排名'}</td></tr>
-            <tr><td>store_installs</td><td>{lang === 'en' ? 'Installs are store cumulative totals (VS Code / JetBrains), not weekly downloads' : '安装量为商店累计（VS Code / JetBrains），非周下载'}</td></tr>
-            <tr><td>backfilled_installs</td><td>{lang === 'en' ? 'Install deltas derived from a backfilled npm/PyPI history window' : '安装增量来自 npm/PyPI 历史回填窗口'}</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
+<PageHead crumb={t(lang, 'about.crumb')} crumbHref={h('/')} eyebrow={lang === 'en' ? 'Method · Weights & Rules' : '口径 · 权重与规则'} title={t(lang, 'about.title')} lede={t(lang, 'about.lede')} /> <div class="grid" style="margin-top:0"> <div class="box"> <div class="box-header">{t(lang, 'about.score')}</div> <div class="box-body muted"> <ol style="padding-left:20px"> <li>{t(lang, 'about.step1')}</li> <li>{t(lang, 'about.step2')}</li> <li>{t(lang, 'about.step3')}</li> <li>{t(lang, 'about.step4')}</li> </ol> </div> </div> <div class="box"> <div class="box-header">{t(lang, 'about.weights')}</div> <div class="box-body muted"> {weights.map(([label, pct]) => ( <div class="spread"><span>{label}</span><span class="mono">{pct}</span></div> ))} </div> </div> <Box header={t(lang, 'about.oss')}><div class="box-body muted">{t(lang, 'about.ossText')}</div></Box> <Box header={t(lang, 'about.sources')}><div class="box-body muted">{t(lang, 'about.sourcesText')}</div></Box> </div>
+<section class="section"> <div class="section-title"><h2>{t(lang, 'about.anti')}</h2></div> <div class="box"> <div class="box-body muted"> <ul style="padding-left:20px"> <li>{t(lang, 'about.anti1')}</li> <li>{t(lang, 'about.anti2')}</li> </ul> </div> </div>
+</section>
+<Section title={t(lang, 'about.disclaimer')}>
+<Box><div class="box-body muted">{t(lang, 'about.disclaimerText')}</div></Box>
+</Section>
+<section class="section"> <div class="section-title"> <h2>{lang === 'en' ? 'Usage & prompt data' : '用量与提示词数据'}</h2> <span class="muted">OpenRouter · Phistory</span> </div> <div class="box"> <div class="box-body muted"> <p style="margin:0 0 10px"> {lang === 'en' ? 'Usage comes from OpenRouter: app usage and model usage. It counts only traffic routed through OpenRouter; BYOK and direct provider traffic is invisible. Shares use the returned top list as denominator, not the whole market. Usage is evidence, not a scoring input.' : '用量来自 OpenRouter：只统计经 OpenRouter 转发的请求，BYOK 与直连不可见；份额分母是 Top 榜内 token 总量，不是全站。用量是证据，不进综合分。'} </p> <p style="margin:0"> {lang === 'en' ? 'Prompt versions come from Phistory metadata only. We link to the original prompt / diff and do not mirror the text. A prompt change is a factual event, not a capability or security rating.' : '提示词版本只取 Phistory 元数据与结构级 diff 摘要（行数、小节、关键词）：正文与完整 diff 留在原站，我们不镜像。提示词变化是事实事件，不代表能力或安全评级。'} </p> </div> </div>
+</section>
+<section class="section"> <div class="section-title"> <h2>{t(lang, 'changelog.algo')}</h2> <span class="muted">score_version v3 · {t(lang, 'changelog.current')}</span> </div> <div class="box"> <div class="box-header">{lang === 'en' ? 'Weights (v3)' : '权重（v3）'}</div> <div class="table-wrap"> <table> <thead> <tr> <th scope="col">{lang === 'en' ? 'Metric' : '指标'}</th> <th scope="col" class="num">{lang === 'en' ? 'Weight' : '权重'}</th> </tr> </thead> <tbody> {weights.map(([label, pct]) => ( <tr> <td>{label}</td> <td class="num">{pct}</td> </tr> ))} </tbody> </table> </div> <div class="box-body"> <div class="notice">{t(lang, 'changelog.normalize')}</div> <div class="notice" style="margin-top:8px"> {lang === 'en' ? 'Install basis: npm / PyPI weekly downloads and store cumulative installs (VS Code / JetBrains) are different units. Rows measured by store installs carry a “Store installs” badge; cross-basis score comparisons are order-of-magnitude only.' : '安装量口径：npm / PyPI 周下载与商店累计安装（VS Code / JetBrains）不是同一单位。商店口径的条目带「商店累计安装」标记，跨口径的分数比较仅供量级参考。'} </div> <div class="notice" style="margin-top:8px"> {lang === 'en' ? 'Dormant: an entry with no commit or release in 180 days is removed from the ranking and kept as a reference page.' : '停更闸门：近 180 天既无提交也无发版的条目移出排名，仅保留详情页。'} </div> <div class="notice" style="margin-top:8px"> {lang === 'en' ? 'Score v3: each score is a percentile against a frozen reference cohort (not the current cohort), so adding or removing entries never moves an existing score. Scores are whole numbers; equal scores share a rank (shown as “=”). Growth uses the longest available window (30d → 14d → 7d) and is always labelled; if 30 days of history are not yet available, the 25% growth weight is redistributed across the metrics that are available (each page shows “Evidence n/5”).' : '评分 v3：分数是相对「冻结参考分布」的分位（不再用当日 cohort），新增或下榜不会推动已有条目。分数取整，同分并列（显示为「=」）。增速使用可得的最长窗口（30d → 14d → 7d）并始终标注；历史不足 30 天时，25% 的增速权重按可得指标重分配（每页标注「证据 n/5 项」）。'} </div> </div> </div>
+</section>
+<section class="section" id="changelog"> <div class="section-title"> <h2>{t(lang, 'changelog.title')}</h2> <span class="muted">score_version v3</span> </div> <p class="muted" style="margin:0 0 14px;font-size:13px">{t(lang, 'changelog.lede')}</p> {[ { title: t(lang, 'changelog.spec'), rows: CHANGELOG[lang].spec }, { title: t(lang, 'changelog.product'), rows: CHANGELOG[lang].product }, { title: t(lang, 'changelog.entries'), rows: CHANGELOG[lang].entries }, ].map((block) => ( <div class="box" style="margin-bottom:14px"> <div class="box-header">{block.title}</div> <div class="table-wrap"> <table> <thead> <tr> <th scope="col">{t(lang, 'changelog.date')}</th> <th scope="col">{t(lang, 'changelog.change')}</th> <th scope="col">{t(lang, 'changelog.reason')}</th> </tr> </thead> <tbody> {block.rows.map((r) => ( <tr> <td class="mono" style="white-space:nowrap">{r.date}</td> <td set:html={r.change}></td> <td set:html={r.reason}></td> </tr> ))} </tbody> </table> </div> </div> ))}
+</section>
+<section class="section" id="security"> <div class="section-title"><h2>{t(lang, 'security.warnTitle')}</h2></div> <div class="box"> <div class="box-body muted"> <p style="margin:0 0 10px"> {lang === 'en' ? 'We do not endorse any project and we do not issue security ratings. The “Security advisories” block on a detail page only aggregates public OSV.dev advisories and links to the original reports; it cannot tell you whether a flaw is actually fixed, or whether your usage is affected.' : '我们不背书任何项目，也不做安全评级。详情页的「安全公告」只聚合 OSV.dev 的公开公告并附原文链接；公告本身不能说明漏洞是否已修复，也不能说明你的使用方式是否受影响。'} </p> <p style="margin:0;font-size:12.5px"> {lang === 'en' ? 'No package channel means no OSV lookup — “nothing found” is not a clean bill of health. Follow the source link and verify yourself.' : '没有包管理渠道就没有 OSV 查询 —— 「查不到」不等于安全。请点原文链接自行核实。'} </p> </div> </div>
+</section>
+<section class="section" id="corrections"> <div class="section-title"><h2>{lang === 'en' ? 'Corrections & claims' : '纠错与认领'}</h2></div> <div class="box"> <div class="box-body muted"> <p style="margin:0 0 10px">{t(lang, 'changelog.fixNoteBody')}</p> <p style="margin:0 0 10px"> {lang === 'en' ? 'Open a GitHub issue with the slug, the wrong field and the evidence (repo, package page, release notes). We triage within 3 business days; confirmed errors are fixed in the next snapshot.' : '在 GitHub 提 issue，写清 slug、出错的字段与证据（仓库、包主页、发布记录）。3 个工作日内给出处理结论，确认有误的条目在下一个快照修正。'} </p> <p style="margin:0 0 10px"> {lang === 'en' ? 'Maintainers: claim a listing from the project’s official account. A claim affects contact and copy only — never scores or ranks.' : '项目方认领：请用项目官方账号提 issue。认领只影响联系信息与文案，不影响分数与排名。'} </p> <p style="margin:0"> <a href={h('/data/')}>{t(lang, 'data.title')}</a> <span>· {lang === 'en' ? 'raw snapshots and citation formats' : '原始快照与引用格式'}</span> </p> </div> </div>
+</section>
+<section class="section"> <div class="section-title"><h2>{lang === 'en' ? 'Citation & reuse' : '引用与转载'}</h2></div> <div class="box"> <div class="box-body muted"> <p style="margin:0 0 10px"> {lang === 'en' ? 'Reuse the numbers freely, but keep the source link and the snapshot date — a rank without a date is a different claim. Do not alter the numbers; quote the snapshot instead.' : '数字可自由转载，但请保留来源链接与快照日期 —— 没有日期的名次是另一句话。请不要改动数字，直接引用快照。'} </p> <div class="notice mono" style="font-size:12px;line-height:1.7"> AgentNews. (YYYY-MM-DD). “AI Agent Leaderboard — CLI · open · 30 days”. /top/open/cli/month/. {' '}{lang === 'en' ? 'Accessed' : '访问于'} YYYY-MM-DD. </div> <p style="margin:10px 0 0;font-size:12.5px"> <a href={h('/data/')}>{t(lang, 'data.title')}</a> <span>· {lang === 'en' ? 'per-snapshot exports and the machine-readable citation' : '按快照导出与机器可读引用'}</span> </p> </div> </div>
+</section>
+<section class="section"> <div class="section-title"> <h2>{lang === 'en' ? 'Flag legend' : '标记图例'}</h2> <span class="muted">{lang === 'en' ? 'Badges shown on boards and detail pages' : '榜单与详情页上的徽章含义'}</span> </div> <div class="box"> <div class="table-wrap"> <table> <thead> <tr> <th scope="col">{lang === 'en' ? 'Flag' : '标记'}</th> <th scope="col">{lang === 'en' ? 'Meaning' : '含义'}</th> </tr> </thead> <tbody> <tr><td>partial_data</td><td>{lang === 'en' ? 'Some channels failed to collect this run' : '本轮部分渠道采集失败'}</td></tr> <tr><td>no_data</td><td>{lang === 'en' ? 'No public install or star data (listed, not ranked)' : '无公开安装/星标数据（收录但不排名）'}</td></tr> <tr><td>installs_may_include_ci</td><td>{lang === 'en' ? 'npm/PyPI downloads ≥ 1M/week — CI and dependency installs inflate the number' : 'npm/PyPI 周下载 ≥ 100 万 —— 含 CI 与依赖安装'}</td></tr> <tr><td>small_group</td><td>{lang === 'en' ? 'Fewer than 3 comparable entries in the form × namespace group' : '该形态 × 命名空间组内可比样本不足 3 个'}</td></tr> <tr><td>newcomer</td><td>{lang === 'en' ? 'Listed within the last 180 days' : '近 180 天内首次收录'}</td></tr> <tr><td>dormant</td><td>{lang === 'en' ? 'No commit or release in 180 days — excluded from ranking' : '近 180 天无提交/发版 —— 移出排名'}</td></tr> <tr><td>store_installs</td><td>{lang === 'en' ? 'Installs are store cumulative totals (VS Code / JetBrains), not weekly downloads' : '安装量为商店累计（VS Code / JetBrains），非周下载'}</td></tr> <tr><td>backfilled_installs</td><td>{lang === 'en' ? 'Install deltas derived from a backfilled npm/PyPI history window' : '安装增量来自 npm/PyPI 历史回填窗口'}</td></tr> </tbody> </table> </div> </div>
+</section>
 </Base>

@@ -4,178 +4,23 @@ import RankBoard, { type RankRow, type IconMeta } from './RankBoard';
 import { loadLatestScores, loadAgentsMeta, rankBaselines } from '../lib/data';
 import { isListed, rankUrl } from '../lib/shared';
 import { type Lang, bucketText, formLabel, granLabel, pathFor, t } from '../i18n/dict';
-interface Props {
-  bucket: string;
-  form: string;
-  g: string;
-  lang: Lang;
-}
-const { bucket, form, g, lang } = Astro.props;
-const H = (p: string) => pathFor(lang, p);
-const data = loadLatestScores();
-const date = data?.date ?? '—';
-const metaAll = loadAgentsMeta();
-const bl7 = rankBaselines(7);
-const bl30 = rankBaselines(30);
-const rows = (data?.rows ?? []).filter(isListed);
-const slim: RankRow[] = rows.map((r) => ({
-  slug: r.slug,
-  name: r.name ?? r.slug,
-  vendor: metaAll[r.slug]?.vendor ?? null,
-  form: r.form,
-  oss_bucket: r.oss_bucket,
-  score: r.score,
-  rank_in_form: r.rank_in_form,
-  delta_1d: r.delta_1d,
-  delta_7d: r.delta_7d,
-  rank_prev_d7: bl7.ranks[r.slug] ?? null,
-  rank_prev_d30: bl30.ranks[r.slug] ?? null,
-  installs_delta_7d: r.installs_delta_7d ?? null,
-  installs_delta_30d: r.installs_delta_30d ?? null,
-  growth_30d_pct: r.growth_30d_pct,
-  metrics: {
-    stars: r.metrics?.stars ?? null,
-    installs: r.metrics?.installs ?? null,
-    activity: r.metrics?.activity ?? null,
-    openrouter_tokens_month: r.metrics?.openrouter_tokens_month ?? null,
-  },
-  flags: r.flags ?? [],
-  data_level: r.data_level,
-  last_release: r.metrics?.last_release ? String(r.metrics.last_release).slice(0, 10) : null,
-  license: metaAll[r.slug]?.license ?? null,
-}));
+interface Props { bucket: string; form: string; g: string; lang: Lang; } const { bucket, form, g, lang } = Astro.props;
+const H = (p: string) => pathFor(lang, p); const data = loadLatestScores(); const date = data?.date ?? '—'; const metaAll = loadAgentsMeta();
+const bl7 = rankBaselines(7); const bl30 = rankBaselines(30); const rows = (data?.rows ?? []).filter(isListed);
+const slim: RankRow[] = rows.map((r) => ({ slug: r.slug, name: r.name ?? r.slug, vendor: metaAll[r.slug]?.vendor ?? null, form: r.form, oss_bucket: r.oss_bucket, score: r.score, rank_in_form: r.rank_in_form, delta_1d: r.delta_1d, delta_7d: r.delta_7d, rank_prev_d7: bl7.ranks[r.slug] ?? null, rank_prev_d30: bl30.ranks[r.slug] ?? null, installs_delta_7d: r.installs_delta_7d ?? null, installs_delta_30d: r.installs_delta_30d ?? null, growth_30d_pct: r.growth_30d_pct, metrics: { stars: r.metrics?.stars ?? null, installs: r.metrics?.installs ?? null, activity: r.metrics?.activity ?? null, openrouter_tokens_month: r.metrics?.openrouter_tokens_month ?? null, }, flags: r.flags ?? [], data_level: r.data_level, last_release: r.metrics?.last_release ? String(r.metrics.last_release).slice(0, 10) : null, license: metaAll[r.slug]?.license ?? null, }));
 const meta: Record<string, IconMeta> = {};
-for (const r of rows) {
-  const m = metaAll[r.slug];
-  if (m) meta[r.slug] = { icon: m.icon, iconFallback: m.iconFallback };
-}
-const titleKey = bucket === 'open' ? 'rank.titleOpen' : 'rank.titleClosed';
-const bucketLabel = bucketText(lang, bucket);
-const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev');
-const isAlias = /^(?:\/zh)?\/top\/?$/.test(Astro.url.pathname);
-const formText = form === 'all' ? (lang === 'en' ? 'all forms' : '全部形态') : formLabel(lang, form);
-const otherBucket = bucket === 'open' ? 'closed' : 'open';
-const otherGran = g === 'week' ? 'month' : 'week';
-const nextGuideHref = form === 'all' ? H('/forms/') : H(`/forms/${form}/`);
+for (const r of rows) { const m = metaAll[r.slug]; if (m) meta[r.slug] = { icon: m.icon, iconFallback: m.iconFallback }; }
+const titleKey = bucket === 'open' ? 'rank.titleOpen' : 'rank.titleClosed'; const bucketLabel = bucketText(lang, bucket);
+const SITE = Astro.site ?? new URL('https://agentnews-c5h.pages.dev'); const isAlias = /^(?:\/zh)?\/top\/?$/.test(Astro.url.pathname);
+const formText = form === 'all' ? (lang === 'en' ? 'all forms' : '全部形态') : formLabel(lang, form); const otherBucket = bucket === 'open' ? 'closed' : 'open';
+const otherGran = g === 'week' ? 'month' : 'week'; const nextGuideHref = form === 'all' ? H('/forms/') : H(`/forms/${form}/`);
 const nextGuideLabel = form === 'all' ? t(lang, 'rank.nextGuideAll') : t(lang, 'rank.nextGuide');
-const boardRows = rows.filter(
-  (r) =>
-    (bucket === 'open' ? r.oss_bucket !== 'closed' : r.oss_bucket === 'closed') &&
-    (form === 'all' || r.form === form),
-);
-const top = boardRows
-  .filter((r) => r.score != null)
-  .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
-  .slice(0, 10);
-const comparePair = top.slice(0, 2);
+const boardRows = rows.filter((r) => (bucket === 'open' ? r.oss_bucket !== 'closed' : r.oss_bucket === 'closed') && (form === 'all' || r.form === form));
+const top = boardRows .filter((r) => r.score != null) .sort((a, b) => (b.score ?? 0) - (a.score ?? 0)) .slice(0, 10); const comparePair = top.slice(0, 2);
 const description = `${bucketLabel} · ${formText} · ${granLabel(lang, g)} — ${boardRows.filter((r) => r.score != null).length} ranked of ${boardRows.length} listed. Scores are in-form percentiles (${data?.version ?? '—'}); open and closed are separate namespaces. Snapshot ${date}.`;
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `${bucketLabel} · ${formText} · ${granLabel(lang, g)}`,
-    numberOfItems: top.length,
-    url: new URL(H(rankUrl(bucket, form, g)), SITE).href,
-    itemListElement: top.map((r, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      url: new URL(H(`/agent/${r.slug}/`), SITE).href,
-      name: r.name ?? r.slug,
-    })),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'AgentNews', item: SITE.href },
-      { '@type': 'ListItem', position: 2, name: bucketLabel, item: new URL(H(rankUrl(bucket, 'all', g)), SITE).href },
-    ],
-  },
-];
+const jsonLd = [ { '@context': 'https://schema.org', '@type': 'ItemList', name: `${bucketLabel} · ${formText} · ${granLabel(lang, g)}`, numberOfItems: top.length, url: new URL(H(rankUrl(bucket, form, g)), SITE).href, itemListElement: top.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(H(`/agent/${r.slug}/`), SITE).href, name: r.name ?? r.slug, })), }, { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [ { '@type': 'ListItem', position: 1, name: 'AgentNews', item: SITE.href }, { '@type': 'ListItem', position: 2, name: bucketLabel, item: new URL(H(rankUrl(bucket, 'all', g)), SITE).href }, ], }, ];
 ---
-<Base lang={lang} pageTitle={t(lang, titleKey)} description={description} jsonLd={jsonLd} noindex={isAlias}>
-<div class="page-head">
-  <nav class="crumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑'}>
-    <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span aria-current="page">{t(lang, 'rank.crumb')}</span>
-  </nav>
-  <span class="eyebrow">{t(lang, bucket === 'open' ? 'rank.eyebrowOpen' : 'rank.eyebrowClosed', { date })}</span>
-  <h1 id="rank-title">{t(lang, titleKey)}</h1>
-  <p class="lede">
-    {t(lang, 'rank.lede')} <a href={H('/about/')}>{t(lang, 'rank.method')}</a>
-  </p>
-</div>
-<RankBoard client:load rows={slim} meta={meta} bucket={bucket} form={form} g={g} lang={lang} baseline7={bl7.date} baseline30={bl30.date} />
-<section class="section rank-next" aria-label={t(lang, 'rank.nextTitle')}>
-  <div class="section-title">
-    <h2>{t(lang, 'rank.nextTitle')}</h2>
-    <span class="muted">{t(lang, 'rank.nextHint')}</span>
-  </div>
-  <div class="next-grid">
-    <a class="next-card" href={nextGuideHref}>
-      <span class="eyebrow">{t(lang, 'rank.nextGuide')}</span>
-      <b>{nextGuideLabel}</b>
-      <span class="next-desc">{t(lang, 'rank.nextGuideDesc')}</span>
-    </a>
-    {comparePair.length >= 2 && (
-      <a
-        class="next-card"
-        href={`${H('/compare/')}?a=${comparePair[0]!.slug}&b=${comparePair[1]!.slug}`}
-      >
-        <span class="eyebrow">{t(lang, 'rank.nextCompare')}</span>
-        <b>{comparePair[0]!.name ?? comparePair[0]!.slug} vs {comparePair[1]!.name ?? comparePair[1]!.slug}</b>
-        <span class="next-desc">{t(lang, 'rank.nextCompareDesc')}</span>
-      </a>
-    )}
-    <a class="next-card" href={H(rankUrl(bucket, form, otherGran))}>
-      <span class="eyebrow">{t(lang, 'rank.nextGran', { gran: granLabel(lang, otherGran) })}</span>
-      <b>{granLabel(lang, otherGran)}</b>
-      <span class="next-desc">{bucketLabel} · {formText}</span>
-    </a>
-    <a class="next-card" href={H(rankUrl(otherBucket, form, g))}>
-      <span class="eyebrow">{t(lang, 'rank.nextBucket', { bucket: bucketText(lang, otherBucket) })}</span>
-      <b>{bucketText(lang, otherBucket)}</b>
-      <span class="next-desc">{formText} · {granLabel(lang, g)}</span>
-    </a>
-  </div>
-  {top.length > 0 && (
-    <div class="next-agents">
-      <span class="next-agents-label">{t(lang, 'rank.topAgents')}</span>
-      {top.slice(0, 3).map((r, i) => (
-        <a class="next-agent" href={H(`/agent/${r.slug}/`)}>
-          <span class="mono next-agent-pos">{String(i + 1).padStart(2, '0')}</span>
-          <span>{r.name ?? r.slug}</span>
-        </a>
-      ))}
-    </div>
-  )}
-</section>
-{rows.length === 0 && (
-  <div class="warn" style="margin-top:16px">
-    {lang === 'en' ? 'No data yet. Run ' : '暂无数据：请先运行 '}<code>pnpm collect</code>.
-  </div>
-)}
-<noscript>
-  <div class="warn" style="margin-top:16px">
-    {t(lang, 'rank.noscript')}
-    <a href={H(rankUrl(bucket, 'all', g))}>{bucketLabel} {lang === 'en' ? 'board' : '榜'}</a>
-    {lang === 'en' ? ' or ' : ' 或 '}
-    <a href={H('/data/')}>{t(lang, 'footer.data')}</a>.
-  </div>
-</noscript>
-</Base>
-<style>
-.rank-next { margin-top: 26px; }
-.next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.next-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-2); color: var(--ink); text-decoration: none; transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out; }
-.next-card:hover { transform: translateY(-1px); border-color: var(--accent-line); text-decoration: none; box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--ink) 24%, transparent); }
-.next-card:active { transform: translateY(0) scale(.995); }
-.next-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.next-card b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
-.next-desc { font-size: 12px; line-height: 1.5; color: var(--ink-3); }
-.next-agents { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); }
-.next-agents-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-.next-agent { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--ink); }
-.next-agent:hover { color: var(--accent); }
-.next-agent-pos { font-size: 10px; color: var(--ink-4); }
-@media (prefers-reduced-motion: reduce) { .next-card:hover, .next-card:active { transform: none; } }
-</style>
+<Base lang={lang} pageTitle={t(lang, titleKey)} description={description} jsonLd={jsonLd} noindex={isAlias}> <div class="page-head"> <nav class="crumbs" aria-label={lang === 'en' ? 'Breadcrumb' : '面包屑'}> <a href={H('/')}>AgentNews</a><span aria-hidden="true">/</span><span aria-current="page">{t(lang, 'rank.crumb')}</span> </nav> <span class="eyebrow">{t(lang, bucket === 'open' ? 'rank.eyebrowOpen' : 'rank.eyebrowClosed', { date })}</span> <h1 id="rank-title">{t(lang, titleKey)}</h1> <p class="lede"> {t(lang, 'rank.lede')} <a href={H('/about/')}>{t(lang, 'rank.method')}</a> </p> </div> <RankBoard client:idle rows={slim} meta={meta} bucket={bucket} form={form} g={g} lang={lang} baseline7={bl7.date} baseline30={bl30.date} />
+<section class="section rank-next" aria-label={t(lang, 'rank.nextTitle')}> <div class="section-title"> <h2>{t(lang, 'rank.nextTitle')}</h2> <span class="muted">{t(lang, 'rank.nextHint')}</span> </div> <div class="next-grid"> <a class="next-card" href={nextGuideHref}> <span class="eyebrow">{t(lang, 'rank.nextGuide')}</span> <b>{nextGuideLabel}</b> <span class="next-desc">{t(lang, 'rank.nextGuideDesc')}</span> </a> {comparePair.length >= 2 && ( <a class="next-card" href={`${H('/compare/')}?a=${comparePair[0]!.slug}&b=${comparePair[1]!.slug}`} > <span class="eyebrow">{t(lang, 'rank.nextCompare')}</span> <b>{comparePair[0]!.name ?? comparePair[0]!.slug} vs {comparePair[1]!.name ?? comparePair[1]!.slug}</b> <span class="next-desc">{t(lang, 'rank.nextCompareDesc')}</span> </a> )} <a class="next-card" href={H(rankUrl(bucket, form, otherGran))}> <span class="eyebrow">{t(lang, 'rank.nextGran', { gran: granLabel(lang, otherGran) })}</span> <b>{granLabel(lang, otherGran)}</b> <span class="next-desc">{bucketLabel} · {formText}</span> </a> <a class="next-card" href={H(rankUrl(otherBucket, form, g))}> <span class="eyebrow">{t(lang, 'rank.nextBucket', { bucket: bucketText(lang, otherBucket) })}</span> <b>{bucketText(lang, otherBucket)}</b> <span class="next-desc">{formText} · {granLabel(lang, g)}</span> </a> </div> {top.length > 0 && ( <div class="next-agents"> <span class="next-agents-label">{t(lang, 'rank.topAgents')}</span> {top.slice(0, 3).map((r, i) => ( <a class="next-agent" href={H(`/agent/${r.slug}/`)}> <span class="mono next-agent-pos">{String(i + 1).padStart(2, '0')}</span> <span>{r.name ?? r.slug}</span> </a> ))} </div> )}
+</section> {rows.length === 0 && ( <div class="warn" style="margin-top:16px"> {lang === 'en' ? 'No data yet. Run ' : '暂无数据：请先运行 '}<code>pnpm collect</code>. </div> )} <noscript> <div class="warn" style="margin-top:16px"> {t(lang, 'rank.noscript')} <a href={H(rankUrl(bucket, 'all', g))}>{bucketLabel} {lang === 'en' ? 'board' : '榜'}</a> {lang === 'en' ? ' or ' : ' 或 '} <a href={H('/data/')}>{t(lang, 'footer.data')}</a>. </div> </noscript>
+</Base><style>.rank-next { margin-top: 26px; } .next-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; } .next-card { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper-2); color: var(--ink); text-decoration: none; transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out; } .next-card:hover { transform: translateY(-1px); border-color: var(--accent-line); text-decoration: none; box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 5%, transparent), 0 22px 46px -28px color-mix(in srgb, var(--ink) 24%, transparent); } .next-card:active { transform: translateY(0) scale(.995); } .next-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .next-card b { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; } .next-desc { font-size: 12px; line-height: 1.5; color: var(--ink-3); } .next-agents { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); } .next-agents-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); } .next-agent { display: inline-flex; align-items: baseline; gap: 6px; font-size: 13px; color: var(--ink); } .next-agent:hover { color: var(--accent); } .next-agent-pos { font-size: 10px; color: var(--ink-4); } @media (prefers-reduced-motion: reduce) { .next-card:hover, .next-card:active { transform: none; } }</style>

@@ -40,31 +40,18 @@ export function getStaticPaths() {
   const slugs = [...new Set(rows.map((r) => r.slug))];
   const pairs = buildPairs(rows.filter(isListed));
   const paths: string[] = [
-    '',
-    'top',
+    '', 'top',
     ...BUCKETS.flatMap((b) => FORMS.flatMap((f) => GRANS.map((g) => `top/${b}/${f}/${g}`))),
     ...slugs.map((s) => `agent/${s}`),
     ...FOCUS_FORMS.map((f) => `forms/${f}`),
     ...pairs.map((p) => `vs/${pairSlug(p.a, p.b)}`),
     ...JOB_IDS.map((j) => `best/${j}`),
-    'compare',
-    'forms',
-    'about',
-    'data',
-    'bench',
-    'usage',
-    'usage/models',
-    'hardware',
+    'compare', 'forms', 'about', 'data', 'bench', 'usage', 'usage/models', 'hardware',
     ...hardwareIds().map((id) => `hardware/${id}`),
-    'news',
-    ...NEWS_CATEGORIES.map((c) => `news/${c}`),
-    'blog',
-    ...BLOG_CATEGORIES.map((c) => `blog/${c}`),
-    ...BLOG_POSTS.map((p) => `blog/${p.slug}`),
-    'podcast',
-    ...PODCASTS.map((s) => `podcast/${s.slug}`),
-    'video',
-    'sponsor',
+    'news', ...NEWS_CATEGORIES.map((c) => `news/${c}`),
+    'blog', ...BLOG_CATEGORIES.map((c) => `blog/${c}`), ...BLOG_POSTS.map((p) => `blog/${p.slug}`),
+    'podcast', ...PODCASTS.map((s) => `podcast/${s.slug}`),
+    'video', 'sponsor',
     ...benchModels.map((m) => `bench/${m.id}`),
   ];
   return paths.flatMap((p) => [
@@ -79,40 +66,22 @@ const parts = lang === 'zh' ? seg.slice(1) : seg;
 const [a, b, c, d] = parts;
 const HARDWARE_IDS = new Set(hardwareIds());
 const pair = a === 'vs' && b ? parsePair(b) : null;
+const KNOWN = new Set(['top', 'agent', 'forms', 'compare', 'about', 'data', 'bench', 'usage', 'hardware', 'vs', 'best', 'news', 'blog', 'podcast', 'video', 'sponsor']);
+const isNewsCat = (v: string | undefined) => v !== undefined && (NEWS_CATEGORIES as readonly string[]).includes(v);
+const isBlogCat = (v: string | undefined) => v !== undefined && (BLOG_CATEGORIES as readonly string[]).includes(v);
 const IS_UNKNOWN =
-  (a !== undefined &&
-    a !== 'top' &&
-    a !== 'agent' &&
-    a !== 'forms' &&
-    a !== 'compare' &&
-    a !== 'about' &&
-    a !== 'data' &&
-    a !== 'bench' &&
-    a !== 'usage' &&
-    a !== 'hardware' &&
-    a !== 'vs' &&
-    a !== 'best' &&
-    a !== 'news' &&
-    a !== 'blog' &&
-    a !== 'podcast' &&
-    a !== 'video' &&
-    a !== 'sponsor') ||
+  (a !== undefined && !KNOWN.has(a)) ||
   (a === 'usage' && b !== undefined && b !== 'models') ||
   (a === 'hardware' && b !== undefined && !HARDWARE_IDS.has(b)) ||
   (a === 'best' && !isJobId(b)) ||
-  (a === 'news' && b !== undefined && !(NEWS_CATEGORIES as readonly string[]).includes(b)) ||
+  (a === 'news' && b !== undefined && !isNewsCat(b)) ||
   (a === 'podcast' && b !== undefined && !PODCASTS.some((s) => s.slug === b)) ||
   (a === 'blog' && c !== undefined) ||
-  (a === 'blog' &&
-    b !== undefined &&
-    !(BLOG_CATEGORIES as readonly string[]).includes(b) &&
-    findPost(b) === null);
+  (a === 'blog' && b !== undefined && !isBlogCat(b) && findPost(b) === null);
 ---
 {a === undefined && <Home lang={lang} />}
 {a === 'top' && b === undefined && <Rank lang={lang} bucket="open" form="all" g="month" />}
-{a === 'top' && b !== undefined && c !== undefined && d !== undefined && (
-  <Rank lang={lang} bucket={b} form={c} g={d} />
-)}
+{a === 'top' && b !== undefined && c !== undefined && d !== undefined && <Rank lang={lang} bucket={b} form={c} g={d} />}
 {a === 'agent' && b !== undefined && <Agent lang={lang} slug={b} />}
 {a === 'forms' && b === undefined && <FormsIndex lang={lang} />}
 {a === 'forms' && b !== undefined && <Forms lang={lang} form={b} />}
@@ -126,16 +95,10 @@ const IS_UNKNOWN =
 {a === 'hardware' && b === undefined && <Hardware lang={lang} />}
 {a === 'hardware' && b !== undefined && HARDWARE_IDS.has(b) && <HardwareDetail lang={lang} id={b} />}
 {a === 'news' && b === undefined && <News lang={lang} />}
-{a === 'news' && b !== undefined && (NEWS_CATEGORIES as readonly string[]).includes(b) && (
-  <News lang={lang} category={b as NewsCategory} />
-)}
+{a === 'news' && isNewsCat(b) && <News lang={lang} category={b as NewsCategory} />}
 {a === 'blog' && b === undefined && <Blog lang={lang} />}
-{a === 'blog' && b !== undefined && (BLOG_CATEGORIES as readonly string[]).includes(b) && (
-  <Blog lang={lang} category={b as BlogCategory} />
-)}
-{a === 'blog' && b !== undefined && !(BLOG_CATEGORIES as readonly string[]).includes(b) && findPost(b) !== null && (
-  <BlogPost lang={lang} slug={b} />
-)}
+{a === 'blog' && isBlogCat(b) && <Blog lang={lang} category={b as BlogCategory} />}
+{a === 'blog' && b !== undefined && !isBlogCat(b) && findPost(b) !== null && <BlogPost lang={lang} slug={b} />}
 {a === 'podcast' && b === undefined && <Podcast lang={lang} />}
 {a === 'podcast' && b !== undefined && <PodcastShow lang={lang} slug={b} />}
 {a === 'video' && b === undefined && <Video lang={lang} />}

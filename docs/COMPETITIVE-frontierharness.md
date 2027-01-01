@@ -1,3 +1,5 @@
+> 状态：历史快照（2026-12-07），非现行口径；现行约定见 `docs/INDEX.md`。
+
 # 竞品拆解：FrontierHarness Eval / Arena
 ### —— 以及 AgentRank 的「100 倍」提升方案
 

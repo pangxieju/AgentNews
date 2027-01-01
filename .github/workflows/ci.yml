@@ -9,6 +9,10 @@ on:
   # 支持手动重跑（改写历史 / 强制推送后不会自动触发）
   workflow_dispatch:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -26,12 +30,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # 第一名：数据契约。agents.yaml 不合法就直接失败，不进入后续步骤
-      - run: pnpm validate
-
-      - run: pnpm typecheck
-      # .astro 模板不在 tsc 的 include 里，用 astro check 补（schema/JSON-LD/模板类型）
-      - run: pnpm check
-      - run: pnpm lint
-      - run: pnpm test
-      - run: pnpm build
+      # 校验 / 类型 / lint / 单测 / astro check / build 全部并行，
+      # 任何一步失败即整体失败（输出按失败步骤分组打印）
+      - run: node ops/verify.mjs --force

@@ -1,243 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import TableWrap from '../components/TableWrap.astro';
 import { type Lang, pathFor, t } from '../i18n/dict';
 import { loadLatestScores } from '../lib/data';
 import { isListed } from '../lib/shared';
-interface Props {
-  lang: Lang;
-}
-const { lang } = Astro.props;
-const en = lang === 'en';
-const h = (p: string) => pathFor(lang, p);
-const SITE = Astro.site?.toString().replace(/\/$/, '') ?? 'https://agentnews-c5h.pages.dev';
-const data = loadLatestScores();
-const date = data?.date ?? 'YYYY-MM-DD';
-const listed = (data?.rows ?? []).filter(isListed);
-const rows = listed
-  .slice()
-  .sort(
-    (a, b) =>
-      (b.score ?? 0) - (a.score ?? 0) ||
-      (a.rank_in_form ?? 999) - (b.rank_in_form ?? 999) ||
-      a.slug.localeCompare(b.slug),
-  );
-const sample = rows.slice(0, 20).map((r) => ({
-  slug: r.slug,
-  name: r.name,
-  form: r.form,
-  oss_bucket: r.oss_bucket,
-  score: r.score,
-  rank_in_form: r.rank_in_form,
-  delta_1d: r.delta_1d,
-  delta_7d: r.delta_7d,
-  growth_30d_pct: r.growth_30d_pct,
-  data_level: r.data_level,
-  metrics: {
-    stars: r.metrics?.stars ?? null,
-    forks: r.metrics?.forks ?? null,
-    contributors: r.metrics?.contributors ?? null,
-    installs: r.metrics?.installs ?? null,
-    activity: r.metrics?.activity ?? null,
-  },
-}));
+interface Props { lang: Lang; } const { lang } = Astro.props; const en = lang === 'en'; const h = (p: string) => pathFor(lang, p);
+const SITE = Astro.site?.toString().replace(/\/$/, '') ?? 'https://agentnews-c5h.pages.dev'; const data = loadLatestScores();
+const date = data?.date ?? 'YYYY-MM-DD'; const listed = (data?.rows ?? []).filter(isListed);
+const rows = listed.slice().sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || (a.rank_in_form ?? 999) - (b.rank_in_form ?? 999) || a.slug.localeCompare(b.slug));
+const sample = rows.slice(0, 20).map((r) => ({ slug: r.slug, name: r.name, form: r.form, oss_bucket: r.oss_bucket, score: r.score, rank_in_form: r.rank_in_form, delta_1d: r.delta_1d, delta_7d: r.delta_7d, growth_30d_pct: r.growth_30d_pct, data_level: r.data_level, metrics: { stars: r.metrics?.stars ?? null, forks: r.metrics?.forks ?? null, contributors: r.metrics?.contributors ?? null, installs: r.metrics?.installs ?? null, activity: r.metrics?.activity ?? null, }, }));
 const sampleJson = JSON.stringify(sample, null, 1);
 const citeAgent = `AgentNews (${date}). “<agent name>”. AI Agent Index. Available at: ${SITE}/agent/<slug>/`;
 const citeBoard = `AgentNews (${date}). “AI Agent Index - Open / All / Month board”. Available at: ${SITE}/top/open/all/month/`;
-const preStyle =
-  'margin:0; padding:15px 16px; background:var(--paper-3); border:1px solid var(--rule); border-radius:var(--r-sm); overflow:auto; max-height:520px; font-size:11.5px; line-height:1.6; color:var(--ink);';
-const citeStyle =
-  'display:block; padding:13px 16px; background:var(--paper-3); border:1px solid var(--rule); border-radius:var(--r-sm); font-size:13px; line-height:1.6; color:var(--ink); overflow-wrap:anywhere; white-space:pre-wrap;';
-const description = en
-  ? `Download AgentNews snapshots (JSON, CSV), read the read-only API, cite the index or embed a live rank badge. Snapshot ${date}, score_version ${data?.version ?? '—'}, ${rows.length} listed agents.`
-  : `下载 AgentNews 快照（JSON / CSV）、调用只读 API、引用榜单或嵌入实时徽章。快照 ${date}，score_version ${data?.version ?? '—'}，${rows.length} 个上榜条目。`;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Dataset',
-  name: 'AgentNews · AI Agent Index snapshots',
-  description,
-  url: `${SITE}/data/`,
-  temporalCoverage: date,
-  license: 'https://creativecommons.org/licenses/by/4.0/',
-  creator: { '@type': 'Organization', name: 'AgentNews', url: SITE },
-  distribution: [
-    { '@type': 'DataDownload', name: 'Latest scores (JSON)', contentUrl: `${SITE}/data/scores.json`, encodingFormat: 'application/json' },
-    { '@type': 'DataDownload', name: 'Latest scores (CSV)', contentUrl: `${SITE}/data/scores.csv`, encodingFormat: 'text/csv' },
-    { '@type': 'DataDownload', name: 'Snapshot dates (JSON)', contentUrl: `${SITE}/data/dates.json`, encodingFormat: 'application/json' },
-  ],
-};
+const preStyle = 'margin:0; padding:15px 16px; background:var(--paper-3); border:1px solid var(--rule); border-radius:var(--r-sm); overflow:auto; max-height:520px; font-size:11.5px; line-height:1.6; color:var(--ink);';
+const citeStyle = 'display:block; padding:13px 16px; background:var(--paper-3); border:1px solid var(--rule); border-radius:var(--r-sm); font-size:13px; line-height:1.6; color:var(--ink); overflow-wrap:anywhere; white-space:pre-wrap;';
+const description = en ? `Download AgentNews snapshots (JSON, CSV), read the read-only API, cite the index or embed a live rank badge. Snapshot ${date}, score_version ${data?.version ?? '—'}, ${rows.length} listed agents.` : `下载 AgentNews 快照（JSON / CSV）、调用只读 API、引用榜单或嵌入实时徽章。快照 ${date}，score_version ${data?.version ?? '—'}，${rows.length} 个上榜条目。`;
+const jsonLd = { '@context': 'https://schema.org', '@type': 'Dataset', name: 'AgentNews · AI Agent Index snapshots', description, url: `${SITE}/data/`, temporalCoverage: date, license: 'https://creativecommons.org/licenses/by/4.0/', creator: { '@type': 'Organization', name: 'AgentNews', url: SITE }, distribution: [ { '@type': 'DataDownload', name: 'Latest scores (JSON)', contentUrl: `${SITE}/data/scores.json`, encodingFormat: 'application/json' }, { '@type': 'DataDownload', name: 'Latest scores (CSV)', contentUrl: `${SITE}/data/scores.csv`, encodingFormat: 'text/csv' }, { '@type': 'DataDownload', name: 'Snapshot dates (JSON)', contentUrl: `${SITE}/data/dates.json`, encodingFormat: 'application/json' }, ], };
 ---
 <Base lang={lang} pageTitle={t(lang, 'data.title')} description={description} jsonLd={jsonLd}>
-  <div class="page-head">
-    <div class="crumbs"><a href={h('/')}>AgentNews</a><span aria-hidden="true">/</span><span>{t(lang, 'data.crumb')}</span></div>
-    <span class="eyebrow">{t(lang, 'data.eyebrow')}</span>
-    <h1>{t(lang, 'data.title')}</h1>
-    <p class="lede">{t(lang, 'data.lede')}</p>
-  </div>
-  <section class="section" style="margin-top:22px">
-    <div class="section-title">
-      <h2>{en ? 'Download & API' : '下载与 API'}</h2>
-      <span class="muted">{date} · score_version {data?.version ?? '—'} · schema_version 1</span>
-    </div>
-    <div class="box">
-      <div class="table-wrap" tabindex="0" role="region" aria-label={en ? 'Download formats and endpoints' : '下载格式与接口'}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{en ? 'Format' : '格式'}</th>
-              <th scope="col">URL</th>
-              <th scope="col">{en ? 'Use for' : '用途'}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>JSON</td><td><a href="/data/scores.json"><code>/data/scores.json</code></a></td><td>{en ? 'Latest snapshot, public field contract' : '最新快照，公开字段契约'}</td></tr>
-            <tr><td>CSV</td><td><a href="/data/scores.csv"><code>/data/scores.csv</code></a></td><td>{en ? 'Spreadsheets, quick analysis' : '表格工具、快速分析'}</td></tr>
-            <tr><td>API</td><td><a href="/api/v1/scores.json"><code>/api/v1/scores.json</code></a></td><td>{en ? 'Read-only endpoint, CORS enabled' : '只读接口，已开 CORS'}</td></tr>
-            <tr><td>{en ? 'Dates' : '日期清单'}</td><td><a href="/data/dates.json"><code>/data/dates.json</code></a></td><td>{en ? 'Available snapshot dates' : '可用快照日期'}</td></tr>
-            <tr><td>{en ? 'Archive' : '历史快照'}</td><td><code>/data/&#123;date&#125;/scores.json</code></td><td>{en ? 'Any past snapshot (same schema)' : '任意历史快照（同结构）'}</td></tr>
-            <tr><td>{en ? 'Frozen archives' : '周档 / 月档'}</td><td><a href="/data/archives.json"><code>/data/archives.json</code></a></td><td>{en ? 'Weekly / monthly frozen snapshots (label, rows, ranked)' : '每周日 / 每月末冻结的归档清单（label、行数、在榜数）'}</td></tr>
-            <tr><td>{en ? 'One archive' : '单个归档'}</td><td><code>/data/archive/&#123;label&#125;.json</code></td><td>{en ? 'e.g. 2026-W46.json — same row schema' : '如 2026-W46.json —— 与快照同结构'}</td></tr>
-            <tr><td>{en ? 'OpenRouter usage' : 'OpenRouter 用量'}</td><td><a href="/data/usage.json"><code>/data/usage.json</code></a></td><td>{en ? 'Agent usage, Top Apps, category share (OpenRouter)' : 'Agent 用量、Top Apps、分类份额（OpenRouter）'}</td></tr>
-            <tr><td>{en ? 'OpenRouter models' : 'OpenRouter 模型'}</td><td><a href="/data/models.json"><code>/data/models.json</code></a></td><td>{en ? 'Model usage, author share, open-weight share' : '模型用量、厂商份额、开源权重占比'}</td></tr>
-            <tr><td>{en ? 'Hardware prices' : '硬件行情'}</td><td><a href="/data/hardware.json"><code>/data/hardware.json</code></a></td><td>{en ? 'Daily GPU cloud rental price snapshot with cloud host RAM, disk and network medians (Vast.ai / RunPod)' : '每日 GPU 云租赁价格快照，含云主机内存、存储与网络中位数（Vast.ai / RunPod）'}</td></tr>
-            <tr><td>{en ? 'Hardware catalog' : '硬件规格目录'}</td><td><a href="/data/hardware-catalog.json"><code>/data/hardware-catalog.json</code></a></td><td>{en ? 'Curated reference specs for AI laptops, memory, storage and AI chips' : '人工维护的 AI 笔记本、内存、存储与 AI 芯片参考规格'}</td></tr>
-            <tr><td>{en ? 'Prompt archive' : '提示词档案'}</td><td><a href="/data/prompts.json"><code>/data/prompts.json</code></a></td><td>{en ? 'Phistory version index (metadata only, links out)' : 'Phistory 版本索引（仅元数据，正文外链）'}</td></tr>
-            <tr><td>RSS</td><td><a href="/feed.xml"><code>/feed.xml</code></a></td><td>{en ? 'Rank / release updates' : '排名与发版更新'}</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="box-body">
-        <pre style={preStyle} tabindex="0" role="region" aria-label={en ? 'curl example' : 'curl 示例'}>curl -s {SITE}/api/v1/scores.json | jq '.rows[] | select(.rank_in_form == 1) | &#123;slug, score&#125;'</pre>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title">
-      <h2>{en ? 'Embed badge' : '嵌入徽章'}</h2>
-      <span class="muted">{en ? 'Live SVG · updates with each snapshot' : '实时 SVG · 随快照更新'}</span>
-    </div>
-    <div class="box">
-      <div class="box-body">
-        <p style="margin-bottom:10px;font-size:13px;color:var(--ink-2)">
-          {en
-            ? 'Project authors and media can embed the current rank. The badge links back to the agent page.'
-            : '项目作者与媒体可嵌入当前名次，徽章会链接回详情页。'}
-        </p>
-        <pre style={preStyle} tabindex="0">&lt;img src="{SITE}/badge/{rows[0]?.slug ?? 'slug'}.svg" alt="AgentNews rank"&gt;</pre>
-        <pre style={{ ...preStyle, marginTop: '10px' }} tabindex="0">[![AgentNews]({SITE}/badge/{rows[0]?.slug ?? 'slug'}.svg)]({SITE}/agent/{rows[0]?.slug ?? 'slug'}/)</pre>
-        <p style="margin-top:10px;font-size:12px;color:var(--ink-3)">
-          {en ? 'Pattern: ' : '地址规律：'}<code>{SITE}/badge/&#123;slug&#125;.svg</code>
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="section" style="margin-top:22px">
-    <div class="section-title">
-      <h2>{en ? 'Snapshot data' : '快照数据'}</h2>
-      <span class="muted">{date}</span>
-    </div>
-    <div class="box">
-      <div class="box-header">
-        <span>{en ? 'Top 20 by score · field subset' : '综合分前 20 条 · 字段子集'}</span>
-        <span class="mono subtle">{rows.length} {en ? 'listed rows' : '条上榜'}</span>
-      </div>
-      <div class="box-body">
-        <p class="muted" style="margin:0 0 12px">
-          {en
-            ? 'Below: the top 20 listed agents of the latest snapshot, trimmed to the fields shown. It is a preview, not the full dataset.'
-            : '下面是最新快照里综合分前 20 条上榜条目，只保留展示用到的字段。它是预览，不是完整数据集。'}
-        </p>
-        <pre class="mono" style={preStyle} tabindex="0" role="region" aria-label={en ? 'Sample JSON (top 20)' : '示例 JSON（前 20 条）'}>{sampleJson}</pre>
-        <div class="notice" style="margin-top:14px">
-          {en
-            ? 'Full snapshots are served per date at /data/{date}/scores.json (same schema as the table above); the same files live in the repository under data/scores/YYYY-MM-DD.json. Install deltas need 1/7/30 days of history — entries listed recently show — instead of a fake 0. Snapshots dated 2026-11-09..11 use the older v1 scoring; the export marks score_version per date.'
-            : '完整快照按日期提供：/data/{date}/scores.json（与上表同结构）；仓库里对应文件为 data/scores/YYYY-MM-DD.json。安装增量需要 1/7/30 天历史 —— 新收录条目显示「—」，而不是伪造 0。2026-11-09～11 的快照是 v1 口径（旧算法），导出里按日期标 score_version。'}
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title">
-      <h2>{en ? 'Citation' : '引用格式'}</h2>
-      <span class="muted">{en ? 'name the snapshot date' : '必须写明快照日'}</span>
-    </div>
-    <div class="grid">
-      <div class="box">
-        <div class="box-header"><span>{en ? 'Single agent' : '单个 Agent'}</span></div>
-        <div class="box-body">
-          <code class="mono" style={citeStyle}>{citeAgent}</code>
-        </div>
-      </div>
-      <div class="box">
-        <div class="box-header"><span>{en ? 'Whole board' : '整榜单'}</span></div>
-        <div class="box-body">
-          <code class="mono" style={citeStyle}>{citeBoard}</code>
-        </div>
-      </div>
-    </div>
-    <div class="notice" style="margin-top:14px">
-      {en
-        ? 'Rankings move with every snapshot, so always keep the date and the original link. Replace <agent name> and <slug> with the entry you cite, and swap the board path for the one you used.'
-        : '排名随快照变化，引用请保留日期与原链接。把 <agent name>、<slug> 换成你要引用的条目，榜单路径换成你实际使用的那一个。'}
-    </div>
-  </section>
-  <section class="section" id="corrections">
-    <div class="section-title">
-      <h2>{en ? 'Corrections & claims' : '纠错与认领'}</h2>
-      <span class="muted">{en ? '3 business days' : '3 个工作日内'}</span>
-    </div>
-    <div class="box">
-      <div class="box-body muted">
-        <p style="margin:0 0 10px">
-          {en
-            ? 'Wrong data, or you maintain a project listed here and want to claim it? Open a GitHub issue with the slug, the field and a source we can check.'
-            : '数据有误，或者你是这里的项目维护者想认领条目？在 GitHub 提 issue，写明 slug、出错字段，以及一个可核验的来源。'}
-        </p>
-        <p style="margin:0 0 10px">
-          <a href="https://github.com/" rel="nofollow noopener">{en ? 'Issue tracker (repository not public yet)' : 'Issue 入口（仓库暂未公开）'}</a>
-          {en
-            ? ' — the path after https://github.com/ becomes the repository link once it is public.'
-            : ' —— 仓库公开后，https://github.com/ 之后的路径会换成真实的仓库地址。'}
-        </p>
-        <p style="margin:0 0 10px">
-          {en
-            ? 'Claims: include an official email or organisation page so we can verify identity before we change anything.'
-            : '认领：请附官方邮箱或组织主页，我们核验身份后再改动条目。'}
-        </p>
-        <p style="margin:0">
-          {en
-            ? 'Correction SLA: a reply within 3 business days; accepted fixes ship in the next snapshot.'
-            : '纠错 SLA：3 个工作日内回复；确认成立的纠错在下一个快照生效。'}
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-title">
-      <h2>{en ? 'Keep going' : '继续'}</h2>
-    </div>
-    <div class="grid">
-      <div class="box">
-        <div class="box-header"><span>{t(lang, 'footer.method')}</span></div>
-        <div class="box-body">
-          <p class="muted" style="margin:0 0 10px">
-            {en
-              ? 'How the score is computed, how open vs closed is decided, where the metrics come from and what is filtered out.'
-              : '综合分怎么算、开源与闭源怎么判、指标来自哪里、哪些条目不参与排名。'}
-          </p>
-          <a class="btn" href={h('/about/')}>{t(lang, 'footer.method')}</a>
-        </div>
-      </div>
-      <div class="box">
-        <div class="box-header"><span>{t(lang, 'footer.rss')}</span></div>
-        <div class="box-body">
-          <p class="muted" style="margin:0 0 10px">
-            {en
-              ? 'RSS feed with the top 30 listed agents; it is rebuilt whenever a new snapshot is published.'
-              : 'RSS 订阅：榜单前 30 条，新快照发布即更新。'}
-          </p>
-          <a class="btn" href="/feed.xml">{t(lang, 'footer.rss')}</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<PageHead crumb={t(lang, 'data.crumb')} crumbHref={h('/')} eyebrow={t(lang, 'data.eyebrow')} title={t(lang, 'data.title')} lede={t(lang, 'data.lede')} />
+<section class="section" style="margin-top:22px"> <div class="section-title"> <h2>{en ? 'Download & API' : '下载与 API'}</h2> <span class="muted">{date} · score_version {data?.version ?? '—'} · schema_version 1</span> </div> <div class="box"> <TableWrap tabindex="0" role="region" label={en ? 'Download formats and endpoints' : '下载格式与接口'}> <table> <thead> <tr> <th scope="col">{en ? 'Format' : '格式'}</th> <th scope="col">URL</th> <th scope="col">{en ? 'Use for' : '用途'}</th> </tr> </thead> <tbody> <tr><td>JSON</td><td><a href="/data/scores.json"><code>/data/scores.json</code></a></td><td>{en ? 'Latest snapshot, public field contract' : '最新快照，公开字段契约'}</td></tr> <tr><td>CSV</td><td><a href="/data/scores.csv"><code>/data/scores.csv</code></a></td><td>{en ? 'Spreadsheets, quick analysis' : '表格工具、快速分析'}</td></tr> <tr><td>API</td><td><a href="/api/v1/scores.json"><code>/api/v1/scores.json</code></a></td><td>{en ? 'Read-only endpoint, CORS enabled' : '只读接口，已开 CORS'}</td></tr> <tr><td>{en ? 'Dates' : '日期清单'}</td><td><a href="/data/dates.json"><code>/data/dates.json</code></a></td><td>{en ? 'Available snapshot dates' : '可用快照日期'}</td></tr> <tr><td>{en ? 'Archive' : '历史快照'}</td><td><code>/data/&#123;date&#125;/scores.json</code></td><td>{en ? 'Any past snapshot (same schema)' : '任意历史快照（同结构）'}</td></tr> <tr><td>{en ? 'Frozen archives' : '周档 / 月档'}</td><td><a href="/data/archives.json"><code>/data/archives.json</code></a></td><td>{en ? 'Weekly / monthly frozen snapshots (label, rows, ranked)' : '每周日 / 每月末冻结的归档清单（label、行数、在榜数）'}</td></tr> <tr><td>{en ? 'One archive' : '单个归档'}</td><td><code>/data/archive/&#123;label&#125;.json</code></td><td>{en ? 'e.g. 2026-W46.json — same row schema' : '如 2026-W46.json —— 与快照同结构'}</td></tr> <tr><td>{en ? 'OpenRouter usage' : 'OpenRouter 用量'}</td><td><a href="/data/usage.json"><code>/data/usage.json</code></a></td><td>{en ? 'Agent usage, Top Apps, category share (OpenRouter)' : 'Agent 用量、Top Apps、分类份额（OpenRouter）'}</td></tr> <tr><td>{en ? 'OpenRouter models' : 'OpenRouter 模型'}</td><td><a href="/data/models.json"><code>/data/models.json</code></a></td><td>{en ? 'Model usage, author share, open-weight share' : '模型用量、厂商份额、开源权重占比'}</td></tr> <tr><td>{en ? 'Hardware prices' : '硬件行情'}</td><td><a href="/data/hardware.json"><code>/data/hardware.json</code></a></td><td>{en ? 'Daily GPU cloud rental price snapshot with cloud host RAM, disk and network medians (Vast.ai / RunPod)' : '每日 GPU 云租赁价格快照，含云主机内存、存储与网络中位数（Vast.ai / RunPod）'}</td></tr> <tr><td>{en ? 'Hardware catalog' : '硬件规格目录'}</td><td><a href="/data/hardware-catalog.json"><code>/data/hardware-catalog.json</code></a></td><td>{en ? 'Curated reference specs for AI laptops, memory, storage and AI chips' : '人工维护的 AI 笔记本、内存、存储与 AI 芯片参考规格'}</td></tr> <tr><td>{en ? 'Prompt archive' : '提示词档案'}</td><td><a href="/data/prompts.json"><code>/data/prompts.json</code></a></td><td>{en ? 'Phistory version index (metadata only, links out)' : 'Phistory 版本索引（仅元数据，正文外链）'}</td></tr> <tr><td>RSS</td><td><a href="/feed.xml"><code>/feed.xml</code></a></td><td>{en ? 'Rank / release updates' : '排名与发版更新'}</td></tr> </tbody> </table> </TableWrap> <div class="box-body"> <pre style={preStyle} tabindex="0" role="region" aria-label={en ? 'curl example' : 'curl 示例'}>curl -s {SITE}/api/v1/scores.json | jq '.rows[] | select(.rank_in_form == 1) | &#123;slug, score&#125;'</pre> </div> </div>
+</section>
+<section class="section"> <div class="section-title"> <h2>{en ? 'Embed badge' : '嵌入徽章'}</h2> <span class="muted">{en ? 'Live SVG · updates with each snapshot' : '实时 SVG · 随快照更新'}</span> </div> <div class="box"> <div class="box-body"> <p style="margin-bottom:10px;font-size:13px;color:var(--ink-2)"> {en ? 'Project authors and media can embed the current rank. The badge links back to the agent page.' : '项目作者与媒体可嵌入当前名次，徽章会链接回详情页。'} </p> <pre style={preStyle} tabindex="0">&lt;img src="{SITE}/badge/{rows[0]?.slug ?? 'slug'}.svg" alt="AgentNews rank"&gt;</pre> <pre style={{ ...preStyle, marginTop: '10px' }} tabindex="0">[![AgentNews]({SITE}/badge/{rows[0]?.slug ?? 'slug'}.svg)]({SITE}/agent/{rows[0]?.slug ?? 'slug'}/)</pre> <p style="margin-top:10px;font-size:12px;color:var(--ink-3)"> {en ? 'Pattern: ' : '地址规律：'}<code>{SITE}/badge/&#123;slug&#125;.svg</code> </p> </div> </div>
+</section>
+<section class="section" style="margin-top:22px"> <div class="section-title"> <h2>{en ? 'Snapshot data' : '快照数据'}</h2> <span class="muted">{date}</span> </div> <div class="box"> <div class="box-header"> <span>{en ? 'Top 20 by score · field subset' : '综合分前 20 条 · 字段子集'}</span> <span class="mono subtle">{rows.length} {en ? 'listed rows' : '条上榜'}</span> </div> <div class="box-body"> <p class="muted" style="margin:0 0 12px"> {en ? 'Below: the top 20 listed agents of the latest snapshot, trimmed to the fields shown. It is a preview, not the full dataset.' : '下面是最新快照里综合分前 20 条上榜条目，只保留展示用到的字段。它是预览，不是完整数据集。'} </p> <pre class="mono" style={preStyle} tabindex="0" role="region" aria-label={en ? 'Sample JSON (top 20)' : '示例 JSON（前 20 条）'}>{sampleJson}</pre> <div class="notice" style="margin-top:14px"> {en ? 'Full snapshots are served per date at /data/{date}/scores.json (same schema as the table above); the same files live in the repository under data/scores/YYYY-MM-DD.json. Install deltas need 1/7/30 days of history — entries listed recently show — instead of a fake 0. Snapshots dated 2026-11-09..11 use the older v1 scoring; the export marks score_version per date.' : '完整快照按日期提供：/data/{date}/scores.json（与上表同结构）；仓库里对应文件为 data/scores/YYYY-MM-DD.json。安装增量需要 1/7/30 天历史 —— 新收录条目显示「—」，而不是伪造 0。2026-11-09～11 的快照是 v1 口径（旧算法），导出里按日期标 score_version。'} </div> </div> </div>
+</section>
+<section class="section"> <div class="section-title"> <h2>{en ? 'Citation' : '引用格式'}</h2> <span class="muted">{en ? 'name the snapshot date' : '必须写明快照日'}</span> </div> <div class="grid"> <div class="box"> <div class="box-header"><span>{en ? 'Single agent' : '单个 Agent'}</span></div> <div class="box-body"> <code class="mono" style={citeStyle}>{citeAgent}</code> </div> </div> <div class="box"> <div class="box-header"><span>{en ? 'Whole board' : '整榜单'}</span></div> <div class="box-body"> <code class="mono" style={citeStyle}>{citeBoard}</code> </div> </div> </div> <div class="notice" style="margin-top:14px"> {en ? 'Rankings move with every snapshot, so always keep the date and the original link. Replace <agent name> and <slug> with the entry you cite, and swap the board path for the one you used.' : '排名随快照变化，引用请保留日期与原链接。把 <agent name>、<slug> 换成你要引用的条目，榜单路径换成你实际使用的那一个。'} </div>
+</section>
+<section class="section" id="corrections"> <div class="section-title"> <h2>{en ? 'Corrections & claims' : '纠错与认领'}</h2> <span class="muted">{en ? '3 business days' : '3 个工作日内'}</span> </div> <div class="box"> <div class="box-body muted"> <p style="margin:0 0 10px"> {en ? 'Wrong data, or you maintain a project listed here and want to claim it? Open a GitHub issue with the slug, the field and a source we can check.' : '数据有误，或者你是这里的项目维护者想认领条目？在 GitHub 提 issue，写明 slug、出错字段，以及一个可核验的来源。'} </p> <p style="margin:0 0 10px"> <a href="https://github.com/" rel="nofollow noopener">{en ? 'Issue tracker (repository not public yet)' : 'Issue 入口（仓库暂未公开）'}</a> {en ? ' — the path after https://github.com/ becomes the repository link once it is public.' : ' —— 仓库公开后，https://github.com/ 之后的路径会换成真实的仓库地址。'} </p> <p style="margin:0 0 10px"> {en ? 'Claims: include an official email or organisation page so we can verify identity before we change anything.' : '认领：请附官方邮箱或组织主页，我们核验身份后再改动条目。'} </p> <p style="margin:0"> {en ? 'Correction SLA: a reply within 3 business days; accepted fixes ship in the next snapshot.' : '纠错 SLA：3 个工作日内回复；确认成立的纠错在下一个快照生效。'} </p> </div> </div>
+</section>
+<section class="section"> <div class="section-title"> <h2>{en ? 'Keep going' : '继续'}</h2> </div> <div class="grid"> <div class="box"> <div class="box-header"><span>{t(lang, 'footer.method')}</span></div> <div class="box-body"> <p class="muted" style="margin:0 0 10px"> {en ? 'How the score is computed, how open vs closed is decided, where the metrics come from and what is filtered out.' : '综合分怎么算、开源与闭源怎么判、指标来自哪里、哪些条目不参与排名。'} </p> <a class="btn" href={h('/about/')}>{t(lang, 'footer.method')}</a> </div> </div> <div class="box"> <div class="box-header"><span>{t(lang, 'footer.rss')}</span></div> <div class="box-body"> <p class="muted" style="margin:0 0 10px"> {en ? 'RSS feed with the top 30 listed agents; it is rebuilt whenever a new snapshot is published.' : 'RSS 订阅：榜单前 30 条，新快照发布即更新。'} </p> <a class="btn" href="/feed.xml">{t(lang, 'footer.rss')}</a> </div> </div> </div>
+</section>
 </Base>

@@ -1,64 +1,20 @@
 ---
 import { fmt } from '../../lib/shared';
-interface Point {
-  x: string;
-  y: number;
-}
-interface Series {
-  name: string;
-  points: Point[];
-  tone?: 'accent' | 'success' | 'attention' | 'danger';
-}
-interface Props {
-  series: Series[];
-  unit?: string;
-  height?: number;
-  zeroBased?: boolean;
-}
-const { series, unit = '', height = 200, zeroBased = false } = Astro.props;
-const all = series.flatMap((s) => s.points);
-const xs = [...new Set(all.map((p) => p.x))].sort();
-const ys = all.map((p) => p.y);
-let min = ys.length ? Math.min(...ys) : 0;
-let max = ys.length ? Math.max(...ys) : 1;
-if (zeroBased) min = 0;
-if (min === max) {
-  min = zeroBased ? 0 : Math.floor(min * 0.9);
-  max = max === 0 ? 1 : Math.ceil(max * 1.1);
-}
-const padY = (max - min) * 0.08;
-if (!zeroBased) min = Math.max(0, min - padY);
-max += padY * 2;
-const TICKS = 4;
+interface Point { x: string; y: number; } interface Series { name: string; points: Point[]; tone?: 'accent' | 'success' | 'attention' | 'danger'; }
+interface Props { series: Series[]; unit?: string; height?: number; zeroBased?: boolean; }
+const { series, unit = '', height = 200, zeroBased = false } = Astro.props; const all = series.flatMap((s) => s.points);
+const xs = [...new Set(all.map((p) => p.x))].sort(); const ys = all.map((p) => p.y); let min = ys.length ? Math.min(...ys) : 0;
+let max = ys.length ? Math.max(...ys) : 1; if (zeroBased) min = 0;
+if (min === max) { min = zeroBased ? 0 : Math.floor(min * 0.9); max = max === 0 ? 1 : Math.ceil(max * 1.1); } const padY = (max - min) * 0.08;
+if (!zeroBased) min = Math.max(0, min - padY); max += padY * 2; const TICKS = 4;
 const ticks = Array.from({ length: TICKS + 1 }, (_, i) => min + ((max - min) * i) / TICKS);
-const xPct = (x: string) => (xs.length <= 1 ? 0 : (xs.indexOf(x) / (xs.length - 1)) * 100);
-const yPct = (y: number) => (1 - (y - min) / (max - min)) * 100;
-const lineFor = (s: Series) =>
-  s.points.map((p, i) => `${i === 0 ? 'M' : 'L'}${xPct(p.x).toFixed(2)},${yPct(p.y).toFixed(2)}`).join(' ');
-const areaFor = (s: Series) => {
-  if (s.points.length < 2) return '';
-  const first = s.points[0]!;
-  const last = s.points[s.points.length - 1]!;
-  const rest = s.points.map((p) => `${xPct(p.x).toFixed(2)},${yPct(p.y).toFixed(2)}`).join(' L');
-  return `M${xPct(first.x).toFixed(2)},100 L${rest} L${xPct(last.x).toFixed(2)},100 Z`;
-};
-const labelIdx =
-  xs.length <= 4
-    ? xs.map((_, i) => i)
-    : [0, Math.round((xs.length - 1) / 3), Math.round((2 * (xs.length - 1)) / 3), xs.length - 1];
-const xLabels = [...new Set(labelIdx)].map((i) => ({
-  text: xs[i]!,
-  pct: xPct(xs[i]!),
-  first: i === 0,
-  last: i === xs.length - 1,
-}));
+const xPct = (x: string) => (xs.length <= 1 ? 0 : (xs.indexOf(x) / (xs.length - 1)) * 100); const yPct = (y: number) => (1 - (y - min) / (max - min)) * 100;
+const lineFor = (s: Series) => s.points.map((p, i) => `${i === 0 ? 'M' : 'L'}${xPct(p.x).toFixed(2)},${yPct(p.y).toFixed(2)}`).join(' ');
+const areaFor = (s: Series) => { if (s.points.length < 2) return ''; const first = s.points[0]!; const last = s.points[s.points.length - 1]!; const rest = s.points.map((p) => `${xPct(p.x).toFixed(2)},${yPct(p.y).toFixed(2)}`).join(' L'); return `M${xPct(first.x).toFixed(2)},100 L${rest} L${xPct(last.x).toFixed(2)},100 Z`; };
+const labelIdx = xs.length <= 4 ? xs.map((_, i) => i) : [0, Math.round((xs.length - 1) / 3), Math.round((2 * (xs.length - 1)) / 3), xs.length - 1];
+const xLabels = [...new Set(labelIdx)].map((i) => ({ text: xs[i]!, pct: xPct(xs[i]!), first: i === 0, last: i === xs.length - 1, }));
 const fmtX = (x: string) => (/^\d{4}-\d{2}-\d{2}$/.test(x) ? x.slice(5) : x);
-const summary = series
-  .map(
-    (s) =>
-      `${s.name}: ${s.points.map((p) => `${p.x} ${fmt(p.y)}`).join(', ')}${unit ? ` (${unit})` : ''}`,
-  )
-  .join('; ');
+const summary = series .map((s) => `${s.name}: ${s.points.map((p) => `${p.x} ${fmt(p.y)}`).join(', ')}${unit ? ` (${unit})` : ''}`) .join('; ');
 const isZh = /^\/zh(\/|$)/.test(Astro.url.pathname);
 ---
 <figure

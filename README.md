@@ -166,7 +166,7 @@ packages/web/src/
 pnpm install          # 安装依赖
 export GITHUB_TOKEN=ghp_xxx  # 配置环境变量（见下文）
 pnpm validate         # 校验 agents.yaml（不联网）
-pnpm test             # 打分算法单测
+pnpm test             # core + pipeline 单测
 pnpm typecheck        # tsc（含 Pages Functions）
 pnpm check            # astro check（.astro 模板 / JSON-LD 类型）
 pnpm lint             # Biome

@@ -5,6 +5,8 @@
   "scripts": {
     "collect": "pnpm --filter @agentnews/pipeline start",
     "validate": "pnpm --filter @agentnews/pipeline validate",
+    "verify": "node ops/verify.mjs",
+    "verify:fast": "node ops/verify.mjs --no-build",
     "news:refresh": "node ops/refresh-news.mjs",
     "media:refresh": "node ops/refresh-media.mjs",
     "hardware:refresh": "pnpm --filter @agentnews/pipeline hardware",

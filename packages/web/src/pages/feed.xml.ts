@@ -1,19 +1,8 @@
 import type { APIRoute } from 'astro';
 import { loadLatestScores } from '../lib/data';
+import { escXml as esc, feedResponse, rssXml, toStamp } from '../lib/feed';
 import { isListed } from '../lib/shared';
 
-const esc = (v: unknown): string =>
-  String(v ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-const toStamp = (v: string | null | undefined): string | null => {
-  if (!v) return null;
-  const d = new Date(v);
-  return Number.isNaN(d.getTime()) ? null : d.toUTCString();
-};
 export const GET: APIRoute = ({ site }) => {
   const base = site?.toString().replace(/\/$/, '') ?? 'https://agentnews-c5h.pages.dev';
   const data = loadLatestScores();
@@ -42,22 +31,15 @@ export const GET: APIRoute = ({ site }) => {
       <description>${esc(desc)}</description>
     </item>`;
   });
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>AgentNews · AI Agent Index</title>
-    <link>${esc(`${base}/`)}</link>
-    <description>AI agent rankings across terminal, IDE plugin, AI IDE, desktop, browser, framework, platform, autonomous and assistant forms. One snapshot per day, top 30 listed agents.</description>
-    <language>en</language>
-    <atom:link href="${esc(`${base}/feed.xml`)}" rel="self" type="application/rss+xml" />
-    <lastBuildDate>${buildStamp}</lastBuildDate>
-${items.join('\n')}
-  </channel>
-</rss>`;
-  return new Response(xml, {
-    headers: {
-      'content-type': 'application/rss+xml; charset=utf-8',
-      'cache-control': 'public, max-age=3600',
-    },
-  });
+  return feedResponse(
+    rssXml({
+      title: 'AgentNews · AI Agent Index',
+      link: `${base}/`,
+      desc: 'AI agent rankings across terminal, IDE plugin, AI IDE, desktop, browser, framework, platform, autonomous and assistant forms. One snapshot per day, top 30 listed agents.',
+      self: `${base}/feed.xml`,
+      buildStamp,
+      entries: items.join('\n'),
+    }),
+    3600,
+  );
 };

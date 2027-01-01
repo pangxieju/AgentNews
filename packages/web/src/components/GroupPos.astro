@@ -1,18 +1,6 @@
 ---
-interface Props {
-  p: number | null;
-  n?: number;
-  title?: string;
-  tone?: 'default' | 'accent' | 'success' | 'attention' | 'danger';
-}
-const { p, n = 0, title, tone = 'accent' } = Astro.props;
-const width = p == null ? 0 : Math.max(3, Math.round(p * 100));
+interface Props { p: number | null; n?: number; title?: string; tone?: 'default' | 'accent' | 'success' | 'attention' | 'danger'; }
+const { p, n = 0, title, tone = 'accent' } = Astro.props; const width = p == null ? 0 : Math.max(3, Math.round(p * 100));
 const label = title ?? (p == null ? '—' : `${width}% · n=${n}`);
 ---
-{p == null ? (
-  <span class="pos-empty" title={title}>—</span>
-) : (
-  <span class="pos-bar" title={label} role="img" aria-label={label}>
-    <i class={`tone-${tone}`} style={`width:${width}%`} />
-  </span>
-)}
+{p == null ? ( <span class="pos-empty" title={title}>—</span> ) : ( <span class="pos-bar" title={label} role="img" aria-label={label}> <i class={`tone-${tone}`} style={`width:${width}%`} /> </span> )}
