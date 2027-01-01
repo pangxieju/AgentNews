@@ -27,10 +27,12 @@ interface Props { lang: Lang; source?: string; } const { lang, source = 'home' }
       msg.textContent = '';
       msg.className = 'nl-msg';
       try {
+        var stored = window.__anLS && window.__anLS.get('an-lang');
+        var lang = stored === 'zh' || stored === 'en' ? stored : (form.dataset.lang || 'en');
         var r = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email: email, source: form.dataset.source || '', lang: form.dataset.lang || 'en' }),
+          body: JSON.stringify({ email: email, source: form.dataset.source || '', lang: lang }),
         });
         if (r.ok) {
           msg.textContent = form.dataset.ok || 'Subscribed';

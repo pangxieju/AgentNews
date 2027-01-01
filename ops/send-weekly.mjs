@@ -1,19 +1,24 @@
 #!/usr/bin/env node
 /**
- * 每周邮件（Brevo 免费 300 封/天）。读取 D1 活跃订户 → 生成周报 → 逐封发送（每封独立一键退订链接 + List-Unsubscribe 头）。
- * 用法：node ops/send-weekly.mjs [--dry-run] [--to=you@example.com] [--lang=en] [--limit=50]
+ * 每周邮件（Brevo 免费 300 封/天，或 --via=agently 走本机 agently-cli 手动发送）。读取 D1 活跃订户 → 生成周报 → 逐封发送（每封独立一键退订链接；Brevo 另带 List-Unsubscribe 头）。
+ * 邮件语言按订户订阅时记录的 lang（zh / en）渲染；模板含站点图标、封面图、形态冠军图标与新闻摘要。
+ * 用法：node ops/send-weekly.mjs [--dry-run] [--to=you@example.com] [--lang=en] [--limit=50] [--via=brevo|agently]
  * 环境变量：BREVO_API_KEY、MAIL_FROM、MAIL_FROM_NAME（可选）、UNSUBSCRIBE_SECRET、SITE_URL（可选）、
  *           CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID、D1_DATABASE_ID（可选，默认按名字查 agentnews_events）
  * 未配置 BREVO_API_KEY / MAIL_FROM / UNSUBSCRIBE_SECRET 时只打印 skipped 并退出 0（不阻断 weekly workflow）。
  */
+import { execFile } from 'node:child_process';
 import { createHmac } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import { arg, beijingDate, loadEnv, ROOT, sleep } from './lib/common.mjs';
 
 loadEnv();
 const dry = process.argv.includes('--dry-run');
+const via = (arg('via', 'brevo') || 'brevo').toLowerCase();
 const to = arg('to', '');
 const toLang = arg('lang', 'zh') === 'en' ? 'en' : 'zh';
 const limit = Number.parseInt(arg('limit', '0'), 10);
@@ -26,6 +31,22 @@ const cfToken = process.env.CLOUDFLARE_API_TOKEN || '';
 const cfAccount = process.env.CLOUDFLARE_ACCOUNT_ID || '';
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
 const isMain = !!process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/'));
+
+const FORM_ORDER = ['cli', 'ide-plugin', 'ide-app', 'desktop', 'browser', 'framework', 'platform', 'autonomous', 'assistant'];
+const FORM_LABEL = {
+  cli: ['CLI', 'CLI'],
+  'ide-plugin': ['IDE 插件', 'IDE Extension'],
+  'ide-app': ['IDE 应用', 'AI IDE'],
+  desktop: ['桌面', 'Desktop'],
+  browser: ['浏览器', 'Browser'],
+  framework: ['框架', 'Framework'],
+  platform: ['平台', 'Platform'],
+  autonomous: ['自主', 'Autonomous'],
+  assistant: ['助手', 'Assistant'],
+};
+const formName = (f, zh) => (FORM_LABEL[f] ?? [f, f])[zh ? 0 : 1];
+const clipText = (v, n) => { const t = String(v ?? '').replace(/\s+/g, ' ').trim(); return t.length > n ? `${t.slice(0, n - 1)}…` : t; };
+const rasterIcon = (file) => /\.(png|jpe?g|gif)$/i.test(file || '');
 
 const tokenOf = (email, s = secret || 'preview-secret') => createHmac('sha256', s).update(email.trim().toLowerCase()).digest('base64url');
 const unsubOf = (email, lang) => `${site}/api/unsubscribe?e=${encodeURIComponent(email.trim().toLowerCase())}&t=${tokenOf(email)}${lang === 'en' ? '&l=en' : ''}`;
@@ -66,39 +87,146 @@ async function digestData() {
   }
   movers.sort((a, b) => b.gain - a.gain || (b.score ?? 0) - (a.score ?? 0));
   fresh.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
-  return { latestDate, baseDate: prev?.date || null, movers: movers.slice(0, 5), fresh: fresh.slice(0, 3), news: picked, post, newsMod: news };
+  const topMovers = movers.slice(0, 5), topFresh = fresh.slice(0, 3);
+  let icons = {};
+  try { icons = JSON.parse(await readFile(join(ROOT, 'data', 'icons.json'), 'utf8')); } catch {}
+  const iconUrl = (slug) => { const f = icons[slug]?.file; return rasterIcon(f) ? `${site}/icons/${f}` : ''; };
+  for (const r of [...topMovers, ...topFresh]) r.iconUrl = iconUrl(r.slug);
+  const leaders = [];
+  for (const f of FORM_ORDER) {
+    const r = (latest.rows || []).find((x) => x.form === f && x.rank_in_form === 1 && x.score != null);
+    if (r) leaders.push({ ...r, iconUrl: iconUrl(r.slug) });
+  }
+  return { latestDate, baseDate: prev?.date || null, movers: topMovers, fresh: topFresh, leaders, news: picked, post, newsMod: news };
 }
 
 function compose(lang, data, unsub) {
   const zh = lang === 'zh';
   const date = data.latestDate;
+  const base = site;
+  const home = `${base}${zh ? '/zh/' : '/'}`;
+  const boardUrl = `${base}${zh ? '/zh' : ''}/top/open/all/month/`;
+  const agentUrl = (slug) => `${base}${zh ? '/zh' : ''}/agent/${slug}/`;
+  const font = "-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif";
+  const mono = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
   const news = data.news.map((it) => ({
     title: data.newsMod.newsTitle ? data.newsMod.newsTitle(it, lang) : it.title,
     summary: data.newsMod.newsSummary ? data.newsMod.newsSummary(it, lang) : it.summary || '',
     url: it.url,
     source: it.source,
+    date: it.date,
   }));
   const post = data.post
     ? {
         title: data.post.title?.[zh ? 0 : 1] ?? data.post.title?.[0] ?? '',
         excerpt: data.post.excerpt?.[zh ? 0 : 1] ?? data.post.excerpt?.[0] ?? '',
-        url: `${site}${zh ? '/zh' : ''}/blog/${data.post.slug}/`,
+        url: `${base}${zh ? '/zh' : ''}/blog/${data.post.slug}/`,
       }
     : null;
-  const boardUrl = `${site}${zh ? '/zh' : ''}/top/open/all/month/`;
   const subject = zh ? `AgentNews 周报 · ${date} · 本周榜单变化与 3 条新闻` : `AgentNews Weekly · ${date} · board moves and 3 news picks`;
+  const preheader = zh
+    ? `本周 ${data.movers.length} 个上升、${data.fresh.length} 个新上榜，附 3 条新闻与 1 篇博客。`
+    : `${data.movers.length} risers, ${data.fresh.length} new entrants, plus 3 news picks and a field note.`;
+  const sectionHead = (label, note) => `<tr><td style="padding:26px 28px 0;"><div style="font-family:${mono};font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#c2410c;">${esc(label)}</div>${note ? `<div style="margin-top:3px;font-size:12px;color:#8a7a80;">${esc(note)}</div>` : ''}</td></tr>`;
+  const badge = (r, size = 28) => {
+    if (r.iconUrl) return `<img src="${esc(r.iconUrl)}" width="${size}" height="${size}" alt="" style="display:block;width:${size}px;height:${size}px;border-radius:6px;border:1px solid #eadbc9;background:#fff;">`;
+    const letter = esc(String(r.name || r.slug || '?').slice(0, 1).toUpperCase());
+    return `<div style="width:${size}px;height:${size}px;line-height:${size}px;text-align:center;border-radius:6px;background:#f3e6d8;font-family:${mono};font-size:${Math.round(size * 0.42)}px;font-weight:700;color:#c2410c;">${letter}</div>`;
+  };
   const moverRows = data.movers
-    .map((r) => `<li><b>${esc(r.name || r.slug)}</b> <span style="color:#6b5a66">(${esc(r.form)})</span> — ↑${r.gain} · ${zh ? '综合分' : 'score'} ${esc(r.score ?? '—')}</li>`)
+    .map(
+      (r) => `<tr><td width="40" valign="middle" style="padding:0 0 12px;">${badge(r)}</td><td valign="middle" style="padding:0 0 12px;"><a href="${esc(agentUrl(r.slug))}" style="font-size:14px;font-weight:600;color:#19101a;text-decoration:none;">${esc(r.name || r.slug)}</a><span style="font-family:${mono};font-size:10.5px;color:#8a7a80;"> · ${esc(formName(r.form, zh))}</span></td><td align="right" valign="middle" style="padding:0 0 12px;white-space:nowrap;"><span style="font-family:${mono};font-size:12px;font-weight:700;color:#1c7a4e;">↑${esc(r.gain)}</span>&nbsp;&nbsp;<span style="font-family:${mono};font-size:10.5px;color:#8a7a80;">${zh ? '综合分' : 'score'}</span> <b style="font-family:${mono};font-size:13px;color:#19101a;">${esc(r.score ?? '—')}</b></td></tr>`,
+    )
     .join('');
-  const freshRows = data.fresh.map((r) => `<li><b>${esc(r.name || r.slug)}</b> <span style="color:#6b5a66">(${esc(r.form)})</span></li>`).join('');
-  const newsRows = news.map((n) => `<li><a href="${esc(n.url)}" style="color:#c2410c">${esc(n.title)}</a><br><span style="color:#6b5a66;font-size:12px">${esc(n.source)}</span></li>`).join('');
+  const freshRows = data.fresh
+    .map(
+      (r) => `<tr><td width="40" valign="middle" style="padding:0 0 12px;">${badge(r)}</td><td valign="middle" style="padding:0 0 12px;"><a href="${esc(agentUrl(r.slug))}" style="font-size:14px;font-weight:600;color:#19101a;text-decoration:none;">${esc(r.name || r.slug)}</a><span style="font-family:${mono};font-size:10.5px;color:#8a7a80;"> · ${esc(formName(r.form, zh))}</span></td><td align="right" valign="middle" style="padding:0 0 12px;white-space:nowrap;"><span style="font-family:${mono};font-size:10px;font-weight:700;letter-spacing:.08em;color:#c2410c;">NEW</span>&nbsp;&nbsp;<b style="font-family:${mono};font-size:13px;color:#19101a;">${esc(r.score ?? '—')}</b></td></tr>`,
+    )
+    .join('');
+  const leaderCells = data.leaders.map(
+    (r) => `<td width="50%" valign="middle" style="padding:0 8px 10px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="32" valign="middle">${badge(r, 24)}</td><td valign="middle"><a href="${esc(agentUrl(r.slug))}" style="font-size:13px;font-weight:600;color:#19101a;text-decoration:none;">${esc(r.name || r.slug)}</a><div style="font-family:${mono};font-size:10px;color:#8a7a80;">${esc(formName(r.form, zh))} · ${esc(r.score ?? '—')}</div></td></tr></table></td>`,
+  );
+  const leaderRows = [];
+  for (let i = 0; i < leaderCells.length; i += 2) leaderRows.push(`<tr>${leaderCells[i]}${leaderCells[i + 1] ?? '<td width="50%"></td>'}</tr>`);
+  const newsRows = news
+    .map(
+      (n, i) => `<tr><td width="34" valign="top" style="padding:0 0 14px;font-family:${mono};font-size:11px;font-weight:700;color:#c2410c;">0${i + 1}</td><td valign="top" style="padding:0 0 14px;"><a href="${esc(n.url)}" style="font-size:14px;font-weight:600;line-height:1.45;color:#19101a;text-decoration:none;">${esc(n.title)}</a>${n.summary ? `<div style="margin-top:4px;font-size:12.5px;line-height:1.65;color:#5a4a52;">${esc(clipText(n.summary, 140))}</div>` : ''}<div style="margin-top:4px;font-family:${mono};font-size:10.5px;color:#9a8a90;">${esc(n.source)}${n.date ? ` · ${esc(n.date)}` : ''}</div></td></tr>`,
+    )
+    .join('');
   const blogBlock = post
-    ? `<h2 style="font-size:15px;margin:22px 0 8px">${zh ? '本周一篇' : 'Pick of the week'}</h2><p style="margin:0 0 6px"><a href="${esc(post.url)}" style="color:#c2410c">${esc(post.title)}</a></p><p style="margin:0 0 8px;color:#453348">${esc(post.excerpt)}</p>`
+    ? `<tr><td style="padding:24px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7efe4;border:1px solid #e6d3c0;border-radius:10px;"><tr><td style="padding:16px 18px;"><div style="font-family:${mono};font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#c2410c;">${zh ? '本周一篇' : 'PICK OF THE WEEK'}</div><a href="${esc(post.url)}" style="display:block;margin-top:6px;font-size:15px;font-weight:700;line-height:1.4;color:#19101a;text-decoration:none;">${esc(post.title)}</a><div style="margin-top:6px;font-size:12.5px;line-height:1.65;color:#5a4a52;">${esc(post.excerpt)}</div><a href="${esc(post.url)}" style="display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:#c2410c;text-decoration:none;">${zh ? '阅读全文 →' : 'Read the note →'}</a></td></tr></table></td></tr>`
     : '';
+  const html = `<!doctype html>
+<html lang="${zh ? 'zh-CN' : 'en'}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(subject)}</title></head>
+<body style="margin:0;padding:0;background:#f5efe6;font-family:${font};color:#19101a;-webkit-text-size-adjust:100%;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5efe6;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:100%;background:#fffaf4;border:1px solid #e6d3c0;border-radius:12px;">
+<tr><td style="padding:0;font-size:0;line-height:0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="25%" height="4" style="height:4px;background:#ff2d55;font-size:0;line-height:0;">&nbsp;</td><td width="25%" height="4" style="height:4px;background:#ff5a36;font-size:0;line-height:0;">&nbsp;</td><td width="25%" height="4" style="height:4px;background:#ff8a3d;font-size:0;line-height:0;">&nbsp;</td><td width="25%" height="4" style="height:4px;background:#ffb347;font-size:0;line-height:0;">&nbsp;</td></tr></table></td></tr>
+<tr><td style="padding:20px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle"><img src="${esc(base)}/icon-192.png" width="26" height="26" alt="AgentNews" style="display:inline-block;vertical-align:middle;border-radius:6px;">&nbsp;&nbsp;<span style="font-family:${mono};font-size:12px;font-weight:700;letter-spacing:.12em;color:#19101a;">AGENTNEWS</span></td>
+<td align="right" valign="middle" style="font-family:${mono};font-size:10px;letter-spacing:.1em;color:#9a8a90;">${esc(date)}</td>
+</tr></table></td></tr>
+<tr><td style="padding:22px 28px 0;">
+<div style="font-family:${mono};font-size:11px;letter-spacing:.14em;color:#c2410c;text-transform:uppercase;">AI AGENT INDEX · ${zh ? '周报' : 'WEEKLY'}</div>
+<h1 style="margin:8px 0 10px;font-size:26px;line-height:1.22;font-weight:700;color:#19101a;">AgentNews ${zh ? '周报' : 'Weekly'} · ${esc(date)}</h1>
+<p style="margin:0 0 18px;font-size:14.5px;line-height:1.7;color:#5a4a52;">${zh ? '谁变了、为什么、你该换吗。3 分钟读完，附本周证据。' : 'What moved, why, and whether you should switch — a 3-minute read with evidence.'}</p>
+</td></tr>
+<tr><td style="padding:0 28px;"><a href="${esc(home)}"><img src="${esc(base)}/og.png" width="544" alt="AgentNews · AI Agent Index" style="display:block;width:100%;max-width:544px;height:auto;border-radius:10px;border:1px solid #e6d3c0;"></a></td></tr>
+${sectionHead(zh ? '本周榜单变化' : 'Board movers', zh ? '近 7 日组内排名上升' : 'Rank gain within form, last 7 days')}
+<tr><td style="padding:14px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${moverRows || `<tr><td style="font-size:13px;color:#5a4a52;">${zh ? '本周无明显上升。' : 'No notable risers this week.'}</td></tr>`}</table></td></tr>
+${freshRows ? `${sectionHead(zh ? '新上榜' : 'New entrants', zh ? '首次进入评分榜' : 'First time on the scored board')}\n<tr><td style="padding:14px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${freshRows}</table></td></tr>` : ''}
+${leaderRows.length ? `${sectionHead(zh ? '形态冠军' : 'Form leaders', zh ? '各形态当前第一名' : 'Current #1 in each form')}\n<tr><td style="padding:14px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${leaderRows.join('')}</table></td></tr>` : ''}
+${sectionHead(zh ? '3 条新闻' : '3 news picks', zh ? '模型、Agent、行业与研究' : 'Models, agents, industry and research')}
+<tr><td style="padding:14px 28px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${newsRows}</table></td></tr>
+${blogBlock}
+<tr><td align="center" style="padding:26px 28px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#19101a;border-radius:999px;"><a href="${esc(boardUrl)}" style="display:inline-block;padding:12px 26px;font-size:13px;font-weight:600;color:#fffaf4;text-decoration:none;">${zh ? '看完整榜单 →' : 'Open the full board →'}</a></td></tr></table></td></tr>
+<tr><td style="padding:16px 28px 22px;border-top:1px solid #f0e4d8;">
+<p style="margin:0 0 6px;font-size:11.5px;line-height:1.65;color:#8a7a80;">${zh ? '你收到这封邮件是因为你在 AgentNews 订阅了周报。每周一发信。' : 'You are receiving this because you subscribed to AgentNews Weekly. One email every Monday.'}</p>
+<p style="margin:0;font-size:11.5px;line-height:1.65;color:#8a7a80;">${zh ? '不想继续收到？' : "Don't want these emails?"} <a href="${esc(unsub)}" style="color:#8a7a80;text-decoration:underline;">${zh ? '一键退订' : 'Unsubscribe in one click'}</a> · <a href="${esc(home)}" style="color:#8a7a80;text-decoration:underline;">AgentNews</a></p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>`;
   const text = zh
-    ? [`AgentNews 周报 · ${date}`, '', '榜单变化（近 7 日组内排名上升）:', ...(data.movers.map((r) => `- ${r.name || r.slug} (${r.form}) ↑${r.gain} · 综合分 ${r.score ?? '—'}`)||[]), data.movers.length ? '' : '- 本周无明显上升', '', '新上榜:', ...(data.fresh.map((r) => `- ${r.name || r.slug} (${r.form})`)), '', '3 条新闻:', ...news.map((n) => `- ${n.title} (${n.source}) ${n.url}`), '', post ? `本周博客: ${post.title} ${post.url}` : '', '', `看完整榜单: ${boardUrl}`, `一键退订: ${unsub}`].filter((l) => l !== undefined).join('\n')
-    : [`AgentNews Weekly · ${date}`, '', 'Board movers (rank gain within form, last 7 days):', ...(data.movers.map((r) => `- ${r.name || r.slug} (${r.form}) ↑${r.gain} · score ${r.score ?? '—'}`)), data.movers.length ? '' : '- No notable risers this week', '', 'New entrants:', ...(data.fresh.map((r) => `- ${r.name || r.slug} (${r.form})`)), '', '3 news picks:', ...news.map((n) => `- ${n.title} (${n.source}) ${n.url}`), '', post ? `From the blog: ${post.title} ${post.url}` : '', '', `Full board: ${boardUrl}`, `Unsubscribe: ${unsub}`].join('\n');
-  const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#f7eee3;color:#19101a;font-family:system-ui,-apple-system,'Segoe UI',sans-serif"><div style="max-width:600px;margin:0 auto;background:#fffaf4;border:1px solid #e6d3c0;padding:24px"><h1 style="margin:0 0 4px;font-size:20px">AgentNews ${zh ? '周报' : 'Weekly'} · ${esc(date)}</h1><p style="margin:0 0 16px;color:#453348">${zh ? '谁变了、为什么、你该换吗。3 分钟读完，附本周证据。' : 'What moved, why, and whether you should switch — a 3-minute read with evidence.'}</p><h2 style="font-size:15px;margin:22px 0 8px">${zh ? '本周榜单变化' : 'Board movers'}</h2><ul style="margin:0;padding-left:20px;line-height:1.8">${moverRows || `<li>${zh ? '本周无明显上升' : 'No notable risers this week'}</li>`}</ul>${freshRows ? `<h2 style="font-size:15px;margin:22px 0 8px">${zh ? '新上榜' : 'New entrants'}</h2><ul style="margin:0;padding-left:20px;line-height:1.8">${freshRows}</ul>` : ''}<h2 style="font-size:15px;margin:22px 0 8px">${zh ? '3 条新闻' : '3 news picks'}</h2><ul style="margin:0;padding-left:20px;line-height:1.7">${newsRows}</ul>${blogBlock}<p style="margin:24px 0 0"><a href="${esc(boardUrl)}" style="color:#c2410c;font-weight:600">${zh ? '看完整榜单 →' : 'Open the full board →'}</a></p><p style="margin:24px 0 0;font-size:12px;color:#6b5a66">${zh ? '你收到这封邮件是因为订阅了 AgentNews 周报。' : 'You are receiving this because you subscribed to AgentNews Weekly.'} <a href="${esc(unsub)}" style="color:#6b5a66">${zh ? '一键退订' : 'Unsubscribe in one click'}</a>.</p></div></body></html>`;
+    ? [
+        `AgentNews 周报 · ${date}`,
+        '',
+        '谁变了、为什么、你该换吗。3 分钟读完，附本周证据。',
+        '',
+        '【本周榜单变化】近 7 日组内排名上升',
+        ...(data.movers.length ? data.movers.map((r) => `- ${r.name || r.slug}（${formName(r.form, true)}）↑${r.gain} · 综合分 ${r.score ?? '—'}`) : ['- 本周无明显上升']),
+        '',
+        ...(data.fresh.length ? ['【新上榜】', ...data.fresh.map((r) => `- ${r.name || r.slug}（${formName(r.form, true)}）`), ''] : []),
+        ...(data.leaders.length ? ['【形态冠军】', ...data.leaders.map((r) => `- ${formName(r.form, true)}：${r.name || r.slug}（${r.score ?? '—'}）`), ''] : []),
+        '【3 条新闻】',
+        ...news.map((n, i) => `${i + 1}. ${n.title}（${n.source}）${n.url}`),
+        '',
+        ...(post ? [`【本周一篇】${post.title}`, post.excerpt, post.url, ''] : []),
+        `看完整榜单：${boardUrl}`,
+        `一键退订：${unsub}`,
+      ].join('\n')
+    : [
+        `AgentNews Weekly · ${date}`,
+        '',
+        'What moved, why, and whether you should switch — a 3-minute read with evidence.',
+        '',
+        '[Board movers] Rank gain within form, last 7 days',
+        ...(data.movers.length ? data.movers.map((r) => `- ${r.name || r.slug} (${formName(r.form, false)}) ↑${r.gain} · score ${r.score ?? '—'}`) : ['- No notable risers this week']),
+        '',
+        ...(data.fresh.length ? ['[New entrants]', ...data.fresh.map((r) => `- ${r.name || r.slug} (${formName(r.form, false)})`), ''] : []),
+        ...(data.leaders.length ? ['[Form leaders]', ...data.leaders.map((r) => `- ${formName(r.form, false)}: ${r.name || r.slug} (${r.score ?? '—'})`), ''] : []),
+        '[3 news picks]',
+        ...news.map((n, i) => `${i + 1}. ${n.title} (${n.source}) ${n.url}`),
+        '',
+        ...(post ? [`[Pick of the week] ${post.title}`, post.excerpt, post.url, ''] : []),
+        `Full board: ${boardUrl}`,
+        `Unsubscribe: ${unsub}`,
+      ].join('\n');
   return { subject, html, text, unsub };
 }
 
@@ -144,9 +272,42 @@ async function sendBrevo(mail) {
   if (!res.ok) throw new Error(`brevo ${res.status}: ${(await res.text()).slice(0, 160)}`);
 }
 
+const execFileP = promisify(execFile);
+function agentlyCmd() {
+  const roots = [
+    process.env.APPDATA && join(process.env.APPDATA, 'npm', 'node_modules'),
+    process.env.HOME && join(process.env.HOME, '.npm-global', 'lib', 'node_modules'),
+    '/usr/local/lib/node_modules',
+    '/usr/lib/node_modules',
+  ].filter(Boolean);
+  for (const r of roots) {
+    const wrapper = join(r, '@tencent-qqmail', 'agently-cli', 'scripts', 'run.js');
+    if (existsSync(wrapper)) return { cmd: process.execPath, base: [wrapper] };
+  }
+  return { cmd: 'agently-cli', base: [] };
+}
+async function agently(args) {
+  const { cmd, base } = agentlyCmd();
+  const { stdout } = await execFileP(cmd, [...base, ...args], { encoding: 'utf8', timeout: 60_000, maxBuffer: 4 * 1024 * 1024 });
+  const start = stdout.indexOf('{');
+  const end = stdout.lastIndexOf('}');
+  if (start < 0 || end < start) throw new Error(`agently: ${stdout.slice(0, 160)}`);
+  return JSON.parse(stdout.slice(start, end + 1));
+}
+async function sendAgently(mail) {
+  const args = ['message', '+send', '--to', mail.to, '--subject', mail.subject, '--body', mail.html, '--body-format', 'html'];
+  const first = await agently(args);
+  if (!first.ok) throw new Error(`agently: ${first.error?.message || JSON.stringify(first).slice(0, 160)}`);
+  if (first.data?.queued) return;
+  const token = first.data?.confirmation_token;
+  if (!token) throw new Error('agently: missing confirmation_token');
+  const second = await agently([...args, '--confirmation-token', token]);
+  if (!second.ok || !second.data?.queued) throw new Error(`agently: ${second.error?.message || JSON.stringify(second).slice(0, 160)}`);
+}
+
 if (isMain) {
-  if (!dry && (!apiKey || !from || !secret)) {
-    console.log('[weekly] skipped: 请配置 BREVO_API_KEY / MAIL_FROM / UNSUBSCRIBE_SECRET 后重跑');
+  if (!dry && ((via === 'agently' && !secret) || (via !== 'agently' && (!apiKey || !from || !secret)))) {
+    console.log(`[weekly] skipped: 请配置 ${via === 'agently' ? 'UNSUBSCRIBE_SECRET' : 'BREVO_API_KEY / MAIL_FROM / UNSUBSCRIBE_SECRET'} 后重跑`);
     process.exit(0);
   }
   const data = await digestData();
@@ -163,18 +324,19 @@ if (isMain) {
     console.log('[weekly] no active subscribers');
     process.exit(0);
   }
+  const send = via === 'agently' ? sendAgently : sendBrevo;
   let ok = 0, fail = 0;
   for (const [i, s] of targets.entries()) {
     const unsub = unsubOf(s.email, s.lang);
     const mail = compose(s.lang, data, unsub);
     if (dry) {
-      if (i === 0) console.log(`[weekly] dry-run date=${data.latestDate} targets=${targets.length}\nsubject: ${mail.subject}\n\n${mail.text}\n`);
+      if (i === 0) console.log(`[weekly] dry-run via=${via} lang=${s.lang} date=${data.latestDate} targets=${targets.length} html=${mail.html.length}B\nsubject: ${mail.subject}\n\n${mail.text}\n`);
       continue;
     }
     try {
-      await sendBrevo({ to: s.email, ...mail });
+      await send({ to: s.email, ...mail });
       ok++;
-      console.log(`  ✓ ${s.email}`);
+      console.log(`  ✓ ${s.email} (${s.lang})`);
     } catch (e) {
       fail++;
       console.error(`  ✗ ${s.email}: ${e instanceof Error ? e.message : e}`);
