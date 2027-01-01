@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T17:04:13.931Z",
+  "updated": "2027-01-01T17:04:04.167Z",
   "channels": [
     {
       "slug": "openai",
@@ -9,15 +9,35 @@
     {
       "slug": "latent-space",
       "name": "Latent Space",
-      "count": 3
+      "count": 2
     },
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 12
+      "count": 13
     }
   ],
   "items": [
+    {
+      "id": "gVnMNEBkpj8",
+      "title": "What Would You Build If Inference Were 10x Faster?",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2027-01-01",
+      "summary": "Natalie Serrino (@gimletlabs) on the products that become possible when latency drops. Full talk from AI Engineer Code Summit https://youtu.be/5cLSqc4i3WY",
+      "thumb": "https://i4.ytimg.com/vi/gVnMNEBkpj8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=gVnMNEBkpj8"
+    },
+    {
+      "id": "kjpMxTT3ec0",
+      "title": "Five Coding Agents, Twenty Questions Each",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2027-01-01",
+      "summary": "@ScottTolinski of @syntaxfm explains why getting more done can leave you exhausted. Full talk from AI Engineer Code Summit https://youtu.be/6zJIyE-Wy_8",
+      "thumb": "https://i4.ytimg.com/vi/kjpMxTT3ec0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=kjpMxTT3ec0"
+    },
     {
       "id": "IVWK9njNV7o",
       "title": "Why Search Breaks When an Agent Writes the Query",
@@ -87,16 +107,6 @@
       "summary": "Brian Kennedy of ZoomInfo checks the tool logs. The agent had no way to send the email it claimed to schedule. The @Salesforce record creation failed too. Full talk from AI Engineer Code Summit https://youtu.be/DQwcuXgAIA0",
       "thumb": "https://i4.ytimg.com/vi/CT_DhVgO4Y4/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=CT_DhVgO4Y4"
-    },
-    {
-      "id": "86bbfbOkC_Y",
-      "title": "AI Engineer Rewind 2026 — 24 Hours of the Best AI Engineering Talks of the Year",
-      "channel": "AI Engineer",
-      "channelSlug": "ai-engineer",
-      "date": "2026-12-28",
-      "summary": "Which AI engineering talk did you send to a teammate this year? Join us on December 31 for a 24-hour countdown of AI Engineer talks from 2026. We’ll start with hidden gems and team favorites, then count down the year’s most-watched talks. Come guess which one takes the top spot before we ring in 2027. The talks are pr…",
-      "thumb": "https://i1.ytimg.com/vi/86bbfbOkC_Y/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=86bbfbOkC_Y"
     },
     {
       "id": "sarJmP5fFbw",
@@ -307,16 +317,6 @@
       "summary": "Romain Huet, Head of Developer Experience at OpenAI, walks you through what’s new in GPT-6.3 Astra and how to use it in Codex and the OpenAI API. See Astra’s frontier coding capabilities in action and learn how the new Persistent mode in Codex helps you tackle ambitious projects like 3D modeling. Explore the model’s s…",
       "thumb": "https://i3.ytimg.com/vi/rULRmRt6UT0/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=rULRmRt6UT0"
-    },
-    {
-      "id": "Ucpm6iBgqHI",
-      "title": "Scaling Discovery Requires Forgetting: Resetting Research Agents | Paper Club",
-      "channel": "Latent Space",
-      "channelSlug": "latent-space",
-      "date": "2026-12-19",
-      "summary": "Latent Space Paper Club — October 28, 2026 Sparsh Jain presents “Scaling Discovery Requires Forgetting.” The group examines why automated research agents plateau, how periodic resets retain the best candidate while discarding accumulated search history, and what the reported benchmarks do—and do not—establish. Discuss…",
-      "thumb": "https://i2.ytimg.com/vi/Ucpm6iBgqHI/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Ucpm6iBgqHI"
     }
   ]
 }

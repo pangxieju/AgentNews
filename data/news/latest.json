@@ -1,6 +1,38 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "items": [
+    {
+      "source": "The Verge",
+      "date": "2027-01-01",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that \"Sift doesn't need all this data,…",
+      "category": "industry"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2027-01-01",
+      "url": "https://arxiv.org/abs/2612.49216",
+      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "summary": "arXiv:2612.49216v1 Announce Type: new Abstract: Small language models (SLMs) have emerged as a promising solution for privacy-preserving, low-latency artificial intelligence on edge devices. However, SLM inference remains constrained by…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2027-01-01",
+      "url": "https://arxiv.org/abs/2612.49247",
+      "title": "An Agent-Native Compliance Database: Verifiable Records, Erasure and Oversight for AI Agents under the EU AI Act, DORA and GDPR",
+      "summary": "arXiv:2612.49247v1 Announce Type: new Abstract: Organisations that run AI agents in regulated work must keep automatic records of what the agents did (EU AI Act Art. 12), protect them against tampering and deletion (DORA), erase…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2027-01-01",
+      "url": "https://arxiv.org/abs/2612.49295",
+      "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+      "summary": "arXiv:2612.49295v1 Announce Type: new Abstract: Recurrent electrical waveforms in fungal mycelia can resemble control signals or recording artifacts. We used this ambiguity to test how language model agents gather evidence before…",
+      "category": "research"
+    },
     {
       "source": "arXiv cs.AI",
       "date": "2026-12-31",
@@ -24,6 +56,30 @@
       "title": "Machine Studying",
       "summary": "arXiv:2612.47254v1 Announce Type: new Abstract: We introduce Machine Studying, a problem in which an AI agent prepares to work in a novel domain using nothing but a raw corpus, and is then tested open-book. Agents can always use…",
       "category": "research"
+    },
+    {
+      "source": "The Verge",
+      "date": "2026-12-31",
+      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "title": "2026’s biggest power play",
+      "summary": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three new gas plants to…",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-31",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "title": "AI is coming up with math that even experts find strange",
+      "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+      "category": "industry"
+    },
+    {
+      "source": "TechCrunch",
+      "date": "2026-12-31",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+      "category": "industry"
     },
     {
       "source": "The Verge",
@@ -896,190 +952,6 @@
       "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
       "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
       "category": "research"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "title": "Introducing GPT-Live-1.2 with full-duplex video",
-      "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
-      "category": "models"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-18",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
-      "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
-      "summary": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100…",
-      "category": "industry"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-18",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
-      "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
-      "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills…",
-      "category": "industry"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-18",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-      "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-      "summary": "From guessing PINs and reading lips to reconstructing shredded documents and deciphering handwriting from the movement of a pen, OpenAI's latest flagship model appears to have an uncanny ability to uncover information many people would…",
-      "category": "models"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-18",
-      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
-      "title": "OpenAI adds live video chat to ChatGPT",
-      "summary": "The feature is powered by a new model called GPT-Live-1.2",
-      "category": "models"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-18",
-      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-      "title": "Thinking Machines launches its real-time AI model in limited preview",
-      "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
-      "category": "industry"
-    },
-    {
-      "source": "Hugging Face",
-      "date": "2026-12-18",
-      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-      "summary": "",
-      "category": "models"
-    },
-    {
-      "source": "arXiv cs.AI",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27320",
-      "title": "From Assistants to Coworkers: AI Agents in the Enterprise",
-      "summary": "arXiv:2612.27320v1 Announce Type: new Abstract: AI agents now read company records, use production tools, and sometimes act without case-by-case approval. This paper studies them as deployments, not as models. We define an enterprise…",
-      "category": "research"
-    },
-    {
-      "source": "arXiv cs.AI",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27331",
-      "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation",
-      "summary": "arXiv:2612.27331v1 Announce Type: new Abstract: How quickly are AI agents improving at knowledge work? How fast is competition among AI labs driving down costs? Answering these questions is challenging, in part because of the…",
-      "category": "research"
-    },
-    {
-      "source": "arXiv cs.AI",
-      "date": "2026-12-18",
-      "url": "https://arxiv.org/abs/2612.27408",
-      "title": "Experience Is Not Evidence: Toward Evidence-Governed Memory for Clinical Diagnostic Agents",
-      "summary": "arXiv:2612.27408v1 Announce Type: new Abstract: Self-evolving LLM-based medical agents promise to improve as patient encounters accumulate. Memory is central to this process, allowing lessons from completed encounters to persist beyond…",
-      "category": "research"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "url": "https://openai.com/index/human-oversight-of-ai-research",
-      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
-      "category": "research"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "url": "https://openai.com/index/how-we-built-intelligent-ui",
-      "title": "How we built Intelligent UI in ChatGPT",
-      "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
-      "category": "agents"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-      "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
-      "summary": "Abundance Wealth Counselors leverages AI to automate paperwork, build custom tools, and catch issues before they become problems.",
-      "category": "agents"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "url": "https://openai.com/business/customer-stories/qodo",
-      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-      "summary": "GPT-5.6 speeds up reviews and cuts token use compared with GPT-5.5, while GPT-6 raises the share of bug findings users act on by 20%.",
-      "category": "models"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "url": "https://openai.com/index/market-beyond-your-means",
-      "title": "Market beyond your means",
-      "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
-      "category": "research"
-    },
-    {
-      "source": "OpenAI",
-      "date": "2026-12-18",
-      "url": "https://openai.com/index/faster-inference-with-etched",
-      "title": "From better models to faster inference with Etched",
-      "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
-      "category": "agents"
-    },
-    {
-      "source": "Anthropic",
-      "date": "2026-12-18",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "title": "Expanding our safeguards on AI research",
-      "summary": "",
-      "category": "research"
-    },
-    {
-      "source": "Google",
-      "date": "2026-12-18",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-      "summary": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
-      "category": "research"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-18",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
-      "title": "ChatGPT’s Skydive voice control is now on Windows",
-      "summary": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more…",
-      "category": "industry"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-18",
-      "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-      "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
-      "summary": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice…",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-18",
-      "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
-      "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
-      "summary": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
-      "category": "research"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-18",
-      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
-      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
-      "summary": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
-      "category": "agents"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-18",
-      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
-      "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
-      "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.",
-      "category": "industry"
     },
     {
       "source": "The Verge",

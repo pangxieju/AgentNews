@@ -1,10 +1,19 @@
 {
-  "updated": "2026-12-31T17:03:59.649Z",
+  "updated": "2027-01-01T17:03:49.869Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2026-12-31T17:03:59.184Z",
+      "updated": "2027-01-01T17:03:49.591Z",
       "episodes": [
+        {
+          "id": "01a2ce05-ad66-7654-ad6a-6dc07f7b4612",
+          "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+          "date": "2026-12-31",
+          "summary": "I spent a year tweeting about JavaScript, TypeScript and React. Crickets. Then I watched JSConf Iceland from home, wrote up Dan Abramov’s React Suspense demo and Dan shared it. Was that luck? Gergely Orosz (@GergelyOrosz) turns the tables on me. Could I do it again with a job title, a conference and a $40K domain? Wat…",
+          "duration": 3351,
+          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2ce05-ad66-75b9-b1f7-30f7b7935193/01a2ce83-694b-7001-baa9-6ed2652ac275.mp3",
+          "link": "https://latent.space/p/2026-recap"
+        },
         {
           "id": "01a2c8ba-140d-756e-863e-f0afc52d3bed",
           "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
@@ -103,21 +112,12 @@
           "duration": 2184,
           "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a26192-840d-7894-b643-ea17fb4598a3/01a26192-8792-7df2-9dc6-36b0157ff112.mp3",
           "link": "https://latent.space/p/lovable"
-        },
-        {
-          "id": "01a2562a-96b4-7910-a98f-6cebe16fcc6e",
-          "title": "⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify",
-          "date": "2026-12-08",
-          "summary": "What if the first thing your agent buys is an API call? Say you want a list of events on Luma. Your agent finds a scraper that charges by the result. How much money should you give it when the whole point of running the scraper is to find out how many events there are? At AI Engineer CODE, swyx sat down with Jan Čurn…",
-          "duration": 1452,
-          "audio": "https://podcasts.beehiiv.com/3967c1f2-cb97-4eb0-a5c0-21a1d2579408/01a15fdf-0e93-7e1a-880d-d73752a1f915/01a2562a-96b4-76ce-93df-64ceb905e2a6/01a2562a-9a42-77a8-996b-1751b57d7569.mp3",
-          "link": "https://latent.space/p/apify"
         }
       ]
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2026-12-31T17:03:59.160Z",
+      "updated": "2027-01-01T17:03:49.396Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2026-12-31T17:03:59.256Z",
+      "updated": "2027-01-01T17:03:49.450Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2026-12-31T17:03:59.126Z",
+      "updated": "2027-01-01T17:03:49.672Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,7 +459,7 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2026-12-31T17:03:59.452Z",
+      "updated": "2027-01-01T17:03:49.804Z",
       "episodes": [
         {
           "id": "f4b4f82e-046e-11f2-b3a0-9b8159a7a702",
@@ -573,7 +573,7 @@
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2026-12-31T17:03:59.649Z",
+      "updated": "2027-01-01T17:03:49.868Z",
       "episodes": [
         {
           "id": "8cc5b048-2ee7-460f-ad76-b1c845c2042a",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2026-12-31T17:03:59.342Z",
+      "updated": "2027-01-01T17:03:49.711Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,7 +801,7 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2026-12-31T17:03:59.307Z",
+      "updated": "2027-01-01T17:03:49.529Z",
       "episodes": [
         {
           "id": "b0f732fc-6f9b-4dd2-91de-502da01aef83",

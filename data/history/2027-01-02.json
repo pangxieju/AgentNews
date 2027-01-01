@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-02",
+  "agents": {
+    "opencode": {
+      "installs_1d_ago": 3355754,
+      "installs_7d_ago": 3557861,
+      "installs_30d_ago": 3474709,
+      "channel": "npm"
+    },
+    "pi": {
+      "installs_1d_ago": 8199904,
+      "installs_7d_ago": 8839150,
+      "installs_30d_ago": 8020006,
+      "channel": "npm"
+    },
+    "codex-cli": {
+      "installs_1d_ago": 24674905,
+      "installs_7d_ago": 28435544,
+      "installs_30d_ago": 27754947,
+      "channel": "npm"
+    },
+    "gemini-cli": {
+      "installs_1d_ago": 497606,
+      "installs_7d_ago": 574495,
+      "installs_30d_ago": 515551,
+      "channel": "npm"
+    },
+    "qwen-code": {
+      "installs_1d_ago": 382395,
+      "installs_7d_ago": 427088,
+      "installs_30d_ago": 252268,
+      "channel": "npm"
+    },
+    "claude-code": {
+      "installs_1d_ago": 8487487,
+      "installs_7d_ago": 13548961,
+      "installs_30d_ago": 13137401,
+      "channel": "npm"
+    },
+    "kimi-cli": {
+      "installs_1d_ago": 281218,
+      "installs_7d_ago": 295973,
+      "installs_30d_ago": 348574,
+      "channel": "npm"
+    },
+    "kilo-code": {
+      "installs_1d_ago": 250427,
+      "installs_7d_ago": 83681,
+      "installs_30d_ago": 51848,
+      "channel": "npm"
+    },
+    "crush": {
+      "installs_1d_ago": 6571,
+      "installs_7d_ago": 7017,
+      "installs_30d_ago": 5394,
+      "channel": "npm"
+    },
+    "iflow-cli": {
+      "installs_1d_ago": 2556,
+      "installs_7d_ago": 2576,
+      "installs_30d_ago": 1415,
+      "channel": "npm"
+    },
+    "mastra": {
+      "installs_1d_ago": 929718,
+      "installs_7d_ago": 1215141,
+      "installs_30d_ago": 1323162,
+      "channel": "npm"
+    },
+    "vercel-ai-sdk": {
+      "installs_1d_ago": 36562073,
+      "installs_7d_ago": 47328119,
+      "installs_30d_ago": 46294939,
+      "channel": "npm"
+    }
+  }
+}
