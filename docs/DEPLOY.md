@@ -122,7 +122,31 @@ GitHub Actions（每日 UTC 02:00）
 
 **关键点：数据即代码。** 没有数据库、没有 API 服务，CF Pages 只做静态文件托管。
 
-### 2.4 必须在 GitHub 仓库配置的 Secret
+### 2.4 邮件订阅与发信（Brevo 免费版）
+
+Newsletter 订阅存 D1 `subscribers` 表，发信走 [Brevo](https://www.brevo.com/) 免费事务邮件（300 封/天，无需自有域名：在 Brevo → Senders & domains 里验证发件邮箱即可）。
+
+1. 注册 Brevo → 验证发件邮箱（`MAIL_FROM`）→ 创建 API Key
+2. Cloudflare Pages 项目 `agentnews` → Settings → Variables and Secrets（production）添加：
+
+| 变量 | 说明 |
+|---|---|
+| `BREVO_API_KEY` | Brevo API Key（secret） |
+| `MAIL_FROM` | 已验证的发件邮箱 |
+| `MAIL_FROM_NAME` | 可选，默认 `AgentNews` |
+| `UNSUBSCRIBE_SECRET` | 随机长字符串，用于签发一键退订令牌（secret） |
+| `SITE_URL` | 可选，默认 `https://agentnews-c5h.pages.dev` |
+
+3. GitHub 仓库 Secrets 配同名 `BREVO_API_KEY` / `MAIL_FROM` / `UNSUBSCRIBE_SECRET`（`weekly.yml` 周一发周报用；未配置时脚本自动跳过不报错）
+
+行为：
+- 新订阅 / 退订后重新订阅 → 发一封确认邮件（含一键退订链接与 `List-Unsubscribe` 头）
+- 每周一 `weekly.yml` 发周报（榜单变化 + 3 条新闻 + 1 篇博客），每封带独立签名退订链接；脚本支持 `pnpm newsletter:send --dry-run` / `--to=you@example.com` 测试
+- 退订接口 `GET /api/unsubscribe?e=&t=`（页面）与 `POST`（RFC 8058 One-Click），退订后不再发信但仍保留记录
+- 私有统计看板 `/stats/` 顶部「订阅用户」→ `/stats/subscribers`：列表、搜索、筛选、退订/恢复/删除、CSV 导出（走同一套 Basic Auth）
+- 数据库迁移（已对线上执行）：`ALTER TABLE subscribers ADD COLUMN unsubscribed_at INTEGER;`（新库由首次写入自动建表）
+
+### 2.5 必须在 GitHub 仓库配置的 Secret
 
 | Secret | 用途 | 是否必需 |
 |---|---|---|
@@ -131,13 +155,13 @@ GitHub Actions（每日 UTC 02:00）
 
 > `daily.yml` 里用的是 `secrets.GITHUB_TOKEN`（Actions 自动提供，5000 次/h），**不需要手动配置**。
 
-### 2.5 仓库权限
+### 2.6 仓库权限
 
 `daily.yml` 需要写权限回写 `data/`：
 
 Settings → Actions → General → Workflow permissions → 选 **Read and write permissions**
 
-### 2.6 手动触发与本地部署
+### 2.7 手动触发与本地部署
 
 `daily.yml` 支持 `workflow_dispatch`，但**手动触发需要 PAT 带 `Actions: write`**。
 用没有该权限的 token 调 API 会返回：

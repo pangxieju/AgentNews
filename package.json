@@ -8,6 +8,7 @@
     "verify": "node ops/verify.mjs",
     "verify:fast": "node ops/verify.mjs --no-build",
     "news:refresh": "node ops/refresh-news.mjs",
+    "newsletter:send": "node ops/send-weekly.mjs",
     "media:refresh": "node ops/refresh-media.mjs",
     "hardware:refresh": "pnpm --filter @agentnews/pipeline hardware",
     "test": "pnpm -r test",
