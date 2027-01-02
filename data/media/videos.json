@@ -1,10 +1,10 @@
 {
-  "updated": "2027-01-01T17:04:04.167Z",
+  "updated": "2027-01-02T17:03:57.336Z",
   "channels": [
     {
       "slug": "openai",
       "name": "OpenAI",
-      "count": 15
+      "count": 13
     },
     {
       "slug": "latent-space",
@@ -14,10 +14,30 @@
     {
       "slug": "ai-engineer",
       "name": "AI Engineer",
-      "count": 13
+      "count": 15
     }
   ],
   "items": [
+    {
+      "id": "QMmdX1EG9o8",
+      "title": "Agent Memory Has a Staleness Problem",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2027-01-02",
+      "summary": "Ankit Mathur (@Databricks) explains what happens when agents keep conflicting notes and nobody reconciles them. Full talk from AI Engineer Code Summit https://youtu.be/1KedACPCONk",
+      "thumb": "https://i2.ytimg.com/vi/QMmdX1EG9o8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=QMmdX1EG9o8"
+    },
+    {
+      "id": "Ke8eJ1CjAiI",
+      "title": "Where to Put Guardrails in an Agent Loop",
+      "channel": "AI Engineer",
+      "channelSlug": "ai-engineer",
+      "date": "2027-01-02",
+      "summary": "Frank Coyle (@BerkeleyNews) shows how hooks let you intervene when a prompt arrives or a permission request fires. Full talk from AI Engineer Code Summit https://youtu.be/438fSpJ-FjE",
+      "thumb": "https://i4.ytimg.com/vi/Ke8eJ1CjAiI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Ke8eJ1CjAiI"
+    },
     {
       "id": "gVnMNEBkpj8",
       "title": "What Would You Build If Inference Were 10x Faster?",
@@ -297,26 +317,6 @@
       "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results. We’ll work alongside partners to develop new capabilities across fields ranging from chip design and software engineering to robot…",
       "thumb": "https://i4.ytimg.com/vi/k6k-l4MAPCg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=k6k-l4MAPCg"
-    },
-    {
-      "id": "OA4coY6IbQ4",
-      "title": "Introducing Skydive",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-20",
-      "summary": "Skydive lets you and ChatGPT work together on your computer in real time. ChatGPT can get started while you’re still talking, and you can change direction at any point. Watch Cova and Jason use Skydive to caption sign language, play games, and edit the video you’re watching. 00:00 Choosing the opening take 00:40 How S…",
-      "thumb": "https://i4.ytimg.com/vi/OA4coY6IbQ4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=OA4coY6IbQ4"
-    },
-    {
-      "id": "rULRmRt6UT0",
-      "title": "GPT-6.3 Astra for Developers",
-      "channel": "OpenAI",
-      "channelSlug": "openai",
-      "date": "2026-12-19",
-      "summary": "Romain Huet, Head of Developer Experience at OpenAI, walks you through what’s new in GPT-6.3 Astra and how to use it in Codex and the OpenAI API. See Astra’s frontier coding capabilities in action and learn how the new Persistent mode in Codex helps you tackle ambitious projects like 3D modeling. Explore the model’s s…",
-      "thumb": "https://i3.ytimg.com/vi/rULRmRt6UT0/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=rULRmRt6UT0"
     }
   ]
 }

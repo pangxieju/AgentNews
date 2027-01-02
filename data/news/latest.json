@@ -1,6 +1,30 @@
 {
-  "updated": "2027-01-02",
+  "updated": "2027-01-03",
   "items": [
+    {
+      "source": "arXiv cs.AI",
+      "date": "2027-01-02",
+      "url": "https://arxiv.org/abs/2612.49306",
+      "title": "Artifact-Driven Metadata Schema Development: A Human-in-the-Loop Methodology with Multimodal LLMs",
+      "summary": "arXiv:2612.49306v1 Announce Type: new Abstract: Institutional documents present data in tables, charts, maps, and dashboards. In the absence of a suitable metadata schema for these data artifacts, systematic metadata extraction faces a…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2027-01-02",
+      "url": "https://arxiv.org/abs/2612.49312",
+      "title": "Rigorous Knowledge and Efficient Queries for Trustworthy AI, Proceedings of the 5th Workshop on Logic and Practice of Programming (LPOP)",
+      "summary": "arXiv:2612.49312v1 Announce Type: new Abstract: This proceedings contains abstracts and position papers for the work presented at the fifth Logic and Practice of Programming (LPOP) Workshop. The workshop was held in Lisbon, Portugal, on…",
+      "category": "research"
+    },
+    {
+      "source": "arXiv cs.AI",
+      "date": "2027-01-02",
+      "url": "https://arxiv.org/abs/2612.49335",
+      "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
+      "summary": "arXiv:2612.49335v1 Announce Type: new Abstract: Deploying a tool-using LLM agent on an edge device means lossy cuts at every layer, from control flow and prompts to weights, reasoning, model and decoder, and the losses are behavioral:…",
+      "category": "research"
+    },
     {
       "source": "The Verge",
       "date": "2027-01-01",
@@ -32,6 +56,14 @@
       "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
       "summary": "arXiv:2612.49295v1 Announce Type: new Abstract: Recurrent electrical waveforms in fungal mycelia can resemble control signals or recording artifacts. We used this ambiguity to test how language model agents gather evidence before…",
       "category": "research"
+    },
+    {
+      "source": "The Verge",
+      "date": "2027-01-01",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "summary": "Has someone ever recorded you with a Plaud AI voice recorder? It's possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker…",
+      "category": "industry"
     },
     {
       "source": "arXiv cs.AI",
@@ -928,30 +960,6 @@
       "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
       "summary": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.",
       "category": "industry"
-    },
-    {
-      "source": "The Verge",
-      "date": "2026-12-19",
-      "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
-      "title": "Of course AI can’t make GTA VI",
-      "summary": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge technical…",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-19",
-      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-      "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
-      "category": "industry"
-    },
-    {
-      "source": "TechCrunch",
-      "date": "2026-12-19",
-      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-      "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
-      "category": "research"
     },
     {
       "source": "The Verge",

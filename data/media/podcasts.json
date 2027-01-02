@@ -1,9 +1,9 @@
 {
-  "updated": "2027-01-01T17:03:49.869Z",
+  "updated": "2027-01-02T17:03:43.101Z",
   "shows": {
     "latent-space": {
       "feed": "https://podcast.latent.space/feed.xml",
-      "updated": "2027-01-01T17:03:49.591Z",
+      "updated": "2027-01-02T17:03:42.782Z",
       "episodes": [
         {
           "id": "01a2ce05-ad66-7654-ad6a-6dc07f7b4612",
@@ -117,7 +117,7 @@
     },
     "practical-ai": {
       "feed": "https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm",
-      "updated": "2027-01-01T17:03:49.396Z",
+      "updated": "2027-01-02T17:03:42.941Z",
       "episodes": [
         {
           "id": "5b4574ef-8303-4d79-87fd-624388b69071",
@@ -231,7 +231,7 @@
     },
     "msr-podcast": {
       "feed": "https://feeds.blubrry.com/feeds/microsoftresearch.xml",
-      "updated": "2027-01-01T17:03:49.450Z",
+      "updated": "2027-01-02T17:03:42.513Z",
       "episodes": [
         {
           "id": "https://blubrry.com/microsoftresearch/156043435/can-ai-help-deliver-the-health-breakthroughs-we-need/",
@@ -345,7 +345,7 @@
     },
     "twiml": {
       "feed": "https://feeds.megaphone.fm/MLN2155636147",
-      "updated": "2027-01-01T17:03:49.672Z",
+      "updated": "2027-01-02T17:03:42.882Z",
       "episodes": [
         {
           "id": "1e378bc0-f962-11f1-b5d0-8fa66232533b",
@@ -459,7 +459,7 @@
     },
     "cognitive-revolution": {
       "feed": "https://feeds.megaphone.fm/RINTP3108857801",
-      "updated": "2027-01-01T17:03:49.804Z",
+      "updated": "2027-01-02T17:03:43.040Z",
       "episodes": [
         {
           "id": "f4b4f82e-046e-11f2-b3a0-9b8159a7a702",
@@ -573,7 +573,7 @@
     },
     "eye-on-ai": {
       "feed": "https://rss.libsyn.com/shows/123267/destinations/727317.xml",
-      "updated": "2027-01-01T17:03:49.868Z",
+      "updated": "2027-01-02T17:03:43.101Z",
       "episodes": [
         {
           "id": "8cc5b048-2ee7-460f-ad76-b1c845c2042a",
@@ -687,7 +687,7 @@
     },
     "nvidia-ai-podcast": {
       "feed": "https://feeds.megaphone.fm/nvidiaaipodcast",
-      "updated": "2027-01-01T17:03:49.711Z",
+      "updated": "2027-01-02T17:03:42.604Z",
       "episodes": [
         {
           "id": "72dfb4f6-f9f1-11f1-b500-2f7784bfb0bf",
@@ -801,8 +801,17 @@
     },
     "mlst": {
       "feed": "https://anchor.fm/s/1e4a0eac/podcast/rss",
-      "updated": "2027-01-01T17:03:49.529Z",
+      "updated": "2027-01-02T17:03:42.678Z",
       "episodes": [
+        {
+          "id": "c0c4f5aa-f495-4b68-bda0-0b38efa6e6cd",
+          "title": "Why Vision and Language Models Converge on One Reality — Phillip Isola",
+          "date": "2027-01-01",
+          "summary": "Train one model only on pictures and another only on text. As they get bigger, they start to measure the world in similar ways. Why would that happen? I asked Prof. Phillip Isola (MIT) at NeurIPS 2026 in Sydney. He co-wrote the Platonic Representation Hypothesis, which says these models are heading towards the same pi…",
+          "duration": 5455,
+          "audio": "https://anchor.fm/s/1e4a0eac/podcast/play/132776929/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2027-0-1%2F441257883-44100-2-a773dff730aee8.mp3",
+          "link": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk/episodes/Why-Vision-and-Language-Models-Converge-on-One-Reality--Phillip-Isola-e3vihh1"
+        },
         {
           "id": "b0f732fc-6f9b-4dd2-91de-502da01aef83",
           "title": "How Deeply Human Is Language? — Yosef Grodzinsky",
@@ -901,15 +910,6 @@
           "duration": 8060,
           "audio": "https://traffic.megaphone.fm/APO3817128671.mp3",
           "link": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk/episodes/Why-Scaling-Prediction-Cannot-Create-Intelligence---Alexander-Mattick-e3p69rq"
-        },
-        {
-          "id": "5207ae6b-de37-4063-b419-058ae6782077",
-          "title": "How Physical AI Learns Across Language, Video and Action — Ming-Yu Liu",
-          "date": "2026-09-15",
-          "summary": "The car making a left turn at the start of this episode was never filmed. Cosmos 3 generated it. Ming-Yu Liu, who leads the Cosmos research at NVIDIA, explains how one model can describe a video, generate one, and produce robot actions. He walks Tim through the architecture. A vision language model reasons one token a…",
-          "duration": 1557,
-          "audio": "https://traffic.megaphone.fm/APO4863104315.mp3",
-          "link": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk/episodes/How-Physical-AI-Learns-Across-Language--Video-and-Action--Ming-Yu-Liu-e3ospub"
         }
       ]
     }
